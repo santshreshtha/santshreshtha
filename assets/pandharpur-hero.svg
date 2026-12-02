@@ -1,58 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 760" preserveAspectRatio="xMidYMid slice">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#210707"/><stop offset=".45" stop-color="#8a3218"/><stop offset=".78" stop-color="#f18a32"/><stop offset="1" stop-color="#42140d"/></linearGradient>
- <radialGradient id="sun"><stop stop-color="#fff9d7"/><stop offset=".12" stop-color="#ffe7a0"/><stop offset=".55" stop-color="#ff9c3e" stop-opacity=".55"/><stop offset="1" stop-color="#ff8b2d" stop-opacity="0"/></radialGradient>
- <linearGradient id="river" x2="0" y2="1"><stop stop-color="#e7a05a"/><stop offset=".25" stop-color="#9a4a29"/><stop offset="1" stop-color="#210b09"/></linearGradient>
- <linearGradient id="shade"><stop stop-color="#1c0606" stop-opacity=".99"/><stop offset=".44" stop-color="#2b0b08" stop-opacity=".91"/><stop offset=".7" stop-color="#34100a" stop-opacity=".36"/><stop offset="1" stop-color="#240807" stop-opacity=".05"/></linearGradient>
- <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#d49a60"/><stop offset=".5" stop-color="#81502f"/><stop offset="1" stop-color="#32130d"/></linearGradient>
- <pattern id="motif" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M21 2Q24 14 40 21Q24 25 21 40Q17 25 2 21Q17 16 21 2Z" fill="none" stroke="#f2c77c" stroke-opacity=".15" stroke-width="1.2"/></pattern>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#390907"/><stop offset=".36" stop-color="#9d3518"/><stop offset=".72" stop-color="#ff9a36"/><stop offset="1" stop-color="#40100b"/></linearGradient>
+ <linearGradient id="left" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#260604"/><stop offset=".62" stop-color="#3b0b07" stop-opacity=".98"/><stop offset="1" stop-color="#4b130a" stop-opacity=".72"/></linearGradient>
+ <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8e431e"/><stop offset=".45" stop-color="#35130e"/><stop offset="1" stop-color="#160908"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe8a1"/><stop offset=".5" stop-color="#d99032"/><stop offset="1" stop-color="#7e3714"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff8c6"/><stop offset=".45" stop-color="#ffd66a"/><stop offset="1" stop-color="#ff9a36" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
 <rect width="1800" height="760" fill="url(#sky)"/>
-<circle cx="1440" cy="185" r="245" fill="url(#sun)"/><circle cx="1440" cy="185" r="36" fill="#fff2c5"/>
-<!-- sunset cloud bands -->
-<g fill="none" stroke="#ffd18a" stroke-opacity=".22" stroke-width="18"><path d="M750 95q220-75 430 4t450-8"/><path d="M860 155q180-45 350 10t450-6"/></g>
-<!-- distant trees -->
-<path d="M770 430q90-115 180-20q70-115 145-10q75-100 160 20v115H760Z" fill="#26100c" opacity=".88"/>
-<g fill="#1b0b09"><path d="M950 470q25-120 75-145q-8 85 20 145zm90 5q25-145 82-170q-10 110 24 170zm110-4q25-115 70-140q-8 85 18 140z"/></g>
-<!-- temple base -->
-<g fill="url(#stone)" stroke="#e7b777" stroke-opacity=".55" stroke-width="4">
- <path d="M1120 540V390h45v-38h34v-68h28v68h34v38h45v150z"/>
- <path d="M1270 550V320h46v-50h30V125h38v145h34v50h46v230z"/>
- <path d="M1460 550V370h44v-42h28v-96h30v96h30v42h44v180z"/>
- <path d="M1630 550V410h36v-36h25v-96h32v96h27v36h36v140z"/>
- <path d="M1080 530h720v48h-720z"/>
+<path d="M650 150 Q780 80 900 120 T1150 90 T1500 110 L1800 0 L1800 260 Q1550 230 1300 250 T850 260Z" fill="#ffb04c" opacity=".24"/>
+<path d="M760 80 Q930 10 1090 65 T1450 45 T1800 20" fill="none" stroke="#ffd28a" stroke-width="24" opacity=".18" filter="url(#soft)"/>
+<circle cx="1270" cy="235" r="125" fill="url(#sun)"/><circle cx="1270" cy="235" r="34" fill="#fff4bd"/>
+<path d="M0 390 Q220 330 420 390 T820 370 T1200 390 T1800 340 V760 H0Z" fill="#24100b" opacity=".35"/>
+<path d="M760 430 Q1060 390 1320 425 T1800 395 V760 H620Z" fill="url(#river)"/>
+<path d="M810 475 Q1150 450 1430 475 T1800 450" fill="none" stroke="#ffcf72" stroke-width="9" opacity=".55"/>
+<path d="M880 525 Q1160 500 1460 530 T1800 510 M930 590 Q1190 560 1500 600 T1800 580 M1120 660 Q1390 630 1800 670" fill="none" stroke="#f9b65b" stroke-width="5" opacity=".26"/>
+<path d="M0 0 H930 Q810 170 920 340 Q1000 520 840 760 H0Z" fill="url(#left)"/>
+<path d="M0 0 H700 Q820 130 750 260 Q690 410 800 560 Q850 670 760 760 H0Z" fill="#300805" opacity=".46"/>
+<!-- distant temple complex -->
+<g fill="#39150d" stroke="#d58a3d" stroke-width="4" stroke-linejoin="round">
+ <path d="M1390 405V315L1420 280L1450 315V405Z"/><path d="M1378 315L1420 245L1462 315Z"/>
+ <path d="M1510 430V250L1555 198L1600 250V430Z"/><path d="M1496 250L1555 145L1614 250Z"/>
+ <path d="M1625 420V205L1680 135L1735 205V420Z"/><path d="M1608 205L1680 65L1752 205Z"/>
+ <path d="M1450 405V360H1530V405M1575 430V345H1650V430M1680 420V310H1770V420"/>
 </g>
-<!-- temple shikhar tiers -->
-<g fill="#58301d" stroke="#e6b36e" stroke-width="3">
- <path d="M1325 275l40-150 40 150z"/><path d="M1308 295h114l-18-25h-78z"/><path d="M1320 250h90l-12-24h-66z"/><path d="M1332 205h66l-12-22h-42z"/><path d="M1340 160h50l-25-45z"/>
- <path d="M1474 328l43-96 43 96z"/><path d="M1459 345h116l-18-20h-80z"/>
- <path d="M1645 374l30-96 30 96z"/><path d="M1632 391h88l-15-19h-58z"/>
-</g>
-<g fill="#f3c77d"><circle cx="1365" cy="108" r="8"/><circle cx="1517" cy="220" r="6"/><circle cx="1675" cy="275" r="5"/></g>
-<!-- temple door arches -->
-<g fill="#1c0b08" stroke="#d9a86a" stroke-width="4">
- <path d="M1300 540V425q65-95 130 0v115z"/><path d="M1477 548V450q42-60 84 0v98z"/><path d="M1647 550V470q29-42 58 0v80z"/><path d="M1135 535V450q28-42 56 0v85z"/>
+<g fill="#f7c16a" opacity=".8"><path d="M1412 333h16v32h-16zM1548 275h16v42h-16zM1672 230h17v52h-17zM1715 330h15v34h-15z"/></g>
+<g stroke="#f2bf67" stroke-width="5" fill="none"><path d="M1680 65V20"/><path d="M1680 23q60 0 75 24q-40 10-75-2Z" fill="#e85b19" stroke="#e85b19"/></g>
+<!-- ghats -->
+<path d="M1040 425L1800 400V505L1040 500Z" fill="#5a2c19" stroke="#d18b43" stroke-width="5"/>
+<path d="M1090 452H1800M1140 477H1800" stroke="#d99a50" stroke-width="5" opacity=".6"/>
+<!-- warkari procession -->
+<g fill="#f7ead1" stroke="#4b2012" stroke-width="3">
+ <g transform="translate(1100 370)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 58H14L9 12Z"/><path d="M-10 22L-25 45M10 22L25 42" fill="none" stroke-width="7"/></g>
+ <g transform="translate(1150 365)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 60H14L9 12Z"/><path d="M-10 22L-25 45M10 22L25 42" fill="none" stroke-width="7"/></g>
+ <g transform="translate(1200 368)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 58H14L9 12Z"/><path d="M-10 22L-25 45M10 22L25 42" fill="none" stroke-width="7"/></g>
+ <g transform="translate(1250 362)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 60H14L9 12Z"/><path d="M-10 22L-25 45M10 22L25 42" fill="none" stroke-width="7"/></g>
+ <g transform="translate(1300 366)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 58H14L9 12Z"/><path d="M-10 22L-25 45M10 22L25 42" fill="none" stroke-width="7"/></g>
+ <g transform="translate(1350 360)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 60H14L9 12Z"/></g>
+ <g transform="translate(1400 365)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 58H14L9 12Z"/></g>
+ <g transform="translate(1450 358)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 60H14L9 12Z"/></g>
+ <g transform="translate(1500 362)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 58H14L9 12Z"/></g>
+ <g transform="translate(1550 356)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 60H14L9 12Z"/></g>
+ <g transform="translate(1600 360)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 58H14L9 12Z"/></g>
+ <g transform="translate(1650 352)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 60H14L9 12Z"/></g>
+ <g transform="translate(1700 356)"><circle cx="0" cy="0" r="9"/><path d="M-9 12L-14 58H14L9 12Z"/></g>
 </g>
 <!-- saffron flags -->
-<g stroke="#d99d55" stroke-width="5" fill="#f47720"><path d="M1285 300V120" fill="none"/><path d="M1289 124q76 8 100 40q-48 40-100 25z"/><path d="M1550 355V180" fill="none"/><path d="M1554 184q64 6 90 32q-42 35-90 22z"/><path d="M1710 400V220" fill="none"/><path d="M1714 224q52 5 74 28q-35 29-74 19z"/></g>
-<!-- river -->
-<path d="M0 495q360-30 700 0t520 0q300-20 580 8v257H0Z" fill="url(#river)"/>
-<g stroke="#ffd08a" stroke-width="4" stroke-opacity=".3" fill="none"><path d="M770 555q240-25 420 0t460-3"/><path d="M680 605q300-20 520 5t510-6"/><path d="M900 665q260-18 450 5t360-4"/></g>
-<!-- ghats steps -->
-<path d="M1080 500l720 15v245h-770z" fill="#35150f" opacity=".9"/><g stroke="#c98d55" stroke-width="6" stroke-opacity=".55"><path d="M1100 555h700M1060 600h740M1020 650h780M990 700h810"/></g>
-<!-- Warkari procession -->
-<g fill="#f7ead4" stroke="#9e704b" stroke-width="2">
- <g transform="translate(1110 485)"><circle cy="-24" r="8"/><path d="M-10-14h20l9 39h-38z"/><path d="M-9 25l-7 28m25-28l8 28" stroke-width="6" fill="none"/></g>
- <g transform="translate(1165 480)"><circle cy="-24" r="8"/><path d="M-10-14h20l9 39h-38z"/><path d="M-9 25l-7 28m25-28l8 28" stroke-width="6" fill="none"/></g>
- <g transform="translate(1220 488)"><circle cy="-24" r="8"/><path d="M-10-14h20l9 39h-38z"/><path d="M-9 25l-7 28m25-28l8 28" stroke-width="6" fill="none"/></g>
- <g transform="translate(1510 485)"><circle cy="-24" r="8"/><path d="M-10-14h20l9 39h-38z"/><path d="M-9 25l-7 28m25-28l8 28" stroke-width="6" fill="none"/></g>
- <g transform="translate(1570 488)"><circle cy="-24" r="8"/><path d="M-10-14h20l9 39h-38z"/><path d="M-9 25l-7 28m25-28l8 28" stroke-width="6" fill="none"/></g>
- <g transform="translate(1630 480)"><circle cy="-24" r="8"/><path d="M-10-14h20l9 39h-38z"/><path d="M-9 25l-7 28m25-28l8 28" stroke-width="6" fill="none"/></g>
-</g>
-<!-- tulsi and paduka foreground -->
-<g transform="translate(1715 560)"><path d="M-65 90h130l-16 74h-98z" fill="#8e4d2c" stroke="#e5b16a" stroke-width="5"/><path d="M0 90V-42m0 40q-68-85-78-18q38 42 78 18q70-85 82-18Q35 35 0-2" fill="#4d803c" stroke="#35652d" stroke-width="8"/><path d="M-25 40q-30-45-46-8m96 8q30-45 46-8" fill="none" stroke="#9eb76b" stroke-width="7"/></g>
-<g transform="translate(1495 690)" fill="#8e6b52" stroke="#f0c77d" stroke-width="4"><path d="M-90 0q25-40 55-20q20 14 38 0q22-18 48 0q24-20 48 20l-15 24h-160z"/><path d="M-50-18v-35m100 35v-35" fill="none" stroke-width="5"/></g>
-<!-- warm overlay and decorative motifs -->
-<rect width="1800" height="760" fill="url(#shade)"/><rect width="1800" height="760" fill="url(#motif)"/>
-<path d="M0 15H1800M0 745H1800" stroke="#e8bd79" stroke-opacity=".5" stroke-width="3"/>
+<g stroke="#e65a16" stroke-width="6" fill="#f36b19"><path d="M1170 345V245"/><path d="M1170 248q70 0 92 28q-48 18-92-2Z"/><path d="M1370 342V265"/><path d="M1370 267q48 0 66 20q-35 12-66-2Z"/><path d="M1585 335V235"/><path d="M1585 238q58 0 78 24q-40 15-78-2Z"/><path d="M1750 390V280"/><path d="M1750 283q48 0 50 24q-28 13-50-2Z"/></g>
+<!-- foreground tulsi, paduka and diya -->
+<g transform="translate(1660 545)"><path d="M-75 75Q-90 10-48-28Q-12-60 8-15Q38-62 58-8Q80 40 52 75Z" fill="#6a3417" stroke="#e9b75c" stroke-width="7"/><path d="M-48 5Q0-80 40 10M-10 28Q-5-45 18-55" fill="none" stroke="#77a44b" stroke-width="9"/><g fill="#4f8b3d"><ellipse cx="-38" cy="-15" rx="18" ry="9" transform="rotate(-35 -38 -15)"/><ellipse cx="30" cy="-26" rx="20" ry="9" transform="rotate(35 30 -26)"/><ellipse cx="0" cy="-58" rx="17" ry="9"/></g></g>
+<g transform="translate(1430 655)" fill="url(#gold)" stroke="#f5d28a" stroke-width="5"><path d="M-75 22Q-45-15 0 0Q45-15 75 22L62 40H-62Z"/><path d="M-55 0Q-48-38-28-30Q-12-24-15 2M15 2Q12-24 28-30Q48-38 55 0" fill="none"/></g>
+<g transform="translate(1580 690)"><path d="M-35 0Q0 22 35 0L24 24H-24Z" fill="#b96b22" stroke="#f5c66d" stroke-width="4"/><path d="M0-4Q-25-45 0-70Q25-45 0-4Z" fill="#ffd76a"/><path d="M0-12Q-10-39 0-53Q10-39 0-12Z" fill="#fff4b0"/></g>
+<path d="M0 735Q450 700 850 735T1800 720" fill="none" stroke="#e5ad53" stroke-width="5" opacity=".45"/>
 </svg>
