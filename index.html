@@ -266,6 +266,48 @@ nav a:hover{background:#f7e5c6;color:#7d2b18}
  .searchArea input{min-height:50px;font-size:14px}
 }
 
+
+/* Premium reference-aligned refinement */
+.hero{min-height:520px;padding:42px 0 48px;background-position:center right;background-size:cover}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(42,7,5,.97) 0%,rgba(55,10,6,.92) 42%,rgba(55,10,6,.52) 69%,rgba(35,7,4,.12) 100%)}
+.heroGrid{grid-template-columns:minmax(230px,.78fr) minmax(420px,1.3fr) minmax(205px,.66fr);gap:30px;max-width:1360px}
+.heroPortrait{padding:7px;border:2px solid #efc66d;border-radius:25px;background:linear-gradient(135deg,#f8d98b,#a75a1e);box-shadow:0 0 0 5px #e5b35422,0 20px 55px #16050288}
+.portrait{border:0;border-radius:18px;max-height:430px}
+.hero h1{font-size:clamp(62px,7vw,94px);letter-spacing:1px;color:#ffe3a0;text-shadow:0 2px #9a4c18,0 5px 0 #54200e,0 12px 28px #160502}
+.hero h2{color:#fff0d1;font-size:clamp(23px,2.5vw,32px)}
+.heroCopy p{max-width:620px}
+.heroBlessing{max-width:255px;padding:27px 18px;border:2px solid #f2ca76;background:linear-gradient(145deg,#4b140bdf,#7b351bd9);box-shadow:0 0 0 5px #e5b75b22,0 18px 42px #16050288}
+.soft{background-color:#fff1d4;background-image:url("assets/santvichar-art.svg"),radial-gradient(ellipse at 50% 0%,#fffdf0,#f6e3bc 75%);background-repeat:no-repeat,no-repeat;background-position:center bottom,center;background-size:cover,cover}
+#daily-thought{position:relative;overflow:hidden;border-top:5px solid #d99a3e}
+.dailyThoughtCard{position:relative;max-width:1040px;padding:35px 46px;border:2px solid #e4c17b;border-radius:30px;background:linear-gradient(145deg,#fffdf7,#fff0d1);box-shadow:0 0 0 7px #e7bf6d26,0 18px 42px #5b2b111b}
+.dailyThoughtCard blockquote{font-size:clamp(26px,3.3vw,38px);font-weight:700;color:#74251b}
+.quick{background:linear-gradient(180deg,#f4dfb7,#fff4dc 48%,#f1d69f);border-top:2px solid #e7bf70}
+.quickGrid{grid-template-columns:repeat(8,minmax(0,1fr));gap:13px}
+.quick a{min-height:112px;display:flex;flex-direction:column;justify-content:center;gap:8px;border:1px solid #e5c58c;border-radius:17px;background:linear-gradient(145deg,#fffdf7,#fff0d3);box-shadow:0 8px 20px #6a371018}
+.quick a b{font-size:29px}
+.searchBand{background:linear-gradient(135deg,#f7e3b9,#fff6df)}
+.searchPanel{border:2px solid #e5c17b;border-radius:24px;background:linear-gradient(120deg,#fff9e9,#f7e4bd);box-shadow:0 12px 30px #6b3a1718;padding:28px 32px}
+@media(max-width:1100px){.heroGrid{grid-template-columns:minmax(190px,.72fr) minmax(300px,1.2fr);}.heroSide{grid-column:1/-1}.heroBlessing{max-width:none}.quickGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){
+ .hero{min-height:0;padding:25px 0 28px}
+ .heroGrid{grid-template-columns:minmax(0,1fr);gap:18px}
+ .heroPortrait{width:min(100%,300px);margin:auto}
+ .portrait{width:100%;max-height:330px}
+ .heroCopy{max-width:620px;margin:auto}
+ .hero h1{font-size:52px}
+ .heroSide{grid-column:auto;display:block}
+ .heroBlessing{max-width:100%;padding:17px 14px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px}
+ .heroBlessing:before{display:none}
+ .heroBlessing strong{font-size:23px}
+ .heroBlessing span{font-size:14px}
+ .heroBlessing em{grid-column:1/-1}
+ .dailyThoughtCard{padding:23px 18px}
+ .dailyThoughtCard blockquote{font-size:23px;line-height:1.6}
+ .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .quick a{min-height:92px;padding:12px 6px}
+ .searchPanel{padding:20px 16px}
+}
+@media(min-width:701px) and (max-width:1100px){.quickGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav><a href="#home">मुख्यपृष्ठ</a><a href="#literature">संत साहित्य</a><a href="abhang-sangrah.html">अभंग भावार्थ</a><a href="sant-tirthakshetre.html">तीर्थक्षेत्रे</a><a href="sant-vichar-abhyas.html">संतविचार अभ्यास</a><a href="#study">ग्रंथ अभ्यास</a><a href="#videos">व्हिडिओ</a><a href="#events">कार्यक्रम</a><a href="#gallery">छायाचित्रे</a><a href="#about">आमच्याविषयी</a><a href="#contact">संपर्क</a></nav></div></header>
