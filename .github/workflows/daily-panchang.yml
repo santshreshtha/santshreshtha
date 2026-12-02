@@ -38,12 +38,12 @@ jobs:
 
       - name: Publish updated Panchang data
         run: |
-          if git diff --quiet -- panchang/umarga.json; then
+          git add -f panchang/umarga.json
+          if git diff --cached --quiet -- panchang/umarga.json; then
             echo "Panchang data is already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add panchang/umarga.json
           git commit -m "Update daily Umarga Panchang data"
           git push
