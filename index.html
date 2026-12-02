@@ -65,6 +65,45 @@ nav a:hover{background:#f7e5c6;color:#7d2b18}
 @media(max-width:700px){nav a{display:block;min-width:0;text-align:left;padding:11px 12px}nav a:before{display:inline-block;margin-right:9px;font-size:16px}.hero{padding:34px 0 42px;background-position:68% center}.heroGrid{grid-template-columns:1fr;gap:18px}.heroPortrait{max-width:280px;margin:0 auto}.portrait{max-height:390px}.hero h1{font-size:52px}.heroCopy:after{margin:15px auto}.heroSide{display:block;order:3}.heroBlessing{max-width:280px}.quickGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick a{min-height:96px}.quick b{font-size:26px}.quick span{font-size:14px}#daily-thought{padding:48px 0}.dailyThoughtCard{padding:24px 18px}.dailyThoughtCard blockquote{font-size:25px}.dailyThoughtCard .dailyThoughtTop{justify-content:space-between}.head h2{font-size:30px}}
 @media(min-width:701px) and (max-width:1100px){.heroGrid{grid-template-columns:.7fr 1.3fr}.heroSide{display:none}.hero h1{font-size:64px}.quickGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+
+/* Precision layout correction for the supplied mobile reference */
+@media(max-width:780px){
+ .nav{height:70px;gap:10px}.brandName{font-size:27px}.seal{width:45px;height:45px}
+ .toggle{display:block;flex:0 0 auto}
+ nav{display:none;position:absolute;top:70px;left:4%;right:4%;padding:12px;background:#fffaf2;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #32130d25;flex-direction:column;align-items:stretch;gap:0}
+ nav.open{display:flex}nav a{display:block;text-align:left;padding:10px 12px;border-bottom:1px solid #f0e2cb;font-size:15px}
+ nav a:before{display:inline-block;margin-right:12px;font-size:17px}
+ .hero{min-height:0;padding:28px 0 32px;background-position:65% center}
+ .heroGrid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:16px;text-align:left;align-items:center}
+ .heroPortrait{order:0;display:block;max-width:none;margin:0}
+ .portrait{width:100%;height:auto;max-height:none;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:19px}
+ .heroCopy{order:0;min-width:0}.heroCopy .eyebrow{font-size:11px;letter-spacing:.5px}
+ .hero h1{font-size:clamp(30px,6.5vw,48px);margin:5px 0 8px;line-height:1.2}
+ .hero h2{font-size:clamp(16px,3.2vw,22px);line-height:1.35;margin-bottom:8px}
+ .hero p{font-size:clamp(12px,2.2vw,15px);line-height:1.55;margin:7px 0}
+ .heroCopy:after{display:none}.actions{justify-content:flex-start;gap:7px;margin-top:12px}
+ .btn{font-size:12px;padding:9px 11px;gap:5px}
+ .heroSide{display:none}
+ #daily-thought{padding:42px 0 48px}
+ .dailyThoughtCard{padding:22px 18px}
+ .dailyThoughtCard blockquote{font-size:clamp(20px,4vw,27px);line-height:1.55;margin:17px auto 10px}
+ .dailyThoughtCard>p{font-size:14px;line-height:1.65}
+ .dailyThoughtTop{font-size:12px}
+ .quick{padding:16px 0 20px}.quickGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ .quick a{min-height:88px;padding:10px 5px;border-radius:14px}
+ .quick b{font-size:25px;margin-bottom:4px}.quick span{font-size:12px;line-height:1.25}
+ .searchBand{padding:22px 0}
+}
+@media(max-width:520px){
+ .brandName{font-size:24px}.brand small{font-size:9px}
+ .heroGrid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:12px}
+ .hero h1{font-size:clamp(27px,7vw,37px)}.hero h2{font-size:15px}
+ .hero p{font-size:11px}.actions{flex-direction:column;align-items:flex-start}
+ .btn{font-size:11px;padding:8px 10px}
+ .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick a{min-height:84px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav><a href="#home">मुख्यपृष्ठ</a><a href="#literature">संत साहित्य</a><a href="abhang-sangrah.html">अभंग भावार्थ</a><a href="sant-tirthakshetre.html">तीर्थक्षेत्रे</a><a href="sant-vichar-abhyas.html">संतविचार अभ्यास</a><a href="#study">ग्रंथ अभ्यास</a><a href="#videos">व्हिडिओ</a><a href="#events">कार्यक्रम</a><a href="#gallery">छायाचित्रे</a><a href="#about">आमच्याविषयी</a><a href="#contact">संपर्क</a></nav></div></header>
