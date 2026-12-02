@@ -181,6 +181,91 @@ nav a:hover{background:#f7e5c6;color:#7d2b18}
  .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+/* Reference composition refinement — premium Santshreshtha desktop + mobile */
+.hero{
+ min-height:470px;padding:48px 0 46px;
+ background-image:
+  radial-gradient(ellipse at 74% 48%,rgba(255,178,68,.13),transparent 35%),
+  linear-gradient(90deg,rgba(43,7,5,.94) 0%,rgba(54,12,7,.82) 42%,rgba(54,12,7,.23) 76%,rgba(35,7,5,.18) 100%),
+  url("assets/pandharpur-hero.svg");
+ background-position:center,center,center right;background-size:cover;
+}
+.heroGrid{grid-template-columns:minmax(220px,.78fr) minmax(390px,1.35fr) minmax(205px,.72fr);gap:26px}
+.heroPortrait{max-width:300px;padding:5px;border-radius:24px}
+.portrait{aspect-ratio:3/4!important;object-fit:cover!important;object-position:center 30%!important;border-radius:18px!important}
+.heroCopy{text-align:left}
+.heroCopy .eyebrow{text-align:center;font-size:15px;letter-spacing:1.2px}
+.hero h1{font-size:clamp(64px,6.6vw,94px);text-align:center;margin:8px 0 4px}
+.hero h1:after{width:100%;margin:8px auto 0}
+.hero h2{text-align:center;font-size:clamp(22px,2.5vw,32px);color:#fff0d3}
+.heroCopy>p{text-align:center;margin:10px auto 0;max-width:650px}
+.heroCopy .actions{justify-content:center}
+.heroBlessing{
+ max-width:245px;min-height:280px;padding:28px 20px;
+ border:0;border-radius:4px 18px 5px 20px;
+ background:linear-gradient(135deg,#ffe8a9 0%,#f8d17d 48%,#eab45a 100%);
+ color:#5b1c10;box-shadow:0 15px 38px #16060380,inset 0 0 0 2px #fff0bd,inset 0 0 0 7px #c98a382e;
+ transform:rotate(-1deg)
+}
+.heroBlessing:before{color:#8c3d1d}
+.heroBlessing strong{color:#702013;font-size:27px;text-shadow:0 1px #fff5d9}
+.heroBlessing span{color:#65341e;font-weight:600}
+.heroBlessing em{color:#8a2617;font-weight:800}
+#daily-thought{padding:48px 0 54px;background-color:#f9edda}
+#daily-thought .head h2{font-size:clamp(32px,3.6vw,46px);color:#7a2118}
+#daily-thought .head p{display:none}
+.dailyThoughtCard{max-width:1040px;padding:28px 42px;border-radius:28px;background:linear-gradient(145deg,#fffdf5f5,#f8e8c9f5);box-shadow:0 14px 35px #63361425,inset 0 0 0 5px #fff8e8}
+.dailyThoughtCard blockquote{font-size:clamp(25px,2.6vw,36px)}
+.quick{padding:22px 0 28px}
+.quickGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.quick a{min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:13px 8px;border-radius:17px}
+.quick b{font-size:30px}
+.quick span{font-size:15px;font-weight:700;color:#57261b}
+.searchBand{padding:26px 0 36px}
+.searchPanel{padding:24px 28px;display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:28px;align-items:center}
+.searchPanel h2{font-size:29px;color:#6f2118;margin:5px 0}
+.searchPanel p{margin:0;color:#76513b}
+.searchArea input{min-height:58px;border:1px solid #d9bd8d;border-radius:16px;background:#fffdf8;font-size:17px;padding:14px 18px}
+.searchResults{border-radius:0 0 14px 14px}
+@media(max-width:1000px){
+ .hero{min-height:0;padding:34px 0}
+ .heroGrid{grid-template-columns:minmax(180px,.72fr) minmax(0,1.28fr);gap:20px}
+ .heroPortrait{max-width:280px}
+ .heroSide{grid-column:1/-1}
+ .heroBlessing{max-width:100%;min-height:0;transform:none;display:flex;flex-direction:row;gap:16px;padding:16px 20px}
+ .quickGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .searchPanel{grid-template-columns:1fr 1.3fr}
+}
+@media(max-width:700px){
+ .hero{padding:22px 0 24px;background-position:center,center,68% center}
+ .heroGrid{grid-template-columns:minmax(125px,.72fr) minmax(0,1.28fr);gap:12px}
+ .heroPortrait{max-width:none;padding:3px;border-radius:17px}
+ .portrait{aspect-ratio:3/4!important;object-fit:cover!important;border-radius:13px!important}
+ .heroCopy .eyebrow{font-size:10px;letter-spacing:0}
+ .hero h1{font-size:clamp(30px,8vw,43px);margin:5px 0}
+ .hero h1:after{height:3px;margin-top:4px}
+ .hero h2{font-size:15px;line-height:1.35}
+ .hero p{font-size:11px;line-height:1.5}
+ .actions{flex-direction:column;align-items:center;gap:7px}
+ .btn{font-size:11px;padding:8px 10px}
+ .heroBlessing{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;padding:12px;text-align:left}
+ .heroBlessing:before{grid-row:1/3;margin:0;font-size:24px}
+ .heroBlessing strong{font-size:18px}
+ .heroBlessing span{font-size:12px;line-height:1.4;margin:0}
+ .heroBlessing em{grid-column:2;font-size:14px}
+ #daily-thought{padding:34px 0}
+ .dailyThoughtCard{padding:18px 14px}
+ .dailyThoughtCard blockquote{font-size:21px}
+ .dailyThoughtCard>p{font-size:13px}
+ .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .quick a{min-height:82px}
+ .quick b{font-size:25px}.quick span{font-size:13px}
+ .searchPanel{grid-template-columns:1fr;padding:18px;gap:14px}
+ .searchPanel h2{font-size:23px}
+ .searchArea input{min-height:50px;font-size:14px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav><a href="#home">मुख्यपृष्ठ</a><a href="#literature">संत साहित्य</a><a href="abhang-sangrah.html">अभंग भावार्थ</a><a href="sant-tirthakshetre.html">तीर्थक्षेत्रे</a><a href="sant-vichar-abhyas.html">संतविचार अभ्यास</a><a href="#study">ग्रंथ अभ्यास</a><a href="#videos">व्हिडिओ</a><a href="#events">कार्यक्रम</a><a href="#gallery">छायाचित्रे</a><a href="#about">आमच्याविषयी</a><a href="#contact">संपर्क</a></nav></div></header>
