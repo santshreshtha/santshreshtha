@@ -1453,6 +1453,48 @@ nav a:hover,nav a:focus-visible{background:#7c2015;color:#fff0cf}
   .heroBlessing span{font-size:12px!important;line-height:1.3!important}
   .heroBlessing em{font-size:14px!important;margin-top:4px!important}
 }
+
+/* Mobile hero: true 16:9 landscape composition, zoomed out */
+@media(max-width:700px){
+  .hero{padding:5px 0!important;min-height:0!important;overflow:hidden!important}
+  .heroGrid{
+    display:grid!important;
+    grid-template-columns:24% 50% 24%!important;
+    grid-template-rows:1fr!important;
+    align-items:center!important;
+    gap:1%!important;
+    width:100%!important;max-width:none!important;
+    margin:0!important;padding:0 5px!important;
+    zoom:1!important;
+    aspect-ratio:16/9!important;
+    min-height:0!important;
+  }
+  .heroPortrait{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;margin:0!important}
+  .heroPortrait .portrait{
+    width:100%!important;height:auto!important;max-height:none!important;
+    aspect-ratio:3/4!important;object-fit:cover!important;border-width:2px!important;border-radius:10px!important;
+  }
+  .heroCopy{grid-column:2!important;grid-row:1!important;width:100%!important;max-width:none!important;margin:0!important;text-align:center!important}
+  .heroCopy:before{font-size:17px!important;line-height:1!important}
+  .heroCopy .eyebrow{font-size:7px!important;letter-spacing:0!important;margin:0 0 2px!important}
+  .hero h1{font-size:clamp(17px,5vw,25px)!important;line-height:1!important;margin:2px 0 4px!important}
+  .heroCopy h2{font-size:clamp(9px,2.8vw,13px)!important;line-height:1.15!important;margin:3px 0!important}
+  .heroCopy>p{font-size:clamp(7px,2vw,9px)!important;line-height:1.25!important;margin:4px auto!important}
+  .heroCopy .actions{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px!important;margin:5px 0!important}
+  .heroCopy .actions .btn{font-size:clamp(7px,1.9vw,9px)!important;line-height:1.1!important;padding:4px 5px!important}
+  .heroMantra{font-size:clamp(10px,2.8vw,13px)!important;line-height:1.1!important;margin:4px 0 0!important}
+  .heroSide{
+    grid-column:3!important;grid-row:1!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:3px!important;width:100%!important;min-height:0!important;height:100%!important;
+    margin:0!important;padding:0!important;
+  }
+  .heroVitthal{position:relative!important;top:auto!important;right:auto!important;width:88%!important;height:auto!important;max-height:45%!important;object-fit:contain!important}
+  .heroBlessing{width:100%!important;max-width:none!important;margin:0!important;padding:4px 3px!important;border-width:1px!important;border-radius:7px!important}
+  .heroBlessing strong{font-size:clamp(8px,2.1vw,10px)!important;line-height:1.15!important}
+  .heroBlessing span{font-size:clamp(6px,1.6vw,8px)!important;line-height:1.15!important;margin-top:2px!important}
+  .heroBlessing em{font-size:clamp(7px,1.8vw,9px)!important;margin-top:2px!important}
+}
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन"><a href="#home"><span class="navIcon" aria-hidden="true">⌂</span>मुख्यपृष्ठ</a><a href="#literature"><span class="navIcon" aria-hidden="true">▤</span>संत साहित्य</a><a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♬</span>अभंग भावार्थ</a><a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">▥</span>तीर्थक्षेत्रे</a><a href="sant-vichar-abhyas.html"><span class="navIcon" aria-hidden="true">▱</span>संतविचार अभ्यास</a><a href="#study"><span class="navIcon" aria-hidden="true">♧</span>ग्रंथ अभ्यास</a><a href="#videos"><span class="navIcon" aria-hidden="true">▷</span>व्हिडिओ</a><a href="#events"><span class="navIcon" aria-hidden="true">▦</span>कार्यक्रम</a><a href="#gallery"><span class="navIcon" aria-hidden="true">♧</span>छायाचित्रे</a><a href="#about"><span class="navIcon" aria-hidden="true">ⓘ</span>आमच्याविषयी</a><a href="#contact"><span class="navIcon" aria-hidden="true">✉</span>संपर्क</a></nav></div></header>
