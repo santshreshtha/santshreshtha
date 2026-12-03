@@ -1222,6 +1222,99 @@ nav a:hover,nav a:focus-visible{background:#7c2015;color:#fff0cf}
  .dailyThoughtCard blockquote{font-size:17px}
 }
 
+
+/* === MOBILE POLISH: readable navigation and balanced devotional hero === */
+@media(max-width:900px){
+  header{position:relative;z-index:20}
+  .nav{position:relative;min-height:76px;height:auto;justify-content:center;padding:10px 54px 10px 12px}
+  .brand{justify-content:center;gap:9px}
+  .seal{width:48px;height:48px}
+  .brandName{font-size:30px;padding-bottom:6px}
+  .toggle{display:block;position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:25;border:1px solid #d6ad68;background:linear-gradient(145deg,#fff9e9,#f1d9aa);color:#70271b;border-radius:11px;width:42px;height:42px;padding:0;font-size:23px;box-shadow:0 3px 9px #5a24151c}
+  header nav{display:none;position:absolute;top:calc(100% - 2px);left:12px;right:12px;height:auto;padding:8px;background:#fff8e9;border:1px solid #dfbd7b;border-radius:14px;box-shadow:0 14px 28px #32130d30;flex-direction:column;align-items:stretch;gap:2px;z-index:30}
+  header nav.open{display:flex}
+  header nav a{display:flex;align-items:center;gap:12px;padding:11px 13px;border-bottom:1px solid #ead8b8;border-radius:8px;font-size:14px;line-height:1.35}
+  header nav a:last-child{border-bottom:0}
+  header nav .navIcon{width:25px;min-width:25px;text-align:center;font-size:19px}
+  .hero{padding:23px 0 29px}
+  .heroGrid{width:calc(100% - 30px);grid-template-columns:minmax(112px,.72fr) minmax(0,1.28fr);gap:14px;align-items:center}
+  .heroPortrait{grid-column:1;grid-row:1;max-width:220px}
+  .portrait{height:230px;max-height:230px}
+  .heroCopy{grid-column:2;grid-row:1;min-width:0}
+  .heroCopy .eyebrow{font-size:11px;line-height:1.4}
+  .hero h1{font-size:clamp(38px,6.2vw,54px);margin:6px 0 8px}
+  .heroCopy h2{font-size:clamp(16px,2.8vw,22px)}
+  .heroCopy>p{font-size:12px;line-height:1.55;margin-top:8px}
+  .heroCopy .actions{gap:7px;margin-top:11px}
+  .heroCopy .actions .btn{font-size:10px;padding:8px 10px}
+  .heroMantra{font-size:16px;margin-top:9px}
+  .heroSide{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;margin-top:9px}
+  .heroVitthal{width:84px;height:120px;flex:0 0 84px;margin:0}
+  .heroBlessing{width:min(100%,390px);max-width:390px;padding:12px 15px}
+  .heroBlessing strong{font-size:18px}
+  .heroBlessing span{font-size:11px}
+  .heroBlessing em{font-size:15px}
+  #daily-thought.soft{padding:40px 0 38px}
+  #daily-thought .head h2{font-size:30px}
+  .dailyThoughtCard{max-width:760px;padding:21px 24px}
+  .dailyThoughtCard blockquote{font-size:clamp(19px,2.5vw,25px)}
+  .dailySaintLeft,.dailyVitthalRight{width:82px;height:170px;opacity:.62}
+  .quickGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .quick a{min-height:88px;padding:11px 7px}
+  .quick a b{font-size:25px}
+  .quick a span{font-size:12px}
+}
+@media(max-width:560px){
+  .nav{min-height:68px;padding-top:8px;padding-bottom:8px}
+  .seal{width:42px;height:42px}
+  .brandName{font-size:26px}
+  .brand small{font-size:10px}
+  .heroGrid{width:calc(100% - 24px);grid-template-columns:88px minmax(0,1fr);gap:10px}
+  .heroPortrait{padding:3px;border-radius:13px}
+  .portrait{height:142px;max-height:142px;border-radius:10px;object-position:center 24%}
+  .heroCopy .eyebrow{font-size:9px}
+  .hero h1{font-size:clamp(30px,8vw,40px);margin:4px 0 6px;padding-bottom:4px}
+  .hero h1:after{height:2px;margin-top:4px}
+  .heroCopy h2{font-size:clamp(13px,3.7vw,17px)}
+  .heroCopy>p{font-size:10px;line-height:1.42;margin-top:6px}
+  .heroCopy .actions{gap:5px;margin-top:7px}
+  .heroCopy .actions .btn{font-size:8px;padding:6px 7px}
+  .heroMantra{font-size:12px;margin-top:6px}
+  .heroSide{gap:9px;margin-top:8px}
+  .heroVitthal{width:67px;height:100px;flex-basis:67px}
+  .heroBlessing{padding:9px 10px;border-radius:12px}
+  .heroBlessing strong{font-size:15px}
+  .heroBlessing span{font-size:9px}
+  .heroBlessing em{font-size:12px}
+  #daily-thought.soft{padding:32px 0 30px}
+  #daily-thought .wrap{width:calc(100% - 20px)}
+  #daily-thought .head{margin-bottom:12px}
+  #daily-thought .head .eyebrow{font-size:9px}
+  #daily-thought .head h2{font-size:25px}
+  .dailyThoughtCard{padding:16px 13px;border-radius:15px}
+  .dailyThoughtTop{font-size:9px}
+  .dailyThoughtCard blockquote{font-size:17px;line-height:1.48;margin:9px auto 6px}
+  .dailyThoughtCard>p{font-size:11px;line-height:1.5}
+  .dailyThoughtFooter{font-size:14px}
+  .dailySaintLeft,.dailyVitthalRight{width:48px;height:125px;opacity:.42}
+  .quick{padding:13px 0 18px}
+  .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .quick a{min-height:76px;padding:9px 6px;border-radius:12px;gap:5px}
+  .quick a b{font-size:23px}
+  .quick a span{font-size:11px}
+}
+@media(max-width:360px){
+  .brandName{font-size:23px}
+  .heroGrid{grid-template-columns:78px minmax(0,1fr);gap:8px}
+  .portrait{height:130px;max-height:130px}
+  .hero h1{font-size:29px}
+  .heroCopy>p{font-size:9px}
+  .heroSide{gap:7px}
+  .heroVitthal{width:58px;height:90px;flex-basis:58px}
+  .heroBlessing strong{font-size:14px}
+  .dailyThoughtCard blockquote{font-size:16px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन"><a href="#home"><span class="navIcon" aria-hidden="true">⌂</span>मुख्यपृष्ठ</a><a href="#literature"><span class="navIcon" aria-hidden="true">▤</span>संत साहित्य</a><a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♬</span>अभंग भावार्थ</a><a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">▥</span>तीर्थक्षेत्रे</a><a href="sant-vichar-abhyas.html"><span class="navIcon" aria-hidden="true">▱</span>संतविचार अभ्यास</a><a href="#study"><span class="navIcon" aria-hidden="true">♧</span>ग्रंथ अभ्यास</a><a href="#videos"><span class="navIcon" aria-hidden="true">▷</span>व्हिडिओ</a><a href="#events"><span class="navIcon" aria-hidden="true">▦</span>कार्यक्रम</a><a href="#gallery"><span class="navIcon" aria-hidden="true">♧</span>छायाचित्रे</a><a href="#about"><span class="navIcon" aria-hidden="true">ⓘ</span>आमच्याविषयी</a><a href="#contact"><span class="navIcon" aria-hidden="true">✉</span>संपर्क</a></nav></div></header>
