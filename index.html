@@ -1330,6 +1330,59 @@ nav a:hover,nav a:focus-visible{background:#7c2015;color:#fff0cf}
   .heroBlessing{padding:6px 3px}
 }
 
+
+/* === DESKTOP ONLY: match the supplied original reference layout === */
+@media(min-width:1101px){
+  .wrap{width:min(1440px,97%)}
+  .top{padding:7px 0;font-size:14px}
+  .nav{height:100px;gap:12px;justify-content:space-between}
+  .brand{flex:0 0 285px;gap:10px}
+  .brand .seal{width:72px;height:72px}
+  .brandName{font-size:43px;line-height:1.1;padding:0 5px 7px}
+  .brand small{font-size:12px;letter-spacing:.4px}
+  header nav{flex:1;min-width:0;display:flex;align-items:stretch;justify-content:space-between;gap:3px;font-size:12px}
+  header nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;text-align:center;line-height:1.2;border-radius:13px;color:#542719;font-weight:700}
+  header nav a .navIcon{display:block;font-size:25px;line-height:1;color:#8d321c}
+  header nav a:first-child{background:linear-gradient(145deg,#b52c1d,#78180f);color:#fff0c9;box-shadow:0 4px 12px #68180f30}
+  header nav a:first-child .navIcon{color:#ffe5a4}
+  .hero{min-height:500px;padding:32px 0 38px;background-image:linear-gradient(90deg,rgba(43,5,5,.88) 0%,rgba(63,8,7,.66) 48%,rgba(58,8,7,.08) 100%),url("assets/pandharpur-hero-premium.webp");background-position:center;background-size:cover}
+  .heroGrid{width:min(1440px,97%);min-height:430px;grid-template-columns:minmax(260px,.82fr) minmax(440px,1.42fr) minmax(285px,.92fr);gap:20px;align-items:center}
+  .heroPortrait{grid-column:1;grid-row:1;width:100%;max-width:300px;margin:auto;padding:5px;border:3px solid #f6ce6d;border-radius:27px;background:linear-gradient(145deg,#ffe8a2,#b87520);box-shadow:0 0 0 5px #f5c45a33,0 18px 42px #16050288}
+  .portrait{width:100%;height:405px;max-height:405px;object-fit:cover;object-position:center 28%;border:3px solid #ffe6a1;border-radius:19px}
+  .heroCopy{grid-column:2;grid-row:1;max-width:700px;margin:auto;text-align:center}
+  .heroCopy:before{content:"♫";display:block;color:#f7c94c;font-size:40px;line-height:1}
+  .hero .eyebrow{font-size:16px;letter-spacing:1px}
+  .hero h1{font-size:clamp(66px,6vw,92px);line-height:1.12;color:#ffd84e;text-shadow:0 2px #8d3b06,0 5px 0 #572009,0 10px 22px #160502;margin:3px 0 8px}
+  .heroCopy h2{font-size:29px;color:#fff0d4;margin:8px 0 12px}
+  .heroCopy>p{font-size:18px;line-height:1.6;color:#fff1d9;margin:10px auto;max-width:660px}
+  .heroCopy .actions{justify-content:center;margin-top:19px;gap:14px}
+  .heroCopy .actions .btn{font-size:16px;padding:12px 22px}
+  .heroCopy .actions .gold{background:linear-gradient(135deg,#ffe65a,#f2b900);color:#3b1607;border:1px solid #ffe9a0}
+  .heroMantra{font-size:26px;color:#ffd34d;margin-top:17px;font-weight:800}
+  .heroSide{grid-column:3;grid-row:1;position:relative;display:flex;min-height:420px;width:100%;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0 0 8px}
+  .heroVitthal{position:absolute;right:3%;top:0;width:min(82%,235px);height:275px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 16px #16050277)}
+  .heroBlessing{z-index:2;align-self:center;width:100%;max-width:290px;margin:175px 0 0;padding:16px 17px;border:2px solid #f7d77b;border-radius:9px 24px;background:linear-gradient(135deg,#ffe7a9f2,#d8953df0);box-shadow:0 8px 24px #16050266;text-align:center}
+  .heroBlessing:before,.heroBlessing strong,.heroBlessing span,.heroBlessing em{color:#54200c}
+  .heroBlessing strong{font-size:25px;line-height:1.35}
+  .heroBlessing span{font-size:14px;line-height:1.5}
+  .heroBlessing em{font-size:18px;margin-top:8px}
+  #daily-thought.soft{padding:38px 0 42px;background:#f8e8c7 url("assets/santvichar-art.svg") center center/100% 100% no-repeat}
+  #daily-thought .wrap{width:min(100% - 40px,1440px)}
+  #daily-thought .head{margin-bottom:18px}
+  #daily-thought .head .eyebrow{font-size:15px}
+  #daily-thought .head h2{font-size:44px;margin:5px 0}
+  .dailySaintLeft,.dailyVitthalRight{width:clamp(170px,17vw,245px);height:315px;bottom:0;opacity:1}
+  .dailySaintLeft{left:0}.dailyVitthalRight{right:0}
+  .dailyThoughtCard{max-width:920px;padding:24px 38px;border-radius:24px}
+  .dailyThoughtCard blockquote{font-size:clamp(27px,2.6vw,36px);line-height:1.45;margin:16px auto 9px}
+  .dailyThoughtCard>p{font-size:17px}
+  .quick{padding:18px 0 24px}
+  .quickGrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+  .quick a{min-height:112px;padding:12px 7px;border-radius:18px}
+  .quick a b{font-size:31px}
+  .quick a span{font-size:15px;line-height:1.25}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन"><a href="#home"><span class="navIcon" aria-hidden="true">⌂</span>मुख्यपृष्ठ</a><a href="#literature"><span class="navIcon" aria-hidden="true">▤</span>संत साहित्य</a><a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♬</span>अभंग भावार्थ</a><a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">▥</span>तीर्थक्षेत्रे</a><a href="sant-vichar-abhyas.html"><span class="navIcon" aria-hidden="true">▱</span>संतविचार अभ्यास</a><a href="#study"><span class="navIcon" aria-hidden="true">♧</span>ग्रंथ अभ्यास</a><a href="#videos"><span class="navIcon" aria-hidden="true">▷</span>व्हिडिओ</a><a href="#events"><span class="navIcon" aria-hidden="true">▦</span>कार्यक्रम</a><a href="#gallery"><span class="navIcon" aria-hidden="true">♧</span>छायाचित्रे</a><a href="#about"><span class="navIcon" aria-hidden="true">ⓘ</span>आमच्याविषयी</a><a href="#contact"><span class="navIcon" aria-hidden="true">✉</span>संपर्क</a></nav></div></header>
