@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1320 0 280 620">
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff2d7"/><stop offset=".55" stop-color="#f7e4c1"/><stop offset="1" stop-color="#fff5df"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#d5a45e" stop-opacity=".28"/><stop offset="1" stop-color="#d5a45e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sepia" x2="0" y2="1"><stop stop-color="#b88b5a"/><stop offset="1" stop-color="#6f472b"/></linearGradient>
+ <pattern id="orn" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 4q8 20 31 31q-23 8-31 31Q27 43 4 35Q27 27 35 4Z" fill="none" stroke="#b9864a" stroke-opacity=".23" stroke-width="1.5"/></pattern>
+</defs>
+<rect width="1600" height="620" fill="url(#paper)"/><rect width="1600" height="620" fill="url(#orn)"/>
+<circle cx="115" cy="300" r="310" fill="url(#glow)"/><circle cx="1490" cy="300" r="310" fill="url(#glow)"/>
+<!-- left: saintly kirtankar in sepia engraved illustration -->
+<g transform="translate(112 350)" fill="none" stroke="url(#sepia)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".94">
+ <path d="M-70 260q-20-100 12-170q30-50 95-50q74 0 94 60q20 65 7 160"/>
+ <path d="M-75 260q60-55 190 0M-42 70q-18-50 8-90q24-36 67-25q48 10 55 57q4 28-12 53"/>
+ <path d="M-40-12q-10-45 28-70q52-27 90 7q12 12 15 35q-38-14-69-42q-19 34-64 70"/>
+ <path d="M-17 26q15 12 30 0m28 0q14 12 28 0M18 48q14 12 28 0M6 76q26 20 53 0"/>
+ <path d="M-18 105q20 34 60 34q42 0 65-34M-18 120q-48 28-55 86m174-86q42 26 52 80"/>
+ <path d="M-85 170q-35-50-52-125m-5 4q-20-25-10-55q14-30 40-28q25 5 31 30q4 30-25 53"/>
+ <path d="M-145-5q-18-75 2-135q10-28 26-52m-28 187q36-10 54-42"/>
+ <path d="M-130-190q-40-20-60-65m62 67q-2-52 22-90"/>
+ <path d="M-120 255q-12-62 22-95q38-38 90-8q50-28 100 4q36 28 30 99"/>
+ <path d="M-5 115q-20 78 20 110q35-30 60-108"/>
+ <path d="M-2 116q-10-36 4-60m70 60q15-40 8-60"/>
+ <path d="M-12 28q10-15 22-10m34 0q15-5 24 10"/>
+ <path d="M-4 92q22 8 42 0" stroke-width="5"/>
+</g>
+<!-- veena/tanpura -->
+<g transform="translate(38 170) rotate(-20)" fill="none" stroke="#9a7047" stroke-width="8" opacity=".7"><path d="M0 0L145 410"/><ellipse cx="-4" cy="20" rx="42" ry="58"/><ellipse cx="140" cy="390" rx="35" ry="48"/><path d="M-30 10L165 405M0 0L145 410" stroke-width="3"/></g>
+<!-- right: Vithoba on brick, stylized temple icon painting -->
+<g transform="translate(1480 350)" opacity=".96" stroke="#936b43" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M-125 265h250l-18 54h-214z" fill="#b88a58"/>
+ <path d="M-112 235q-22-70-4-132q18-65 68-72q52-8 91 30q48 50 33 174" fill="url(#sepia)"/>
+ <path d="M-92 48q-18-44 4-85q20-39 66-42q49 0 70 42q17 38-4 85" fill="#c29b6d"/>
+ <path d="M-110-55q-15-52 12-95l34 18 18-62 30 63 30-22q33 40 16 98" fill="#b68b51"/>
+ <path d="M-72-112q-3-38 34-60q39 20 36 60" fill="#d5ac6b"/>
+ <path d="M-10-90q0-28 22-46q21 17 21 46" fill="#e3bd77"/>
+ <path d="M-42-12q14 12 28 0m32 0q14 12 28 0M-8 25q17 14 34 0" fill="none"/>
+ <path d="M-100 65q-62-10-87 46q-15 50 20 72l48-26m144-92q62-10 87 46q15 50-20 72l-48-26" fill="none"/>
+ <path d="M-117 130q-20 25 18 50m216-50q20 25-18 50" fill="none" stroke-width="15"/>
+ <path d="M-78 80l-35 95m191-95l35 95" fill="none" stroke-width="12"/>
+ <path d="M-75 235q-8-60 15-84m120 84q8-60-15-84" fill="none" stroke-width="12"/>
+ <path d="M-75 265h150" fill="none" stroke="#e0b96e" stroke-width="5"/>
+</g>
+<!-- fine border ornament -->
+<path d="M20 18H1580M20 602H1580" stroke="#b77d39" stroke-opacity=".55" stroke-width="2"/>
+<g fill="none" stroke="#b77d39" stroke-width="3" opacity=".38"><path d="M0 40q40 0 40 40t40 0t40 0M1600 40q-40 0-40 40t-40 0t-40 0M0 580q40 0 40-40t40 0t40 0M1600 580q-40 0-40-40t-40 0t-40 0"/></g>
+</svg>
