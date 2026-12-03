@@ -1389,6 +1389,38 @@ nav a.active .navIcon{color:#fff}
  .quickGrid{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 }
 
+
+/* Header: desktop/tablet desktop-site keeps logo and all navigation in one horizontal row */
+@media(min-width:901px) and (max-width:1150px){
+ header .nav{
+  min-height:82px!important;height:auto!important;
+  flex-wrap:nowrap!important;justify-content:space-between!important;
+  align-items:center!important;gap:8px!important;padding:7px 0!important;
+ }
+ header .brand{
+  flex:0 0 auto!important;margin:0!important;gap:7px!important;
+ }
+ header .seal{width:44px!important;height:44px!important}
+ header .brandName{font-size:27px!important;padding:0 5px 6px!important}
+ header .brand small{font-size:8px!important;letter-spacing:.3px!important}
+ header nav{
+  display:flex!important;flex:1 1 auto!important;width:auto!important;
+  min-width:0!important;justify-content:space-between!important;
+  align-items:stretch!important;gap:1px!important;
+  overflow:visible!important;padding:0!important;
+ }
+ header nav a{
+  display:flex!important;flex:1 1 0!important;min-width:0!important;
+  min-height:62px!important;padding:5px 1px!important;
+  flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:3px!important;
+  font-size:10px!important;line-height:1.15!important;
+  text-align:center!important;white-space:normal!important;
+ }
+ header nav .navIcon{font-size:19px!important;line-height:1!important}
+ header .toggle{display:none!important}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
