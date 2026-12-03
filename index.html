@@ -1226,68 +1226,70 @@ nav a:hover,nav a:focus-visible{background:#7c2015;color:#fff0cf}
 
 
 
-/* === REFERENCE MATCH: keep portrait | centered copy | Vitthal panel === */
+
+/* === APPROVED REFERENCE COMPOSITION: desktop + responsive === */
 @media(min-width:1101px){
-  .hero{min-height:500px;padding:54px 0 50px}
-  .heroGrid{display:grid;grid-template-columns:minmax(220px,.78fr) minmax(380px,1.35fr) minmax(200px,.68fr);gap:28px;align-items:center}
-  .heroPortrait{grid-column:1;grid-row:1;max-width:300px;margin:auto}
+  .hero{padding:38px 0 42px;min-height:500px;background-image:linear-gradient(90deg,rgba(48,5,5,.90) 0%,rgba(63,8,7,.78) 45%,rgba(58,8,7,.18) 100%),url("assets/pandharpur-hero-premium.webp");background-position:center;background-size:cover}
+  .heroGrid{width:min(1320px,96%);grid-template-columns:minmax(245px, .82fr) minmax(420px,1.38fr) minmax(280px,.95fr);gap:22px;align-items:center}
+  .heroPortrait{grid-column:1;grid-row:1;max-width:300px;margin:0 auto;padding:5px;border:2px solid #f5d16f;border-radius:27px;background:linear-gradient(145deg,#ffe8a2,#b87520);box-shadow:0 0 0 5px #f5c45a33,0 18px 42px #16050288}
+  .portrait{width:100%;height:420px;max-height:420px;object-fit:cover;object-position:center 28%;border:3px solid #ffe6a1;border-radius:20px}
+  .heroCopy{grid-column:2;grid-row:1;text-align:center;max-width:650px;margin:auto}
+  .heroCopy:before{content:"♫";display:block;color:#f7c94c;font-size:38px;line-height:1;margin-bottom:0}
+  .hero h1{font-size:clamp(62px,6vw,88px);color:#ffd84e;text-shadow:0 2px #8d3b06,0 5px 0 #572009,0 10px 22px #160502;margin:0 0 5px}
+  .heroCopy h2{font-size:28px;color:#fff0d4;margin:7px 0 12px}
+  .heroCopy>p{font-size:18px;line-height:1.65;color:#fff1d9;margin:8px auto;max-width:620px}
+  .heroCopy .actions{justify-content:center;margin-top:20px;gap:14px}
+  .heroCopy .actions .gold{background:linear-gradient(135deg,#ffe65a,#f2b900);color:#3b1607;border:1px solid #ffe9a0}
+  .heroMantra{font-size:25px;color:#ffd34d;margin-top:18px;font-weight:800}
+  .heroSide{grid-column:3;grid-row:1;position:relative;display:flex;min-height:420px;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0 0 6px}
+  .heroVitthal{display:block;position:absolute;right:0;top:0;width:190px;height:270px;object-fit:contain;filter:drop-shadow(0 10px 16px #16050277)}
+  .heroBlessing{z-index:1;align-self:flex-start;margin:175px 0 0 0;max-width:260px;padding:15px 14px;border:1px solid #f7d77b;border-radius:6px 22px 6px 22px;background:linear-gradient(135deg,#ffe7a9ed,#d8953de8);box-shadow:0 8px 24px #16050266;color:#54200c}
+  .heroBlessing:before,.heroBlessing strong,.heroBlessing span,.heroBlessing em{color:#54200c}
+  .heroBlessing strong{font-size:24px;line-height:1.35}
+  .heroBlessing span{font-size:12px;line-height:1.5}
+  .heroBlessing em{font-size:16px;margin-top:8px}
+}
+@media(max-width:1100px) and (min-width:701px){
+  .hero{padding:30px 0;background-image:linear-gradient(90deg,rgba(48,5,5,.9),rgba(63,8,7,.55)),url("assets/pandharpur-hero-premium.webp");background-position:center;background-size:cover}
+  .heroGrid{width:calc(100% - 34px);grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);gap:20px}
+  .heroPortrait{grid-column:1;grid-row:1;max-width:250px}
+  .portrait{height:330px;max-height:330px}
   .heroCopy{grid-column:2;grid-row:1;text-align:center}
-  .heroSide{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-  .heroVitthal{display:block;width:118px;height:150px;object-fit:contain}
-  .heroBlessing{max-width:255px}
+  .heroSide{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+  .heroVitthal{position:static;width:100px;height:135px;flex:0 0 100px}
+  .heroBlessing{margin:0;max-width:380px;background:linear-gradient(135deg,#ffe7a9ed,#d8953de8)}
+  .heroBlessing strong,.heroBlessing span,.heroBlessing em{color:#54200c}
 }
-@media(max-width:1100px){
-  header{position:relative;z-index:40}
-  .nav{position:relative;min-height:68px;height:auto;justify-content:center;padding:8px 60px 8px 12px}
-  .brand{justify-content:center;gap:9px}
-  .seal{width:42px;height:42px}
-  .brandName{font-size:26px;padding-bottom:4px}
-  .toggle{display:block;position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:45;width:44px;height:44px;padding:0;border:1px solid #d6ad68;border-radius:12px;background:linear-gradient(145deg,#fff9e9,#f1d9aa);color:#70271b;font-size:23px}
-  header nav{display:none;position:absolute;top:calc(100% - 2px);left:12px;right:12px;height:auto;padding:8px;background:#fff8e9;border:1px solid #dfbd7b;border-radius:14px;box-shadow:0 14px 28px #32130d30;flex-direction:column;align-items:stretch;gap:2px;z-index:50}
-  header nav.open{display:flex}
-  header nav a,header nav.open a{display:grid!important;grid-template-columns:30px minmax(0,1fr);align-items:center!important;column-gap:12px!important;min-height:48px!important;padding:10px 14px!important;text-align:left!important;line-height:1.4!important;font-size:15px!important}
-  header nav a:before{content:none!important;display:none!important}
-  header nav a .navIcon{display:flex!important;grid-column:1;grid-row:1;width:30px!important;min-width:30px!important;height:26px!important;margin:0!important;align-items:center!important;justify-content:center!important;font-size:20px!important;line-height:1!important}
-}
-@media(max-width:1100px) and (min-width:561px){
-  .hero{min-height:0;padding:32px 0}
-  .heroGrid{display:grid;grid-template-columns:minmax(160px,.72fr) minmax(0,1.28fr);gap:20px;align-items:center}
-  .heroPortrait{grid-column:1;grid-row:1;max-width:280px;margin:auto}
-  .heroCopy{grid-column:2;grid-row:1;text-align:center;min-width:0}
-  .heroSide{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px}
-  .heroVitthal{display:block;width:86px;height:116px;object-fit:contain}
-  .heroBlessing{max-width:430px;min-height:0;padding:15px 20px}
-}
-@media(max-width:560px){
-  /* Compact two-column hero mirrors the reference hierarchy on phones */
-  .hero{min-height:0;padding:20px 0 23px;background-position:68% center}
-  .heroGrid{width:calc(100% - 24px);display:grid;grid-template-columns:minmax(112px,.78fr) minmax(0,1.22fr);gap:12px;align-items:center;text-align:center}
-  .heroPortrait{grid-column:1;grid-row:1;display:block;width:100%;max-width:150px;margin:0 auto;padding:4px;border-radius:15px}
-  .portrait{display:block;width:100%;height:auto;aspect-ratio:3/4;max-height:none;object-fit:cover;object-position:center 28%;border-radius:11px}
-  .heroCopy{grid-column:2;grid-row:1;min-width:0;width:100%;padding:0;text-align:center}
-  .heroCopy .eyebrow{font-size:9px;line-height:1.35;letter-spacing:0}
-  .hero h1{font-size:clamp(29px,8vw,38px);line-height:1.15;margin:4px 0 6px}
-  .hero h1:after{height:2px;margin-top:4px}
-  .heroCopy h2{font-size:clamp(13px,3.7vw,16px);line-height:1.35;margin:0 0 5px}
-  .heroCopy>p{font-size:10px;line-height:1.45;margin:5px auto 0}
-  .heroCopy .actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:8px auto 0}
-  .heroCopy .actions .btn{display:flex;width:100%;font-size:9px;line-height:1.25;padding:7px 5px;white-space:normal}
-  .heroMantra{font-size:12px;margin-top:6px}
-  .heroSide{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;margin:8px auto 0;width:100%}
-  .heroVitthal{display:block;width:66px;height:94px;flex:0 0 66px;object-fit:contain;margin:0}
-  .heroBlessing{width:min(100%,290px);max-width:290px;min-height:0;padding:9px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-  .heroBlessing:before{font-size:19px;margin:0 0 2px}
-  .heroBlessing strong{font-size:15px;line-height:1.35}
-  .heroBlessing span{font-size:9px;line-height:1.4;margin:4px 0}
-  .heroBlessing em{font-size:12px;margin:3px 0 0}
+@media(max-width:700px){
+  .hero{padding:18px 0 22px;background-image:linear-gradient(90deg,rgba(48,5,5,.88),rgba(63,8,7,.58)),url("assets/pandharpur-hero-premium.webp");background-position:center;background-size:cover}
+  .heroGrid{width:calc(100% - 22px);grid-template-columns:minmax(105px,.78fr) minmax(0,1.22fr);gap:10px;align-items:center}
+  .heroPortrait{grid-column:1;grid-row:1;max-width:none;width:100%;padding:3px;border:2px solid #f5d16f;border-radius:16px}
+  .portrait{width:100%;height:150px;max-height:150px;object-fit:cover;object-position:center 28%;border:2px solid #ffe6a1;border-radius:12px}
+  .heroCopy{grid-column:2;grid-row:1;text-align:center;min-width:0;padding:0}
+  .heroCopy:before{content:"♫";display:block;color:#ffd34d;font-size:19px;line-height:1}
+  .hero .eyebrow{font-size:9px;letter-spacing:0;line-height:1.3}
+  .hero h1{font-size:clamp(28px,7.7vw,38px);line-height:1.1;margin:4px 0;color:#ffd84e}
+  .heroCopy h2{font-size:clamp(13px,3.6vw,17px);line-height:1.3;margin:4px 0 6px}
+  .heroCopy>p{font-size:10px;line-height:1.4;margin:5px auto}
+  .heroCopy .actions{display:flex;flex-direction:column;gap:5px;margin:7px auto 0}
+  .heroCopy .actions .btn{width:100%;font-size:9px;line-height:1.2;padding:7px 5px}
+  .heroMantra{font-size:12px;margin-top:7px;color:#ffd34d}
+  .heroSide{grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;margin:9px auto 0;width:100%}
+  .heroVitthal{position:static;display:block;width:74px;height:108px;flex:0 0 74px;object-fit:contain;filter:drop-shadow(0 5px 8px #16050266)}
+  .heroBlessing{margin:0;width:min(100%,285px);max-width:285px;padding:9px 11px;background:linear-gradient(135deg,#ffe7a9ed,#d8953de8);border-color:#f7d77b}
+  .heroBlessing:before,.heroBlessing strong,.heroBlessing span,.heroBlessing em{color:#54200c}
+  .heroBlessing strong{font-size:15px;line-height:1.3}
+  .heroBlessing span{font-size:9px;line-height:1.35;margin-top:4px}
+  .heroBlessing em{font-size:12px;margin-top:5px}
 }
 @media(max-width:380px){
-  .heroGrid{grid-template-columns:minmax(100px,.76fr) minmax(0,1.24fr);gap:9px}
-  .hero h1{font-size:28px}
+  .heroGrid{grid-template-columns:96px minmax(0,1fr);gap:8px}
+  .portrait{height:136px;max-height:136px}
+  .hero h1{font-size:27px}
   .heroCopy>p{font-size:9px}
-  .heroCopy .actions .btn{font-size:8px;padding:6px 4px}
-  .heroVitthal{width:58px;height:84px;flex-basis:58px}
-  .heroBlessing strong{font-size:14px}
+  .heroCopy .actions .btn{font-size:8px;padding:6px 3px}
+  .heroVitthal{width:62px;height:92px;flex-basis:62px}
+  .heroBlessing{padding:8px}
 }
 
 </style></head><body>
