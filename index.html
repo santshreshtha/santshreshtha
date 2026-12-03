@@ -1268,6 +1268,46 @@ nav a.active .navIcon{color:#fff}
 @media(max-width:700px){.hero-reference{padding:25px 0 28px;background-position:58% center}.heroReferenceGrid{grid-template-columns:1fr;gap:16px;text-align:center}.heroReferencePortrait{order:1;width:min(78%,310px);margin:auto}.heroReferencePortrait .portrait{height:290px;max-height:290px}.heroReferenceCopy{order:2}.heroReferenceCopy .eyebrow{font-size:14px}.heroTitleLine h1{font-size:clamp(48px,13vw,66px)}.heroInstrument{font-size:42px}.heroReferenceCopy h2{font-size:22px}.heroReferenceCopy p{font-size:16px;padding:0 5px}.heroReferenceCopy .actions{gap:9px}.heroReferenceCopy .btn{font-size:14px;padding:10px 13px}.heroReferenceSide{order:3;grid-column:auto;flex-direction:column;width:min(78%,260px);gap:7px}.heroReferenceSide .heroVitthal{width:100%;height:235px}.heroReferenceSide .heroBlessing{max-width:230px;width:100%}.heroReferenceSide .heroBlessing strong{font-size:21px}.heroScripture{font-size:22px}.heroScripture b{font-size:30px}.quickGrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:9px}.quick a{min-height:94px}.quick b{font-size:27px}.quick span{font-size:14px}}
 @media(max-width:390px){.heroReferencePortrait .portrait{height:255px;max-height:255px}.heroReferenceCopy .actions{flex-direction:column;align-items:center}.heroReferenceCopy .btn{width:min(100%,260px)}.heroReferenceSide .heroVitthal{height:210px}}
 
+
+/* Screenshot review fixes: simplify the hero art and prevent compressed right column */
+.hero-reference{background-image:linear-gradient(90deg,rgba(43,7,5,.86),rgba(57,12,7,.70)),url("assets/pandharpur-hero-premium.webp");background-position:center;background-size:cover}
+.heroReferenceGrid{width:min(100% - 28px,1370px);min-width:0}
+.heroReferencePortrait,.heroReferenceCopy,.heroReferenceSide{min-width:0}
+.heroReferenceSide .heroVitthal{width:min(100%,270px);height:300px;object-fit:contain;object-position:center}
+.heroReferenceSide .heroBlessing{flex-shrink:0}
+@media(max-width:1100px){
+ .heroReferenceGrid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:16px}
+ .heroReferencePortrait .portrait{height:310px;max-height:310px}
+ .heroReferenceSide{grid-column:1/-1;width:min(100%,620px);max-width:620px;flex-direction:row!important;justify-content:center;gap:18px}
+ .heroReferenceSide .heroVitthal{width:45%;max-width:230px;height:240px}
+ .heroReferenceSide .heroBlessing{width:48%;max-width:270px}
+}
+@media(max-width:900px){
+ .hero-reference{background-image:linear-gradient(180deg,rgba(43,7,5,.92),rgba(57,12,7,.88)),url("assets/pandharpur-hero-premium.webp")}
+ .heroReferenceGrid{grid-template-columns:1fr;gap:16px}
+ .heroReferencePortrait{order:1;width:min(72%,300px);margin:auto}
+ .heroReferencePortrait .portrait{height:275px;max-height:275px}
+ .heroReferenceCopy{order:2}
+ .heroReferenceSide{order:3;grid-column:auto;flex-direction:row!important;width:min(100%,520px);max-width:520px}
+ .heroReferenceSide .heroVitthal{width:44%;height:230px}
+ .heroReferenceSide .heroBlessing{width:48%}
+}
+@media(max-width:520px){
+ .hero-reference{padding:22px 0 26px;background-position:center}
+ .heroReferenceGrid{width:calc(100% - 24px);gap:14px}
+ .heroReferencePortrait{width:min(78%,270px)}
+ .heroReferencePortrait .portrait{height:250px;max-height:250px}
+ .heroReferenceCopy .eyebrow{font-size:13px}
+ .heroTitleLine h1{font-size:clamp(44px,12vw,60px)}
+ .heroReferenceCopy h2{font-size:20px}
+ .heroReferenceCopy p{font-size:15px;line-height:1.55}
+ .heroReferenceCopy .actions{flex-direction:column;align-items:center}
+ .heroReferenceCopy .btn{width:min(100%,260px);font-size:14px}
+ .heroReferenceSide{flex-direction:column!important;width:min(82%,270px);gap:8px}
+ .heroReferenceSide .heroVitthal{width:100%;height:250px}
+ .heroReferenceSide .heroBlessing{width:100%;max-width:245px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
