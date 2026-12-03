@@ -1531,6 +1531,42 @@ nav a:hover,nav a:focus-visible{background:#7c2015;color:#fff0cf}
   .heroBlessing span{font-size:clamp(5px,1.4vw,8px)!important;line-height:1.1!important;margin-top:2px!important}
   .heroBlessing em{font-size:clamp(6px,1.6vw,9px)!important;line-height:1.1!important;margin-top:2px!important}
 }
+
+/* Desktop navigation arranged like the supplied reference: icon above label */
+@media(min-width:901px){
+  .nav{height:96px!important;gap:12px!important;justify-content:space-between!important}
+  .brand{flex:0 0 auto!important;gap:9px!important;min-width:245px!important}
+  .seal{width:66px!important;height:66px!important}
+  .brandName{font-size:34px!important;white-space:nowrap!important}
+  nav{
+    display:flex!important;flex:1 1 auto!important;min-width:0!important;
+    align-items:stretch!important;justify-content:space-between!important;
+    gap:3px!important;font-size:12px!important;line-height:1.2!important;
+  }
+  nav a{
+    display:flex!important;flex:1 1 0!important;min-width:0!important;
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    gap:5px!important;padding:7px 3px!important;text-align:center!important;
+    white-space:normal!important;border-radius:13px!important;font-weight:700!important;
+  }
+  nav a .navIcon{
+    display:block!important;font-size:23px!important;line-height:1!important;
+    color:#7a2c19!important;font-weight:700!important;
+  }
+  nav a:first-child{
+    background:linear-gradient(145deg,#a92318,#74170f)!important;
+    color:#fff4d9!important;box-shadow:0 4px 10px #6a1c1433!important;
+  }
+  nav a:first-child .navIcon{color:#ffe4a6!important}
+}
+@media(min-width:901px) and (max-width:1120px){
+  .brand{min-width:205px!important}
+  .brandName{font-size:29px!important}
+  .seal{width:58px!important;height:58px!important}
+  nav{font-size:10px!important}
+  nav a .navIcon{font-size:20px!important}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन"><a href="#home"><span class="navIcon" aria-hidden="true">⌂</span>मुख्यपृष्ठ</a><a href="#literature"><span class="navIcon" aria-hidden="true">▤</span>संत साहित्य</a><a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♬</span>अभंग भावार्थ</a><a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">▥</span>तीर्थक्षेत्रे</a><a href="sant-vichar-abhyas.html"><span class="navIcon" aria-hidden="true">▱</span>संतविचार अभ्यास</a><a href="#study"><span class="navIcon" aria-hidden="true">♧</span>ग्रंथ अभ्यास</a><a href="#videos"><span class="navIcon" aria-hidden="true">▷</span>व्हिडिओ</a><a href="#events"><span class="navIcon" aria-hidden="true">▦</span>कार्यक्रम</a><a href="#gallery"><span class="navIcon" aria-hidden="true">♧</span>छायाचित्रे</a><a href="#about"><span class="navIcon" aria-hidden="true">ⓘ</span>आमच्याविषयी</a><a href="#contact"><span class="navIcon" aria-hidden="true">✉</span>संपर्क</a></nav></div></header>
