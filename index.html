@@ -1102,13 +1102,133 @@ nav a:first-child .navIcon{color:#ffe3a0}
  .heroBlessing em{font-size:13px}
 }
 
+
+/* === FINAL REFERENCE MATCH: desktop composition + safe responsive layout === */
+:root{--ref-maroon:#4a100b;--ref-brown:#32100b;--ref-gold:#efc66d;--ref-cream:#fff1d5}
+.top{background:linear-gradient(90deg,#310905,#65170f 50%,#310905);color:#ffe6a2;border-bottom:1px solid #d59d43}
+header{background:linear-gradient(180deg,#fff8e9,#f8e7c8);border-bottom:3px solid #d6a64e;box-shadow:0 5px 18px #32130d20}
+.nav{min-height:88px}
+.brandName{color:#74251a}
+nav a{color:#492018}
+nav a:hover,nav a:focus-visible{background:#7c2015;color:#fff0cf}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;min-height:510px;padding:28px 0 42px;
+ background-color:#3b0b08;
+ background-image:linear-gradient(90deg,rgba(48,5,4,.82) 0%,rgba(56,7,5,.67) 42%,rgba(61,9,5,.20) 72%,rgba(39,5,3,.12) 100%),url("assets/pandharpur-hero-premium.webp");
+ background-position:center,center;background-size:cover;background-repeat:no-repeat;
+ border:0;box-shadow:inset 0 -22px 32px #26080555;
+}
+.heroGrid{
+ width:min(100% - 42px,1380px);max-width:1380px;min-height:430px;
+ grid-template-columns:minmax(210px,.72fr) minmax(390px,1.32fr) minmax(190px,.68fr);
+ gap:clamp(18px,2vw,28px);align-items:center
+}
+.heroPortrait{width:100%;max-width:300px;justify-self:center;padding:6px;border:3px solid #f5cf78;border-radius:25px;background:linear-gradient(135deg,#fff1b7,#b96b24);box-shadow:0 0 0 5px #e7b65a35,0 18px 42px #160502aa}
+.portrait{width:100%;height:370px;max-height:370px;object-fit:cover;object-position:center 25%;border:0;border-radius:17px}
+.heroCopy{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0;z-index:2}
+.heroCopy .eyebrow{font-size:clamp(13px,1.15vw,17px);font-weight:800;letter-spacing:1.2px;color:#ffe39a;text-shadow:0 2px 8px #210704}
+.hero h1{display:block;width:100%;margin:8px 0 10px;padding:0 0 8px;text-align:center;font-size:clamp(66px,7vw,100px);line-height:1.08;letter-spacing:1px;color:#ffe3a0;text-shadow:0 2px #b66c27,0 5px #55200d,0 12px 28px #170402}
+.hero h1:before{content:"♫";display:inline-block;position:static;vertical-align:middle;margin:0 .12em 0 0;font-size:.55em;color:#f8c85d;filter:drop-shadow(0 3px 5px #170502)}
+.hero h1:after{content:"";display:block;width:min(90%,450px);height:4px;margin:8px auto 0;border-radius:50%;background:linear-gradient(90deg,transparent,#e99e31,#fff0b2,#e99e31,transparent);box-shadow:0 2px 12px #f4c76b88}
+.heroCopy h2{width:100%;margin:0;text-align:center;font-size:clamp(22px,2.4vw,33px);line-height:1.3;color:#fff2d7;text-shadow:0 2px 10px #180402}
+.heroCopy>p{width:100%;max-width:660px;margin:12px auto 0;text-align:center;font-size:clamp(14px,1.2vw,17px);line-height:1.6;color:#fff0d9;text-shadow:0 2px 6px #1b0503}
+.heroCopy .actions{width:100%;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:11px;margin:18px auto 0}
+.heroCopy .actions .btn{font-size:15px;padding:11px 19px;border-radius:28px}
+.heroMantra{margin:14px auto 0;color:#ffdc78;font-size:clamp(21px,2vw,29px);font-weight:900;letter-spacing:1.5px;text-shadow:0 2px #7b300e,0 5px 14px #170502}
+.heroSide{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0}
+.heroVitthal{display:block;width:min(100%,185px);height:245px;object-fit:contain;object-position:center bottom;margin:0 auto -7px;filter:drop-shadow(0 8px 14px #170402aa)}
+.heroBlessing{position:relative;z-index:2;width:100%;max-width:250px;margin:0 auto;padding:15px 12px;text-align:center;border:2px solid #f5d18b;border-radius:8px 22px;background:linear-gradient(145deg,#fff0bd,#d99a42 52%,#ffe4a1);box-shadow:0 0 0 5px #e6b35b35,0 14px 30px #14070480;transform:none}
+.heroBlessing strong{font-size:clamp(21px,2vw,28px);line-height:1.35;color:#652414}
+.heroBlessing span{font-size:13px;line-height:1.5;color:#64351d}
+.heroBlessing em{font-size:18px;color:#7b2b15}
+.hero:after{content:"";position:absolute;z-index:3;left:-2%;right:-2%;bottom:-19px;height:38px;border-top:4px solid #f4cf79;border-radius:50% 50% 0 0/100% 100% 0 0;box-shadow:0 -3px 0 #8d3c12,0 -7px 12px #f2c56a55;pointer-events:none}
+#daily-thought.soft{position:relative;isolation:isolate;overflow:hidden;padding:54px 0 48px;background:#f8e8c7 url("assets/santvichar-art.svg") center center/100% 100% no-repeat;border:0;border-bottom:5px solid #e0b45e}
+#daily-thought .wrap{position:relative;z-index:2;width:min(100% - 42px,1380px);max-width:1380px}
+#daily-thought .head{margin-bottom:23px}
+#daily-thought .head h2{font-size:clamp(34px,3.8vw,48px);color:#70271b}
+#daily-thought .head p{display:none}
+.dailySaintLeft,.dailyVitthalRight{position:absolute;z-index:1;bottom:0;width:clamp(145px,17vw,225px);height:320px;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 8px 12px #78431b30)}
+.dailySaintLeft{left:0}.dailyVitthalRight{right:0}
+.dailyThoughtCard{max-width:940px;margin:0 auto;padding:26px 40px;border:2px solid #e5c27d;border-radius:27px;background:linear-gradient(145deg,rgba(255,253,246,.97),rgba(255,239,207,.95));box-shadow:0 0 0 6px #f1d18b55,0 18px 40px #59301520}
+.dailyThoughtTop{font-size:15px;color:#9a5a21}
+.dailyThoughtCard blockquote{font-size:clamp(25px,2.7vw,35px);line-height:1.48;color:#76281c;font-weight:800}
+.dailyThoughtCard>p{font-size:16px;line-height:1.65;color:#5c3828}
+.dailyThoughtFooter{font-size:19px;color:#9c3b20}
+.quick{padding:20px 0 26px;background:linear-gradient(180deg,#fff3d9,#f4dfb6)}
+.quickGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.quick a{min-height:104px;padding:13px 8px;border:1px solid #e6c77f;border-radius:18px;background:linear-gradient(145deg,#fffdf6,#ffedcc);box-shadow:0 4px 12px #7c471c22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#69271c;text-align:center;transition:transform .2s,box-shadow .2s}
+.quick a:hover{transform:translateY(-3px);box-shadow:0 8px 18px #7c471c30}
+.quick a b{font-size:29px;line-height:1.1}.quick a span{font-size:14px;font-weight:800;line-height:1.3}
+@media(max-width:1100px){
+ .hero{min-height:0;padding:26px 0 32px}
+ .heroGrid{min-height:0;grid-template-columns:minmax(180px,.72fr) minmax(0,1.28fr);gap:20px}
+ .heroPortrait{max-width:265px}.portrait{height:330px;max-height:330px}
+ .heroCopy{grid-column:2;grid-row:1}
+ .heroSide{grid-column:1/-1;grid-row:2;flex-direction:row;gap:16px}
+ .heroVitthal{width:140px;height:170px;margin:0;flex:0 0 140px}
+ .heroBlessing{max-width:440px}
+ .dailySaintLeft,.dailyVitthalRight{width:125px;height:250px}
+ .dailyThoughtCard{max-width:780px}
+ .quickGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+}
+@media(max-width:700px){
+ .hero{padding:20px 0 25px;background-position:center,68% center}
+ .heroGrid{width:calc(100% - 26px);grid-template-columns:104px minmax(0,1fr);gap:12px}
+ .heroPortrait{grid-column:1;grid-row:1;max-width:none;padding:4px;border-radius:16px}
+ .portrait{height:155px;max-height:155px;border-radius:12px}
+ .heroCopy{grid-column:2;grid-row:1;text-align:center;padding:0}
+ .heroCopy .eyebrow{font-size:10px;letter-spacing:.25px;line-height:1.35}
+ .hero h1{font-size:clamp(35px,9vw,48px);margin:5px 0 7px;padding-bottom:5px;line-height:1.08}
+ .hero h1:before{font-size:.5em;margin-right:3px}
+ .hero h1:after{height:3px;margin-top:5px}
+ .heroCopy h2{font-size:clamp(15px,4vw,20px);line-height:1.3}
+ .heroCopy>p{font-size:11px;line-height:1.45;margin-top:7px}
+ .heroCopy .actions{gap:6px;margin-top:9px}
+ .heroCopy .actions .btn{font-size:9px;padding:7px 8px}
+ .heroMantra{font-size:15px;margin-top:8px;letter-spacing:.5px}
+ .heroSide{grid-column:1/-1;grid-row:2;flex-direction:row;justify-content:center;gap:10px;margin-top:10px}
+ .heroVitthal{width:90px;height:125px;flex:0 0 90px;margin:0}
+ .heroBlessing{max-width:260px;padding:10px 12px;border-radius:13px}
+ .heroBlessing strong{font-size:17px}.heroBlessing span{font-size:10px}.heroBlessing em{font-size:14px}
+ #daily-thought.soft{padding:35px 0 36px;background-size:auto 100%;background-position:center}
+ #daily-thought .wrap{width:calc(100% - 22px)}
+ #daily-thought .head{margin-bottom:14px}
+ #daily-thought .head .eyebrow{font-size:10px}
+ #daily-thought .head h2{font-size:27px}
+ .dailySaintLeft,.dailyVitthalRight{width:58px;height:145px;opacity:.72}
+ .dailySaintLeft{left:-10px}.dailyVitthalRight{right:-10px}
+ .dailyThoughtCard{max-width:none;padding:17px 13px;border-radius:17px}
+ .dailyThoughtTop{font-size:10px}
+ .dailyThoughtCard blockquote{font-size:19px;line-height:1.48;margin:11px auto 7px}
+ .dailyThoughtCard>p{font-size:12px;line-height:1.5}
+ .dailyThoughtFooter{font-size:15px}
+ .quick{padding:14px 0 18px}
+ .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick a{min-height:78px;padding:9px 6px;border-radius:13px;gap:5px}
+ .quick a b{font-size:23px}.quick a span{font-size:11px}
+}
+@media(max-width:380px){
+ .heroGrid{width:calc(100% - 20px);grid-template-columns:88px minmax(0,1fr);gap:9px}
+ .portrait{height:136px;max-height:136px}
+ .hero h1{font-size:32px}
+ .heroCopy h2{font-size:14px}
+ .heroCopy>p{font-size:10px}
+ .heroCopy .actions .btn{font-size:8px;padding:6px}
+ .heroMantra{font-size:13px}
+ .heroVitthal{width:76px;height:112px;flex-basis:76px}
+ .heroBlessing{padding:8px 9px}
+ .heroBlessing strong{font-size:15px}.heroBlessing span{font-size:9px}.heroBlessing em{font-size:12px}
+ .dailySaintLeft,.dailyVitthalRight{width:46px;height:125px;opacity:.55}
+ .dailyThoughtCard blockquote{font-size:17px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन"><a href="#home"><span class="navIcon" aria-hidden="true">⌂</span>मुख्यपृष्ठ</a><a href="#literature"><span class="navIcon" aria-hidden="true">▤</span>संत साहित्य</a><a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♬</span>अभंग भावार्थ</a><a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">▥</span>तीर्थक्षेत्रे</a><a href="sant-vichar-abhyas.html"><span class="navIcon" aria-hidden="true">▱</span>संतविचार अभ्यास</a><a href="#study"><span class="navIcon" aria-hidden="true">♧</span>ग्रंथ अभ्यास</a><a href="#videos"><span class="navIcon" aria-hidden="true">▷</span>व्हिडिओ</a><a href="#events"><span class="navIcon" aria-hidden="true">▦</span>कार्यक्रम</a><a href="#gallery"><span class="navIcon" aria-hidden="true">♧</span>छायाचित्रे</a><a href="#about"><span class="navIcon" aria-hidden="true">ⓘ</span>आमच्याविषयी</a><a href="#contact"><span class="navIcon" aria-hidden="true">✉</span>संपर्क</a></nav></div></header>
 <main><section class="hero" id="home"><div class="wrap heroGrid"><div class="heroPortrait"><img class="portrait" src="assets/portrait.jpg" alt="राजवीर — संतश्रेष्ठ"></div><div class="heroCopy"><div class="eyebrow">॥ संतविचारांची अखंड परंपरा ॥</div><h1>संतश्रेष्ठ</h1><h2>संत परंपरेचा डिजिटल प्रवास</h2><p>भगवद्गीता, रामायण, महाभारत, तुकाराम गाथा, ज्ञानेश्वरी आणि भारतीय संत साहित्याचा सोपा व प्रेरणादायी अभ्यास.</p><div class="actions"><a class="btn gold" href="https://youtube.com/channel/UC7BSP0qO0ZomJJvxZOkndTQ" target="_blank" rel="noopener">▶ आमचे YouTube चॅनेल</a><a class="btn outline" href="#literature">संत साहित्य वाचा</a></div><div class="heroMantra">॥ राम कृष्ण हरी ॥</div></div><div class="heroSide"><img class="heroVitthal" src="assets/vitthal-real.webp" alt="पांडुरंगाची प्रतिमा"><div class="heroBlessing"><strong>पंढरीची वारी<br>भक्तीचा सोहळा</strong><span>चंद्रभागेच्या तीरावर<br>संतविचारांचा अखंड वारसा</span><em>॥ राम कृष्ण हरी ॥</em></div></div></div></section>
 <section id="daily-thought" class="soft"><img class="dailySaintLeft" src="assets/tukaram-real.webp" alt="संत तुकाराम महाराज"><img class="dailyVitthalRight" src="assets/vitthal-real.webp" alt="पांडुरंग"><div class="wrap"><div class="head"><div class="eyebrow">दररोज एक नवा विचार • मनन आणि आचरण</div><h2>आजचा संतविचार</h2><p>संतवाङ्मयातील मूल्यांवर आधारित एक छोटा विचार — वाचा, मनन करा आणि जीवनात उतरवण्याचा प्रयत्न करा.</p></div><div class="dailyThoughtCard"><div class="dailyThoughtTop"><span>🪔 आजचे चिंतन</span><span id="dailyThoughtDate"></span></div><blockquote id="dailyThoughtText">जे दुःखी आहेत त्यांना आपले मानून आधार देणे, हीच खरी भक्ती आहे.</blockquote><p id="dailyThoughtMeaning">भक्ती केवळ पूजेत नसते; ती आपल्या वागण्यातून, करुणेतून आणि सेवेतून प्रकट होते.</p><div class="dailyThoughtFooter">॥ राम कृष्ण हरी ॥</div></div><p class="photoNote">टीप: येथे दिलेले दैनिक चिंतन संतविचारांवर आधारित संपादकीय मांडणी आहे; ते संतांचे शब्दशः उद्धरण नाही.</p></div></section>
 
-<div class="quick"><div class="wrap quickGrid"><a href="#study"><b>📖</b><span>भगवद्गीता</span></a><a href="#study"><b>🏹</b><span>रामायण</span></a><a href="#study"><b>☸️</b><span>महाभारत</span></a><a href="#literature"><b>📚</b><span>तुकाराम गाथा</span></a><a href="#literature"><b>📖</b><span>ज्ञानेश्वरी</span></a><a href="#literature"><b>🙏</b><span>संतचरित्र</span></a><a href="#videos"><b>🎵</b><span>अभंग / कीर्तन</span></a><a href="#videos"><b>🎬</b><span>प्रेरणादायी व्हिडिओ</span></a><a href="abhang-sangrah.html"><b>🎵</b><span>अभंग भावार्थ</span></a><a href="sant-tirthakshetre.html"><b>🛕</b><span>संत तीर्थक्षेत्रे</span></a><a href="sant-vichar-abhyas.html"><b>🪔</b><span>संतविचार अभ्यास</span></a></div></div>
+<div class="quick"><div class="wrap quickGrid"><a href="#study"><b>📖</b><span>भगवद्गीता</span></a><a href="#study"><b>🏹</b><span>रामायण</span></a><a href="#study"><b>☸️</b><span>महाभारत</span></a><a href="#literature"><b>📚</b><span>तुकाराम गाथा</span></a><a href="#literature"><b>📖</b><span>ज्ञानेश्वरी</span></a><a href="#literature"><b>🙏</b><span>संतचरित्र</span></a><a href="#videos"><b>🎵</b><span>अभंग / कीर्तन</span></a><a href="#videos"><b>🎬</b><span>प्रेरणादायी व्हिडिओ</span></a><a href="abhang-sangrah.html"><b>🎵</b><span>अभंग भावार्थ</span></a><a href="sant-tirthakshetre.html"><b>🛕</b><span>संत तीर्थक्षेत्रे</span></a><a href="sant-vichar-abhyas.html"><b>🪔</b><span>संतविचार अभ्यास</span></a><a href="#events"><b>📅</b><span>कार्यक्रम</span></a><a href="#gallery"><b>📷</b><span>छायाचित्रे</span></a><a href="#about"><b>👥</b><span>आमच्याबद्दल</span></a></div></div>
 <section class="searchBand" aria-label="ज्ञानकोश शोधा"><div class="wrap searchPanel"><div><div class="eyebrow">तुमच्या जिज्ञासेचा शोध</div><h2>काय वाचायचे आहे आज?</h2><p>संतचरित्र, ग्रंथ, अभंग, तीर्थक्षेत्र किंवा संतविचार — एका शोधात शोधा.</p></div><div class="searchArea"><label class="srOnly" for="siteSearch">ज्ञानकोशात शोधा</label><div class="searchControl"><input id="siteSearch" type="search" placeholder="उदा. संत तुकाराम, ज्ञानेश्वरी, पंढरपूर..." autocomplete="off"><button type="button" class="searchButton" onclick="document.getElementById('siteSearch').dispatchEvent(new Event('input'))">शोधा <span aria-hidden="true">⌕</span></button></div><div id="searchResults" class="searchResults" aria-live="polite"><span>शोध सुरू करण्यासाठी वरील चौकटीत शब्द टाइप करा.</span></div></div></div></section>
 <section id="literature"><div class="wrap"><div class="head"><div class="eyebrow">ज्ञानाचा अमृतस्रोत</div><h2>संत साहित्य आणि संतविचार</h2><p>संतवाङ्मयातील भक्ती, समता, सदाचार आणि जीवनमूल्ये सोप्या मराठी भाषेत समजून घेऊया.</p></div><div class="cards"><article class="card"><div class="icon">📿</div><h3>तुकाराम गाथा</h3><p>अभंगांच्या माध्यमातून भक्ती, समाजप्रबोधन आणि जीवनाला दिशा देणारे विचार.</p></article><article class="card"><div class="icon">🌼</div><h3>ज्ञानेश्वरी</h3><p>ज्ञानेश्वर माउलींचे तत्त्वज्ञान आणि भगवद्गीतेचा भावार्थ समजून घेण्याचा प्रयत्न.</p></article><article class="card"><div class="icon">🚩</div><h3>संत परंपरा</h3><p>महाराष्ट्रातील संतांचे कार्य, वारकरी संप्रदाय आणि भक्तीची समृद्ध परंपरा.</p></article></div></div></section>
 <section id="saint-life" class="soft"><div class="wrap"><div class="head"><div class="eyebrow">संतांचे जीवन • विचार • कार्य</div><h2>महाराष्ट्रातील संतचरित्र</h2><p>संतांच्या जीवनातील प्रसंग, त्यांची शिकवण आणि समाजासाठी केलेले कार्य जाणून घेऊया.</p></div><div class="cards">
