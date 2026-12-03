@@ -1312,6 +1312,41 @@ nav a.active .navIcon,nav a:hover .navIcon{color:#ffe4a1}
  .heroBlessing strong{font-size:15px}
 }
 
+
+/* Reference-matched Santshreshtha hero — first approved implementation */
+.hero-reference{position:relative;isolation:isolate;overflow:hidden;color:#fff2d8;background:linear-gradient(90deg,rgba(43,7,5,.93) 0%,rgba(57,12,7,.84) 46%,rgba(50,9,5,.20) 100%),url("assets/pandharpur-hero.svg") center/cover no-repeat;padding:34px 0 30px;border-bottom:7px solid #d99a38;box-shadow:inset 0 0 75px #17050299}
+.hero-reference:before{content:"";position:absolute;z-index:-1;left:-2%;right:-2%;bottom:-22px;height:42px;border-top:3px solid #f3c86d;border-radius:50% 50% 0 0;box-shadow:0 -5px 0 #a85e1d}
+.hero-reference:after{content:"";position:absolute;z-index:-1;right:5%;bottom:12px;width:150px;height:150px;border:1px solid #f3d18a55;border-radius:50%;box-shadow:0 0 0 12px #f3d18a12,0 0 0 25px #f3d18a0b}
+.heroReferenceGrid{grid-template-columns:minmax(235px,.82fr) minmax(420px,1.42fr) minmax(210px,.72fr);gap:24px;max-width:1370px;align-items:center}
+.heroReferencePortrait{padding:7px;border:3px solid #f4ca70;border-radius:34px;background:linear-gradient(145deg,#fff0ae,#b96d22 48%,#ffdc8a);box-shadow:0 0 0 4px #f6d68b55,0 12px 35px #160502aa}
+.heroReferencePortrait .portrait{height:405px;max-height:405px;object-fit:cover;object-position:center 35%;border:2px solid #7d3d17;border-radius:24px;box-shadow:none}
+.heroReferenceCopy{text-align:center;min-width:0}
+.heroReferenceCopy .eyebrow{color:#ffdf8e;font-size:17px;letter-spacing:1px;text-shadow:0 2px 6px #210702}
+.heroTitleLine{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0}
+.heroTitleLine h1{margin:0;font-size:clamp(58px,6vw,88px);line-height:1.18;font-family:"Yatra One","Tiro Devanagari Marathi",serif;color:#ffd66f;background:linear-gradient(180deg,#fff3ad 0%,#f6c348 42%,#c87518 75%,#ffe49a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #68270b) drop-shadow(0 7px 9px #160502)}
+.heroInstrument{font-size:clamp(42px,5vw,68px);color:#ffdc86;text-shadow:0 3px 0 #7d3611,0 0 18px #ffb43d}
+.heroReferenceCopy h2{font-family:"Tiro Devanagari Marathi","Hind Vadodara",serif;font-size:clamp(22px,2.5vw,32px);color:#fff1d5;margin:3px 0 0}
+.heroOrnament{height:20px;max-width:440px;margin:8px auto 3px;border-top:2px solid #d99a38;position:relative}
+.heroOrnament span{position:relative;top:-17px;display:inline-block;padding:0 12px;background:#54160d;color:#ffdc7e;font-size:22px}
+.heroReferenceCopy p{max-width:680px;margin:6px auto 0;font-size:clamp(16px,1.55vw,20px);line-height:1.65;color:#ffe9c9;text-shadow:0 1px 4px #1c0703}
+.heroReferenceCopy .actions{justify-content:center;margin-top:18px;gap:10px}
+.heroReferenceCopy .btn{padding:10px 19px;font-size:16px}
+.heroReferenceCopy .gold{background:linear-gradient(180deg,#fff18b,#f6c400 55%,#d88b00);border:1px solid #ffe28a;color:#4a2108;box-shadow:0 3px 0 #8d4b0c}
+.heroReferenceCopy .outline{background:#3a100bd9;border:2px solid #f4d59a;color:#fff0d4}
+.heroReferenceCopy .heroMantra{margin-top:12px;color:#ffdf68;font-family:"Tiro Devanagari Marathi",serif;font-size:clamp(24px,2.5vw,34px);font-weight:700;text-shadow:0 2px 5px #260702}
+.heroReferenceSide{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:270px;margin:auto}
+.heroReferenceSide .heroVitthal{display:block;width:100%;height:285px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 12px #170502bb)}
+.heroReferenceSide .heroBlessing{max-width:245px;width:100%;padding:12px 10px;text-align:center;border:2px solid #d99a43;border-radius:4px 18px 4px 18px;background:linear-gradient(135deg,#fff0c8,#e9b65e);box-shadow:0 5px 15px #16050288;transform:rotate(-2deg)}
+.heroReferenceSide .heroBlessing:before{display:none}
+.heroReferenceSide .heroBlessing strong{font-size:23px;color:#69250f;line-height:1.4}
+.heroReferenceSide .heroBlessing span{font-size:12px;color:#6b351b;margin-top:3px}
+.heroReferenceSide .heroBlessing em{display:none}
+.heroScripture{display:flex;align-items:center;justify-content:center;gap:8px;color:#ffd76c;text-shadow:0 2px 6px #160502;font-size:26px}
+.heroScripture b{font-size:36px;filter:drop-shadow(0 2px 4px #160502)}
+@media(max-width:1050px){.heroReferenceGrid{grid-template-columns:minmax(190px,.72fr) minmax(330px,1.3fr) minmax(170px,.65fr);gap:15px}.heroReferencePortrait .portrait{height:340px;max-height:340px}.heroReferenceSide .heroVitthal{height:235px}.heroReferenceSide .heroBlessing strong{font-size:20px}.heroReferenceCopy .btn{font-size:14px;padding:10px 14px}}
+@media(max-width:760px){.hero-reference{padding:25px 0 28px;background-position:58% center}.heroReferenceGrid{grid-template-columns:1fr;gap:16px;text-align:center}.heroReferencePortrait{order:1;width:min(78%,310px);margin:auto}.heroReferencePortrait .portrait{height:290px;max-height:290px}.heroReferenceCopy{order:2}.heroReferenceCopy .eyebrow{font-size:14px}.heroTitleLine h1{font-size:clamp(48px,13vw,66px)}.heroInstrument{font-size:42px}.heroReferenceCopy h2{font-size:22px}.heroReferenceCopy p{font-size:16px;padding:0 5px}.heroReferenceCopy .actions{gap:9px}.heroReferenceCopy .btn{font-size:14px;padding:10px 13px}.heroReferenceSide{order:3;width:min(78%,260px);gap:7px}.heroReferenceSide .heroVitthal{height:235px}.heroReferenceSide .heroBlessing{max-width:230px}.heroReferenceSide .heroBlessing strong{font-size:21px}.heroScripture{font-size:22px}.heroScripture b{font-size:30px}}
+@media(max-width:390px){.heroReferencePortrait .portrait{height:255px;max-height:255px}.heroReferenceCopy .actions{flex-direction:column;align-items:center}.heroReferenceCopy .btn{width:min(100%,260px)}.heroReferenceSide .heroVitthal{height:210px}}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
@@ -1327,7 +1362,30 @@ nav a.active .navIcon,nav a:hover .navIcon{color:#ffe4a1}
 <a href="#about"><span class="navIcon" aria-hidden="true">ⓘ</span><span>आमच्याबद्दल</span></a>
 <a href="#contact"><span class="navIcon" aria-hidden="true">✉</span><span>संपर्क</span></a>
 </nav></div></header>
-<main><section class="hero" id="home"><div class="wrap heroGrid"><div class="heroPortrait"><img class="portrait" src="assets/portrait.jpg" alt="राजवीर — संतश्रेष्ठ"></div><div class="heroCopy"><div class="eyebrow">॥ संतविचारांची अखंड परंपरा ॥</div><h1>संतश्रेष्ठ</h1><h2>संत परंपरेचा डिजिटल प्रवास</h2><p>भगवद्गीता, रामायण, महाभारत, तुकाराम गाथा, ज्ञानेश्वरी आणि भारतीय संत साहित्याचा सोपा व प्रेरणादायी अभ्यास.</p><div class="actions"><a class="btn gold" href="https://youtube.com/channel/UC7BSP0qO0ZomJJvxZOkndTQ" target="_blank" rel="noopener">▶ आमचे YouTube चॅनेल</a><a class="btn outline" href="#literature">संत साहित्य वाचा</a></div><div class="heroMantra">॥ राम कृष्ण हरी ॥</div></div><div class="heroSide"><img class="heroVitthal" src="assets/vitthal-real.webp" alt="पांडुरंगाची प्रतिमा"><div class="heroBlessing"><strong>पंढरीची वारी<br>भक्तीचा सोहळा</strong><span>चंद्रभागेच्या तीरावर<br>संतविचारांचा अखंड वारसा</span><em>॥ राम कृष्ण हरी ॥</em></div></div></div></section>
+<main><section class="hero hero-reference" id="home" aria-label="संतश्रेष्ठ मुख्य परिचय">
+  <div class="wrap heroGrid heroReferenceGrid">
+    <div class="heroPortrait heroReferencePortrait">
+      <img class="portrait" src="assets/portrait.jpg" alt="राजवीर — संतश्रेष्ठ">
+    </div>
+    <div class="heroCopy heroReferenceCopy">
+      <div class="eyebrow">॥ संतविचारांची अखंड परंपरा ॥</div>
+      <div class="heroTitleLine"><span class="heroInstrument" aria-hidden="true">♫</span><h1>संतश्रेष्ठ</h1></div>
+      <h2>संत परंपरेचा डिजिटल प्रवास</h2>
+      <div class="heroOrnament" aria-hidden="true"><span>✦</span></div>
+      <p>भगवद्गीता, रामायण, महाभारत, तुकाराम गाथा, ज्ञानेश्वरी आणि भारतीय संत साहित्याचा सोपा व प्रेरणादायी अभ्यास.</p>
+      <div class="actions">
+        <a class="btn gold" href="https://youtube.com/channel/UC7BSP0qO0ZomJJvxZOkndTQ" target="_blank" rel="noopener">▶ आमचे YouTube चॅनेल</a>
+        <a class="btn outline" href="#literature">▣ संत साहित्य वाचा</a>
+      </div>
+      <div class="heroMantra">॥ राम कृष्ण हरी ॥</div>
+    </div>
+    <div class="heroSide heroReferenceSide">
+      <img class="heroVitthal" src="assets/vitthal-real.webp" alt="श्री विठ्ठलाची प्रतिमा">
+      <div class="heroBlessing"><strong>पंढरीची वारी<br>भक्तीचा सोहळा</strong><span>चंद्रभागेच्या तीरावर<br>संतविचारांची अखंड परंपरा</span></div>
+      <div class="heroScripture" aria-hidden="true"><span>🌼</span><b>📖</b><span>🪔</span></div>
+    </div>
+  </div>
+</section>
 <section id="daily-thought" class="soft"><img class="dailySaintLeft" src="assets/tukaram-real.webp" alt="संत तुकाराम महाराज"><img class="dailyVitthalRight" src="assets/vitthal-real.webp" alt="पांडुरंग"><div class="wrap"><div class="head"><div class="eyebrow">दररोज एक नवा विचार • मनन आणि आचरण</div><h2>आजचा संतविचार</h2><p>संतवाङ्मयातील मूल्यांवर आधारित एक छोटा विचार — वाचा, मनन करा आणि जीवनात उतरवण्याचा प्रयत्न करा.</p></div><div class="dailyThoughtCard"><div class="dailyThoughtTop"><span>🪔 आजचे चिंतन</span><span id="dailyThoughtDate"></span></div><blockquote id="dailyThoughtText">जे दुःखी आहेत त्यांना आपले मानून आधार देणे, हीच खरी भक्ती आहे.</blockquote><p id="dailyThoughtMeaning">भक्ती केवळ पूजेत नसते; ती आपल्या वागण्यातून, करुणेतून आणि सेवेतून प्रकट होते.</p><div class="dailyThoughtFooter">॥ राम कृष्ण हरी ॥</div></div><p class="photoNote">टीप: येथे दिलेले दैनिक चिंतन संतविचारांवर आधारित संपादकीय मांडणी आहे; ते संतांचे शब्दशः उद्धरण नाही.</p></div></section>
 
 <div class="quick"><div class="wrap quickGrid"><a href="#study"><b>📖</b><span>भगवद्गीता</span></a><a href="#study"><b>🏹</b><span>रामायण</span></a><a href="#study"><b>☸️</b><span>महाभारत</span></a><a href="#literature"><b>📚</b><span>तुकाराम गाथा</span></a><a href="#literature"><b>📖</b><span>ज्ञानेश्वरी</span></a><a href="#literature"><b>🙏</b><span>संतचरित्र</span></a><a href="#videos"><b>🎵</b><span>अभंग / कीर्तन</span></a><a href="#videos"><b>🎬</b><span>प्रेरणादायी व्हिडिओ</span></a><a href="abhang-sangrah.html"><b>🎵</b><span>अभंग भावार्थ</span></a><a href="sant-tirthakshetre.html"><b>🛕</b><span>संत तीर्थक्षेत्रे</span></a><a href="sant-vichar-abhyas.html"><b>🪔</b><span>संतविचार अभ्यास</span></a><a href="#events"><b>📅</b><span>कार्यक्रम</span></a><a href="#gallery"><b>📷</b><span>छायाचित्रे</span></a><a href="#about"><b>👥</b><span>आमच्याबद्दल</span></a></div></div>
