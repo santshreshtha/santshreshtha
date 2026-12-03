@@ -1308,6 +1308,34 @@ nav a.active .navIcon{color:#fff}
  .heroReferenceSide .heroBlessing{width:100%;max-width:245px}
 }
 
+
+/* Desktop-site layout: keep the reference hero in three columns on tablet-sized desktop emulation */
+@media(min-width:701px) and (max-width:1100px){
+ .heroReferenceGrid{
+  grid-template-columns:minmax(145px,.72fr) minmax(300px,1.48fr) minmax(145px,.72fr)!important;
+  gap:12px!important;
+  align-items:center!important;
+ }
+ .heroReferencePortrait{width:auto!important;margin:0!important}
+ .heroReferencePortrait .portrait{height:300px!important;max-height:300px!important}
+ .heroReferenceCopy{grid-column:auto!important}
+ .heroReferenceSide{
+  grid-column:auto!important;
+  width:auto!important;max-width:none!important;
+  flex-direction:column!important;
+  gap:8px!important;
+  align-self:center!important;
+ }
+ .heroReferenceSide .heroVitthal{width:100%!important;max-width:190px!important;height:205px!important}
+ .heroReferenceSide .heroBlessing{width:100%!important;max-width:190px!important;padding:10px 8px!important}
+ .heroReferenceSide .heroBlessing strong{font-size:19px!important}
+ .heroReferenceSide .heroBlessing span{font-size:11px!important}
+ .heroReferenceSide .heroScripture{font-size:21px!important}
+ .heroReferenceSide .heroScripture b{font-size:28px!important}
+ .quickGrid{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+ .quick a{min-height:98px!important}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
