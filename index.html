@@ -1292,6 +1292,47 @@ nav a:hover,nav a:focus-visible{background:#7c2015;color:#fff0cf}
   .heroBlessing{padding:8px}
 }
 
+
+/* === FINAL PHONE HEADER + HERO COMPOSITION FIX === */
+@media(max-width:1100px){
+  .nav{position:relative;display:flex;justify-content:center;min-height:66px;padding:8px 58px 8px 10px}
+  .toggle{display:block!important;position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:80;width:42px;height:42px}
+  header nav{display:none!important;position:absolute!important;top:calc(100% + 2px)!important;left:10px!important;right:10px!important;z-index:90!important;flex-direction:column!important;align-items:stretch!important;background:#fff8e9!important;border:1px solid #dfbd7b!important;border-radius:14px!important;padding:8px!important;box-shadow:0 14px 28px #32130d30!important}
+  header nav.open{display:flex!important}
+  header nav a,header nav.open a{display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;min-height:44px!important;padding:9px 12px!important;text-align:left!important;justify-content:start!important;white-space:normal!important}
+}
+@media(max-width:700px){
+  .hero{position:relative;overflow:hidden;min-height:0;padding:17px 0 18px;background-image:linear-gradient(90deg,rgba(48,5,5,.94) 0%,rgba(63,8,7,.78) 58%,rgba(58,8,7,.42) 100%),url("assets/pandharpur-hero-premium.webp");background-size:cover;background-position:center}
+  .heroGrid{width:calc(100% - 18px);display:grid;grid-template-columns:minmax(92px,.72fr) minmax(0,1.3fr) minmax(70px,.58fr);gap:7px;align-items:center}
+  .heroPortrait{grid-column:1;grid-row:1;max-width:none;width:100%;padding:3px;border:2px solid #f5d16f;border-radius:13px}
+  .portrait{width:100%;height:138px;max-height:138px;object-fit:cover;object-position:center 28%;border:2px solid #ffe6a1;border-radius:10px}
+  .heroCopy{grid-column:2;grid-row:1;min-width:0;text-align:center;padding:0}
+  .heroCopy:before{font-size:16px}
+  .hero .eyebrow{font-size:8px;line-height:1.2}
+  .hero h1{font-size:clamp(23px,6.8vw,32px);line-height:1.06;margin:3px 0 4px}
+  .heroCopy h2{font-size:clamp(11px,3.1vw,14px);line-height:1.2;margin:3px 0 4px}
+  .heroCopy>p{font-size:8px;line-height:1.28;margin:3px auto}
+  .heroCopy .actions{display:flex;flex-direction:column;gap:4px;margin:5px auto 0}
+  .heroCopy .actions .btn{width:100%;font-size:8px;line-height:1.15;padding:5px 3px}
+  .heroMantra{font-size:10px;margin-top:5px}
+  .heroSide{grid-column:3;grid-row:1;display:flex;position:relative;min-width:0;min-height:138px;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;width:100%}
+  .heroVitthal{position:static;display:block;width:100%;height:94px;max-width:88px;flex:0 0 94px;object-fit:contain;filter:drop-shadow(0 5px 8px #16050266)}
+  .heroBlessing{width:100%;max-width:none;margin:0;padding:5px 3px;border-radius:7px;background:linear-gradient(135deg,#ffe7a9ed,#d8953de8);text-align:center}
+  .heroBlessing:before{display:none}
+  .heroBlessing strong{font-size:9px;line-height:1.2}
+  .heroBlessing span{font-size:7px;line-height:1.2;margin-top:2px}
+  .heroBlessing em{font-size:8px;margin-top:2px}
+}
+@media(max-width:380px){
+  .heroGrid{grid-template-columns:minmax(82px,.72fr) minmax(0,1.3fr) minmax(62px,.58fr);gap:5px}
+  .portrait{height:124px;max-height:124px}
+  .heroSide{min-height:124px}
+  .heroVitthal{height:82px;flex-basis:82px}
+  .hero h1{font-size:22px}
+  .heroCopy>p{font-size:7px}
+  .heroBlessing strong{font-size:8px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन"><a href="#home"><span class="navIcon" aria-hidden="true">⌂</span>मुख्यपृष्ठ</a><a href="#literature"><span class="navIcon" aria-hidden="true">▤</span>संत साहित्य</a><a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♬</span>अभंग भावार्थ</a><a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">▥</span>तीर्थक्षेत्रे</a><a href="sant-vichar-abhyas.html"><span class="navIcon" aria-hidden="true">▱</span>संतविचार अभ्यास</a><a href="#study"><span class="navIcon" aria-hidden="true">♧</span>ग्रंथ अभ्यास</a><a href="#videos"><span class="navIcon" aria-hidden="true">▷</span>व्हिडिओ</a><a href="#events"><span class="navIcon" aria-hidden="true">▦</span>कार्यक्रम</a><a href="#gallery"><span class="navIcon" aria-hidden="true">♧</span>छायाचित्रे</a><a href="#about"><span class="navIcon" aria-hidden="true">ⓘ</span>आमच्याविषयी</a><a href="#contact"><span class="navIcon" aria-hidden="true">✉</span>संपर्क</a></nav></div></header>
