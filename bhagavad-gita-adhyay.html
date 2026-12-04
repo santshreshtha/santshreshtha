@@ -280,6 +280,81 @@ footer{padding:13px;font-size:12px}
  .chapterArt img{object-position:center 42%}
 }
 
+
+/* Premium study-reading experience: generous type, clear hierarchy, accessible controls */
+body{background-color:#f4eee4;background-image:radial-gradient(ellipse at 10% 8%,rgba(255,252,243,.9),transparent 36%),linear-gradient(180deg,#f8f4ec 0%,#eee4d5 100%);font-size:16px}
+.wrap{width:min(1120px,calc(100% - 42px))}
+.top .wrap{height:54px}
+.hero{padding:34px 0 30px;background-size:auto 100%,auto,auto}
+.hero h1{font-size:clamp(30px,4.8vw,46px);line-height:1.32}
+.hero p{font-size:15px;line-height:1.9;max-width:850px}
+main{padding:24px 0 54px}
+.overview{gap:14px}
+.panel{padding:18px 20px;border-radius:15px}
+.panel h2{font-size:21px}
+.panel p{font-size:14px;line-height:1.9}
+.chapterArt{padding:15px;gap:20px;border-radius:17px}
+.chapterArt img{height:auto;aspect-ratio:16/9;object-fit:cover}
+.chapterArt h2{font-size:23px}
+.chapterArt p{font-size:14px;line-height:1.9}
+.outline{margin:24px 0 28px}
+.outline h2,.verseHead h2{font-size:24px}
+.segments{gap:9px}
+.segment{padding:12px 13px;min-height:82px}
+.segment b{font-size:12px}
+.segment span{font-size:13px;line-height:1.65}
+.verseHead{margin:28px 0 14px}
+.verseHead p{font-size:13px!important}
+.verse{margin:12px 0;border-radius:14px}
+.verseTop{padding:17px 18px;gap:13px}
+.verseNo{flex-basis:38px;height:36px;font-size:12px}
+.speaker{font-size:13px;margin-bottom:6px;padding-bottom:5px}
+.sanskrit{font-size:20px;line-height:1.9;letter-spacing:.1px}
+.toggle{font-size:13px;padding-top:7px}
+.detail{padding:18px 22px 20px 70px}
+.detailBlock{margin-bottom:13px}
+.detailLabel{font-size:14px;margin-bottom:4px}
+.detailText{font-size:14px;line-height:1.9}
+.words{font-size:14px;line-height:1.8}
+.notice{font-size:13px;line-height:1.85;padding:14px 17px}
+.footnav{margin-top:22px;padding-top:15px}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 28px)}
+ .hero{padding:20px 0 18px;background-position:right -75px center,center,center}
+ .hero h1{font-size:27px}
+ .hero p{font-size:13px;line-height:1.75}
+ main{padding:16px 0 38px}
+ .overview{grid-template-columns:1fr;gap:9px}
+ .panel{padding:14px 15px}
+ .panel h2{font-size:18px}
+ .panel p{font-size:13px;line-height:1.75}
+ .chapterArt{grid-template-columns:1fr;gap:12px;padding:10px}
+ .chapterArt img{width:100%;height:auto;aspect-ratio:16/9}
+ .chapterArt h2{font-size:20px}
+ .chapterArt p{font-size:13px;line-height:1.8}
+ .outline{margin:20px 0 22px}
+ .outline h2,.verseHead h2{font-size:20px}
+ .segments{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .segment{padding:9px 10px;min-height:0}
+ .segment span{font-size:11px;line-height:1.55}
+ .verseHead{display:block;margin:23px 0 11px}
+ .verseHead h2{font-size:20px}
+ .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:10px}
+ .tools input{width:100%;min-width:0;font-size:12px;padding:9px 10px}
+ .tools button{font-size:11px;padding:9px 10px}
+ .verseTop{padding:13px 12px;gap:9px}
+ .verseNo{flex-basis:31px;height:30px;font-size:10px}
+ .sanskrit{font-size:18px;line-height:1.8}
+ .speaker{font-size:11px}
+ .toggle{font-size:11px}
+ .detail{padding:13px 13px 15px}
+ .detailText{font-size:13px;line-height:1.8}
+ .words{font-size:12px}
+ .notice{font-size:11px;line-height:1.7;padding:11px 12px}
+ .footnav a{font-size:12px}
+}
+@media(max-width:390px){.tools{grid-template-columns:1fr}.tools button{justify-self:start}}
+
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ <span>ज्ञानपीठ</span></a><a class="back" href="bhagavad-gita.html">← सर्व १८ अध्याय</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • अध्यायनिहाय स्वाध्याय</div><h1 id="title">अध्याय अभ्यास</h1><p id="summary"></p><div class="pills" id="pills"></div></div></section>
