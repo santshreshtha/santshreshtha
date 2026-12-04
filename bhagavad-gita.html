@@ -215,7 +215,7 @@ footer a{color:#f2c879}
  if(!chapter||!study[1]) return;
  chapter.querySelectorAll('.fullVerse').forEach(card=>{
   const label=card.querySelector('.fullVerseNo');if(!label)return;
-  const match=label.textContent.match(/(\\d+)/);if(!match)return;
+  const match=label.textContent.match(/(\d+)/);if(!match)return;
   const item=study[1].find(v=>v.n===Number(match[1]));if(!item)return;
   const details=document.createElement('details');details.className='verseStudy';
   const summary=document.createElement('summary');summary.textContent='मराठी भावार्थ व शब्दार्थ';details.appendChild(summary);
