@@ -69,6 +69,27 @@ footer a{color:#f2c879}
 .chapterColophon{text-align:center;background:linear-gradient(130deg,#32130d,#71351d);color:#ffe8bd;border-radius:16px;padding:24px;line-height:2;font-family:'Tiro Devanagari Marathi',serif;margin:24px 0}
 .chapterColophon p{font-family:'Hind Vadodara',sans-serif;color:#f3d19a;margin:7px 0 0}
 
+
+.allChapters{margin-top:42px}
+.chapterJump{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 22px}
+.chapterJump a{display:block;text-align:center;background:#fffaf0;border:1px solid var(--line);border-radius:12px;padding:11px 8px;color:var(--wine);font-weight:700;font-size:14px}
+.chapterJump a:hover{background:#f6e4c7}
+.fullChapter{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+.fullChapter>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px}
+.fullChapter>summary::-webkit-details-marker{display:none}
+.fullChapter>summary:after{content:"＋";margin-left:auto;color:#9b602c;font-size:22px}
+.fullChapter[open]>summary:after{content:"−"}
+.fullChapter .num{flex:0 0 38px}
+.fullChapterTitle{font-size:17px;color:var(--wine);font-weight:700}
+.fullChapterTitle small{display:block;color:#8a705c;font-size:12px;font-weight:400}
+.fullChapterBody{padding:0 17px 18px}
+.fullChapterSummary{background:#fff0d7;border-left:4px solid var(--gold);border-radius:10px;padding:15px 17px;color:#65432e;line-height:1.85;margin:0 0 15px}
+.fullVerse{border-top:1px solid #efe4d2;padding:13px 5px}
+.fullVerseNo{font-size:12px;color:#9b602c;font-weight:700;margin-bottom:5px}
+.fullVerseText{font-family:'Tiro Devanagari Marathi',serif;font-size:18px;line-height:1.9;white-space:pre-line;color:#32130d}
+.fullChapterHint{font-size:13px;color:#806957;margin:12px 0 0}
+@media(max-width:700px){.chapterJump{grid-template-columns:repeat(2,1fr)}.fullChapter>summary{padding:13px}.fullChapterBody{padding:0 13px 15px}.fullVerseText{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -150,6 +171,14 @@ footer a{color:#f2c879}
 <div class="chapterColophon">ॐ तत्सदिति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे अर्जुनविषादयोगो नाम प्रथमोऽध्यायः ॥ १ ॥<p>अध्याय समाप्त</p></div>
 <div class="chapterIntro"><strong>वाचनासाठी महत्त्वाची टीप:</strong> मराठी मजकूर हा प्रत्येक श्लोकाचा सोप्या भाषेतील स्वतंत्र भावार्थ आहे; तो कोणत्याही प्रकाशित अनुवादाची शब्दशः प्रत नाही. श्लोक १.४१ ते १.४४ मध्ये अर्जुन त्या काळातील सामाजिक-धार्मिक समजुती मांडतो; या विधानांचे वर्णन म्हणजे त्यांना आजच्या काळातील मान्यता देणे नव्हे. अभ्यास करताना ऐतिहासिक संदर्भ लक्षात घ्यावा.</div>
 </section>
+
+<section class="allChapters" id="all-18-chapters">
+<div class="sectionHead"><div class="eyebrow">संपूर्ण भगवद्गीता • १८ अध्याय</div><h2>संस्कृत मूळपाठ आणि मराठी अध्यायसार</h2><p>अध्याय निवडा. प्रत्येक अध्याय उघडल्यावर सर्व संस्कृत श्लोक आणि त्याचा मराठी सारांश दिसेल.</p></div>
+<div class="chapterJump" id="chapter-jump" aria-label="अध्याय निवडा"></div>
+<div id="all-chapter-content"><p class="chapterIntro">अध्यायांचा मजकूर लोड होत आहे…</p></div>
+<p class="note">संस्कृत श्लोकांचा डिजिटल पाठ gita/gita या सार्वजनिक क्षेत्रातील (Unlicense) स्रोतावर आधारित आहे. आवृत्तीनुसार काही पाठभेद किंवा श्लोकसंख्येतील फरक असू शकतो. या आवृत्तीत १८ अध्यायांतील ७०१ नोंदी आहेत; काही परंपरांमध्ये एकूण ७०० श्लोक मोजले जातात. येथे दिलेले मराठी अध्यायसार संतश्रेष्ठसाठी स्वतंत्रपणे तयार केले आहेत. दुसऱ्या ते अठराव्या अध्यायांतील प्रत्येक श्लोकाचा स्वतंत्र मराठी भावार्थ पुढील टप्प्यांत जोडला जाईल.</p>
+</section>
+
 <div class="sectionHead"><div class="eyebrow">अभ्यासाची पद्धत</div><h2>वाचा • समजून घ्या • आचरणात आणा</h2></div>
 <div class="studySteps"><div class="step"><b>१. वाचन</b><p>अध्यायाचा मूळ श्लोक प्रमाणित पाठातून वाचा आणि संदर्भ समजून घ्या.</p></div><div class="step"><b>२. अर्थ व चिंतन</b><p>शब्दार्थ, मराठी भावार्थ आणि त्या शिकवणीचा संवादातील संदर्भ समजून घ्या.</p></div><div class="step"><b>३. आचरण</b><p>त्या अध्यायातून मिळालेला एक विचार रोजच्या जीवनात उतरवण्याचा प्रयत्न करा.</p></div></div>
 <div class="panel" style="margin-top:18px"><h2>आजचा चिंतनप्रश्न</h2><div class="question">माझ्या आयुष्यात सध्या कोणत्या कर्तव्याबद्दल संभ्रम आहे? त्या परिस्थितीकडे शांतपणे, विवेकाने आणि प्रामाणिकपणे पाहण्यासाठी मी कोणते पाऊल उचलू शकतो?</div></div>
@@ -157,4 +186,24 @@ footer a{color:#f2c879}
 </div></section>
 </main>
 <footer>॥ राम कृष्ण हरी ॥<br><a href="index.html">संतश्रेष्ठ मुख्यपृष्ठ</a></footer>
+<script src="assets/gita-chapters.js"></script>
+<script>
+(function(){
+ const data=window.SANTSHRESHTHA_GITA||[];const jump=document.getElementById('chapter-jump');const root=document.getElementById('all-chapter-content');
+ if(!data.length){root.textContent='अध्यायांचा मजकूर सध्या उपलब्ध नाही. कृपया पृष्ठ पुन्हा उघडा.';return;}
+ const frag=document.createDocumentFragment();
+ data.forEach(ch=>{
+  const link=document.createElement('a');link.href='#chapter-'+ch.number;link.textContent=String(ch.number).padStart(2,'0')+' • '+ch.name;jump.appendChild(link);
+  const box=document.createElement('details');box.className='fullChapter';box.id='chapter-'+ch.number;
+  const sum=document.createElement('summary');const num=document.createElement('span');num.className='num';num.textContent=ch.number;
+  const title=document.createElement('span');title.className='fullChapterTitle';title.textContent=ch.name;
+  const small=document.createElement('small');small.textContent=ch.count+' श्लोक';title.appendChild(small);sum.append(num,title);box.appendChild(sum);
+  const body=document.createElement('div');body.className='fullChapterBody';
+  const meaning=document.createElement('div');meaning.className='fullChapterSummary';const strong=document.createElement('strong');strong.textContent='मराठी अध्यायसार: ';meaning.append(strong,document.createTextNode(ch.summary));body.appendChild(meaning);
+  ch.verses.forEach(v=>{const card=document.createElement('div');card.className='fullVerse';const vn=document.createElement('div');vn.className='fullVerseNo';vn.textContent='श्लोक '+v.n;const vt=document.createElement('div');vt.className='fullVerseText';vt.textContent=v.text;card.append(vn,vt);body.appendChild(card);});
+  const hint=document.createElement('p');hint.className='fullChapterHint';hint.textContent='वरील भागात या अध्यायाचा संपूर्ण संस्कृत पाठ दिला आहे. या अध्यायातील प्रत्येक श्लोकाचा स्वतंत्र मराठी भावार्थ पुढील संपादकीय टप्प्यात जोडला जाईल.';body.appendChild(hint);
+  box.appendChild(body);frag.appendChild(box);
+ });root.appendChild(frag);
+})();
+</script>
 </body></html>
