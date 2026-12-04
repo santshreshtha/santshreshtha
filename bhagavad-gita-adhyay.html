@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#32130d"><title>अध्याय अभ्यास | संतश्रेष्ठ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#32130d;--gold:#d99a4d;--cream:#fff7e8;--paper:#fffdf8;--ink:#2d180f;--muted:#72594a;--line:#ead8b9}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Hind Vadodara',sans-serif}.wrap{width:min(900px,92%);margin:auto}header{position:sticky;top:0;background:#fffaf2ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:3}header .wrap{display:flex;justify-content:space-between;align-items:center;padding:13px 0}.brand{font-weight:700;color:var(--wine);text-decoration:none}.back{color:#8b4e25;text-decoration:none;font-weight:600}.hero{padding:28px 0 20px}.eyebrow{color:#9b602c;font-size:13px;font-weight:700}.hero h1{font:clamp(26px,5vw,38px) 'Tiro Devanagari Marathi',serif;color:var(--wine);margin:5px 0}.hero p{line-height:1.8;color:var(--muted);margin:0}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.meta span{background:#f5e7ce;border-radius:30px;padding:5px 11px;font-size:13px;color:#754321}.intro{background:#fff0d7;border-left:4px solid var(--gold);padding:16px 18px;border-radius:12px;line-height:1.85;margin:14px 0 22px}.verse{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px 18px;margin:12px 0;box-shadow:0 5px 18px #48200d08}.no{color:#9b602c;font-weight:700;font-size:13px;margin-bottom:8px}.speaker{font-weight:700;color:var(--wine);margin:4px 0}.sanskrit{font:20px/2 'Tiro Devanagari Marathi',serif;white-space:pre-line;text-align:center;padding:8px 0 12px}.label{font-weight:700;color:#8b4e25;margin-top:9px}.verse p{font-size:15px;line-height:1.9;color:#634631;margin:5px 0}.study{border-top:1px solid #efe4d2;margin-top:12px;padding-top:10px}.study summary{cursor:pointer;color:#8b4e25;font-weight:700;list-style:none}.study summary:after{content:'＋';margin-left:8px}.study[open] summary:after{content:'−'}.wordlist{display:grid;grid-template-columns:minmax(100px,.7fr) 2fr;gap:4px 12px;font-size:14px;line-height:1.7}.wordlist dt{font-weight:700}.wordlist dd{margin:0;color:#72594a}.guide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.guide article{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px}.guide h3{font-size:16px;color:#71351d;margin:0 0 7px}.guide p{font-size:14px;line-height:1.8;color:#634631;margin:0}.empty{background:var(--paper);padding:20px;border-radius:14px;line-height:1.8;color:var(--muted)}footer{text-align:center;background:#210d09;color:#f4dfbd;padding:20px;margin-top:30px}@media(max-width:650px){.guide{grid-template-columns:1fr}.wordlist{grid-template-columns:1fr;gap:0}.wordlist dd{margin:0 0 7px 8px}.sanskrit{font-size:18px}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ</a><a class="back" href="bhagavad-gita.html">← १८ अध्यायांकडे परत</a></div></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">भगवद्गीता • स्वतंत्र अध्याय अभ्यास</div><h1 id="title">अध्याय</h1><p id="summary"></p><div class="meta" id="meta"></div></section><section class="intro" id="intro"></section><section class="guide" id="guide"></section><section id="verses"></section></main><footer>॥ राम कृष्ण हरी ॥</footer>
+<script src="assets/gita-chapters.js"></script><script src="assets/gita-study-ch1.js"></script>
+<script>
+(function(){
+const params=new URLSearchParams(location.search),n=Math.max(1,Math.min(18,Number(params.get('chapter'))||1));
+const chapters=window.SANTSHRESHTHA_GITA||[],ch=chapters.find(x=>x.number===n),study=(window.SANTSHRESHTHA_GITA_STUDY||{})[String(n)]||[];
+const $=id=>document.getElementById(id),esc=s=>String(s||'');
+if(!ch){$('title').textContent='अध्याय उपलब्ध नाही';return}
+document.title=ch.name+' | भगवद्गीता अभ्यास | संतश्रेष्ठ';
+$('title').textContent='अध्याय '+n+' — '+ch.name;$('summary').textContent=ch.summary;
+$('meta').innerHTML='<span>'+ch.count+' श्लोक</span><span>संस्कृत पाठ</span><span>मराठी अभ्यास</span>';
+$('intro').textContent='अध्यायाचा संदर्भ: '+ch.summary;
+if(n===1){
+ const guide=$('guide');
+ const blocks=[['तात्त्विक पार्श्वभूमी','हा अध्याय उपदेश नसून प्रश्न आणि अंतर्गत संघर्षाची मांडणी आहे. अर्जुनाची करुणा खरी आहे; पण करुणा, मोह, कर्तव्य आणि न्याय यांची सरमिसळ झाल्याने निर्णय अस्पष्ट होतो. हाच विषाद पुढील ज्ञानसंवादाची सुरुवात करतो.'],['वारकरी संप्रदायाची अभ्यासदृष्टी','नामस्मरण, संतसंग, सर्वभूतदया, समदृष्टी, सेवा, अहंकारत्याग आणि विवेक ही जोडसूत्रे. ही श्लोकातील शब्दशः शिकवण नसून वारकरी मूल्यांमधून केलेले चिंतन आहे.']];
+ blocks.forEach(([t,p])=>{const a=document.createElement('article'),h=document.createElement('h3'),x=document.createElement('p');h.textContent=t;x.textContent=p;a.append(h,x);guide.append(a)});
+}
+const root=$('verses');
+ch.verses.forEach((v,i)=>{
+ const card=document.createElement('article');card.className='verse';
+ const no=document.createElement('div');no.className='no';no.textContent='श्लोक '+v.n;card.append(no);
+ const text=document.createElement('div');text.className='sanskrit';text.textContent=v.text;card.append(text);
+ const item=study.find(x=>x.n===v.n);
+ if(item){
+  const d=document.createElement('details');d.className='study';const sum=document.createElement('summary');sum.textContent='मराठी अर्थ • शब्दार्थ • सविस्तर भाष्य';d.append(sum);
+  const add=(label,value)=>{if(!value)return;const p=document.createElement('p'),b=document.createElement('b');b.className='label';b.textContent=label+' ';p.append(b,document.createTextNode(value));d.append(p)};
+  add('भावार्थ:',item.meaning);
+  if(item.words&&item.words.length){const h=document.createElement('div');h.className='label';h.textContent='महत्त्वाचे शब्दार्थ';d.append(h);const dl=document.createElement('dl');dl.className='wordlist';item.words.forEach(pair=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=pair[0];dd.textContent=pair[1];dl.append(dt,dd)});d.append(dl)}
+  add('सविस्तर भाष्य:',item.commentary);add('तात्त्विक विवेचन:',item.vistaritBhashya);add('वारकरी चिंतन:',item.varkari);add('जीवनातील उपयोग:',item.practice);card.append(d);
+ } else if(n!==1){const p=document.createElement('p');p.textContent='या श्लोकाचा सविस्तर मराठी भावार्थ आणि भाष्य पुढील संपादकीय टप्प्यात जोडले जाईल.';card.append(p)}
+ root.append(card);
+});
+})();
+</script></body></html>
