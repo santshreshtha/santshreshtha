@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#f2c27a"/><stop offset="1" stop-color="#b96b27"/></linearGradient></defs>
+<g fill="none" stroke="#f0c985" stroke-width="4" opacity=".55" stroke-linejoin="round">
+<path d="M300 250V160h300v90M270 160h360l-35-24H305zM335 136l115-72 115 72M390 136V92h120v44M415 92V66h70v26M440 66V42h20v24M450 42V15"/>
+<path d="M350 250v-58h50v58m100 0v-58h50v58M425 250v-48h50v48"/>
+<path d="M245 250h410M220 264h460"/>
+<path d="M450 15q-50-8-80 18 45 18 80-18zm0 0q50-8 80 18-45 18-80-18z" fill="#d86c27" stroke="#f6d18f"/>
+<path d="M100 250V45m0 0q-54-10-80 20 44 20 80-20zM800 250V45m0 0q54-10 80 20-44 20-80-20z" stroke="#e9bd7a" stroke-width="5"/>
+<path d="M100 45q35-12 70 10-34 17-70-10zM800 45q-35-12-70 10 34 17 70-10z" fill="#f28a2e" stroke="#f5c982"/>
+</g>
+<g fill="#e9b76e" opacity=".35"><circle cx="170" cy="90" r="3"/><circle cx="730" cy="90" r="3"/><circle cx="210" cy="145" r="2"/><circle cx="690" cy="145" r="2"/></g>
+</svg>
