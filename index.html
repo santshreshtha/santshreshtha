@@ -1361,6 +1361,18 @@ nav a.active .navIcon,nav a:hover .navIcon{color:#ffe4a1}
  .heroReferenceSide .heroVitthal{height:245px;max-width:225px}
 }
 
+
+/* Seamless premium transition: hero to daily Santvichar */
+.hero-reference{border-bottom:0;box-shadow:inset 0 -1px 0 #f0ca7b55, inset 0 0 90px #16050288}
+#daily-thought.soft{position:relative;border-top:0;padding-top:64px}
+#daily-thought.soft:before{content:"";position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:min(84%,780px);height:1px;background:linear-gradient(90deg,transparent,#b77a35 18%,#f2d28c 50%,#b77a35 82%,transparent);pointer-events:none}
+#daily-thought.soft:after{content:"✦";position:absolute;z-index:4;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;display:grid;place-items:center;border:1px solid #d7aa61;border-radius:50%;background:#f8e8c7;color:#8b4a20;font-size:14px;box-shadow:0 3px 10px #6a371022;pointer-events:none}
+@media(max-width:700px){
+ #daily-thought.soft{padding-top:48px}
+ #daily-thought.soft:before{width:88%}
+ #daily-thought.soft:after{top:-14px;width:28px;height:28px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
