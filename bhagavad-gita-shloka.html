@@ -172,7 +172,7 @@ if(ed){
 }else if(item){
  words('निवडक महत्त्वाचे शब्दार्थ',item.words);block('सविस्तर भाष्य',item.commentary);block('तात्त्विक विवेचन',item.vistaritBhashya);block('वारकरी चिंतन',item.varkari);block('जीवनातील उपयोग',item.practice);block('मननासाठी प्रश्न',item.mananaPrashna);
 }else{block('अभ्यास नोंद','या श्लोकाचा संस्कृत मूळपाठ उपलब्ध आहे. सविस्तर मराठी भावार्थ, शब्दार्थ, पदच्छेद, अन्वय आणि भाष्य संपादकीय पडताळणीसह पुढील टप्प्यांत जोडले जातील.')}
-const steps=[...root.querySelectorAll('.studyStep')];$('studyCount').textContent=steps.length+' अभ्यास विभाग';steps.forEach((d,i)=>{if(i===0)d.open=true;d.querySelector('summary').setAttribute('aria-label','टप्पा '+(i+1)+' : '+d.querySelector('.stepTitle').textContent)});
+const url=(num)=>'bhagavad-gita-shloka.html?chapter='+n+'&verse='+num;const steps=[...root.querySelectorAll('.studyStep')];$('studyCount').textContent=steps.length+' अभ्यास विभाग';steps.forEach((d,i)=>{if(i===0)d.open=true;d.querySelector('summary').setAttribute('aria-label','टप्पा '+(i+1)+' : '+d.querySelector('.stepTitle').textContent)});
 $('prev').href=url(Math.max(1,vn-1));$('next').href=url(Math.min(ch.verses.length,vn+1));if(vn===1)$('prev').style.visibility='hidden';if(vn===ch.verses.length)$('next').style.visibility='hidden';
 })();
 </script></body></html>
