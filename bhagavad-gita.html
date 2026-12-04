@@ -90,7 +90,48 @@ footer a{color:#f2c879}
 .fullChapterHint{font-size:13px;color:#806957;margin:12px 0 0}
 @media(max-width:700px){.chapterJump{grid-template-columns:repeat(2,1fr)}.fullChapter>summary{padding:13px}.fullChapterBody{padding:0 13px 15px}.fullVerseText{font-size:17px}}
 
-.verseStudy{margin-top:13px;border-top:1px solid #efe4d2;padding-top:10px}.verseStudy>summary{cursor:pointer;color:#8b4e25;font-weight:700;font-size:14px;list-style:none}.verseStudy>summary::-webkit-details-marker{display:none}.verseStudy>summary:after{content:"＋";margin-left:8px}.verseStudy[open]>summary:after{content:"−"}.verseStudy p{font-size:15px;line-height:1.85;color:#634631;margin:10px 0}.wordHeading{font-weight:700;color:#71351d;margin:12px 0 6px}.wordList{display:grid;grid-template-columns:minmax(100px,.7fr) 2fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.7}.wordList dt{font-weight:700;color:#452317}.wordList dd{margin:0;color:#72594a}.studyLabel{font-weight:700;color:#8b4e25}.chapterStudyGuide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}.chapterStudyGuide article{background:#fffaf0;border:1px solid #ead8b9;border-radius:13px;padding:15px}.chapterStudyGuide h3{margin:0 0 7px;color:#71351d;font-size:17px}.chapterStudyGuide p,.chapterStudyGuide li{font-size:14px;line-height:1.8;color:#634631}.chapterStudyGuide ul{padding-left:19px;margin:5px 0}.chapterStudyGuide .wide{grid-column:1/-1}@media(max-width:650px){.chapterStudyGuide{grid-template-columns:1fr}.chapterStudyGuide .wide{grid-column:auto}.wordList{grid-template-columns:1fr;gap:0}.wordList dd{margin:0 0 7px 8px}}</style>
+.verseStudy{margin-top:13px;border-top:1px solid #efe4d2;padding-top:10px}.verseStudy>summary{cursor:pointer;color:#8b4e25;font-weight:700;font-size:14px;list-style:none}.verseStudy>summary::-webkit-details-marker{display:none}.verseStudy>summary:after{content:"＋";margin-left:8px}.verseStudy[open]>summary:after{content:"−"}.verseStudy p{font-size:15px;line-height:1.85;color:#634631;margin:10px 0}.wordHeading{font-weight:700;color:#71351d;margin:12px 0 6px}.wordList{display:grid;grid-template-columns:minmax(100px,.7fr) 2fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.7}.wordList dt{font-weight:700;color:#452317}.wordList dd{margin:0;color:#72594a}.studyLabel{font-weight:700;color:#8b4e25}.chapterStudyGuide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}.chapterStudyGuide article{background:#fffaf0;border:1px solid #ead8b9;border-radius:13px;padding:15px}.chapterStudyGuide h3{margin:0 0 7px;color:#71351d;font-size:17px}.chapterStudyGuide p,.chapterStudyGuide li{font-size:14px;line-height:1.8;color:#634631}.chapterStudyGuide ul{padding-left:19px;margin:5px 0}.chapterStudyGuide .wide{grid-column:1/-1}@media(max-width:650px){.chapterStudyGuide{grid-template-columns:1fr}.chapterStudyGuide .wide{grid-column:auto}.wordList{grid-template-columns:1fr;gap:0}.wordList dd{margin:0 0 7px 8px}}
+/* Refined reading layout */
+@media(max-width:760px){
+ .introGrid,.chapterList,.chapterStudyGuide{grid-template-columns:1fr}
+ .chapterStudyGuide .wide{grid-column:auto}
+ .wrap{width:min(100% - 28px,680px)}
+ .content{padding-top:22px}
+ .panel{padding:17px;border-radius:15px}
+ .sectionHead{text-align:left;margin:28px 0 16px}
+ .sectionHead h2{font-size:27px}
+ .chapterJump{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#chapter-1{border:1px solid #e8d6b8;box-shadow:0 10px 28px #48200d0c}
+#chapter-1>summary{background:linear-gradient(110deg,#fff8eb,#f7ead4);padding:18px 20px}
+#chapter-1[open]>summary{border-bottom:1px solid #ead8b9}
+#chapter-1 .fullChapterBody{padding:18px;background:#fcf8f0}
+#chapter-1 .chapterStudyGuide{margin:0 0 20px;gap:12px}
+#chapter-1 .chapterStudyGuide article{background:#fffdf8;border-color:#eadcc4;box-shadow:0 4px 14px #48200d08}
+#chapter-1 .chapterStudyGuide h3{font-size:16px;letter-spacing:.1px}
+#chapter-1 .fullChapterSummary{background:#fff2dc;border:1px solid #ecd5ad;border-left:4px solid #c58a3d;padding:16px 18px}
+#chapter-1 .fullVerse{background:#fffefa;border:1px solid #eee2ce;border-radius:14px;padding:16px 17px;margin:12px 0;box-shadow:0 4px 14px #48200d08}
+#chapter-1 .fullVerseNo{display:inline-flex;align-items:center;background:#f8ecd8;border-radius:20px;padding:4px 10px;margin-bottom:10px;color:#805020}
+#chapter-1 .fullVerseText{text-align:center;font-size:20px;line-height:2.05;padding:5px 3px 10px}
+#chapter-1 .verseStudy{border-top:1px solid #eee4d5;padding-top:12px;margin-top:8px}
+#chapter-1 .verseStudy>summary{display:flex;align-items:center;justify-content:space-between;background:#fbf3e7;border:1px solid #efdfc7;border-radius:9px;padding:10px 12px;color:#75451f;font-size:14px}
+#chapter-1 .verseStudy>summary:after{content:"＋";margin-left:10px;font-size:18px}
+#chapter-1 .verseStudy[open]>summary{background:#f6e8d1}
+#chapter-1 .verseStudy[open]>summary:after{content:"−"}
+#chapter-1 .verseStudy p{font-size:15px;line-height:1.95;color:#584536;margin:13px 2px}
+#chapter-1 .wordHeading{font-size:14px;margin:15px 2px 8px}
+#chapter-1 .wordList{background:#fcf8f0;border-radius:9px;padding:10px 12px;grid-template-columns:minmax(105px,.75fr) 2fr;gap:6px 12px}
+#chapter-1 .wordList dt{color:#704323}
+#chapter-1 .fullChapterHint{background:#f8f0e4;border-radius:9px;padding:12px 14px;line-height:1.8}
+@media(max-width:650px){
+ #chapter-1 .fullChapterBody{padding:12px}
+ #chapter-1 .fullVerse{padding:14px 13px}
+ #chapter-1 .fullVerseText{font-size:18px;line-height:2}
+ #chapter-1 .wordList{grid-template-columns:1fr;gap:2px}
+ #chapter-1 .wordList dd{margin:0 0 8px 8px}
+}
+
+</style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ</a><a class="back" href="index.html#grantha">← ग्रंथ अभ्यासाकडे</a></div></header>
@@ -224,35 +265,6 @@ if(item.words?.length){const h=document.createElement('div');h.className='wordHe
 add('सविस्तर भाष्य:',item.commentary);add('तात्त्विक विवेचन:',item.vistaritBhashya);add('वारकरी चिंतन:',item.varkari);add('जीवनातील उपयोग:',item.practice);card.appendChild(d);
 });
 const st=document.createElement('style');st.textContent=".verseStudy{margin-top:13px;border-top:1px solid #efe4d2;padding-top:10px}.verseStudy>summary{cursor:pointer;color:#8b4e25;font-weight:700;font-size:14px;list-style:none}.verseStudy>summary::-webkit-details-marker{display:none}.verseStudy>summary:after{content:\"＋\";margin-left:8px}.verseStudy[open]>summary:after{content:\"−\"}.verseStudy p{font-size:15px;line-height:1.85;color:#634631;margin:10px 0}.wordHeading{font-weight:700;color:#71351d;margin:12px 0 6px}.wordList{display:grid;grid-template-columns:minmax(100px,.7fr) 2fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.7}.wordList dt{font-weight:700;color:#452317}.wordList dd{margin:0;color:#72594a}.studyLabel{font-weight:700;color:#8b4e25}.chapterStudyGuide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}.chapterStudyGuide article{background:#fffaf0;border:1px solid #ead8b9;border-radius:13px;padding:15px}.chapterStudyGuide h3{margin:0 0 7px;color:#71351d;font-size:17px}.chapterStudyGuide p,.chapterStudyGuide li{font-size:14px;line-height:1.8;color:#634631}.chapterStudyGuide ul{padding-left:19px;margin:5px 0}.chapterStudyGuide .wide{grid-column:1/-1}@media(max-width:650px){.chapterStudyGuide{grid-template-columns:1fr}.chapterStudyGuide .wide{grid-column:auto}.wordList{grid-template-columns:1fr;gap:0}.wordList dd{margin:0 0 7px 8px}}";document.head.appendChild(st);
-})();
-</script>
-<script>
-(function(){
- const study=window.SANTSHRESHTHA_GITA_STUDY||{};
- const chapter=document.getElementById('chapter-1');
- if(!chapter||!study[1]) return;
- chapter.querySelectorAll('.fullVerse').forEach(card=>{
-  const label=card.querySelector('.fullVerseNo');if(!label)return;
-  const match=label.textContent.match(/(\d+)/);if(!match)return;
-  const item=study[1].find(v=>v.n===Number(match[1]));if(!item)return;
-  const details=document.createElement('details');details.className='verseStudy';
-  const summary=document.createElement('summary');summary.textContent='मराठी भावार्थ व शब्दार्थ';details.appendChild(summary);
-  const meaning=document.createElement('p');meaning.className='verseMeaning';
-  const strong=document.createElement('strong');strong.textContent='भावार्थ: ';
-  meaning.append(strong,document.createTextNode(item.meaning));details.appendChild(meaning);
-  if(item.words.length){
-   const heading=document.createElement('div');heading.className='wordHeading';heading.textContent='शब्दशः अर्थ';details.appendChild(heading);
-   const list=document.createElement('dl');list.className='wordList';
-   item.words.forEach(pair=>{const term=document.createElement('dt');term.textContent=pair[0];const gloss=document.createElement('dd');gloss.textContent=pair[1];list.append(term,gloss);});
-   details.appendChild(list);
-  }else{
-   const note=document.createElement('p');note.className='wordPending';note.textContent='या श्लोकाचा स्वतंत्र शब्दशः अर्थ पुढील संपादकीय टप्प्यात जोडला जाईल.';details.appendChild(note);
-  }
-  card.appendChild(details);
- });
- const style=document.createElement('style');
- style.textContent='.verseStudy{margin-top:13px;border-top:1px solid #efe4d2;padding-top:10px}.verseStudy>summary{cursor:pointer;color:#8b4e25;font-weight:700;font-size:14px;list-style:none}.verseStudy>summary::-webkit-details-marker{display:none}.verseStudy>summary:after{content:"＋";margin-left:8px}.verseStudy[open]>summary:after{content:"−"}.verseMeaning{font-size:15px;line-height:1.85;color:#634631;margin:10px 0}.wordHeading{font-weight:700;color:#71351d;margin:12px 0 6px}.wordList{display:grid;grid-template-columns:minmax(100px,.7fr) 2fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.7}.wordList dt{font-weight:700;color:#452317}.wordList dd{margin:0;color:#72594a}.wordPending{font-size:13px;color:#8a705c;margin:10px 0 0}@media(max-width:520px){.wordList{grid-template-columns:1fr;gap:0}.wordList dd{margin:0 0 7px 8px}}';
- document.head.appendChild(style);
 })();
 </script>
 
