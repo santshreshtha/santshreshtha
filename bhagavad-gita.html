@@ -1,246 +1,27 @@
 <!doctype html>
-<html lang="mr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#32130d">
-<meta name="description" content="संतश्रेष्ठ येथे भगवद्गीतेचा अध्यायनिहाय सोपा मराठी अभ्यास, मुख्य विचार आणि मनन प्रश्न.">
-<title>भगवद्गीता अभ्यास | संतश्रेष्ठ</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#28100c">
+<meta name="description" content="संतश्रेष्ठ भगवद्गीता अभ्यासपीठ — अठरा अध्याय, संस्कृत मूळपाठ, मराठी भावार्थ, शब्दार्थ, तात्त्विक विवेचन आणि वारकरी चिंतन.">
+<title>भगवद्गीता अभ्यासपीठ | संतश्रेष्ठ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
 <style>
-:root{--wine:#32130d;--wine2:#542317;--gold:#d99a4d;--gold2:#f2d39a;--cream:#fff7e8;--paper:#fffdf8;--ink:#2d180f;--muted:#72594a;--line:#ead8b9;--soft:#f8ecd7}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'Hind Vadodara',sans-serif}
-.wrap{width:min(1040px,92%);margin:auto}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:10;background:#fffaf2ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:21px;font-weight:700;color:var(--wine)}
-.back{border:1px solid var(--line);border-radius:30px;padding:9px 15px;background:#fff4e2;font-size:14px}
-.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,#a96732 0,transparent 28%),linear-gradient(115deg,#210d09,#71351d 72%,#3b170e);color:#ffedcc;padding:58px 0 54px}
-.hero:after{content:"॥";position:absolute;right:7%;top:4px;font:190px 'Tiro Devanagari Marathi',serif;color:#ffdf9a;opacity:.08}
-.eyebrow{color:var(--gold2);font-weight:700;letter-spacing:.6px}
-.hero h1{font:clamp(38px,7vw,62px) 'Tiro Devanagari Marathi',serif;margin:12px 0 8px;color:#ffe4a8}
-.hero p{font-size:18px;line-height:1.9;max-width:790px;margin:0;color:#fff1d9}
-.heroMeta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.heroMeta span{border:1px solid #f1cf8a66;background:#fff1d90e;padding:7px 13px;border-radius:30px;font-size:14px}
-.content{padding:34px 0 65px}
-.introGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:23px;margin:0 0 16px;box-shadow:0 8px 24px #48200d0a}
-.panel h2{color:var(--wine);margin:0 0 10px;font-size:24px}
-.panel p{color:var(--muted);font-size:16px;line-height:1.9;margin:0}
-.callout{background:linear-gradient(135deg,#fff0d7,#f7e3bd);border:1px solid #e8c78e}
-.callout strong{display:block;color:#71351d;margin-bottom:7px}
-.sectionHead{text-align:center;margin:36px auto 20px}
-.sectionHead .eyebrow{color:#9b602c}
-.sectionHead h2{font:clamp(27px,4vw,36px) 'Tiro Devanagari Marathi',serif;color:var(--wine);margin:7px 0}
-.sectionHead p{color:var(--muted);margin:0}
-.chapterList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chapter{background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #48200d08}
-.chapter summary{list-style:none;cursor:pointer;padding:15px 17px;display:flex;align-items:center;gap:13px}
-.chapter summary::-webkit-details-marker{display:none}
-.chapter summary:after{content:"＋";margin-left:auto;color:#9b602c;font-size:20px}
-.chapter[open] summary:after{content:"−"}
-.num{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#f5e3c5;color:#7b421f;font-weight:700}
-.chapterTitle{font-weight:700;color:var(--wine);font-size:17px}
-.chapterSub{display:block;color:#8a705c;font-size:13px;font-weight:400;margin-top:2px}
-.chapterBody{padding:0 18px 18px 68px;color:var(--muted);font-size:15px;line-height:1.85}
-.chapterBody p{margin:0 0 8px}
-.chapterBody strong{color:#71351d}
-.studySteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.step{background:#fffaf0;border:1px solid var(--line);border-radius:15px;padding:18px}
-.step b{display:block;color:var(--wine);margin-bottom:5px}
-.step p{font-size:14px;line-height:1.75;color:var(--muted);margin:0}
-.question{background:#fff0d7;border-left:4px solid var(--gold);padding:20px;border-radius:12px;line-height:1.8;color:#60351f}
-.note{color:#735b48;font-size:14px;line-height:1.8;margin-top:22px}
-footer{background:#210d09;color:#f4dfbd;text-align:center;padding:24px}
-footer a{color:#f2c879}
-@media(max-width:700px){.hero{padding:40px 0}.hero p{font-size:16px}.introGrid,.chapterList{grid-template-columns:1fr}.panel{padding:19px}.chapter summary{padding:13px}.chapterBody{padding:0 15px 16px 62px}.studySteps{grid-template-columns:1fr}.sectionHead{margin-top:29px}}
-
-.chapterFull{margin-top:44px}
-.chapterIntro{background:#fff0d7;border:1px solid #ead1a5;border-left:4px solid var(--gold);border-radius:13px;padding:18px 20px;color:#65432e;line-height:1.85;margin:18px 0 22px}
-.gitaVerse{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px 20px;margin:12px 0;box-shadow:0 5px 18px #48200d08}
-.verseNo{font-size:13px;font-weight:700;color:#9b602c;margin-bottom:8px}
-.speaker{font-weight:700;color:var(--wine);margin:5px 0}
-.sanskrit{font-family:'Tiro Devanagari Marathi',serif;font-size:20px;line-height:1.95;color:#32130d;white-space:normal}
-.marathiLabel{font-size:13px;font-weight:700;color:#9b602c;margin:13px 0 4px}
-.gitaVerse p{margin:0;color:var(--muted);font-size:16px;line-height:1.9}
-.chapterColophon{text-align:center;background:linear-gradient(130deg,#32130d,#71351d);color:#ffe8bd;border-radius:16px;padding:24px;line-height:2;font-family:'Tiro Devanagari Marathi',serif;margin:24px 0}
-.chapterColophon p{font-family:'Hind Vadodara',sans-serif;color:#f3d19a;margin:7px 0 0}
-
-
-.allChapters{margin-top:42px}
-.chapterJump{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 22px}
-.chapterJump a{display:block;text-align:center;background:#fffaf0;border:1px solid var(--line);border-radius:12px;padding:11px 8px;color:var(--wine);font-weight:700;font-size:14px}
-.chapterJump a:hover{background:#f6e4c7}
-.fullChapter{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
-.fullChapter>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px}
-.fullChapter>summary::-webkit-details-marker{display:none}
-.fullChapter>summary:after{content:"＋";margin-left:auto;color:#9b602c;font-size:22px}
-.fullChapter[open]>summary:after{content:"−"}
-.fullChapter .num{flex:0 0 38px}
-.fullChapterTitle{font-size:17px;color:var(--wine);font-weight:700}
-.fullChapterTitle small{display:block;color:#8a705c;font-size:12px;font-weight:400}
-.fullChapterBody{padding:0 17px 18px}
-.fullChapterSummary{background:#fff0d7;border-left:4px solid var(--gold);border-radius:10px;padding:15px 17px;color:#65432e;line-height:1.85;margin:0 0 15px}
-.fullVerse{border-top:1px solid #efe4d2;padding:13px 5px}
-.fullVerseNo{font-size:12px;color:#9b602c;font-weight:700;margin-bottom:5px}
-.fullVerseText{font-family:'Tiro Devanagari Marathi',serif;font-size:18px;line-height:1.9;white-space:pre-line;color:#32130d}
-.fullChapterHint{font-size:13px;color:#806957;margin:12px 0 0}
-@media(max-width:700px){.chapterJump{grid-template-columns:repeat(2,1fr)}.fullChapter>summary{padding:13px}.fullChapterBody{padding:0 13px 15px}.fullVerseText{font-size:17px}}
-
-.verseStudy{margin-top:13px;border-top:1px solid #efe4d2;padding-top:10px}.verseStudy>summary{cursor:pointer;color:#8b4e25;font-weight:700;font-size:14px;list-style:none}.verseStudy>summary::-webkit-details-marker{display:none}.verseStudy>summary:after{content:"＋";margin-left:8px}.verseStudy[open]>summary:after{content:"−"}.verseStudy p{font-size:15px;line-height:1.85;color:#634631;margin:10px 0}.wordHeading{font-weight:700;color:#71351d;margin:12px 0 6px}.wordList{display:grid;grid-template-columns:minmax(100px,.7fr) 2fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.7}.wordList dt{font-weight:700;color:#452317}.wordList dd{margin:0;color:#72594a}.studyLabel{font-weight:700;color:#8b4e25}.chapterStudyGuide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}.chapterStudyGuide article{background:#fffaf0;border:1px solid #ead8b9;border-radius:13px;padding:15px}.chapterStudyGuide h3{margin:0 0 7px;color:#71351d;font-size:17px}.chapterStudyGuide p,.chapterStudyGuide li{font-size:14px;line-height:1.8;color:#634631}.chapterStudyGuide ul{padding-left:19px;margin:5px 0}.chapterStudyGuide .wide{grid-column:1/-1}@media(max-width:650px){.chapterStudyGuide{grid-template-columns:1fr}.chapterStudyGuide .wide{grid-column:auto}.wordList{grid-template-columns:1fr;gap:0}.wordList dd{margin:0 0 7px 8px}}
-/* Refined reading layout */
-@media(max-width:760px){
- .introGrid,.chapterList,.chapterStudyGuide{grid-template-columns:1fr}
- .chapterStudyGuide .wide{grid-column:auto}
- .wrap{width:min(100% - 28px,680px)}
- .content{padding-top:22px}
- .panel{padding:17px;border-radius:15px}
- .sectionHead{text-align:left;margin:28px 0 16px}
- .sectionHead h2{font-size:27px}
- .chapterJump{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-#chapter-1{border:1px solid #e8d6b8;box-shadow:0 10px 28px #48200d0c}
-#chapter-1>summary{background:linear-gradient(110deg,#fff8eb,#f7ead4);padding:18px 20px}
-#chapter-1[open]>summary{border-bottom:1px solid #ead8b9}
-#chapter-1 .fullChapterBody{padding:18px;background:#fcf8f0}
-#chapter-1 .chapterStudyGuide{margin:0 0 20px;gap:12px}
-#chapter-1 .chapterStudyGuide article{background:#fffdf8;border-color:#eadcc4;box-shadow:0 4px 14px #48200d08}
-#chapter-1 .chapterStudyGuide h3{font-size:16px;letter-spacing:.1px}
-#chapter-1 .fullChapterSummary{background:#fff2dc;border:1px solid #ecd5ad;border-left:4px solid #c58a3d;padding:16px 18px}
-#chapter-1 .fullVerse{background:#fffefa;border:1px solid #eee2ce;border-radius:14px;padding:16px 17px;margin:12px 0;box-shadow:0 4px 14px #48200d08}
-#chapter-1 .fullVerseNo{display:inline-flex;align-items:center;background:#f8ecd8;border-radius:20px;padding:4px 10px;margin-bottom:10px;color:#805020}
-#chapter-1 .fullVerseText{text-align:center;font-size:20px;line-height:2.05;padding:5px 3px 10px}
-#chapter-1 .verseStudy{border-top:1px solid #eee4d5;padding-top:12px;margin-top:8px}
-#chapter-1 .verseStudy>summary{display:flex;align-items:center;justify-content:space-between;background:#fbf3e7;border:1px solid #efdfc7;border-radius:9px;padding:10px 12px;color:#75451f;font-size:14px}
-#chapter-1 .verseStudy>summary:after{content:"＋";margin-left:10px;font-size:18px}
-#chapter-1 .verseStudy[open]>summary{background:#f6e8d1}
-#chapter-1 .verseStudy[open]>summary:after{content:"−"}
-#chapter-1 .verseStudy p{font-size:15px;line-height:1.95;color:#584536;margin:13px 2px}
-#chapter-1 .wordHeading{font-size:14px;margin:15px 2px 8px}
-#chapter-1 .wordList{background:#fcf8f0;border-radius:9px;padding:10px 12px;grid-template-columns:minmax(105px,.75fr) 2fr;gap:6px 12px}
-#chapter-1 .wordList dt{color:#704323}
-#chapter-1 .fullChapterHint{background:#f8f0e4;border-radius:9px;padding:12px 14px;line-height:1.8}
-@media(max-width:650px){
- #chapter-1 .fullChapterBody{padding:12px}
- #chapter-1 .fullVerse{padding:14px 13px}
- #chapter-1 .fullVerseText{font-size:18px;line-height:2}
- #chapter-1 .wordList{grid-template-columns:1fr;gap:2px}
- #chapter-1 .wordList dd{margin:0 0 8px 8px}
-}
-
-</style>
-</head>
-<body>
-<header><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ</a><a class="back" href="index.html#grantha">← ग्रंथ अभ्यासाकडे</a></div></header>
-<main>
-<section class="hero"><div class="wrap"><div class="eyebrow">संतश्रेष्ठ • ग्रंथ अभ्यास • अध्यायनिहाय अध्ययन</div><h1>भगवद्गीता</h1><p>जीवनातील कर्तव्य, मनाचा संभ्रम, आत्मज्ञान, भक्ती आणि कर्म यांचा सखोल विचार मांडणारा श्रीकृष्ण-अर्जुन संवाद. चला, भगवद्गीतेचा अभ्यास क्रमाने, सोप्या मराठीत आणि चिंतनासह करूया.</p><div class="heroMeta"><span>१८ अध्याय</span><span>कर्म • ज्ञान • भक्ती</span><span>वाचन • अर्थ • मनन</span></div></div></section>
-<section class="content"><div class="wrap">
-<div class="introGrid">
-<article class="panel"><h2>भगवद्गीतेची ओळख</h2><p>भगवद्गीता महाभारतातील भीष्मपर्वाचा भाग आहे. कुरुक्षेत्राच्या रणभूमीवर अर्जुनाच्या मनात निर्माण झालेला संभ्रम, त्याचे प्रश्न आणि श्रीकृष्णांनी दिलेले मार्गदर्शन असा या ग्रंथाचा संवादरूप प्रवास आहे. हा संवाद केवळ युद्धापुरता मर्यादित नसून कर्तव्य, विवेक, आत्मस्वरूप आणि जीवनदृष्टी यांचा विचार करायला प्रवृत्त करतो.</p></article>
-<article class="panel callout"><strong>आपला अभ्यास कसा असेल?</strong><p>प्रत्येक अध्यायात प्रथम पार्श्वभूमी, नंतर मुख्य शिकवण, निवडक श्लोकांचा संदर्भ, सोपा मराठी भावार्थ आणि दैनंदिन जीवनाशी जोडलेले मनन प्रश्न अशा क्रमाने अभ्यास करू.</p></article>
-</div>
-<div class="sectionHead"><div class="eyebrow">अध्यायनिहाय अभ्यास</div><h2>गीतेचे अठरा अध्याय</h2><p>कोणत्याही अध्यायावर टॅप करून त्याचा संक्षिप्त परिचय वाचा.</p></div>
-<div class="chapterList">
-<details class="chapter"><summary><span class="num">१</span><span class="chapterTitle">अर्जुनविषादयोग<span class="chapterSub">अर्जुनाचा विषाद आणि नैतिक संभ्रम</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> युद्धभूमीवर समोर आप्तस्वकीय आणि गुरुजन पाहून अर्जुन व्याकुळ होतो. कर्तव्य, नातेसंबंध आणि परिणाम यांमधील संघर्षामुळे त्याचे मन खचते.</p><p><strong>मनन:</strong> मन संभ्रमात असताना योग्य मार्गदर्शन घेणे का आवश्यक असते?</p></div></details>
-<details class="chapter"><summary><span class="num">२</span><span class="chapterTitle">सांख्ययोग<span class="chapterSub">आत्मज्ञान आणि स्थितप्रज्ञतेची शिकवण</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> श्रीकृष्ण आत्म्याचे नित्यत्व, कर्तव्यकर्म, समत्वबुद्धी आणि स्थितप्रज्ञ व्यक्तीची लक्षणे स्पष्ट करतात.</p><p><strong>मनन:</strong> सुख-दुःखात मनाचा समतोल कसा राखता येईल?</p></div></details>
-<details class="chapter"><summary><span class="num">३</span><span class="chapterTitle">कर्मयोग<span class="chapterSub">कर्तव्यकर्म आणि निष्काम कर्म</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> कर्म टाळण्याऐवजी आसक्ती न ठेवता कर्तव्य करणे, लोकसंग्रह आणि यज्ञभावनेने कर्म करण्याचे महत्त्व सांगितले आहे.</p><p><strong>मनन:</strong> अपेक्षांचा अतिरेक न करता आपले काम प्रामाणिकपणे कसे करता येईल?</p></div></details>
-<details class="chapter"><summary><span class="num">४</span><span class="chapterTitle">ज्ञानकर्मसंन्यासयोग<span class="chapterSub">ज्ञान, कर्म आणि अवतारतत्त्व</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> ज्ञानाने कर्माचे स्वरूप समजते. कर्म, अकर्म आणि विकर्म यांचा विचार तसेच धर्मसंस्थापनेसाठी अवतारतत्त्वाची मांडणी येथे येते.</p><p><strong>मनन:</strong> कृती करण्यापूर्वी तिचा हेतू आणि परिणाम समजून घेणे का महत्त्वाचे?</p></div></details>
-<details class="chapter"><summary><span class="num">५</span><span class="chapterTitle">कर्मसंन्यासयोग<span class="chapterSub">संन्यास आणि कर्मयोग यांचा समन्वय</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> कर्मत्याग आणि निष्काम कर्मयोग यांचा संबंध स्पष्ट केला आहे. आसक्ती सोडून कर्म करणारा अंतःकरणाची शांती प्राप्त करतो, असा विचार मांडला आहे.</p><p><strong>मनन:</strong> जबाबदाऱ्या सांभाळून अंतर्मनात अलिप्तता कशी ठेवता येईल?</p></div></details>
-<details class="chapter"><summary><span class="num">६</span><span class="chapterTitle">आत्मसंयमयोग / ध्यानयोग<span class="chapterSub">मनोनिग्रह आणि ध्यानसाधना</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> मनाचा अभ्यास, ध्यानाची पद्धत, संयमित जीवन आणि योगभ्रष्ट व्यक्तीची गती यांचा विचार केला आहे.</p><p><strong>मनन:</strong> चंचल मनाला हळूहळू स्थिर करण्यासाठी कोणत्या सवयी उपयोगी पडतील?</p></div></details>
-<details class="chapter"><summary><span class="num">७</span><span class="chapterTitle">ज्ञानविज्ञानयोग<span class="chapterSub">ईश्वराचे स्वरूप आणि भक्तीची ओळख</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> परमेश्वराचे व्यापक स्वरूप, प्रकृती, जीव आणि ईश्वराला जाणण्याचे ज्ञान-विज्ञान स्पष्ट केले आहे.</p><p><strong>मनन:</strong> ज्ञान आणि प्रत्यक्ष अनुभूती यांतील फरक काय?</p></div></details>
-<details class="chapter"><summary><span class="num">८</span><span class="chapterTitle">अक्षरब्रह्मयोग<span class="chapterSub">ब्रह्म, स्मरण आणि अंतिम गती</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> ब्रह्म, अध्यात्म, कर्म, मृत्युसमयी स्मरण आणि परमगती यांविषयी अर्जुनाच्या प्रश्नांना उत्तर दिले आहे.</p><p><strong>मनन:</strong> आपल्या दैनंदिन स्मरणात आणि आचरणात कोणत्या मूल्यांना स्थान आहे?</p></div></details>
-<details class="chapter"><summary><span class="num">९</span><span class="chapterTitle">राजविद्याराजगुह्ययोग<span class="chapterSub">श्रेष्ठ ज्ञान आणि अनन्य भक्ती</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> परमेश्वराचे सर्वव्यापक स्वरूप, श्रद्धा, समर्पण आणि भक्तीने अर्पण केलेल्या साध्या उपहाराचे महत्त्व सांगितले आहे.</p><p><strong>मनन:</strong> भक्तीमध्ये बाह्य वैभवापेक्षा भावनेला महत्त्व का आहे?</p></div></details>
-<details class="chapter"><summary><span class="num">१०</span><span class="chapterTitle">विभूतियोग<span class="chapterSub">ईश्वराच्या विभूतींचे दर्शन</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> जगातील श्रेष्ठ, तेजस्वी आणि विलक्षण रूपांत परमेश्वराच्या विभूती कशा पाहाव्यात हे श्रीकृष्ण सांगतात.</p><p><strong>मनन:</strong> निसर्गातील आणि जीवनातील श्रेष्ठत्वातून कृतज्ञता कशी वाढवता येईल?</p></div></details>
-<details class="chapter"><summary><span class="num">११</span><span class="chapterTitle">विश्वरूपदर्शनयोग<span class="chapterSub">श्रीकृष्णाच्या विश्वरूपाचे दर्शन</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> अर्जुनाला दिव्यदृष्टीने श्रीकृष्णाचे विराट विश्वरूप दिसते. सृष्टीचे व्यापक आणि कालस्वरूप दर्शन येथे मांडले आहे.</p><p><strong>मनन:</strong> मानवी मर्यादा ओळखल्याने नम्रता कशी निर्माण होते?</p></div></details>
-<details class="chapter"><summary><span class="num">१२</span><span class="chapterTitle">भक्तियोग<span class="chapterSub">भक्ताची लक्षणे आणि प्रेममय समर्पण</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> सगुण-निर्गुण उपासनेचा विचार आणि प्रिय भक्ताची करुणा, अद्वेष, समत्व, क्षमा व नम्रता यांसारखी लक्षणे सांगितली आहेत.</p><p><strong>मनन:</strong> आपल्या वागण्यात भक्तीची कोणती लक्षणे दिसतात?</p></div></details>
-<details class="chapter"><summary><span class="num">१३</span><span class="chapterTitle">क्षेत्रक्षेत्रज्ञविभागयोग<span class="chapterSub">देह, जाणणारा आणि ज्ञान</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> शरीराला क्षेत्र आणि त्याला जाणणाऱ्याला क्षेत्रज्ञ असे संबोधून प्रकृती, पुरुष आणि ज्ञानाची लक्षणे स्पष्ट केली आहेत.</p><p><strong>मनन:</strong> शरीर, विचार आणि स्वतःची जाणीव यांचा वेगळेपणा समजून घेणे कसे उपयुक्त?</p></div></details>
-<details class="chapter"><summary><span class="num">१४</span><span class="chapterTitle">गुणत्रयविभागयोग<span class="chapterSub">सत्त्व, रज आणि तम हे तीन गुण</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> प्रकृतीचे सत्त्व, रज आणि तम हे गुण मनुष्याच्या विचारांवर व कृतींवर कसा प्रभाव टाकतात, याचे विवेचन आहे.</p><p><strong>मनन:</strong> आपल्या कृतींवर कोणत्या गुणाचा प्रभाव आहे हे कसे ओळखाल?</p></div></details>
-<details class="chapter"><summary><span class="num">१५</span><span class="chapterTitle">पुरुषोत्तमयोग<span class="chapterSub">संसारवृक्ष आणि परमपुरुष</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> अश्वत्थरूपी संसारवृक्ष, जीवाचे स्वरूप आणि क्षर, अक्षर व पुरुषोत्तम यांचा विचार मांडला आहे.</p><p><strong>मनन:</strong> क्षणभंगुर गोष्टी आणि शाश्वत मूल्ये यांत फरक कसा ओळखाल?</p></div></details>
-<details class="chapter"><summary><span class="num">१६</span><span class="chapterTitle">दैवासुरसम्पद्विभागयोग<span class="chapterSub">दैवी आणि आसुरी गुण</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> निर्भयता, सत्य, दया, संयम यांसारखे दैवी गुण आणि दंभ, अहंकार, क्रोध यांसारख्या आसुरी प्रवृत्तींचे विवेचन आहे.</p><p><strong>मनन:</strong> स्वतःतील कोणता एक दुर्गुण कमी करण्याचा आजपासून प्रयत्न कराल?</p></div></details>
-<details class="chapter"><summary><span class="num">१७</span><span class="chapterTitle">श्रद्धात्रयविभागयोग<span class="chapterSub">श्रद्धा, आहार, यज्ञ, तप आणि दान</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> श्रद्धेचे तीन प्रकार आणि आहार, यज्ञ, तप, दान यांचे सत्त्व, रज व तम यांनुसार स्वरूप स्पष्ट केले आहे.</p><p><strong>मनन:</strong> आपली श्रद्धा विवेक, शुद्ध हेतू आणि योग्य आचरणाशी जोडलेली आहे का?</p></div></details>
-<details class="chapter"><summary><span class="num">१८</span><span class="chapterTitle">मोक्षसंन्यासयोग<span class="chapterSub">त्याग, स्वधर्म आणि अंतिम उपदेश</span></span></summary><div class="chapterBody"><p><strong>मुख्य आशय:</strong> संन्यास, त्याग, कर्माचे घटक, स्वधर्म, ज्ञान, भक्ती आणि शरणागती यांचा समारोपात्मक विचार या अध्यायात येतो.</p><p><strong>मनन:</strong> आपल्या स्वभावाला आणि जबाबदारीला अनुरूप कर्तव्य ओळखून ते प्रामाणिकपणे कसे पार पाडाल?</p></div></details>
-</div>
-
-<section class="chapterFull" id="adhyay-1"><div class="sectionHead"><div class="eyebrow">मूळ संस्कृत पाठ आणि मराठी भावार्थ</div><h2>प्रथम अध्याय — अर्जुनविषादयोग</h2><p>एकूण ४७ श्लोक • श्लोक २०–२१, २२–२३, २४–२५ आणि २७–२८ एकत्र वाचनासाठी मांडले आहेत; सर्व ४७ श्लोक समाविष्ट आहेत.</p></div>
-<div class="chapterIntro"><strong>अध्यायाचा संदर्भ:</strong> युद्ध सुरू होण्यापूर्वी अर्जुन आपल्या समोर उभ्या असलेल्या आप्तस्वकीयांना पाहतो. त्याच्या मनात कर्तव्य, नातेसंबंध आणि हिंसेच्या परिणामांविषयी तीव्र संभ्रम निर्माण होतो. हा अध्याय त्या विषादाची पार्श्वभूमी उभी करतो.</div>
-<article class="gitaVerse"><div class="verseNo">श्लोक 1</div><div class="speaker">धृतराष्ट्र उवाच ।</div><div class="sanskrit">धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः । मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ॥१॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>धृतराष्ट्र म्हणाले: हे संजया, धर्मभूमी असलेल्या कुरुक्षेत्रावर युद्धाच्या इच्छेने एकत्र जमलेले माझे पुत्र आणि पांडूचे पुत्र यांनी काय केले?</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 2</div><div class="speaker">सञ्जय उवाच ।</div><div class="sanskrit">दृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा । आचार्यमुपसंगम्य राजा वचनमब्रवीत् ॥२॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>संजय म्हणाले: पांडवांची सेना युद्धासाठी सज्ज झालेली पाहून राजा दुर्योधन आचार्य द्रोण यांच्याजवळ गेला आणि त्यांना असे म्हणाला.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 3</div><div class="sanskrit">पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम् । व्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता ॥३॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे आचार्य, आपल्या बुद्धिमान शिष्याने—द्रुपदपुत्र धृष्टद्युम्नाने—रचलेली पांडुपुत्रांची ही विशाल सेना पाहा.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 4</div><div class="sanskrit">अत्र शूरा महेष्वासा भीमार्जुनसमा युधि । युयुधानो विराटश्च द्रुपदश्च महारथः ॥४॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>या सैन्यात भीम आणि अर्जुनासारखे पराक्रमी धनुर्धर आहेत. युयुधान, विराट आणि महारथी द्रुपद येथे आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 5</div><div class="sanskrit">धृष्टकेतुश्चेकितानः काशिराजश्च वीर्यवान् । पुरुजित्कुन्तिभोजश्च शैब्यश्च नरपुङ्गवः ॥५॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>धृष्टकेतू, चेकितान, पराक्रमी काशिराजा, पुरुजित, कुंतिभोज आणि श्रेष्ठ पुरुष शैब्य हेही येथे आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 6</div><div class="sanskrit">युधामन्युश्च विक्रान्त उत्तमौजाश्च वीर्यवान् । सौभद्रो द्रौपदेयाश्च सर्व एव महारथाः ॥६॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>पराक्रमी युधामन्यू, बलवान उत्तमौजा, सुभद्रेचा पुत्र अभिमन्यू आणि द्रौपदीचे पुत्र—हे सर्व महारथी आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 7</div><div class="sanskrit">अस्माकं तु विशिष्टा ये तान्निबोध द्विजोत्तम । नायका मम सैन्यस्य संज्ञार्थं तान्ब्रवीमि ते ॥७॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे द्विजश्रेष्ठ, आता आमच्या सैन्यातील प्रमुख योद्धेही जाणून घ्या. ओळख व्हावी म्हणून माझ्या सैन्याच्या नायकांची नावे सांगतो.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 8</div><div class="sanskrit">भवान्भीष्मश्च कर्णश्च कृपश्च समितिञ्जयः । अश्वत्थामा विकर्णश्च सौमदत्तिस्तथैव च ॥८॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>आपण स्वतः, भीष्म, कर्ण, युद्धविजयी कृपाचार्य, अश्वत्थामा, विकर्ण आणि सोमदत्ताचा पुत्र भूरिश्रवा हे आमच्या बाजूचे प्रमुख आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 9</div><div class="sanskrit">अन्ये च बहवः शूरा मदर्थे त्यक्तजीविताः । नानाशस्त्रप्रहरणाः सर्वे युद्धविशारदाः ॥९॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>यांशिवाय माझ्यासाठी प्राण अर्पण करण्यास तयार असलेले अनेक शूरवीर आहेत. ते विविध शस्त्रांनी सज्ज असून युद्धकलेत निपुण आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 10</div><div class="sanskrit">अपर्याप्तं तदस्माकं बलं भीष्माभिरक्षितम् । पर्याप्तं त्विदमेतेषां बलं भीमाभिरक्षितम् ॥१०॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>भीष्मांच्या संरक्षणाखाली असलेले आमचे सैन्य अतुलनीय आहे, तर भीमाच्या संरक्षणाखालील त्यांचे सैन्य मर्यादित आहे, असे दुर्योधन म्हणतो.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 11</div><div class="sanskrit">अयनेषु च सर्वेषु यथाभागमवस्थिताः । भीष्ममेवाभिरक्षन्तु भवन्तः सर्व एव हि ॥११॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>म्हणून तुम्ही सर्वांनी आपापल्या ठरलेल्या जागांवर राहून सर्व बाजूंनी भीष्मांचेच विशेष रक्षण करावे.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 12</div><div class="sanskrit">तस्य संजनयन्हर्षं कुरुवृद्धः पितामहः । सिंहनादं विनद्योच्चैः शङ्खं दध्मौ प्रतापवान् ॥१२॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>दुर्योधनाचा उत्साह वाढवण्यासाठी कुरुवंशातील वृद्ध, पराक्रमी पितामह भीष्म यांनी सिंहासारखी गर्जना करून मोठ्या आवाजात शंख फुंकला.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 13</div><div class="sanskrit">ततः शङ्खाश्च भेर्यश्च पणवानकगोमुखाः । सहसैवाभ्यहन्यन्त स शब्दस्तुमुलोऽभवत् ॥१३॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>त्यानंतर शंख, नगारे, ढोल, मृदंग आणि रणवाद्ये एकाच वेळी वाजू लागली. त्या आवाजाने मोठा गजर निर्माण झाला.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 14</div><div class="sanskrit">ततः श्वेतैर्हयैर्युक्ते महति स्यन्दने स्थितौ । माधवः पाण्डवश्चैव दिव्यौ शङ्खौ प्रदध्मतुः ॥१४॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>यानंतर पांढरे घोडे जोडलेल्या भव्य रथात बसलेल्या श्रीकृष्ण आणि अर्जुन यांनी आपापले दिव्य शंख फुंकले.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 15</div><div class="sanskrit">पाञ्चजन्यं हृषीकेशो देवदत्तं धनञ्जयः । पौण्ड्रं दध्मौ महाशङ्खं भीमकर्मा वृकोदरः ॥१५॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>श्रीकृष्णांनी पांचजन्य, अर्जुनाने देवदत्त आणि भयंकर पराक्रम करणाऱ्या भीमाने पौण्ड्र नावाचा मोठा शंख फुंकला.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 16</div><div class="sanskrit">अनन्तविजयं राजा कुन्तीपुत्रो युधिष्ठिरः । नकुलः सहदेवश्च सुघोषमणिपुष्पकौ ॥१६॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>कुंतीपुत्र राजा युधिष्ठिराने अनंतविजय, तर नकुल आणि सहदेव यांनी अनुक्रमे सुघोष आणि मणिपुष्पक हे शंख फुंकले.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 17</div><div class="sanskrit">काश्यश्च परमेष्वासः शिखण्डी च महारथः । धृष्टद्युम्नो विराटश्च सात्यकिश्चापराजितः ॥१७॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>श्रेष्ठ धनुर्धर काशीराजा, महारथी शिखंडी, धृष्टद्युम्न, विराट आणि अजिंक्य सात्यकी यांनीही शंखनाद केला.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 18</div><div class="sanskrit">द्रुपदो द्रौपदेयाश्च सर्वशः पृथिवीपते । सौभद्रश्च महाबाहुः शङ्खान्दध्मुः पृथक्पृथक् ॥१८॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे राजन्, द्रुपद, द्रौपदीचे पुत्र आणि महाबाहू अभिमन्यू यांनीही सर्व बाजूंनी आपापले शंख स्वतंत्रपणे फुंकले.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 19</div><div class="sanskrit">स घोषो धार्तराष्ट्राणां हृदयानि व्यदारयत् । नभश्च पृथिवीं चैव तुमुलोऽभ्यनुनादयन् ॥१९॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>त्या प्रचंड शंखनादाने आकाश आणि पृथ्वी दुमदुमून गेले; धृतराष्ट्राच्या पुत्रांच्या मनात भय निर्माण झाले.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक २०–२१</div><div class="sanskrit">अथ व्यवस्थितान्दृष्ट्वा धार्तराष्ट्रान्कपिध्वजः । प्रवृत्ते शस्त्रसंपाते धनुरुद्यम्य पाण्डवः ॥२०॥ हृषीकेशं तदा वाक्यमिदमाह महीपते । सेनयोरुभयोर्मध्ये रथं स्थापय मेऽच्युत ॥२१॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे राजन्, युद्ध सुरू होण्याची वेळ आली असता, ध्वजावर हनुमान असलेल्या अर्जुनाने शस्त्र उचलून सज्ज झालेल्या धृतराष्ट्रपुत्रांना पाहिले. त्याने श्रीकृष्णांना म्हटले: हे अच्युत, माझा रथ दोन्ही सैन्यांच्या मध्ये उभा करा.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक २२–२३</div><div class="sanskrit">यावदेतान्निरीक्षेऽहं योद्धुकामानवस्थितान् । कैर्मया सह योद्धव्यमस्मिन्रणसमुद्यमे ॥२२॥ योत्स्यमानानवेक्षेऽहं य एतेऽत्र समागताः । धार्तराष्ट्रस्य दुर्बुद्धेर्युद्धे प्रियचिकीर्षवः ॥२३॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>युद्धासाठी येथे उभे असलेले हे लोक कोण आहेत आणि मला कोणाकोणाशी लढावे लागणार आहे, हे मला पाहू द्या. दुर्योधनाला प्रसन्न करण्यासाठी युद्धास आलेले योद्धेही मला नीट पाहायचे आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक २४–२५</div><div class="speaker">सञ्जय उवाच ।</div><div class="sanskrit">एवमुक्तो हृषीकेशो गुडाकेशेन भारत । सेनयोरुभयोर्मध्ये स्थापयित्वा रथोत्तमम् ॥२४॥ भीष्मद्रोणप्रमुखतः सर्वेषां च महीक्षिताम् । उवाच पार्थ पश्यैतान्समवेतान्कुरूनिति ॥२५॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>संजय म्हणाले: हे भरतवंशी धृतराष्ट्रा, अर्जुनाने असे सांगितल्यावर श्रीकृष्णांनी तो उत्तम रथ दोन्ही सैन्यांच्या मध्ये, भीष्म, द्रोण आणि इतर राजांच्या समोर उभा केला. ते म्हणाले, 'हे पार्थ, येथे जमलेल्या कुरुवंशीयांना पाहा.'</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक २६</div><div class="sanskrit">तत्रापश्यत्स्थितान्पार्थः पितॄनथ पितामहान् । आचार्यान्मातुलान्भ्रातॄन्पुत्रान्पौत्रान्सखींस्तथा ॥२६॥ श्वशुरान्सुहृदश्चैव सेनयोरुभयोरपि ।</div><div class="marathiLabel">मराठी भावार्थ</div><p>तेथे अर्जुनाने दोन्ही सैन्यांत उभे असलेले वडीलधारे, आजोबा, गुरुजन, मामा, भाऊ, पुत्र, नातू, मित्र, सासरे आणि हितचिंतक पाहिले.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक २७–२८</div><div class="sanskrit">तान्समीक्ष्य स कौन्तेयः सर्वान्बन्धूनवस्थितान् ॥२७॥ कृपया परयाविष्टो विषीदन्निदमब्रवीत् । दृष्ट्वेमं स्वजनं कृष्ण युयुत्सुं समुपस्थितम् ॥२८॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>आपले सर्व नातेवाईक युद्धासाठी समोर उभे आहेत हे पाहून कुंतीपुत्र अर्जुन करुणेने व्याकूळ झाला आणि दुःखी होऊन म्हणाला: हे कृष्णा, आपलेच लोक युद्धाच्या तयारीने येथे उभे आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 29</div><div class="sanskrit">सीदन्ति मम गात्राणि मुखं च परिशुष्यति । वेपथुश्च शरीरे मे रोमहर्षश्च जायते ॥२९॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>माझे अवयव शिथिल होत आहेत, तोंड कोरडे पडत आहे, शरीर थरथरत आहे आणि अंगावर रोमांच उभे राहत आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 30</div><div class="sanskrit">गाण्डीवं स्रंसते हस्तात्त्वक्चैव परिदह्यते । न च शक्नोम्यवस्थातुं भ्रमतीव च मे मनः ॥३०॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>माझ्या हातातून गांडीव धनुष्य निसटत आहे, त्वचेचा दाह होत आहे, मला स्थिर उभेही राहता येत नाही आणि माझे मन जणू फिरत आहे.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 31</div><div class="sanskrit">निमित्तानि च पश्यामि विपरीतानि केशव । न च श्रेयोऽनुपश्यामि हत्वा स्वजनमाहवे ॥३१॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे केशवा, मला सर्वत्र अशुभ संकेत दिसत आहेत. युद्धात आपल्या स्वकीयांना मारण्यात मला काहीही कल्याण दिसत नाही.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 32</div><div class="sanskrit">न काङ्क्षे विजयं कृष्ण न च राज्यं सुखानि च । किं नो राज्येन गोविन्द किं भोगैर्जीवितेन वा ॥३२॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे कृष्णा, मला विजय नको, राज्य नको आणि सुखभोगही नकोत. हे गोविंदा, राज्य, भोग किंवा जीवन यांचा आम्हाला काय उपयोग?</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 33</div><div class="sanskrit">येषामर्थे काङ्क्षितं नो राज्यं भोगाः सुखानि च । त इमेऽवस्थिता युद्धे प्राणांस्त्यक्त्वा धनानि च ॥३३॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>ज्यांच्यासाठी आम्हाला राज्य, भोग आणि सुख हवे होते, तेच लोक धन आणि प्राणांची पर्वा न करता युद्धासाठी येथे उभे आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 34</div><div class="sanskrit">आचार्याः पितरः पुत्रास्तथैव च पितामहाः । मातुलाः श्वशुराः पौत्राः श्यालाः सम्बन्धिनस्तथा ॥३४॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>गुरुजन, वडील, पुत्र, आजोबा, मामा, सासरे, नातू, मेहुणे आणि इतर नातेवाईक—हे सर्व समोर आहेत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 35</div><div class="sanskrit">एतान्न हन्तुमिच्छामि घ्नतोऽपि मधुसूदन । अपि त्रैलोक्यराज्यस्य हेतोः किं नु महीकृते ॥३५॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे मधुसूदना, त्यांनी मला मारले तरी मी त्यांना मारू इच्छित नाही. तिन्ही लोकांचे राज्य मिळणार असले तरी त्यांच्यावर शस्त्र उचलणार नाही; मग केवळ पृथ्वीच्या राज्यासाठी तर नाहीच.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 36</div><div class="sanskrit">निहत्य धार्तराष्ट्रान्नः का प्रीतिः स्याज्जनार्दन । पापमेवाश्रयेदस्मान्हत्वैतानाततायिनः ॥३६॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे जनार्दना, धृतराष्ट्राच्या पुत्रांना मारून आम्हाला कोणता आनंद मिळणार? ते आक्रमक असले तरी त्यांचा वध केल्याने पापच आपल्याला लागेल.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 37</div><div class="sanskrit">तस्मान्नार्हा वयं हन्तुं धार्तराष्ट्रान्स्वबान्धवान् । स्वजनं हि कथं हत्वा सुखिनः स्याम माधव ॥३७॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>म्हणून आपल्या बांधवांना—धृतराष्ट्राच्या पुत्रांना—मारणे आपल्याला योग्य नाही. हे माधवा, स्वकीयांचा वध करून आपण सुखी कसे होऊ?</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 38</div><div class="sanskrit">यद्यप्येते न पश्यन्ति लोभोपहतचेतसः । कुलक्षयकृतं दोषं मित्रद्रोहे च पातकम् ॥३८॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>लोभाने ज्यांची बुद्धी झाकली गेली आहे, त्यांना कुटुंबाचा नाश आणि मित्रांशी द्रोह केल्याने होणारे दोष दिसत नाहीत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 39</div><div class="sanskrit">कथं न ज्ञेयमस्माभिः पापादस्मान्निवर्तितुम् । कुलक्षयकृतं दोषं प्रपश्यद्भिर्जनार्दन ॥३९॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>पण हे जनार्दना, कुटुंबाच्या नाशातील दोष स्पष्ट दिसत असताना आपण तरी या पापापासून दूर राहण्याचा विचार का करू नये?</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 40</div><div class="sanskrit">कुलक्षये प्रणश्यन्ति कुलधर्माः सनातनाः । धर्मे नष्टे कुलं कृत्स्नमधर्मोऽभिभवत्युत ॥४०॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>कुटुंबाचा नाश झाला की त्या कुटुंबातील परंपरागत आचारधर्म नष्ट होतात. धर्मपरंपरा नष्ट झाल्यावर संपूर्ण कुटुंबात अधर्माचे प्राबल्य वाढते.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 41</div><div class="sanskrit">अधर्माभिभवात्कृष्ण प्रदुष्यन्ति कुलस्त्रियः । स्त्रीषु दुष्टासु वार्ष्णेय जायते वर्णसंकरः ॥४१॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे कृष्णा, अधर्म वाढल्याने कुटुंबव्यवस्था बिघडते, असे अर्जुनाचे म्हणणे आहे. त्याच्या मते स्त्रियांचे संरक्षण आणि सामाजिक व्यवस्था ढासळल्यास वर्णसंकर निर्माण होतो.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 42</div><div class="sanskrit">सङ्करो नरकायैव कुलघ्नानां कुलस्य च । पतन्ति पितरो ह्येषां लुप्तपिण्डोदकक्रियाः ॥४२॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>अर्जुनाच्या मते अशा सामाजिक गोंधळामुळे कुटुंबाचा नाश करणाऱ्यांना आणि त्यांच्या कुटुंबालाही अधोगती येते; पितरांसाठी केल्या जाणाऱ्या पिंडदान व जलतर्पणासारख्या विधी थांबतात.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 43</div><div class="sanskrit">दोषैरेतैः कुलघ्नानां वर्णसङ्करकारकैः । उत्साद्यन्ते जातिधर्माः कुलधर्माश्च शाश्वताः ॥४३॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>या दोषांमुळे आणि वर्णसंकरामुळे समाजातील परंपरागत आचारनियम व कुटुंबधर्म नष्ट होतात, असे अर्जुन सांगतो.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 44</div><div class="sanskrit">उत्सन्नकुलधर्माणां मनुष्याणां जनार्दन । नरके नियतं वासो भवतीत्यनुशुश्रुम ॥४४॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>हे जनार्दना, ज्यांच्या कुटुंबपरंपरा नष्ट झाल्या आहेत अशा लोकांना नरकप्राप्ती होते, असे आपण ऐकत आलो आहोत.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 45</div><div class="sanskrit">अहो बत महत्पापं कर्तुं व्यवसिता वयम् । यद्राज्यसुखलोभेन हन्तुं स्वजनमुद्यताः ॥४५॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>अरेरे! राज्यसुखाच्या लोभाने आपण आपल्या स्वकीयांचा वध करण्यास तयार झालो आहोत; किती मोठे पाप करण्यास आपण उद्युक्त झालो आहोत!</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 46</div><div class="sanskrit">यदि मामप्रतीकारमशस्त्रं शस्त्रपाणयः । धार्तराष्ट्रा रणे हन्युस्तन्मे क्षेमतरं भवेत् ॥४६॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>मी शस्त्र न उचलता आणि प्रतिकार न करता उभा असताना, शस्त्रधारी धृतराष्ट्रपुत्रांनी मला युद्धात मारले, तरी तेच माझ्यासाठी अधिक कल्याणकारक ठरेल.</p></article>
-<article class="gitaVerse"><div class="verseNo">श्लोक 47</div><div class="speaker">सञ्जय उवाच ।</div><div class="sanskrit">एवमुक्त्वार्जुनः सङ्ख्ये रथोपस्थ उपाविशत् । विसृज्य सशरं चापं शोकसंविग्नमानसः ॥४७॥</div><div class="marathiLabel">मराठी भावार्थ</div><p>संजय म्हणाले: असे बोलून अर्जुनाने बाणांसह धनुष्य खाली ठेवले आणि शोकाने व्याकूळ मनाने तो रथातच बसून राहिला.</p></article>
-<div class="chapterColophon">ॐ तत्सदिति श्रीमद्भगवद्गीतासूपनिषत्सु ब्रह्मविद्यायां योगशास्त्रे श्रीकृष्णार्जुनसंवादे अर्जुनविषादयोगो नाम प्रथमोऽध्यायः ॥ १ ॥<p>अध्याय समाप्त</p></div>
-<div class="chapterIntro"><strong>वाचनासाठी महत्त्वाची टीप:</strong> मराठी मजकूर हा प्रत्येक श्लोकाचा सोप्या भाषेतील स्वतंत्र भावार्थ आहे; तो कोणत्याही प्रकाशित अनुवादाची शब्दशः प्रत नाही. श्लोक १.४१ ते १.४४ मध्ये अर्जुन त्या काळातील सामाजिक-धार्मिक समजुती मांडतो; या विधानांचे वर्णन म्हणजे त्यांना आजच्या काळातील मान्यता देणे नव्हे. अभ्यास करताना ऐतिहासिक संदर्भ लक्षात घ्यावा.</div>
-</section>
-
-<section class="allChapters" id="all-18-chapters">
-<div class="sectionHead"><div class="eyebrow">संपूर्ण भगवद्गीता • १८ अध्याय</div><h2>संस्कृत मूळपाठ आणि मराठी अध्यायसार</h2><p>अध्याय निवडा. प्रत्येक अध्याय उघडल्यावर सर्व संस्कृत श्लोक आणि त्याचा मराठी सारांश दिसेल.</p></div>
-<div class="chapterJump" id="chapter-jump" aria-label="अध्याय निवडा"></div>
-<div id="all-chapter-content"><p class="chapterIntro">अध्यायांचा मजकूर लोड होत आहे…</p></div>
-<p class="note">संस्कृत श्लोकांचा डिजिटल पाठ gita/gita या सार्वजनिक क्षेत्रातील (Unlicense) स्रोतावर आधारित आहे. आवृत्तीनुसार काही पाठभेद किंवा श्लोकसंख्येतील फरक असू शकतो. या आवृत्तीत १८ अध्यायांतील ७०१ नोंदी आहेत; काही परंपरांमध्ये एकूण ७०० श्लोक मोजले जातात. येथे दिलेले मराठी अध्यायसार संतश्रेष्ठसाठी स्वतंत्रपणे तयार केले आहेत. दुसऱ्या ते अठराव्या अध्यायांतील प्रत्येक श्लोकाचा स्वतंत्र मराठी भावार्थ पुढील टप्प्यांत जोडला जाईल.</p>
-</section>
-
-<div class="sectionHead"><div class="eyebrow">अभ्यासाची पद्धत</div><h2>वाचा • समजून घ्या • आचरणात आणा</h2></div>
-<div class="studySteps"><div class="step"><b>१. वाचन</b><p>अध्यायाचा मूळ श्लोक प्रमाणित पाठातून वाचा आणि संदर्भ समजून घ्या.</p></div><div class="step"><b>२. अर्थ व चिंतन</b><p>शब्दार्थ, मराठी भावार्थ आणि त्या शिकवणीचा संवादातील संदर्भ समजून घ्या.</p></div><div class="step"><b>३. आचरण</b><p>त्या अध्यायातून मिळालेला एक विचार रोजच्या जीवनात उतरवण्याचा प्रयत्न करा.</p></div></div>
-<div class="panel" style="margin-top:18px"><h2>आजचा चिंतनप्रश्न</h2><div class="question">माझ्या आयुष्यात सध्या कोणत्या कर्तव्याबद्दल संभ्रम आहे? त्या परिस्थितीकडे शांतपणे, विवेकाने आणि प्रामाणिकपणे पाहण्यासाठी मी कोणते पाऊल उचलू शकतो?</div></div>
-<p class="note"><strong>अभ्यास टीप:</strong> वरील अध्यायपरिचय हे अभ्यासासाठी सोपे साररूप आहे. श्लोकांचा अचूक पाठ, क्रमांक, अनुवाद आणि भाष्य यासाठी आपण पुढील टप्प्यात निवडलेल्या प्रमाणित भगवद्गीता आवृत्तीचा आधार घेऊ. विविध आवृत्त्यांतील पाठभेद आणि भाष्यपरंपरा स्पष्टपणे नोंदवली जातील.</p>
-</div></section>
-</main>
-<footer>॥ राम कृष्ण हरी ॥<br><a href="index.html">संतश्रेष्ठ मुख्यपृष्ठ</a></footer>
-<script>
-/* अध्याय निवड: मुख्य पानावर फक्त १८ कार्ड्स; प्रत्येक कार्ड स्वतंत्र अभ्यासपृष्ठ उघडते. */
-(function(){
- const duplicate=document.getElementById('all-18-chapters');if(duplicate)duplicate.remove();
- const oldChapter=document.getElementById('adhyay-1');if(oldChapter)oldChapter.remove();
- document.querySelectorAll('.chapterList .chapter').forEach((card,index)=>{
-   const summary=card.querySelector('summary');if(!summary)return;
-   const n=index+1;
-   summary.addEventListener('click',function(e){e.preventDefault();location.href='bhagavad-gita-adhyay.html?chapter='+n;});
-   card.style.cursor='pointer';
-   card.setAttribute('role','link');
-   card.setAttribute('aria-label','अध्याय '+n+' अभ्यासपृष्ठ उघडा');
- });
- const note=document.querySelector('.note');if(note)note.remove();
-})();
-</script>
-</body></html>
+:root{--ink:#291711;--wine:#3b1710;--wine2:#59271b;--gold:#c38b45;--gold2:#e6c38d;--paper:#fffdf8;--cream:#f7f0e5;--muted:#786354;--line:#e9dcc8;--soft:#f3e6d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Hind Vadodara',sans-serif}.wrap{width:min(1120px,92%);margin:auto}
+.top{background:#28100c;color:#f8e9d1}.top .wrap{height:58px;display:flex;align-items:center;justify-content:space-between}.brand{color:#f8e9d1;text-decoration:none;font-weight:700;letter-spacing:.2px}.brand span{color:#e5bb7a}.topnav{display:flex;gap:18px}.topnav a{color:#e8d5b7;text-decoration:none;font-size:14px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 5%,#86522c 0%,transparent 40%),linear-gradient(120deg,#30120d,#592719 60%,#754a2b);color:#fff4df;padding:54px 0 46px}.hero:after{content:"ॐ";position:absolute;right:5%;top:-35px;font:220px 'Tiro Devanagari Marathi',serif;color:#fff;opacity:.055}.hero .wrap{position:relative;z-index:1}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#e6bd7d;font-weight:700}.hero h1{font:clamp(34px,6vw,58px) 'Tiro Devanagari Marathi',serif;margin:10px 0 12px;line-height:1.25}.hero p{max-width:760px;color:#f1dfc4;line-height:1.9;font-size:17px;margin:0}.heroStats{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.stat{border:1px solid #ffffff30;background:#ffffff0d;padding:8px 14px;border-radius:8px;color:#f9e8ce;font-size:14px}.stat b{color:#fff;font-size:17px;margin-right:5px}
+main{padding:30px 0 60px}.intro{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:-2px}.introCard,.method{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px #3b1a0b08}.introCard h2,.method h2{font:23px 'Tiro Devanagari Marathi',serif;color:var(--wine);margin:0 0 9px}.introCard p,.method p{font-size:15px;line-height:1.9;color:var(--muted);margin:0}.method{background:linear-gradient(145deg,#fffaf0,#f2e2c7)}.method ol{margin:8px 0 0;padding-left:21px;color:#62452e;line-height:1.9;font-size:14px}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:40px 0 17px}.sectionHead h2{font:clamp(25px,4vw,34px) 'Tiro Devanagari Marathi',serif;color:var(--wine);margin:0}.sectionHead p{color:var(--muted);margin:5px 0 0;font-size:14px}.search{width:min(300px,100%);position:relative}.search input{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:10px;padding:12px 14px;font:15px 'Hind Vadodara',sans-serif;color:var(--ink);outline:none}.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c38b4520}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.chapter{display:flex;flex-direction:column;min-height:188px;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px;transition:transform .18s,box-shadow .18s,border-color .18s;box-shadow:0 5px 18px #3b1a0b08}.chapter:hover{transform:translateY(-3px);border-color:#d5b47e;box-shadow:0 12px 28px #3b1a0b12}.chapterTop{display:flex;align-items:center;gap:11px}.num{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:#7d4b24;font-weight:700}.chapterName{font-weight:700;color:var(--wine);font-size:18px}.chapterCount{margin-left:auto;color:#9a795d;font-size:12px;white-space:nowrap}.chapterDesc{font-size:14px;line-height:1.75;color:var(--muted);margin:13px 0 14px}.open{margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:#98652e;font-weight:700;font-size:13px;border-top:1px solid #f0e7da;padding-top:10px}.open span:last-child{font-size:20px}
+.bottom{margin-top:36px;background:#fffaf1;border:1px solid var(--line);border-radius:16px;padding:20px 22px}.bottom h3{font:20px 'Tiro Devanagari Marathi',serif;color:var(--wine);margin:0 0 8px}.bottom p{font-size:14px;line-height:1.85;color:var(--muted);margin:0}.sources{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.sources a{color:#875321;font-size:13px;text-decoration:none;border-bottom:1px dotted #b68b55}
+footer{background:#28100c;color:#e7d3b3;padding:24px 0;text-align:center;font-size:14px}footer a{color:#f0c987}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.intro{grid-template-columns:1fr}}@media(max-width:580px){.top .wrap{height:52px}.topnav{gap:10px}.topnav a{font-size:12px}.hero{padding:40px 0 35px}.hero p{font-size:15px}.sectionHead{display:block}.search{margin-top:14px;width:100%}.grid{grid-template-columns:1fr;gap:10px}.chapter{min-height:unset;padding:15px}.chapterDesc{margin:10px 0}.introCard,.method{padding:18px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ <span>ज्ञानपीठ</span></a><nav class="topnav"><a href="index.html">मुख्यपृष्ठ</a><a href="sant-parampara.html">संतपरंपरा</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">अध्यात्म • स्वाध्याय • चिंतन</div><h1>श्रीमद्भगवद्गीता<br>अभ्यासपीठ</h1><p>श्लोकाचा अर्थ समजून घेण्यापासून त्यातील तत्त्वज्ञान, जीवनदृष्टी आणि वारकरी चिंतनाचा अभ्यास करण्यापर्यंतचा एक सुसंगत मराठी प्रवास.</p><div class="heroStats"><div class="stat"><b>१८</b> अध्याय</div><div class="stat"><b>७००/७०१</b> पाठपरंपरेनुसार श्लोकसंख्या</div><div class="stat"><b>संस्कृत</b> मूळपाठ</div><div class="stat"><b>मराठी</b> अभ्यास व विवेचन</div></div></div></section>
+<main class="wrap">
+<section class="intro"><article class="introCard"><h2>गीता अभ्यासाची भूमिका</h2><p>भगवद्गीता ही महाभारतातील भीष्मपर्वात येणारी श्रीकृष्ण-अर्जुन संवादरूप ग्रंथरचना आहे. जीवनातील कर्तव्य, आत्मस्वरूप, कर्म, ज्ञान, भक्ती, समत्व आणि शरणागती यांचा विचार येथे क्रमाने उलगडतो. प्रत्येक अध्यायाचा अभ्यास त्याच्या कथासंदर्भासह आणि तात्त्विक आशयासह करण्याचा आपला प्रयत्न आहे.</p></article><article class="method"><h2>अभ्यासाची पद्धत</h2><ol><li>मूळ संस्कृत श्लोक आणि पाठ</li><li>पदच्छेद, शब्दार्थ व अन्वय</li><li>मराठी भावार्थ व प्रसंग</li><li>तात्त्विक आणि तुलनात्मक विवेचन</li><li>वारकरी चिंतन, मनन व आचरण</li></ol></article></section>
+<section><div class="sectionHead"><div><h2>अठरा अध्यायांचा अभ्यास</h2><p>अध्याय निवडा. प्रत्येक अध्याय स्वतंत्र अभ्यासपृष्ठावर उघडेल.</p></div><label class="search"><input id="search" type="search" placeholder="अध्याय किंवा विषय शोधा…" aria-label="अध्याय शोधा"></label></div><div class="grid" id="chapters" aria-live="polite"></div></section>
+<section class="bottom"><h3>संपादकीय व संदर्भनीती</h3><p>मूळ संस्कृत पाठ, पारंपरिक भाष्ये, आधुनिक संशोधन आणि वारकरी संतसाहित्य यांचा अभ्यास करून स्वतंत्र मराठी विवेचन तयार केले जाईल. परंपरेतील श्रद्धाविषयक कथन, ऐतिहासिक माहिती आणि संपादकीय अर्थलक्षण यांची वेगवेगळी नोंद ठेवली जाईल. आधुनिक भाष्ये किंवा अनुवाद परवानगीशिवाय जसाच्या तसा पुनर्मुद्रित केले जाणार नाहीत. पाठभेद आणि आवृत्तीभेद आढळल्यास त्यांची स्पष्ट नोंद केली जाईल.</p><div class="sources"><a href="https://heritage.iitk.ac.in/features" target="_blank" rel="noopener">Heritage IIT Kanpur — अभ्याससाधने</a><a href="https://sanskritdocuments.org/iast/gita/" target="_blank" rel="noopener">Sanskrit Documents — गीता पाठसाधने</a><a href="https://www.esahity.com/uploads/5/0/1/2/501218/geeta_pravachan_madhav_dixit.pdf" target="_blank" rel="noopener">माधव गणेश दीक्षित — प्रवचनग्रंथ (PDF)</a></div></section>
+</main><footer><div class="wrap">॥ श्रीकृष्णार्पणमस्तु ॥ <br><small>संतश्रेष्ठ — वारकरी विचार, संतसाहित्य आणि स्वाध्याय</small></div></footer>
+<script src="assets/gita-chapters.js"></script><script>
+(function(){const list=window.SANTSHRESHTHA_GITA||[],root=document.getElementById('chapters'),input=document.getElementById('search');function draw(q){root.replaceChildren();const filtered=list.filter(c=>(c.name+' '+c.summary+' '+c.number).toLowerCase().includes(q.toLowerCase()));filtered.forEach(c=>{const a=document.createElement('a');a.className='chapter';a.href='bhagavad-gita-adhyay.html?chapter='+c.number;const top=document.createElement('div');top.className='chapterTop';const n=document.createElement('span');n.className='num';n.textContent=String(c.number).padStart(2,'0');const name=document.createElement('span');name.className='chapterName';name.textContent=c.name;const count=document.createElement('span');count.className='chapterCount';count.textContent=c.count+' श्लोक';top.append(n,name,count);const p=document.createElement('p');p.className='chapterDesc';p.textContent=c.summary;const open=document.createElement('div');open.className='open';const label=document.createElement('span');label.textContent='अध्यायाचा अभ्यास उघडा';const arrow=document.createElement('span');arrow.textContent='›';open.append(label,arrow);a.append(top,p,open);root.append(a)});if(!filtered.length){const p=document.createElement('p');p.textContent='या शोधासाठी अध्याय सापडला नाही.';root.append(p)}}input.addEventListener('input',()=>draw(input.value));draw('')})();
+</script></body></html>
