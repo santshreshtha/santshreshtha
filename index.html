@@ -1646,6 +1646,26 @@ footer{background:linear-gradient(100deg,#210907,#542016 52%,#210907);border-top
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* Responsive hero balance: give Vitthal a stronger presence on compact desktop/tablet widths */
+@media(min-width:701px) and (max-width:1100px){
+ .hero-reference .heroReferenceGrid{
+  grid-template-columns:minmax(125px,.72fr) minmax(270px,1.38fr) minmax(175px,.88fr)!important;
+  gap:12px!important;
+ }
+ .hero-reference .heroReferenceSide{
+  width:100%!important;
+  max-width:none!important;
+ }
+ .hero-reference .heroReferenceSide .heroVitthal{
+  width:100%!important;
+  max-width:220px!important;
+  height:clamp(220px,31vw,285px)!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+ }
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
