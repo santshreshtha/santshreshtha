@@ -401,7 +401,7 @@ ch.verses.forEach(v=>{
 if(item){
  if(!editorial)add('मराठी भावार्थ',item.meaning);
  if(item.words&&item.words.length){const b=document.createElement('div');b.className='detailBlock';const l=document.createElement('div');l.className='detailLabel';l.textContent='निवडक महत्त्वाचे शब्दार्थ';const dl=document.createElement('dl');dl.className='words';item.words.forEach(pair=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=pair[0];dd.textContent=pair[1];dl.append(dt,dd)});b.append(l,dl);detail.append(b)}
- add('सविस्तर भाष्य',item.commentary);add('तात्त्विक विवेचन',item.vistaritBhashya);add('वारकरी चिंतन',item.varkari);add('जीवनातील उपयोग',item.practice);add('मननासाठी प्रश्न',item.mananaPrashna);
+ if(!editorial){add('सविस्तर भाष्य',item.commentary);add('तात्त्विक विवेचन',item.vistaritBhashya);add('वारकरी चिंतन',item.varkari)}add('जीवनातील उपयोग',item.practice);add('मननासाठी प्रश्न',item.mananaPrashna);
  }else if(!item){add('अभ्यास नोंद','या अध्यायातील श्लोकाचा संस्कृत मूळपाठ उपलब्ध आहे. सविस्तर मराठी भावार्थ, पदच्छेद, अन्वय आणि भाष्य संपादकीय पडताळणीसह पुढील टप्प्यांत जोडले जाईल.')}
  toggle.addEventListener('click',()=>{card.classList.toggle('open');toggle.textContent=card.classList.contains('open')?'भाष्य बंद करा':'अर्थ, शब्दार्थ आणि भाष्य वाचा'});card.append(detail);root.append(card);cards.push(card);
 });
