@@ -4,7 +4,7 @@
 <style>
 :root{--ink:#291b15;--wine:#35130f;--gold:#bd8742;--paper:#fffefa;--muted:#74675a;--line:#e8ddcd;--soft:#f4ead9}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'Mukta',sans-serif;background:radial-gradient(ellipse at 12% 8%,#fffdf7,transparent 40%),linear-gradient(145deg,#f5eee2,#e9dece)}
-.wrap{width:min(850px,92%);margin:auto}.top{background:#28100c;color:#f8e9d1;border-bottom:2px solid #bd8742}.top .wrap{height:52px;display:flex;align-items:center;justify-content:space-between}.brand,.back{color:#f8e9d1;text-decoration:none}.brand{font-weight:700}.back{font-size:13px;color:#f0d5ad}
+.wrap{width:min(1000px,calc(100% - 42px));margin:auto}.top{background:#28100c;color:#f8e9d1;border-bottom:2px solid #bd8742}.top .wrap{height:52px;display:flex;align-items:center;justify-content:space-between}.brand,.back{color:#f8e9d1;text-decoration:none}.brand{font-weight:700}.back{font-size:13px;color:#f0d5ad}
 .hero{background:radial-gradient(ellipse at 85% 10%,#80502c 0%,transparent 42%),linear-gradient(120deg,#30120d,#592719 65%,#754a2b);color:#fff4df;padding:25px 0 23px}.eyebrow{font-size:11px;color:#e6bd7d;letter-spacing:1px;font-weight:700}.hero h1{font:clamp(26px,5vw,39px)/1.3 'Anek Devanagari',sans-serif;margin:6px 0}.hero p{margin:0;color:#f1dfc4;font-size:14px;line-height:1.7}
 main{padding:20px 0 48px}.verseCard,.block{background:rgba(255,254,250,.97);border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 16px #49301a0b}.verseCard{padding:22px 24px;margin-bottom:14px}.verseLabel{font-size:12px;color:#95632f;font-weight:700}.sanskrit{font:clamp(20px,3.4vw,26px)/2 'Tiro Devanagari Marathi',serif;color:#32130d;white-space:pre-line;margin:10px 0 3px}.speaker{font-size:13px;color:#8b592b;font-weight:700}.translation{border-top:1px solid #eee3d2;margin-top:15px;padding-top:14px;font-size:16px;line-height:1.9;color:#4f3c2d}.block{padding:17px 19px;margin:12px 0}.block h2{font:20px 'Anek Devanagari',sans-serif;color:var(--wine);margin:0 0 8px}.block p{font-size:14px;line-height:1.9;color:#58483a;margin:0;white-space:pre-line}.words{display:grid;grid-template-columns:minmax(110px,.55fr) 1.45fr;gap:5px 14px;margin:0;font-size:14px;line-height:1.7}.words dt{font-weight:700;color:#39251b}.words dd{margin:0;color:#665648}.sub{margin-top:12px}.sub h3{font-size:14px;color:#875329;margin:0 0 4px}.sub p{margin:0;font-size:14px;line-height:1.85;color:#58483a;white-space:pre-line}.notes{margin:0;padding-left:20px;color:#58483a;font-size:14px;line-height:1.9}.status{display:inline-block;background:#f5ecdD;color:#80552b;border:1px solid #e8d7b9;border-radius:20px;padding:3px 9px;font-size:11px;margin-bottom:6px}.sources a{display:block;color:#815329;font-size:13px;overflow-wrap:anywhere;margin:5px 0}.nav{display:flex;justify-content:space-between;gap:12px;margin:20px 0}.nav a{color:#78471f;text-decoration:none;font-weight:700;font-size:14px}.notice{font-size:12px;color:#76614b;line-height:1.7;padding:12px 15px;background:#f1e5d1;border:1px solid #e2cfad;border-radius:12px}footer{background:#28100c;color:#e7d3b3;text-align:center;padding:18px;font-size:13px}
 @media(max-width:600px){.wrap{width:calc(100% - 26px)}.top .wrap{height:46px}.hero{padding:20px 0}.hero p{font-size:13px}main{padding:14px 0 34px}.verseCard{padding:16px 14px}.block{padding:14px}.block h2{font-size:18px}.translation{font-size:15px}.words{grid-template-columns:1fr;gap:0}.words dd{margin:0 0 7px 8px}.nav{flex-wrap:wrap}}
@@ -67,10 +67,74 @@ body{
  }
 }
 
+
+/* Refined individual verse study: same visual language as the chapter landing page */
+body{background-color:#f4eee3;background-image:linear-gradient(rgba(250,247,240,.93),rgba(242,238,229,.94)),url('assets/gita-hero-temple.svg'),url('assets/gita-kurukshetra.svg');background-position:center,right 5% top 90px,center bottom 10px;background-size:cover,min(520px,70vw) auto,min(980px,100vw) auto;background-repeat:no-repeat,no-repeat,no-repeat;background-attachment:fixed,fixed,fixed}
+.hero{padding:34px 0 30px;background-image:url('assets/gita-hero-temple.svg'),radial-gradient(ellipse at 50% 120%,rgba(202,145,69,.27),transparent 54%),linear-gradient(110deg,#29100e,#51251a 55%,#32130f);background-repeat:no-repeat;background-position:right 12px center,center,center;background-size:auto 100%,auto,auto}
+.hero h1{font-size:clamp(30px,4.8vw,46px);line-height:1.32}
+.hero p{font-size:15px;line-height:1.9;max-width:850px}
+main{padding:24px 0 54px}
+.verseCard{padding:25px 28px;border-radius:18px;box-shadow:0 8px 28px rgba(54,36,19,.08)}
+.verseCard .verseLabel{display:inline-flex;padding:5px 11px;border-radius:30px;background:#dce9fb;border:1px solid #c3d6f1}
+.verseCard .sanskrit{font-size:clamp(23px,3.8vw,30px);line-height:2.05;padding:20px 22px;text-align:center}
+.verseCard .translation{font-size:16px;line-height:2;padding:16px 19px}
+.studyIntro{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:30px 2px 14px}
+.studyKicker{font-size:12px;font-weight:700;color:#9a682f;letter-spacing:.5px}
+.studyIntro h2{font:700 clamp(21px,3vw,27px)/1.4 'Anek Devanagari',sans-serif;color:#35130f;margin:3px 0}
+.studyIntro p{font-size:14px;color:#74675a;margin:0}
+.studyCount{white-space:nowrap;padding:7px 12px;border:1px solid #e2d2b9;border-radius:30px;background:#fffaf1;color:#80552b;font-size:12px;font-weight:700}
+.studyStep{--step-accent:#4e79ad;--step-bg:#f1f6ff;background:rgba(255,254,250,.97);border:1px solid #dce3ec;border-left:4px solid var(--step-accent);border-radius:14px;margin:10px 0;box-shadow:0 4px 15px rgba(54,36,19,.045);overflow:hidden}
+.studyStep summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 17px;cursor:pointer;min-height:62px;background:linear-gradient(110deg,var(--step-bg),#fffefa 75%)}
+.studyStep summary::-webkit-details-marker{display:none}
+.stepNumber{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#fff;border:1px solid color-mix(in srgb,var(--step-accent) 28%,white);color:var(--step-accent);font-size:12px;font-weight:700}
+.stepTitle{font:700 17px/1.5 'Anek Devanagari',sans-serif;color:#342219;flex:1}
+.stepHint{font-size:11px;color:#80694f;border:1px solid #e8ddcd;border-radius:20px;padding:4px 9px}
+.studyStep[open] summary{border-bottom:1px solid #eee5d8}
+.studyStep[open] .stepHint{background:#f5ead8;color:#815329}
+.stepContent{margin:0;padding:17px 22px 20px 64px;font-size:15px;line-height:2;color:#514438;white-space:pre-line}
+.studyStep .words{display:grid;grid-template-columns:minmax(120px,.55fr) 1.45fr;gap:7px 16px}
+.studyStep .sub{margin:0;padding:14px 22px 15px 64px;border-top:1px solid rgba(130,100,65,.12)}
+.studyStep .sub h3{font:700 14px 'Anek Devanagari',sans-serif;margin:0 0 5px}
+.studyStep .sub p{font-size:14px;line-height:1.9}
+.studyStep .sources a{display:block}
+.studyStep.wordsBlock{--step-accent:#6d5b9a;--step-bg:#f3f0ff}
+.studyStep.contextBlock{--step-accent:#347c75;--step-bg:#edf8f6}
+.studyStep.padacchedaBlock,.studyStep.anvayaBlock{--step-accent:#54738e;--step-bg:#f0f5fa}
+.studyStep.bhashyaBlock{--step-accent:#a36a2b;--step-bg:#fff5e8}
+.studyStep.dnyaneshwariBlock{--step-accent:#8054a0;--step-bg:#f8f0ff}
+.studyStep.reflectionBlock{--step-accent:#4c8050;--step-bg:#eff7ed}
+.studyStep.pravachanBlock{--step-accent:#a75c54;--step-bg:#fff1ef}
+.studyStep.editorialBlock{--step-accent:#66727d;--step-bg:#f2f4f6}
+.studyStep.sourcesBlock{--step-accent:#47798d;--step-bg:#eef6f8}
+.nav{padding:17px 3px;border-top:1px solid #dfd1bd;border-bottom:1px solid #dfd1bd}
+.nav a{padding:9px 13px;border-radius:9px;background:#fffaf1;border:1px solid #e5d5bd}
+.notice{margin-top:18px}
+@media(max-width:700px){
+ body{background-image:linear-gradient(rgba(250,247,240,.965),rgba(242,238,229,.965)),url('assets/gita-hero-temple.svg'),url('assets/gita-kurukshetra.svg');background-position:center,right -70px top 78px,center bottom 8px;background-size:cover,340px auto,100% auto;background-attachment:scroll,scroll,scroll}
+ .wrap{width:calc(100% - 28px)}
+ .hero{padding:21px 0 19px;background-position:right -75px center,center,center}
+ .hero h1{font-size:27px}
+ main{padding:16px 0 38px}
+ .verseCard{padding:16px 14px}
+ .verseCard .sanskrit{font-size:21px;line-height:1.9;padding:14px 10px}
+ .verseCard .translation{font-size:14px;padding:12px}
+ .studyIntro{align-items:flex-start;flex-direction:column;margin:23px 1px 12px;gap:7px}
+ .studyIntro h2{font-size:21px}
+ .studyIntro p{font-size:12px}
+ .studyStep summary{padding:12px 11px;gap:9px;min-height:56px}
+ .stepNumber{width:30px;height:30px;flex-basis:30px}
+ .stepTitle{font-size:15px}
+ .stepHint{font-size:10px;padding:3px 7px}
+ .stepContent{padding:13px 13px 16px;font-size:13px;line-height:1.85}
+ .studyStep .words{grid-template-columns:1fr;gap:1px}
+ .studyStep .words dd{margin:0 0 8px 8px}
+ .studyStep .sub{padding:12px 13px}
+ .nav a{font-size:12px}
+}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ ज्ञानपीठ</a><a class="back" id="back" href="bhagavad-gita-adhyay.html">← अध्यायाकडे परत</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • स्वतंत्र श्लोक अभ्यास</div><h1 id="title">श्लोक अभ्यास</h1><p id="summary"></p></div></section>
-<main class="wrap"><section id="verse"></section><section id="study"></section><div class="nav"><a id="prev" href="#">← मागील श्लोक</a><a id="next" href="#">पुढील श्लोक →</a></div><div class="notice">संपादकीय सूचना: ज्या भाष्यांचा किंवा ज्ञानेश्वरीतील ओवी क्रमांकांचा प्राथमिक/मुद्रित स्रोतांशी पडताळा पूर्ण झालेला नाही, ते स्पष्टपणे प्रलंबित म्हणून दाखवले आहेत. अप्रमाणित संदर्भ अंतिम मानू नयेत.</div></main><footer>॥ राम कृष्ण हरी ॥ • संतश्रेष्ठ वारकरी ज्ञानपीठ</footer>
+<main class="wrap"><section id="verse"></section><div class="studyIntro"><div><span class="studyKicker">टप्प्याटप्प्याने स्वाध्याय</span><h2>या श्लोकाचा सखोल अभ्यास</h2><p>प्रत्येक विभाग उघडून शांतपणे वाचा आणि चिंतन करा.</p></div><span class="studyCount" id="studyCount">अभ्यास विभाग</span></div><section id="study"></section><div class="nav"><a id="prev" href="#">← मागील श्लोक</a><a id="next" href="#">पुढील श्लोक →</a></div><div class="notice">संपादकीय सूचना: ज्या भाष्यांचा किंवा ज्ञानेश्वरीतील ओवी क्रमांकांचा प्राथमिक/मुद्रित स्रोतांशी पडताळा पूर्ण झालेला नाही, ते स्पष्टपणे प्रलंबित म्हणून दाखवले आहेत. अप्रमाणित संदर्भ अंतिम मानू नयेत.</div></main><footer>॥ राम कृष्ण हरी ॥ • संतश्रेष्ठ वारकरी ज्ञानपीठ</footer>
 <script src="assets/gita-chapters.js"></script><script src="assets/gita-study-ch1.js"></script><script src="assets/gita-marathi-study.js"></script>
 <script>
 (function(){
@@ -91,23 +155,24 @@ card.append(label,speaker,sans);
 const addTranslation=(value)=>{if(!value)return;const t=document.createElement('div');t.className='translation marathiMeaning';t.textContent=value;card.append(t)};
 if(ed)addTranslation(ed.marathiTranslation);else if(item)addTranslation(item.meaning);$('verse').append(card);
 const root=$('study');
-function block(label,value){if(!value)return;const b=document.createElement('section');b.className='block '+(label==='प्रसंगसंदर्भ'?'contextBlock':label==='पदच्छेद'?'padacchedaBlock':label==='अन्वय'?'anvayaBlock':label==='वारकरी चिंतन'?'reflectionBlock':label==='जीवनातील उपयोग'?'reflectionBlock':label==='मननासाठी प्रश्न'?'editorialBlock':label==='सविस्तर भाष्य'||label==='तात्त्विक विवेचन'?'bhashyaBlock':label==='प्रवचनासाठी मुद्दे'?'pravachanBlock':label==='संपादकीय पडताळणी नोंदी'?'editorialBlock':label==='संदर्भ व स्रोत'?'sourcesBlock':'');const h=document.createElement('h2');h.textContent=label;const p=document.createElement('p');p.textContent=value;b.append(h,p);root.append(b)}
-function words(label,list){if(!list||!list.length)return;const b=document.createElement('section');b.className='block wordsBlock';const h=document.createElement('h2');h.textContent=label;const dl=document.createElement('dl');dl.className='words';list.forEach(pair=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=pair[0];dd.textContent=pair[1];dl.append(dt,dd)});b.append(h,dl);root.append(b)}
-function list(label,items){if(!items||!items.length)return;const b=document.createElement('section');b.className='block';const h=document.createElement('h2');h.textContent=label;const ul=document.createElement('ul');ul.className='notes';items.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)});b.append(h,ul);root.append(b)}
+function accordion(label,kind){const d=document.createElement('details');d.className='studyStep '+(kind||'');const s=document.createElement('summary');const num=document.createElement('span');num.className='stepNumber';num.textContent=String(root.children.length+1).padStart(2,'0');const title=document.createElement('span');title.className='stepTitle';title.textContent=label;const hint=document.createElement('span');hint.className='stepHint';hint.textContent='वाचा';s.append(num,title,hint);d.append(s);root.append(d);return d}
+function block(label,value){if(!value)return;const b=accordion(label,label==='प्रसंगसंदर्भ'?'contextBlock':label==='पदच्छेद'?'padacchedaBlock':label==='अन्वय'?'anvayaBlock':label==='वारकरी चिंतन'?'reflectionBlock':label==='जीवनातील उपयोग'?'reflectionBlock':label==='मननासाठी प्रश्न'?'editorialBlock':label==='सविस्तर भाष्य'||label==='तात्त्विक विवेचन'?'bhashyaBlock':label==='प्रवचनासाठी मुद्दे'?'pravachanBlock':label==='संपादकीय पडताळणी नोंदी'?'editorialBlock':label==='संदर्भ व स्रोत'?'sourcesBlock':'');const p=document.createElement('p');p.className='stepContent';p.textContent=value;b.append(p)}
+function words(label,list){if(!list||!list.length)return;const b=accordion(label,'wordsBlock');const dl=document.createElement('dl');dl.className='words stepContent';list.forEach(pair=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=pair[0];dd.textContent=pair[1];dl.append(dt,dd)});b.append(dl)}
+function list(label,items){if(!items||!items.length)return;const b=accordion(label,'');const ul=document.createElement('ul');ul.className='notes stepContent';items.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)});b.append(ul)}
 function sub(parent,label,value){if(!value)return;const s=document.createElement('div');s.className='sub';const h=document.createElement('h3');h.textContent=label;const p=document.createElement('p');p.textContent=value;s.append(h,p);parent.append(s)}
 if(ed){
  block('प्रसंगसंदर्भ',ed.context);block('पदच्छेद',ed.padaccheda);block('अन्वय',ed.anvaya);words('शब्दार्थ',ed.wordMeanings);
- const bh=document.createElement('section');bh.className='block bhashyaBlock';const bhh=document.createElement('h2');bhh.textContent='आचार्य भाष्यपरंपरा';bh.append(bhh);
+ const bh=accordion('आचार्य भाष्यपरंपरा','bhashyaBlock');
  if(ed.shankaraBhashya){sub(bh,'आचार्य शंकराचार्य — '+(ed.shankaraBhashya.status||''),ed.shankaraBhashya.summary);sub(bh,'शांकरभाष्य स्रोत',ed.shankaraBhashya.source)}
  if(ed.ramanujaBhashya){sub(bh,'आचार्य रामानुजाचार्य — '+(ed.ramanujaBhashya.status||''),ed.ramanujaBhashya.summary);sub(bh,'रामानुजभाष्य स्रोत',ed.ramanujaBhashya.source)}
  root.append(bh);
- if(ed.dnyaneshwari){const b=document.createElement('section');b.className='block dnyaneshwariBlock';const h=document.createElement('h2');h.textContent='संत ज्ञानेश्वर महाराजांची ज्ञानेश्वरी';b.append(h);sub(b,ed.dnyaneshwari.status||'ज्ञानेश्वरी संदर्भ',ed.dnyaneshwari.summary);sub(b,'स्रोत',ed.dnyaneshwari.source);root.append(b)}
+ if(ed.dnyaneshwari){const b=accordion('संत ज्ञानेश्वर महाराजांची ज्ञानेश्वरी','dnyaneshwariBlock');sub(b,ed.dnyaneshwari.status||'ज्ञानेश्वरी संदर्भ',ed.dnyaneshwari.summary);sub(b,'स्रोत',ed.dnyaneshwari.source)}
  block('वारकरी चिंतन',ed.varkariReflection);list('प्रवचनासाठी मुद्दे',ed.pravachanNotes);list('संपादकीय पडताळणी नोंदी',ed.editorialNotes);
- if(ed.sources&&ed.sources.length){const b=document.createElement('section');b.className='block sourcesBlock';const h=document.createElement('h2');h.textContent='संदर्भ व स्रोत';b.append(h);ed.sources.forEach(s=>{const a=document.createElement('a');a.href=s;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s;b.append(a)});root.append(b)}
+ if(ed.sources&&ed.sources.length){const b=accordion('संदर्भ व स्रोत','sourcesBlock');ed.sources.forEach(s=>{const a=document.createElement('a');a.href=s;a.target='_blank';a.rel='noopener noreferrer';a.textContent=s;b.append(a)})}
 }else if(item){
  words('निवडक महत्त्वाचे शब्दार्थ',item.words);block('सविस्तर भाष्य',item.commentary);block('तात्त्विक विवेचन',item.vistaritBhashya);block('वारकरी चिंतन',item.varkari);block('जीवनातील उपयोग',item.practice);block('मननासाठी प्रश्न',item.mananaPrashna);
 }else{block('अभ्यास नोंद','या श्लोकाचा संस्कृत मूळपाठ उपलब्ध आहे. सविस्तर मराठी भावार्थ, शब्दार्थ, पदच्छेद, अन्वय आणि भाष्य संपादकीय पडताळणीसह पुढील टप्प्यांत जोडले जातील.')}
-const url=(num)=>'bhagavad-gita-shloka.html?chapter='+n+'&verse='+num;
+const url=(num)=>'bhagavad-gita-shloka.html?chapter='+n+'&verse='+num;const steps=[...root.querySelectorAll('.studyStep')];$('studyCount').textContent=steps.length+' अभ्यास विभाग';steps.forEach((d,i)=>{if(i===0)d.open=true;d.querySelector('summary').setAttribute('aria-label','टप्पा '+(i+1)+' : '+d.querySelector('.stepTitle').textContent)});
 $('prev').href=url(Math.max(1,vn-1));$('next').href=url(Math.min(ch.verses.length,vn+1));if(vn===1)$('prev').style.visibility='hidden';if(vn===ch.verses.length)$('next').style.visibility='hidden';
 })();
 </script></body></html>
