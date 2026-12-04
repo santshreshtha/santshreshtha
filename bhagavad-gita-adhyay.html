@@ -8,6 +8,120 @@ main{padding:28px 0 60px}main>section{scroll-margin-top:16px}.panel,.chapterArt,
 .verseHead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 12px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tools input{width:230px;max-width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:9px;padding:10px 12px;font:14px 'Hind Vadodara',sans-serif}.tools button{border:1px solid #d7c3a5;background:#fffaf1;color:#70451f;border-radius:9px;padding:9px 12px;font:600 13px 'Hind Vadodara',sans-serif;cursor:pointer}
 .verse{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden;box-shadow:0 7px 24px #4b2b1609;transition:border-color .18s}.verse.open{border-color:#d4b27c}.verseTop{display:flex;gap:13px;padding:15px 17px;align-items:flex-start}.verseVisual{width:170px;flex:0 0 170px;align-self:center;margin:0;border-radius:10px;overflow:hidden;background:#ead8bb;border:1px solid #e5d2b4}.verseVisual img{display:block;width:100%;height:132px;object-fit:contain;background:#f2e4cf;padding:3px}.verseVisual figcaption{font-size:11px;color:#765236;padding:5px 7px;line-height:1.35}.chapterArt{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:center;background:linear-gradient(130deg,#fffaf0,#f1dfbf);border:1px solid var(--line);border-radius:16px;padding:13px;margin:18px 0 24px}.chapterArt img{display:block;width:100%;height:285px;object-fit:contain;background:linear-gradient(145deg,#f5e4c7,#e8c99d);border-radius:12px;padding:4px}.chapterArt h2{font:23px 'Tiro Devanagari Marathi',serif;color:var(--wine);margin:0 0 7px}.chapterArt p{font-size:14px;line-height:1.85;color:#72543a;margin:0}.chapterArt small{display:block;color:#946c42;margin-top:9px;font-size:12px}.verseNo{flex:0 0 43px;height:36px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:#895729;font-size:13px;font-weight:700}.verseMain{min-width:0;flex:1}.speaker{color:#8b592b;font-size:13px;font-weight:700;margin-bottom:3px}.sanskrit{font:18px/1.9 'Tiro Devanagari Marathi',serif;color:#32130d;white-space:pre-line}.toggle{border:0;background:transparent;color:#8a5728;font:700 13px 'Hind Vadodara',sans-serif;padding:6px 0 0;cursor:pointer}.toggle:after{content:'  ＋'}.verse.open .toggle:after{content:'  −'}.detail{display:none;border-top:1px solid #efe4d2;padding:14px 18px 18px 73px}.verse.open .detail{display:block}.detailBlock{margin:0 0 12px}.detailBlock:last-child{margin-bottom:0}.detailLabel{color:#8a5425;font-weight:700;font-size:14px;margin-bottom:3px}.detailText{font-size:14px;line-height:1.85;color:#634b39;white-space:pre-line}.words{display:grid;grid-template-columns:minmax(100px,.6fr) 1.5fr;gap:4px 12px;font-size:14px;line-height:1.7}.words dt{font-weight:700;color:#4b2b1d}.words dd{margin:0;color:#725b49}.empty{background:#fffaf1;border:1px solid var(--line);border-radius:12px;padding:18px;color:var(--muted);line-height:1.8}.notice{margin-top:17px;background:#f2e6d2;border:1px solid #e4d0ad;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.8;color:#72543a}.footnav{display:flex;justify-content:space-between;gap:12px;margin-top:25px}.footnav a{color:#875321;text-decoration:none;font-weight:700;font-size:14px}footer{background:#28100c;color:#e7d3b3;text-align:center;padding:22px;font-size:14px}
 @media(max-width:700px){.overview{grid-template-columns:1fr}.chapterArt{grid-template-columns:1fr}.chapterArt img{height:auto;max-height:260px;aspect-ratio:16/9}.verseVisual{width:118px;flex-basis:118px}.verseVisual img{height:105px}.verseVisual figcaption{font-size:10px}.segments{grid-template-columns:repeat(2,1fr)}.verseHead{display:block}.tools{margin-top:12px}.tools input{flex:1;width:auto}.detail{padding:13px 14px}.verseTop{padding:13px}.sanskrit{font-size:17px}.words{grid-template-columns:1fr;gap:0}.words dd{margin:0 0 7px 8px}.footnav{flex-wrap:wrap}}
+
+/* Premium reading layout refinement */
+:root{--ink:#211a17;--wine:#32100e;--wine2:#54231b;--gold:#bd8742;--paper:#fffefa;--cream:#f7f3eb;--muted:#75695e;--line:#e9dfd1;--soft:#f3eadb}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:#f7f4ed;background-image:radial-gradient(ellipse at 92% 6%,rgba(211,174,118,.13),transparent 32%),linear-gradient(180deg,#faf8f2 0%,#f3efe6 100%);font-size:16px}
+.wrap{width:min(1120px,91%)}
+.top{background:#24100d;border-bottom:1px solid #bd87424d}
+.top .wrap{height:54px}
+.brand{font-size:15px;letter-spacing:.15px}
+.hero{position:relative;overflow:hidden;padding:28px 0 25px;background:radial-gradient(ellipse at 90% 10%,rgba(205,154,86,.32),transparent 35%),linear-gradient(115deg,#28100e 0%,#492018 58%,#633820 100%);border-bottom:3px solid #c19355}
+.hero:after{content:"";position:absolute;right:-55px;bottom:-140px;width:360px;height:360px;border:1px solid #f2d8a21f;border-radius:50%;box-shadow:0 0 0 28px #f2d8a20a,0 0 0 58px #f2d8a208;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{letter-spacing:1.2px}
+.hero h1{font-size:clamp(28px,4.5vw,42px);line-height:1.28;margin:7px 0 9px}
+.hero p{max-width:850px;font-size:15px;line-height:1.8;color:#f2e5d2}
+.pills{margin-top:14px;gap:9px}
+.pill{padding:8px 15px;border-color:#e5c99b66;background:#fff8ed12;font-size:13px}
+.pill:hover,.pill:focus-visible{background:#f5dfb72b}
+main{padding:24px 0 58px}
+.panel,.chapterArt,.segment,.verse{box-shadow:0 3px 14px rgba(53,32,18,.045)}
+.overview{gap:14px}
+.panel{border-radius:14px;padding:19px 21px;background:rgba(255,254,250,.94)}
+.panel h2{font-size:21px;margin-bottom:8px}
+.panel p{font-size:14px;line-height:1.9}
+.panel.accent{background:linear-gradient(140deg,#fbf4e7,#f2e5d0);border-color:#e9dac2}
+.chapterArt{grid-template-columns:minmax(0,1.12fr) minmax(250px,.88fr);gap:24px;padding:17px;background:linear-gradient(125deg,#fffdf8,#f4e8d5);border-color:#e8d9c4;border-radius:18px;margin:20px 0 30px}
+.chapterArt img{height:auto;aspect-ratio:16/9;object-fit:contain;padding:0;background:#ead8bd;border:1px solid #e1c69f;border-radius:12px}
+.chapterArt h2{font-size:25px;line-height:1.4}
+.chapterArt p{font-size:15px;line-height:1.95;color:#65503e}
+.chapterArt small{font-size:12px;color:#997345}
+.outline{margin:25px 0 32px}
+.outline h2,.verseHead h2{font-size:24px}
+.outline p{font-size:14px;margin:5px 0 14px}
+.segments{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.segment{background:#fffefa;border:1px solid #e9e0d4;border-radius:11px;padding:13px 14px;min-height:86px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.segment:hover{transform:translateY(-2px);border-color:#d5b98e;box-shadow:0 8px 18px #4b2b160c}
+.segment b{font-size:12px;color:#98652f}
+.segment span{font-size:13px;line-height:1.65;color:#5e5147;margin-top:4px}
+.verseHead{margin:30px 0 14px;align-items:center}
+.verseHead h2{font-size:25px}
+.verseHead p{font-size:13px!important;color:#817467!important}
+.tools input{background:#fffefa;border-color:#ded3c3;border-radius:10px;padding:11px 13px}
+.tools button{background:#4b2119;color:#fff4e4;border:1px solid #4b2119;border-radius:10px;padding:10px 14px;transition:.18s}
+.tools button:hover{background:#673426}
+.verse{border:1px solid #e8dfd3;border-radius:15px;margin:13px 0;background:#fffefa;box-shadow:0 3px 12px #35201208}
+.verse.open{border-color:#c7a36f;box-shadow:0 7px 22px #6a492018}
+.verseTop{gap:15px;padding:18px 20px;align-items:center}
+.verseNo{flex-basis:42px;height:40px;border-radius:11px;background:#f3eadb;color:#815329;font-size:13px;border:1px solid #eadbc4}
+.verseMain{padding:1px 0}
+.speaker{font-size:13px;color:#94632f;margin-bottom:7px}
+.sanskrit{font-size:20px;line-height:2.05;color:#2b1711;letter-spacing:.1px}
+.toggle{font-size:13px;padding:9px 0 0;color:#87552a}
+.toggle:hover{text-decoration:underline;text-underline-offset:3px}
+.verseVisual{width:156px;flex-basis:156px;background:#f3e5cf;border-color:#e5d4b8}
+.verseVisual img{height:110px;object-fit:contain;background:#f3e5cf;padding:4px}
+.verseVisual figcaption{background:#fbf5e9;font-size:10px;padding:6px 8px}
+.detail{background:linear-gradient(180deg,#fffdf8,#fbf7ef);padding:18px 22px 20px 78px;border-top:1px solid #eee4d6}
+.detailBlock{margin-bottom:15px}
+.detailLabel{font-size:14px;color:#875329;margin-bottom:5px}
+.detailText{font-size:15px;line-height:1.95;color:#504338}
+.words{gap:5px 14px;font-size:14px}
+.words dt{color:#39251b}
+.words dd{color:#665648}
+.notice{background:#f4ead9;border-color:#e5d2b3;color:#70563d;border-radius:13px;padding:15px 18px}
+.footnav{border-top:1px solid #e6dccd;padding-top:18px}
+.footnav a{color:#75451f}
+footer{background:#24100d;border-top:3px solid #b9874c}
+@media(max-width:760px){
+ .wrap{width:min(100% - 30px,620px)}
+ .top .wrap{height:48px}
+ .hero{padding:22px 0 20px}
+ .hero h1{font-size:clamp(25px,7vw,34px)}
+ .hero p{font-size:14px;line-height:1.75}
+ .pills{gap:7px;margin-top:13px}
+ .pill{padding:7px 11px;font-size:12px}
+ main{padding:18px 0 42px}
+ .overview{gap:10px}
+ .panel{padding:15px 16px}
+ .panel h2{font-size:19px}
+ .chapterArt{grid-template-columns:1fr;gap:14px;padding:11px;margin:16px 0 24px}
+ .chapterArt img{width:100%;aspect-ratio:16/9;height:auto;max-height:none}
+ .chapterArt h2{font-size:21px}
+ .chapterArt p{font-size:14px}
+ .outline{margin:22px 0 26px}
+ .segments{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .segment{min-height:unset;padding:11px 12px}
+ .segment span{font-size:12px;line-height:1.55}
+ .verseHead{margin:25px 0 12px}
+ .verseHead h2{font-size:22px}
+ .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ .tools input{width:100%;min-width:0;font-size:13px}
+ .tools button{font-size:12px;padding:9px 10px;white-space:nowrap}
+ .verseTop{padding:14px 13px;gap:10px;align-items:flex-start}
+ .verseNo{flex-basis:35px;height:34px;font-size:12px}
+ .speaker{font-size:12px;margin-bottom:5px}
+ .sanskrit{font-size:18px;line-height:1.95}
+ .toggle{font-size:12px;padding-top:7px}
+ .verseVisual{width:94px;flex-basis:94px;margin-top:4px}
+ .verseVisual img{height:75px;padding:2px}
+ .verseVisual figcaption{font-size:9px;padding:4px 5px}
+ .detail{padding:14px 14px 16px}
+ .detailText{font-size:14px;line-height:1.85}
+ .words{font-size:13px}
+ .footnav{margin-top:20px}
+}
+@media(max-width:390px){
+ .verseVisual{width:78px;flex-basis:78px}
+ .verseVisual img{height:66px}
+ .verseTop{gap:8px}
+ .sanskrit{font-size:17px}
+ .tools{grid-template-columns:1fr}
+ .tools button{justify-self:start}
+}
+
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ <span>ज्ञानपीठ</span></a><a class="back" href="bhagavad-gita.html">← सर्व १८ अध्याय</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • अध्यायनिहाय स्वाध्याय</div><h1 id="title">अध्याय अभ्यास</h1><p id="summary"></p><div class="pills" id="pills"></div></div></section>
