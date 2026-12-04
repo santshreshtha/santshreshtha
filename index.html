@@ -1347,6 +1347,20 @@ nav a.active .navIcon,nav a:hover .navIcon{color:#ffe4a1}
 @media(max-width:760px){.hero-reference{padding:25px 0 28px;background-position:58% center}.heroReferenceGrid{grid-template-columns:1fr;gap:16px;text-align:center}.heroReferencePortrait{order:1;width:min(78%,310px);margin:auto}.heroReferencePortrait .portrait{height:290px;max-height:290px}.heroReferenceCopy{order:2}.heroReferenceCopy .eyebrow{font-size:14px}.heroTitleLine h1{font-size:clamp(48px,13vw,66px)}.heroInstrument{font-size:42px}.heroReferenceCopy h2{font-size:22px}.heroReferenceCopy p{font-size:16px;padding:0 5px}.heroReferenceCopy .actions{gap:9px}.heroReferenceCopy .btn{font-size:14px;padding:10px 13px}.heroReferenceSide{order:3;width:min(78%,260px);gap:7px}.heroReferenceSide .heroVitthal{height:235px}.heroReferenceSide .heroBlessing{max-width:230px}.heroReferenceSide .heroBlessing strong{font-size:21px}.heroScripture{font-size:22px}.heroScripture b{font-size:30px}}
 @media(max-width:390px){.heroReferencePortrait .portrait{height:255px;max-height:255px}.heroReferenceCopy .actions{flex-direction:column;align-items:center}.heroReferenceCopy .btn{width:min(100%,260px)}.heroReferenceSide .heroVitthal{height:210px}}
 
+
+/* Hero Vitthal: slightly larger, balanced and fully visible */
+.heroReferenceGrid{grid-template-columns:minmax(235px,.82fr) minmax(420px,1.42fr) minmax(205px,.76fr);gap:20px}
+.heroReferenceSide{width:100%;max-width:270px}
+.heroReferenceSide .heroVitthal{width:100%;height:295px;max-width:235px;object-fit:contain;object-position:center bottom;margin:0 auto -5px;filter:drop-shadow(0 10px 15px #170502bb)}
+@media(max-width:900px) and (min-width:701px){
+ .heroReferenceGrid{grid-template-columns:minmax(175px,.72fr) minmax(320px,1.3fr) minmax(180px,.72fr);gap:14px}
+ .heroReferenceSide .heroVitthal{height:265px}
+}
+@media(max-width:700px){
+ .heroReferenceSide{width:min(84%,280px);max-width:280px}
+ .heroReferenceSide .heroVitthal{height:245px;max-width:225px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
