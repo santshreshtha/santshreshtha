@@ -122,6 +122,46 @@ footer{background:#24100d;border-top:3px solid #b9874c}
  .tools button{justify-self:start}
 }
 
+
+/* Decorative manuscript-inspired background and compact verse typography */
+body{position:relative;background-color:#eee6d8;background-image:radial-gradient(ellipse at 8% 12%,rgba(255,250,235,.92),transparent 38%),radial-gradient(ellipse at 92% 34%,rgba(193,145,82,.16),transparent 34%),radial-gradient(circle at 50% 50%,rgba(104,64,39,.045) 1px,transparent 1.6px),linear-gradient(135deg,#f4ecdf 0%,#e9dece 48%,#f7f0e5 100%);background-size:auto,auto,18px 18px,auto;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background:radial-gradient(circle at 50% 50%,transparent 0 68px,rgba(151,105,55,.16) 69px 70px,transparent 71px 92px,rgba(151,105,55,.10) 93px 94px,transparent 95px);background-size:340px 340px;background-position:40px 30px}
+.hero{background-color:#32120e;background-image:radial-gradient(circle at 86% 40%,rgba(214,171,104,.24) 0 2px,transparent 3px),repeating-radial-gradient(circle at 86% 40%,transparent 0 35px,rgba(239,210,159,.075) 36px 37px,transparent 38px 66px),linear-gradient(115deg,#24100f 0%,#482018 52%,#704326 100%);border-bottom:4px solid #b8894c}
+.hero .wrap:after{content:"॥ श्रीकृष्णार्पणमस्तु ॥";display:block;margin-top:12px;color:#e5c58e;font:13px 'Tiro Devanagari Marathi',serif;letter-spacing:1px;opacity:.9}
+main{padding-top:20px}
+.overview{gap:11px}
+.panel{background:rgba(255,251,242,.91);border-color:#dfcfb7;box-shadow:0 5px 18px rgba(77,49,25,.07)}
+.panel.accent{background:linear-gradient(145deg,rgba(250,239,218,.96),rgba(232,211,176,.92))}
+.chapterArt{background:linear-gradient(125deg,rgba(255,248,233,.97),rgba(231,210,178,.94));border-color:#d9c19a;box-shadow:0 8px 24px rgba(79,48,22,.10)}
+.segment{background:rgba(255,251,243,.94);border-color:#dfd1bd;box-shadow:0 3px 10px rgba(74,48,28,.055)}
+.verse{background:rgba(255,254,249,.97);border-color:#dfd3c1;box-shadow:0 4px 15px rgba(69,44,25,.075)}
+.verseTop{align-items:flex-start;padding:14px 17px;gap:13px}
+.verseNo{align-self:flex-start;flex:0 0 36px;height:34px;margin-top:2px;background:linear-gradient(145deg,#f8eedb,#ead9bd);border:1px solid #ddc49c;color:#71471f}
+.verseMain{display:flex;flex-direction:column;gap:0}
+.speaker{margin:0 0 5px;padding-bottom:4px;border-bottom:1px solid #eee3d2}
+.sanskrit{font-size:19px;line-height:1.72;white-space:pre-line;padding:2px 0 0}
+.toggle{margin-top:4px}
+.detail{background:linear-gradient(180deg,rgba(251,245,233,.96),rgba(255,253,247,.98));padding-top:14px;padding-bottom:16px}
+.verseVisual{align-self:flex-start;margin-top:4px}
+@media(max-width:760px){
+ body{background-attachment:scroll;background-size:auto,auto,16px 16px,auto}
+ body:before{opacity:.14;background-size:280px 280px}
+ main{padding-top:15px}
+ .panel{box-shadow:0 3px 12px rgba(77,49,25,.06)}
+ .chapterArt{box-shadow:0 5px 16px rgba(79,48,22,.08)}
+ .segments{gap:7px}
+ .segment{padding:10px 11px}
+ .verse{margin:9px 0;border-radius:13px}
+ .verseTop{padding:12px 11px;gap:9px}
+ .verseNo{flex-basis:32px;height:31px;font-size:11px}
+ .speaker{font-size:12px;margin-bottom:4px;padding-bottom:3px}
+ .sanskrit{font-size:18px;line-height:1.68;letter-spacing:0}
+ .toggle{margin-top:2px;padding-top:5px}
+ .verseVisual{width:78px;flex-basis:78px}
+ .verseVisual img{height:64px}
+ .detail{padding:12px}
+}
+
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ <span>ज्ञानपीठ</span></a><a class="back" href="bhagavad-gita.html">← सर्व १८ अध्याय</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • अध्यायनिहाय स्वाध्याय</div><h1 id="title">अध्याय अभ्यास</h1><p id="summary"></p><div class="pills" id="pills"></div></div></section>
@@ -153,7 +193,7 @@ const root=$('verses');const cards=[];
 ch.verses.forEach(v=>{
  const item=study.find(x=>Number(x.n)===Number(v.n));const card=document.createElement('article');card.className='verse';card.dataset.search=(v.n+' '+v.text+' '+(item?[item.meaning,item.commentary,item.vistaritBhashya,item.varkari,item.mananaPrashna].join(' '):'')).toLowerCase();
  const top=document.createElement('div');top.className='verseTop';const no=document.createElement('div');no.className='verseNo';no.textContent=String(v.n).padStart(2,'0');const main=document.createElement('div');main.className='verseMain';
- const speaker=document.createElement('div');speaker.className='speaker';speaker.textContent=(v.text.split('\n')[0]||'श्रीमद्भगवद्गीता').replace(' ।','');const sans=document.createElement('div');sans.className='sanskrit';sans.textContent=v.text.split('\n').slice(1).join('\n')||v.text;const toggle=document.createElement('button');toggle.className='toggle';toggle.type='button';toggle.textContent=item?'अर्थ, शब्दार्थ आणि भाष्य वाचा':'श्लोक अभ्यास';main.append(speaker,sans,toggle);top.append(no,main);const scene=n===1?({20:['assets/gita-kurukshetra.svg','अर्जुनाची विनंती : रथ दोन्ही सैन्यांच्या मध्ये'],28:['assets/gita-arjuna-vishada.svg','स्वजनदर्शन आणि अर्जुनाचा विषाद'],47:['assets/gita-gandiva.svg','गांडीव खाली ठेवून अर्जुन युद्धातून माघार घेतो']}[Number(v.n)]):null;if(scene){const fig=document.createElement('figure');fig.className='verseVisual';const im=document.createElement('img');im.src=scene[0];im.alt=scene[1];const cap=document.createElement('figcaption');cap.textContent=scene[1];fig.append(im,cap);top.append(fig)}card.append(top);
+ const speaker=document.createElement('div');speaker.className='speaker';speaker.textContent=(v.text.split('\n')[0]||'श्रीमद्भगवद्गीता').replace(' ।','');const sans=document.createElement('div');sans.className='sanskrit';sans.textContent=(v.text.split('\n').slice(1).join('\n')||v.text).replace(/\n\s*\n+/g,'\n').trim();const toggle=document.createElement('button');toggle.className='toggle';toggle.type='button';toggle.textContent=item?'अर्थ, शब्दार्थ आणि भाष्य वाचा':'श्लोक अभ्यास';main.append(speaker,sans,toggle);top.append(no,main);const scene=n===1?({20:['assets/gita-kurukshetra.svg','अर्जुनाची विनंती : रथ दोन्ही सैन्यांच्या मध्ये'],28:['assets/gita-arjuna-vishada.svg','स्वजनदर्शन आणि अर्जुनाचा विषाद'],47:['assets/gita-gandiva.svg','गांडीव खाली ठेवून अर्जुन युद्धातून माघार घेतो']}[Number(v.n)]):null;if(scene){const fig=document.createElement('figure');fig.className='verseVisual';const im=document.createElement('img');im.src=scene[0];im.alt=scene[1];const cap=document.createElement('figcaption');cap.textContent=scene[1];fig.append(im,cap);top.append(fig)}card.append(top);
  const detail=document.createElement('div');detail.className='detail';
  const add=(label,value)=>{if(!value)return;const b=document.createElement('div');b.className='detailBlock';const l=document.createElement('div');l.className='detailLabel';l.textContent=label;const t=document.createElement('div');t.className='detailText';t.textContent=value;b.append(l,t);detail.append(b)};
  if(item){
