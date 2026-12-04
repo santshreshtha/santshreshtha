@@ -268,4 +268,20 @@ const st=document.createElement('style');st.textContent=".verseStudy{margin-top:
 })();
 </script>
 
+<script>
+/* अध्याय निवड: मुख्य पानावर फक्त १८ कार्ड्स; प्रत्येक कार्ड स्वतंत्र अभ्यासपृष्ठ उघडते. */
+(function(){
+ const duplicate=document.getElementById('all-18-chapters');if(duplicate)duplicate.remove();
+ const oldChapter=document.getElementById('adhyay-1');if(oldChapter)oldChapter.remove();
+ document.querySelectorAll('.chapterList .chapter').forEach((card,index)=>{
+   const summary=card.querySelector('summary');if(!summary)return;
+   const n=index+1;
+   summary.addEventListener('click',function(e){e.preventDefault();location.href='bhagavad-gita-adhyay.html?chapter='+n;});
+   card.style.cursor='pointer';
+   card.setAttribute('role','link');
+   card.setAttribute('aria-label','अध्याय '+n+' अभ्यासपृष्ठ उघडा');
+ });
+ const note=document.querySelector('.note');if(note)note.remove();
+})();
+</script>
 </body></html>
