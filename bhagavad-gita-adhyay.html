@@ -20,7 +20,13 @@ $('meta').innerHTML='<span>'+ch.count+' श्लोक</span><span>संस्
 $('intro').textContent='अध्यायाचा संदर्भ: '+ch.summary;
 if(n===1){
  const guide=$('guide');
- const blocks=[['तात्त्विक पार्श्वभूमी','हा अध्याय उपदेश नसून प्रश्न आणि अंतर्गत संघर्षाची मांडणी आहे. अर्जुनाची करुणा खरी आहे; पण करुणा, मोह, कर्तव्य आणि न्याय यांची सरमिसळ झाल्याने निर्णय अस्पष्ट होतो. हाच विषाद पुढील ज्ञानसंवादाची सुरुवात करतो.'],['वारकरी संप्रदायाची अभ्यासदृष्टी','नामस्मरण, संतसंग, सर्वभूतदया, समदृष्टी, सेवा, अहंकारत्याग आणि विवेक ही जोडसूत्रे. ही श्लोकातील शब्दशः शिकवण नसून वारकरी मूल्यांमधून केलेले चिंतन आहे.']];
+ const blocks=[
+ ['गीतेचा संवाद समजून घेऊया','भगवद्गीता हा केवळ युद्धाचा वृत्तांत नाही. संकटात सापडलेल्या मनुष्याच्या प्रश्नांना मार्गदर्शकाने दिलेला संवाद आहे. म्हणून प्रत्येक श्लोक वाचताना तो कोणत्या प्रसंगात आला, प्रश्न कोणता आहे आणि उत्तर कोणत्या जीवनदृष्टीकडे नेते, हे पाहूया.'],
+ ['तात्त्विक पार्श्वभूमी','हा अध्याय उपदेश नसून प्रश्न आणि अंतर्गत संघर्षाची मांडणी आहे. अर्जुनाची करुणा खरी आहे; पण करुणा, मोह, कर्तव्य आणि न्याय यांची सरमिसळ झाल्याने निर्णय अस्पष्ट होतो. हाच विषाद पुढील ज्ञानसंवादाची सुरुवात करतो.'],
+ ['श्लोकाचा अभ्यास कसा करावा?','प्रथम संस्कृत श्लोक शांतपणे वाचा. नंतर भावार्थ आणि महत्त्वाचे शब्द समजून घ्या. त्यानंतर प्रसंग, भाष्य आणि तात्त्विक विवेचनाचा विचार करा. शेवटी मननप्रश्न स्वतःला विचारा आणि त्या विचाराचा आपल्या आचरणाशी संबंध लावा.'],
+ ['वारकरी संप्रदायाची अभ्यासदृष्टी','नामस्मरण, संतसंग, सर्वभूतदया, समदृष्टी, सेवा, अहंकारत्याग आणि विवेक ही जोडसूत्रे. ही श्लोकातील शब्दशः शिकवण नसून वारकरी मूल्यांमधून केलेले चिंतन आहे.'],
+ ['स्वाध्यायाची दिशा','घाईने अनेक श्लोक पूर्ण करण्यापेक्षा थोडे वाचून त्यावर मनन करणे अधिक फलदायी ठरू शकते. मतभेद किंवा कठीण प्रश्न आढळल्यास त्यांची नोंद ठेवा. श्रद्धा आणि विवेक या दोन्हींच्या साहाय्याने अभ्यास पुढे न्या.']
+ ];
  blocks.forEach(([t,p])=>{const a=document.createElement('article'),h=document.createElement('h3'),x=document.createElement('p');h.textContent=t;x.textContent=p;a.append(h,x);guide.append(a)});
 }
 const root=$('verses');
@@ -34,7 +40,7 @@ ch.verses.forEach((v,i)=>{
   const add=(label,value)=>{if(!value)return;const p=document.createElement('p'),b=document.createElement('b');b.className='label';b.textContent=label+' ';p.append(b,document.createTextNode(value));d.append(p)};
   add('भावार्थ:',item.meaning);
   if(item.words&&item.words.length){const h=document.createElement('div');h.className='label';h.textContent='महत्त्वाचे शब्दार्थ';d.append(h);const dl=document.createElement('dl');dl.className='wordlist';item.words.forEach(pair=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=pair[0];dd.textContent=pair[1];dl.append(dt,dd)});d.append(dl)}
-  add('सविस्तर भाष्य:',item.commentary);add('तात्त्विक विवेचन:',item.vistaritBhashya);add('वारकरी चिंतन:',item.varkari);add('जीवनातील उपयोग:',item.practice);card.append(d);
+  add('सविस्तर भाष्य:',item.commentary);add('तात्त्विक विवेचन:',item.vistaritBhashya);add('वारकरी चिंतन:',item.varkari);add('जीवनातील उपयोग:',item.practice);add('मननासाठी प्रश्न:',item.mananaPrashna);card.append(d);
  } else if(n!==1){const p=document.createElement('p');p.textContent='या श्लोकाचा सविस्तर मराठी भावार्थ आणि भाष्य पुढील संपादकीय टप्प्यात जोडले जाईल.';card.append(p)}
  root.append(card);
 });
