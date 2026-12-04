@@ -355,10 +355,19 @@ main{padding:24px 0 54px}
 }
 @media(max-width:390px){.tools{grid-template-columns:1fr}.tools button{justify-self:start}}
 
+
+.verseLink{display:flex;gap:13px;align-items:flex-start;padding:14px 16px;margin:9px 0;border:1px solid #dfd3c1;border-radius:13px;background:rgba(255,254,249,.97);color:inherit;text-decoration:none;box-shadow:0 3px 12px rgba(69,44,25,.055);transition:transform .16s,border-color .16s,box-shadow .16s}
+.verseLink:hover,.verseLink:focus-visible{transform:translateY(-1px);border-color:#c7a36f;box-shadow:0 7px 18px #6a492018;outline:2px solid #c7a36f55;outline-offset:2px}
+.verseLink .verseNo{flex:0 0 36px;height:34px;display:grid;place-items:center;border-radius:9px;background:#f3eadb;color:#815329;font-size:12px;font-weight:700}
+.verseLinkBody{display:flex;flex-direction:column;min-width:0;gap:3px}
+.verseLink .speaker{font-size:12px;color:#94632f;font-weight:700}
+.verseLink .sanskrit{font:17px/1.65 'Tiro Devanagari Marathi',serif;color:#2b1711;white-space:pre-line}
+.verseHint{font-size:12px;color:#87552a;font-weight:600;margin-top:3px}
+@media(max-width:760px){.verseLink{padding:11px 10px;gap:9px;margin:7px 0}.verseLink .verseNo{flex-basis:31px;height:30px}.verseLink .sanskrit{font-size:16px;line-height:1.6}.verseHint{font-size:11px}}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ <span>ज्ञानपीठ</span></a><a class="back" href="bhagavad-gita.html">← सर्व १८ अध्याय</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • अध्यायनिहाय स्वाध्याय</div><h1 id="title">अध्याय अभ्यास</h1><p id="summary"></p><div class="pills" id="pills"></div></div></section>
-<main class="wrap"><section class="overview" id="overview"></section><section id="chapterArt"></section><section class="outline" id="outline"></section><section class="verseHead"><div><h2>श्लोकनिहाय अभ्यास</h2><p id="verseCount" style="margin:4px 0 0;color:#786354;font-size:14px">श्लोक निवडा आणि अर्थ-विवेचन उघडा.</p></div><div class="tools"><input id="filter" type="search" placeholder="श्लोक क्रमांक किंवा शब्द शोधा…" aria-label="श्लोक शोधा"><button id="toggleAll" type="button">सर्व भाष्ये उघडा</button></div></section><section id="verses"></section><div class="footnav"><a id="prev" href="#">← मागील अध्याय</a><a id="next" href="#">पुढील अध्याय →</a></div><section class="notice" id="notice"></section></main><footer>॥ राम कृष्ण हरी ॥ • संतश्रेष्ठ वारकरी ज्ञानपीठ</footer>
+<main class="wrap"><section class="overview" id="overview"></section><section id="chapterArt"></section><section class="outline" id="outline"></section><section class="verseHead"><div><h2>श्लोकनिहाय अभ्यास</h2><p id="verseCount" style="margin:4px 0 0;color:#786354;font-size:14px">श्लोक निवडा आणि अर्थ-विवेचन उघडा.</p></div><div class="tools"><input id="filter" type="search" placeholder="श्लोक क्रमांक किंवा शब्द शोधा…" aria-label="श्लोक शोधा"></div></section><section id="verses"></section><div class="footnav"><a id="prev" href="#">← मागील अध्याय</a><a id="next" href="#">पुढील अध्याय →</a></div><section class="notice" id="notice"></section></main><footer>॥ राम कृष्ण हरी ॥ • संतश्रेष्ठ वारकरी ज्ञानपीठ</footer>
 <script src="assets/gita-chapters.js"></script><script src="assets/gita-study-ch1.js"></script><script src="assets/gita-marathi-study.js"></script>
 <script>
 (function(){
@@ -384,30 +393,20 @@ const sections=n===1?[
 const sg=document.createElement('div');sg.className='segments';sections.forEach(([a,b,c])=>{const x=document.createElement('div');x.className='segment';const z=document.createElement('b');z.textContent=a;const y=document.createElement('span');y.textContent=b+' — '+c;x.append(z,y);sg.append(x)});outline.append(sg);
 const root=$('verses');const cards=[];
 ch.verses.forEach(v=>{
- const item=study.find(x=>Number(x.n)===Number(v.n)),editorial=marathiStudy.find(x=>Number(x.verse)===Number(v.n));const card=document.createElement('article');card.className='verse';card.dataset.search=(v.n+' '+v.text+' '+(item?[item.meaning,item.commentary,item.vistaritBhashya,item.varkari,item.mananaPrashna].join(' '):'')+' '+(editorial?[editorial.marathiTranslation,editorial.padaccheda,editorial.anvaya,editorial.context,editorial.varkariReflection].join(' '):'')).toLowerCase();
- const top=document.createElement('div');top.className='verseTop';const no=document.createElement('div');no.className='verseNo';no.textContent=String(v.n).padStart(2,'0');const main=document.createElement('div');main.className='verseMain';
- const verseLines=v.text.split('\n').map(s=>s.trim()).filter(Boolean);const speaker=document.createElement('div');speaker.className='speaker';speaker.textContent=(verseLines.length>1?verseLines[0]:'श्रीमद्भगवद्गीता').replace(' ।','');const sans=document.createElement('div');sans.className='sanskrit';sans.textContent=verseLines.length>1?verseLines.slice(1).join('\n'):(verseLines[0]||v.text);const toggle=document.createElement('button');toggle.className='toggle';toggle.type='button';toggle.textContent=(item||editorial)?'अर्थ, शब्दार्थ आणि भाष्य वाचा':'श्लोक अभ्यास';main.append(speaker,sans,toggle);top.append(no,main);const scene=n===1?({20:['assets/gita-kurukshetra.svg','अर्जुनाची विनंती : रथ दोन्ही सैन्यांच्या मध्ये'],28:['assets/gita-arjuna-vishada.svg','स्वजनदर्शन आणि अर्जुनाचा विषाद'],47:['assets/gita-gandiva.svg','गांडीव खाली ठेवून अर्जुन युद्धातून माघार घेतो']}[Number(v.n)]):null;if(scene){const fig=document.createElement('figure');fig.className='verseVisual';const im=document.createElement('img');im.src=scene[0];im.alt=scene[1];const cap=document.createElement('figcaption');cap.textContent=scene[1];fig.append(im,cap);top.append(fig)}card.append(top);
- const detail=document.createElement('div');detail.className='detail';
- const add=(label,value)=>{if(!value)return;const b=document.createElement('div');b.className='detailBlock';const l=document.createElement('div');l.className='detailLabel';l.textContent=label;const t=document.createElement('div');t.className='detailText';t.textContent=value;b.append(l,t);detail.append(b)};
- if(editorial){
- add('पदच्छेद',editorial.padaccheda);add('अन्वय',editorial.anvaya);
- if(editorial.wordMeanings&&editorial.wordMeanings.length){const b=document.createElement('div');b.className='detailBlock';const l=document.createElement('div');l.className='detailLabel';l.textContent='शब्दार्थ';const dl=document.createElement('dl');dl.className='words';editorial.wordMeanings.forEach(pair=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=pair[0];dd.textContent=pair[1];dl.append(dt,dd)});b.append(l,dl);detail.append(b)}
- add('स्वतंत्र मराठी अनुवाद',editorial.marathiTranslation);add('प्रसंगसंदर्भ',editorial.context);
- if(editorial.shankaraBhashya){add('आचार्य शंकराचार्य — भाष्यस्थिती',editorial.shankaraBhashya.status);add('शांकरभाष्य : संपादकीय नोंद',editorial.shankaraBhashya.summary);add('शांकरभाष्य स्रोत',editorial.shankaraBhashya.source)}
- if(editorial.ramanujaBhashya){add('आचार्य रामानुजाचार्य — भाष्य',editorial.ramanujaBhashya.summary);add('रामानुजभाष्य स्रोत',editorial.ramanujaBhashya.source)}
- if(editorial.dnyaneshwari){add('ज्ञानेश्वरी संदर्भ',editorial.dnyaneshwari.summary);add('ज्ञानेश्वरी स्रोत',editorial.dnyaneshwari.source)}
- add('वारकरी चिंतन',editorial.varkariReflection);if(editorial.pravachanNotes&&editorial.pravachanNotes.length)add('प्रवचनासाठी मुद्दे',editorial.pravachanNotes.join('\\n'));
-}
-if(item){
- if(!editorial)add('मराठी भावार्थ',item.meaning);
- if(item.words&&item.words.length){const b=document.createElement('div');b.className='detailBlock';const l=document.createElement('div');l.className='detailLabel';l.textContent='निवडक महत्त्वाचे शब्दार्थ';const dl=document.createElement('dl');dl.className='words';item.words.forEach(pair=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=pair[0];dd.textContent=pair[1];dl.append(dt,dd)});b.append(l,dl);detail.append(b)}
- if(!editorial){add('सविस्तर भाष्य',item.commentary);add('तात्त्विक विवेचन',item.vistaritBhashya);add('वारकरी चिंतन',item.varkari)}add('जीवनातील उपयोग',item.practice);add('मननासाठी प्रश्न',item.mananaPrashna);
- }else if(!item){add('अभ्यास नोंद','या अध्यायातील श्लोकाचा संस्कृत मूळपाठ उपलब्ध आहे. सविस्तर मराठी भावार्थ, पदच्छेद, अन्वय आणि भाष्य संपादकीय पडताळणीसह पुढील टप्प्यांत जोडले जाईल.')}
- toggle.addEventListener('click',()=>{card.classList.toggle('open');toggle.textContent=card.classList.contains('open')?'भाष्य बंद करा':'अर्थ, शब्दार्थ आणि भाष्य वाचा'});card.append(detail);root.append(card);cards.push(card);
+ const item=study.find(x=>Number(x.n)===Number(v.n)),editorial=marathiStudy.find(x=>Number(x.verse)===Number(v.n));
+ const card=document.createElement('a');card.className='verseLink';card.href='bhagavad-gita-shloka.html?chapter='+n+'&verse='+v.n;
+ const no=document.createElement('span');no.className='verseNo';no.textContent=String(v.n).padStart(2,'0');
+ const body=document.createElement('span');body.className='verseLinkBody';
+ const lines=v.text.split('\\n').map(s=>s.trim()).filter(Boolean);
+ const speaker=document.createElement('span');speaker.className='speaker';speaker.textContent=(lines.length>1?lines[0]:'श्रीमद्भगवद्गीता').replace(' ।','');
+ const sans=document.createElement('span');sans.className='sanskrit';sans.textContent=lines.length>1?lines.slice(1).join('\\n'):(lines[0]||v.text);
+ const hint=document.createElement('span');hint.className='verseHint';hint.textContent=(item||editorial)?'सविस्तर अर्थ व अभ्यास वाचा →':'या श्लोकाचा स्वतंत्र अभ्यास उघडा →';
+ body.append(speaker,sans,hint);card.append(no,body);
+ const search=[v.n,v.text,item?[item.meaning,item.commentary,item.vistaritBhashya,item.varkari].join(' '):'',editorial?[editorial.marathiTranslation,editorial.context,editorial.varkariReflection].join(' '):''].join(' ').toLowerCase();
+ card.dataset.search=search;root.append(card);cards.push(card);
 });
 function filter(){const q=$('filter').value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const yes=!q||c.dataset.search.includes(q);c.hidden=!yes;if(yes)shown++});$('verseCount').textContent=shown+' / '+ch.verses.length+' श्लोक दाखवले जात आहेत.'}
 $('filter').addEventListener('input',filter);filter();
-let all=false;$('toggleAll').addEventListener('click',()=>{all=!all;cards.forEach(c=>{if(!c.hidden){c.classList.toggle('open',all);const b=c.querySelector('.toggle');if(b)b.textContent=all?'भाष्य बंद करा':'अर्थ, शब्दार्थ आणि भाष्य वाचा'}});$('toggleAll').textContent=all?'सर्व भाष्ये बंद करा':'सर्व भाष्ये उघडा'});
 $('prev').href='bhagavad-gita-adhyay.html?chapter='+Math.max(1,n-1);$('next').href='bhagavad-gita-adhyay.html?chapter='+Math.min(18,n+1);if(n===1)$('prev').style.visibility='hidden';if(n===18)$('next').style.visibility='hidden';
 if(view==='marathi'){cards.forEach(c=>{const has=c.querySelector('.detail').children.length>0;if(has){c.classList.add('open');const b=c.querySelector('.toggle');if(b)b.textContent='भाष्य बंद करा'}});$('verseCount').textContent='मराठी भावार्थ व उपलब्ध विवेचन उघडले आहे.';setTimeout(()=>$('verses').scrollIntoView({behavior:'smooth',block:'start'}),120)}else if(view==='sanskrit'){cards.forEach(c=>{c.classList.remove('open')});$('verseCount').textContent='संस्कृत मूळपाठ — श्लोकनिहाय वाचन';setTimeout(()=>$('verses').scrollIntoView({behavior:'smooth',block:'start'}),120)}
 $('notice').textContent=n===1?'संपादकीय नोंद: या अध्यायातील वारकरी चिंतन हे संतपरंपरेच्या मूल्यांवर आधारित स्वतंत्र चिंतन आहे; ते मूळ श्लोकाचा शब्दशः अर्थ नाही. श्लोक १.४१–१.४३ मधील सामाजिक संकल्पना तत्कालीन संदर्भात समजून घ्याव्यात; त्यांचा उपयोग जातिभेद किंवा स्त्रीदोषारोपाचे समर्थन करण्यासाठी केलेला नाही.':'संपादकीय नोंद: उपलब्ध संस्कृत पाठ हा अभ्यासाचा आधार आहे. मराठी भाष्य व इतर अभ्यासघटक स्रोतपडताळणी आणि संपादकीय लेखनानंतर टप्प्याटप्प्याने जोडले जातील.';
