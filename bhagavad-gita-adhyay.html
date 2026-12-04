@@ -266,6 +266,20 @@ footer{padding:13px;font-size:12px}
  .tools input{width:58%}
 }
 
+
+/* Final compact spacing and devotional artwork accents */
+.hero{background-image:url('assets/gita-hero-temple.svg'),radial-gradient(ellipse at 50% 120%,rgba(202,145,69,.27),transparent 54%),linear-gradient(110deg,#29100e,#51251a 55%,#32130f);background-repeat:no-repeat,no-repeat,no-repeat;background-position:right 12px center,center,center;background-size:auto 100%,auto,auto}
+.hero:after{display:none}
+.hero .wrap:after{display:block!important}
+.chapterArt{background:linear-gradient(120deg,#fff7e8,#ead5b4);border-color:#d5bd96}
+.chapterArt img{object-fit:cover;object-position:center 42%;background:#b56e32}
+.verseVisual{display:none}
+@media(max-width:760px){
+ .hero{background-size:auto 100%,auto,auto;background-position:right -75px center,center,center}
+ .hero .wrap:after{display:block!important}
+ .chapterArt img{object-position:center 42%}
+}
+
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ <span>ज्ञानपीठ</span></a><a class="back" href="bhagavad-gita.html">← सर्व १८ अध्याय</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • अध्यायनिहाय स्वाध्याय</div><h1 id="title">अध्याय अभ्यास</h1><p id="summary"></p><div class="pills" id="pills"></div></div></section>
