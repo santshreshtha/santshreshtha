@@ -90,7 +90,7 @@ footer a{color:#f2c879}
 .fullChapterHint{font-size:13px;color:#806957;margin:12px 0 0}
 @media(max-width:700px){.chapterJump{grid-template-columns:repeat(2,1fr)}.fullChapter>summary{padding:13px}.fullChapterBody{padding:0 13px 15px}.fullVerseText{font-size:17px}}
 
-</style>
+.verseStudy{margin-top:13px;border-top:1px solid #efe4d2;padding-top:10px}.verseStudy>summary{cursor:pointer;color:#8b4e25;font-weight:700;font-size:14px;list-style:none}.verseStudy>summary::-webkit-details-marker{display:none}.verseStudy>summary:after{content:"＋";margin-left:8px}.verseStudy[open]>summary:after{content:"−"}.verseStudy p{font-size:15px;line-height:1.85;color:#634631;margin:10px 0}.wordHeading{font-weight:700;color:#71351d;margin:12px 0 6px}.wordList{display:grid;grid-template-columns:minmax(100px,.7fr) 2fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.7}.wordList dt{font-weight:700;color:#452317}.wordList dd{margin:0;color:#72594a}.studyLabel{font-weight:700;color:#8b4e25}.chapterStudyGuide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}.chapterStudyGuide article{background:#fffaf0;border:1px solid #ead8b9;border-radius:13px;padding:15px}.chapterStudyGuide h3{margin:0 0 7px;color:#71351d;font-size:17px}.chapterStudyGuide p,.chapterStudyGuide li{font-size:14px;line-height:1.8;color:#634631}.chapterStudyGuide ul{padding-left:19px;margin:5px 0}.chapterStudyGuide .wide{grid-column:1/-1}@media(max-width:650px){.chapterStudyGuide{grid-template-columns:1fr}.chapterStudyGuide .wide{grid-column:auto}.wordList{grid-template-columns:1fr;gap:0}.wordList dd{margin:0 0 7px 8px}}</style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ</a><a class="back" href="index.html#grantha">← ग्रंथ अभ्यासाकडे</a></div></header>
@@ -208,6 +208,24 @@ footer a{color:#f2c879}
 </script>
 
 <script src="assets/gita-study-ch1.js"></script>
+<script>
+(function(){
+const study=window.SANTSHRESHTHA_GITA_STUDY||{},chapter=document.getElementById('chapter-1');if(!chapter||!study[1])return;
+const guide=document.createElement('div');guide.className='chapterStudyGuide';
+guide.innerHTML='<article><h3>तात्त्विक पार्श्वभूमी</h3><p>हा अध्याय उपदेश नसून प्रश्न आणि अंतर्गत संघर्षाची मांडणी आहे. अर्जुनाची करुणा खरी आहे; पण करुणा, मोह, कर्तव्य आणि न्याय यांची सरमिसळ झाल्याने निर्णय अस्पष्ट होतो. हाच विषाद पुढील ज्ञानसंवादाची सुरुवात करतो.</p></article><article><h3>वारकरी संप्रदायाची अभ्यासदृष्टी</h3><p>नामस्मरण, संतसंग, सर्वभूतदया, समदृष्टी, सेवा, अहंकारत्याग आणि विवेक ही जोडसूत्रे. ही प्रत्येक श्लोकातील शब्दशः शिकवण असल्याचा दावा नसून वारकरी मूल्यांमधून केलेले चिंतन आहे.</p></article><article><h3>मुख्य संकल्पना</h3><ul><li><b>धर्मक्षेत्र:</b> निर्णयाची नैतिक कसोटी असलेली कृतीभूमी.</li><li><b>विषाद:</b> मनातील संभ्रम, जो योग्य प्रश्नांकडे नेऊ शकतो.</li><li><b>मोह:</b> आसक्तीमुळे विवेक झाकला जाणे.</li><li><b>विवेक:</b> भावना, कर्तव्य, न्याय आणि परिणामांचा समतोल विचार.</li></ul></article><article><h3>स्वाध्याय व आचरण</h3><ul><li>दररोज एक श्लोक वाचा आणि महत्त्वाचे शब्द समजून घ्या.</li><li>अर्थ मनात धरून शांत चिंतन करा.</li><li>दया, सत्य, समता आणि सेवा यांपैकी एक मूल्य आचरणात आणा.</li><li>शंका असल्यास प्रमाणित भाष्य आणि जाणकारांचा संदर्भ घ्या.</li></ul></article><article class="wide"><h3>श्लोक १.४१–१.४३ : ऐतिहासिक-सामाजिक संदर्भ</h3><p>या श्लोकांत अर्जुन तत्कालीन कुलव्यवस्था, वर्णव्यवस्था आणि स्त्रियांच्या स्थितीविषयी चिंता मांडतो. हे अर्जुनाच्या युक्तिवादाचे वर्णन आहे; आधुनिक जातिभेद, स्त्रीदोषारोप किंवा असमानतेचे समर्थन नाही. वारकरी भक्तिपरंपरेतील समता, सर्वांना नामभक्तीचा अधिकार आणि मानवी प्रतिष्ठा यांच्या प्रकाशात या श्लोकांचे चिकित्सक वाचन करावे.</p></article>';
+chapter.querySelector('.fullChapterBody')?.prepend(guide);
+chapter.querySelectorAll('.fullVerse').forEach(card=>{
+const label=card.querySelector('.fullVerseNo');if(!label)return;const match=label.textContent.match(/(\\d+)/);if(!match)return;
+const item=study[1].find(v=>v.n===Number(match[1]));if(!item)return;
+const d=document.createElement('details');d.className='verseStudy';const s=document.createElement('summary');s.textContent='शब्दार्थ • सविस्तर भाष्य • वारकरी चिंतन';d.appendChild(s);
+const add=(t,val)=>{if(!val)return;const p=document.createElement('p'),b=document.createElement('b');b.className='studyLabel';b.textContent=t+' ';p.append(b,document.createTextNode(val));d.appendChild(p)};
+add('भावार्थ:',item.meaning);
+if(item.words?.length){const h=document.createElement('div');h.className='wordHeading';h.textContent='महत्त्वाचे शब्दार्थ';d.appendChild(h);const dl=document.createElement('dl');dl.className='wordList';item.words.forEach(pair=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=pair[0];dd.textContent=pair[1];dl.append(dt,dd)});d.appendChild(dl)}
+add('सविस्तर भाष्य:',item.commentary);add('वारकरी चिंतन:',item.varkari);add('जीवनातील उपयोग:',item.practice);card.appendChild(d);
+});
+const st=document.createElement('style');st.textContent=".verseStudy{margin-top:13px;border-top:1px solid #efe4d2;padding-top:10px}.verseStudy>summary{cursor:pointer;color:#8b4e25;font-weight:700;font-size:14px;list-style:none}.verseStudy>summary::-webkit-details-marker{display:none}.verseStudy>summary:after{content:\"＋\";margin-left:8px}.verseStudy[open]>summary:after{content:\"−\"}.verseStudy p{font-size:15px;line-height:1.85;color:#634631;margin:10px 0}.wordHeading{font-weight:700;color:#71351d;margin:12px 0 6px}.wordList{display:grid;grid-template-columns:minmax(100px,.7fr) 2fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.7}.wordList dt{font-weight:700;color:#452317}.wordList dd{margin:0;color:#72594a}.studyLabel{font-weight:700;color:#8b4e25}.chapterStudyGuide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}.chapterStudyGuide article{background:#fffaf0;border:1px solid #ead8b9;border-radius:13px;padding:15px}.chapterStudyGuide h3{margin:0 0 7px;color:#71351d;font-size:17px}.chapterStudyGuide p,.chapterStudyGuide li{font-size:14px;line-height:1.8;color:#634631}.chapterStudyGuide ul{padding-left:19px;margin:5px 0}.chapterStudyGuide .wide{grid-column:1/-1}@media(max-width:650px){.chapterStudyGuide{grid-template-columns:1fr}.chapterStudyGuide .wide{grid-column:auto}.wordList{grid-template-columns:1fr;gap:0}.wordList dd{margin:0 0 7px 8px}}";document.head.appendChild(st);
+})();
+</script>
 <script>
 (function(){
  const study=window.SANTSHRESHTHA_GITA_STUDY||{};
