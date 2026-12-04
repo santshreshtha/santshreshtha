@@ -20,14 +20,14 @@ const chapters=window.SANTSHRESHTHA_GITA||[],ch=chapters.find(x=>x.number===n),o
 const $=id=>document.getElementById(id);if(!ch){$('title').textContent='अध्याय उपलब्ध नाही';return}
 const v=ch.verses.find(x=>Number(x.n)===vn);if(!v){$('title').textContent='श्लोक उपलब्ध नाही';return}
 const item=old.find(x=>Number(x.n)===vn),ed=data.find(x=>Number(x.verse)===vn);
-const lines=v.text.split('\\n').map(x=>x.trim()).filter(Boolean),hasSpeaker=lines.length>1;
+const lines=v.text.split('\n').map(x=>x.trim()).filter(Boolean),hasSpeaker=lines.length>1;
 const title='अध्याय '+String(n).padStart(2,'0')+' • श्लोक '+String(vn).padStart(2,'0');
 document.title=title+' | संतश्रेष्ठ';$('title').textContent=title;$('summary').textContent=ch.name+' — '+ch.summary;
 $('back').href='bhagavad-gita-adhyay.html?chapter='+n;
 const card=document.createElement('article');card.className='verseCard';
 const label=document.createElement('div');label.className='verseLabel';label.textContent='मूळ संस्कृत पाठ';
 const speaker=document.createElement('div');speaker.className='speaker';speaker.textContent=hasSpeaker?lines[0]:'श्रीमद्भगवद्गीता';
-const sans=document.createElement('div');sans.className='sanskrit';sans.textContent=hasSpeaker?lines.slice(1).join('\\n'):(lines[0]||v.text);
+const sans=document.createElement('div');sans.className='sanskrit';sans.textContent=hasSpeaker?lines.slice(1).join('\n'):(lines[0]||v.text);
 card.append(label,speaker,sans);
 const addTranslation=(value)=>{if(!value)return;const t=document.createElement('div');t.className='translation';t.textContent=value;card.append(t)};
 if(ed)addTranslation(ed.marathiTranslation);else if(item)addTranslation(item.meaning);$('verse').append(card);
