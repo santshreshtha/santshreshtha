@@ -206,4 +206,36 @@ footer a{color:#f2c879}
  });root.appendChild(frag);
 })();
 </script>
+
+<script src="assets/gita-study-ch1.js"></script>
+<script>
+(function(){
+ const study=window.SANTSHRESHTHA_GITA_STUDY||{};
+ const chapter=document.getElementById('chapter-1');
+ if(!chapter||!study[1]) return;
+ chapter.querySelectorAll('.fullVerse').forEach(card=>{
+  const label=card.querySelector('.fullVerseNo');if(!label)return;
+  const match=label.textContent.match(/(\\d+)/);if(!match)return;
+  const item=study[1].find(v=>v.n===Number(match[1]));if(!item)return;
+  const details=document.createElement('details');details.className='verseStudy';
+  const summary=document.createElement('summary');summary.textContent='मराठी भावार्थ व शब्दार्थ';details.appendChild(summary);
+  const meaning=document.createElement('p');meaning.className='verseMeaning';
+  const strong=document.createElement('strong');strong.textContent='भावार्थ: ';
+  meaning.append(strong,document.createTextNode(item.meaning));details.appendChild(meaning);
+  if(item.words.length){
+   const heading=document.createElement('div');heading.className='wordHeading';heading.textContent='शब्दशः अर्थ';details.appendChild(heading);
+   const list=document.createElement('dl');list.className='wordList';
+   item.words.forEach(pair=>{const term=document.createElement('dt');term.textContent=pair[0];const gloss=document.createElement('dd');gloss.textContent=pair[1];list.append(term,gloss);});
+   details.appendChild(list);
+  }else{
+   const note=document.createElement('p');note.className='wordPending';note.textContent='या श्लोकाचा स्वतंत्र शब्दशः अर्थ पुढील संपादकीय टप्प्यात जोडला जाईल.';details.appendChild(note);
+  }
+  card.appendChild(details);
+ });
+ const style=document.createElement('style');
+ style.textContent='.verseStudy{margin-top:13px;border-top:1px solid #efe4d2;padding-top:10px}.verseStudy>summary{cursor:pointer;color:#8b4e25;font-weight:700;font-size:14px;list-style:none}.verseStudy>summary::-webkit-details-marker{display:none}.verseStudy>summary:after{content:"＋";margin-left:8px}.verseStudy[open]>summary:after{content:"−"}.verseMeaning{font-size:15px;line-height:1.85;color:#634631;margin:10px 0}.wordHeading{font-weight:700;color:#71351d;margin:12px 0 6px}.wordList{display:grid;grid-template-columns:minmax(100px,.7fr) 2fr;gap:5px 12px;margin:0;font-size:14px;line-height:1.7}.wordList dt{font-weight:700;color:#452317}.wordList dd{margin:0;color:#72594a}.wordPending{font-size:13px;color:#8a705c;margin:10px 0 0}@media(max-width:520px){.wordList{grid-template-columns:1fr;gap:0}.wordList dd{margin:0 0 7px 8px}}';
+ document.head.appendChild(style);
+})();
+</script>
+
 </body></html>
