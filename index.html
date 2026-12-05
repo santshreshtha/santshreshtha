@@ -2230,6 +2230,25 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
 .eventContent p{max-width:570px;margin:0;color:var(--muted);line-height:1.85}
 .eventFoot{margin-top:17px;padding-top:12px;border-top:1px solid #e7d4b5;width:100%;color:#9a642c;font-family:"Tiro Devanagari Marathi",serif;font-weight:700;letter-spacing:1px}
 @media(max-width:700px){.eventFeature{grid-template-columns:1fr}.eventVisual{min-height:190px}.eventContent{padding:22px 20px}.eventContent h3{font-size:22px}.eventContent p{font-size:14px;line-height:1.8}}
+/* Stage 13 — Gallery visual polish */
+.gallery{align-items:stretch;gap:18px}
+.galleryCard{position:relative;border-radius:20px;background:linear-gradient(180deg,#fffdf8,#fff7e9);border:1px solid #e5d0aa;box-shadow:0 10px 26px rgba(50,19,13,.09)}
+.galleryCard img{width:100%;height:clamp(190px,22vw,260px);padding:0;object-fit:cover;object-position:center 25%;background:#ead9bb}
+.galleryCard span{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:13px 12px;color:#612a1b;font-size:16px;line-height:1.45}
+.galleryCard .photoCredit{font-size:10px;line-height:1.4;font-weight:400;color:#8a715e;margin-top:5px}
+.galleryCard:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(50,19,13,.14);border-color:#d5b477}
+.galleryCard:focus-visible{outline-offset:4px}
+@media(max-width:700px){
+  .gallery{gap:13px}
+  .galleryCard{border-radius:16px}
+  .galleryCard img{height:180px}
+  .galleryCard span{min-height:50px;padding:11px 8px;font-size:14px}
+}
+@media(max-width:390px){
+  .gallery{gap:10px}
+  .galleryCard img{height:155px}
+  .galleryCard span{font-size:13px;padding:10px 6px}
+}
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
