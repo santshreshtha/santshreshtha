@@ -542,10 +542,11 @@ footer{background:#24100d;border-top:4px solid #b77a32}
 .verseHead p{font-size:13px!important;color:#77634d!important}
 .tools input{width:245px;border:1px solid #d6c29e;background:#fffdf8;border-radius:4px 13px 4px 13px;padding:11px 14px;box-shadow:inset 0 1px 3px #4a32100a}
 #verses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch}
-.verseLink{position:relative;display:flex;gap:14px;align-items:flex-start;min-width:0;min-height:142px;margin:0;padding:17px 17px 16px;border:1px solid #dfd0b7;border-radius:5px 17px 5px 17px;background:linear-gradient(145deg,#fffdf7 0%,#fbf4e7 100%);box-shadow:0 5px 16px rgba(58,37,18,.055);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.verseLink{position:relative;display:flex;gap:12px;align-items:flex-start;min-width:0;min-height:142px;margin:0;padding:17px 17px 16px;border:1px solid #dfd0b7;border-radius:5px 17px 5px 17px;background:linear-gradient(145deg,#fffdf7 0%,#fbf4e7 100%);box-shadow:0 5px 16px rgba(58,37,18,.055);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .verseLink:before{content:"";position:absolute;inset:6px;border:1px solid rgba(180,132,65,.16);border-radius:3px 12px 3px 12px;pointer-events:none}
 .verseLink:after{content:"";position:absolute;right:-26px;top:-36px;width:104px;height:104px;border:1px solid rgba(178,128,58,.17);border-radius:50%;box-shadow:0 0 0 12px rgba(178,128,58,.045),0 0 0 25px rgba(178,128,58,.025);pointer-events:none}
 .verseLink:hover,.verseLink:focus-visible{transform:translateY(-3px);border-color:#bd965e;box-shadow:0 12px 25px rgba(58,37,18,.11);outline:2px solid rgba(189,135,66,.35);outline-offset:2px}
+.verseThumb{position:relative;z-index:1;flex:0 0 66px;width:66px;height:66px;object-fit:cover;border-radius:9px;border:1px solid #ddc7a4;background:#f2e5d1;box-shadow:0 2px 8px rgba(60,38,18,.08)}
 .verseLink .verseNo{position:relative;z-index:1;flex:0 0 43px;height:43px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f8edda,#e7d2aa);border:1px solid #d7b77f;color:#71451d;font:700 13px 'Anek Devanagari',sans-serif;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
 .verseLinkBody{position:relative;z-index:1;display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
 .verseLink .speaker{display:inline-flex;align-self:flex-start;margin:0;padding:3px 9px;border:1px solid #e8d8bc;border-radius:3px 10px 3px 10px;background:#f7edda;color:#8b5d2b;font-size:11px;font-weight:700}
@@ -566,7 +567,8 @@ footer{background:#24100d;border-top:4px solid #b77a32}
  .tools{display:flex;margin-top:10px}
  .tools input{width:100%;font-size:12px;padding:10px 12px}
  #verses{grid-template-columns:1fr;gap:9px}
- .verseLink{min-height:unset;padding:14px 13px;gap:11px;border-radius:4px 14px 4px 14px}
+ .verseLink{min-height:unset;padding:14px 13px;gap:10px;border-radius:4px 14px 4px 14px}
+ .verseThumb{flex-basis:54px;width:54px;height:54px;border-radius:7px}
  .verseLink .verseNo{flex-basis:37px;height:37px;font-size:11px}
  .verseLink .speaker{font-size:10px;padding:2px 8px}
  .verseLink .sanskrit{font-size:16px;line-height:1.7;-webkit-line-clamp:3}
@@ -610,7 +612,7 @@ document.title=ch.name+' | भगवद्गीता अभ्यासपी�
 const pill=(label,mode)=>{const a=document.createElement('a');a.className='pill';a.href='bhagavad-gita-adhyay.html?chapter='+n+(mode?'&view='+mode:'')+(mode==='sanskrit'?'#verses':mode==='marathi'?'#verses':'#overview');a.textContent=label;$('pills').append(a)};pill(ch.count+' श्लोक','');pill('संस्कृत मूळपाठ','sanskrit');pill('मराठी अभ्यास','marathi');
 const overview=$('overview');const p1=document.createElement('article');p1.className='panel';const h1=document.createElement('h2');h1.textContent='अध्यायाचा संदर्भ';const tx=document.createElement('p');tx.textContent=ch.summary;p1.append(h1,tx);overview.append(p1);
 const p2=document.createElement('article');p2.className='panel accent';const h2=document.createElement('h2');h2.textContent='अभ्यासाची दिशा';const tx2=document.createElement('p');tx2.textContent=n===1?'अर्जुनाच्या विषादाचा प्रसंग, त्यामागील नैतिक प्रश्न, मनाची अवस्था आणि पुढील ज्ञानसंवादाची पूर्वपीठिका समजून घ्या.':'प्रथम अध्यायाचा संदर्भ समजून घ्या. श्लोक वाचताना वक्ता, प्रसंग, मुख्य संकल्पना आणि अध्यायाच्या एकूण विचारप्रवाहाशी त्याचा संबंध नोंदवा.';p2.append(h2,tx2);overview.append(p2);
-if(n===1){const art=document.createElement('section');art.className='chapterArt';const img=document.createElement('img');img.src='assets/gita-kurukshetra.svg';img.alt='कुरुक्षेत्रावर श्रीकृष्ण आणि अर्जुनाचा रथ';const copy=document.createElement('div');const ah=document.createElement('h2');ah.textContent='कुरुक्षेत्र : गीता संवादाची पार्श्वभूमी';const ap=document.createElement('p');ap.textContent='युद्धभूमीवर उभा असलेला अर्जुन, सारथी श्रीकृष्ण आणि समोर उभी असलेली आप्तस्वकीयांची सेना—याच मानवी द्वंद्वातून गीतेचा संवाद सुरू होतो. हे चित्र अध्यायाच्या कथाप्रसंगाचे स्वतंत्र कलात्मक रूपांकन आहे.';const note=document.createElement('small');note.textContent='मूळ डिजिटल चित्ररचना • संतश्रेष्ठ अभ्यासपीठ';copy.append(ah,ap,note);art.append(img,copy);$('chapterArt').append(art)}
+const chapterArtMap={1:{src:'assets/gita-kurukshetra.svg',title:'कुरुक्षेत्र : गीता संवादाची पार्श्वभूमी',alt:'कुरुक्षेत्रावर श्रीकृष्ण आणि अर्जुनाचा रथ'},2:{src:'assets/gita-gandiva.svg',title:'अर्जुनाचा प्रश्न : आत्मज्ञानाची सुरुवात',alt:'अर्जुनाच्या गांडीवाचे प्रतीकात्मक चित्र'}};const scene=chapterArtMap[n]||{src:'assets/gita-hero-temple.svg',title:ch.name+' : अध्यायाची दृश्य ओळख',alt:ch.name+' या अध्यायाचे प्रतीकात्मक चित्र'};{const art=document.createElement('section');art.className='chapterArt';const img=document.createElement('img');img.src=scene.src;img.alt=scene.alt;img.loading='lazy';img.onerror=()=>{img.onerror=null;img.src='assets/granth-gita.svg'};const copy=document.createElement('div');const ah=document.createElement('h2');ah.textContent=scene.title;const ap=document.createElement('p');ap.textContent=n===1?'युद्धभूमीवरील नातेसंबंध, कर्तव्य आणि करुणा यांचा संघर्ष अर्जुनाच्या मनात उभा राहतो. याच प्रसंगातून श्रीकृष्ण-अर्जुन संवादाची सुरुवात होते.':n===2?'अर्जुनाच्या संभ्रमाला उत्तर देताना श्रीकृष्ण आत्म्याचे स्वरूप, कर्तव्य आणि समत्वबुद्धी यांचा विचार स्पष्ट करतात.':ch.summary;const note=document.createElement('small');note.textContent='अध्यायाशी संबंधित प्रतीकात्मक चित्र • संतश्रेष्ठ अभ्यासपीठ';copy.append(ah,ap,note);art.append(img,copy);$('chapterArt').append(art)}
 const root=$('verses');const cards=[];
 ch.verses.forEach(v=>{
  const item=study.find(x=>Number(x.n)===Number(v.n)),editorial=marathiStudy.find(x=>Number(x.verse)===Number(v.n));
@@ -619,9 +621,9 @@ ch.verses.forEach(v=>{
  const body=document.createElement('span');body.className='verseLinkBody';
  const lines=v.text.split('\n').map(s=>s.trim()).filter(Boolean);
  const speaker=document.createElement('span');speaker.className='speaker';speaker.textContent=(lines.length>1?lines[0]:'श्रीमद्भगवद्गीता').replace(' ।','');
- const sans=document.createElement('span');sans.className='sanskrit';sans.textContent=lines.length>1?lines.slice(1).join('\n'):(lines[0]||v.text);
+ const sans=document.createElement('span');sans.className='sanskrit';sans.textContent=lines.length>1?lines.slice(1).join('\n'):(lines[0]||v.text);const thumb=document.createElement('img');thumb.className='verseThumb';const verseScene=n===1?(Number(v.n)>=20?'assets/gita-arjuna-vishada.svg':'assets/gita-kurukshetra.svg'):n===2?'assets/gita-gandiva.svg':'assets/granth-gita.svg';thumb.src=verseScene;thumb.alt='श्लोक '+v.n+' साठी प्रसंगसूचक चित्र';thumb.loading='lazy';thumb.onerror=()=>{thumb.onerror=null;thumb.src='assets/granth-gita.svg'};
  const hint=document.createElement('span');hint.className='verseHint';hint.textContent=(item||editorial)?'सविस्तर अर्थ व अभ्यास वाचा →':'या श्लोकाचा स्वतंत्र अभ्यास उघडा →';
- body.append(speaker,sans,hint);card.append(no,body);
+ body.append(speaker,sans,hint);card.append(thumb,no,body);
  const search=[v.n,v.text,item?[item.meaning,item.commentary,item.vistaritBhashya,item.varkari].join(' '):'',editorial?[editorial.marathiTranslation,editorial.context,editorial.varkariReflection].join(' '):''].join(' ').toLowerCase();
  card.dataset.search=search;root.append(card);cards.push(card);
 });
