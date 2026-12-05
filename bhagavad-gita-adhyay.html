@@ -400,6 +400,139 @@ body{
  }
 }
 
+
+/* Varkari granth-inspired chapter reader — new visual direction */
+:root{--chapter-ink:#30231b;--chapter-maroon:#35140f;--chapter-saffron:#bd8138;--chapter-leaf:#58764f;--chapter-paper:#fff9ed}
+html{background:#eee4d3;scroll-behavior:smooth}
+body{
+ color:var(--chapter-ink);
+ background:
+  radial-gradient(ellipse at 10% 8%,rgba(255,251,237,.98),transparent 37%),
+  radial-gradient(ellipse at 90% 45%,rgba(183,135,69,.12),transparent 34%),
+  repeating-linear-gradient(0deg,rgba(107,76,43,.018) 0 1px,transparent 1px 5px),
+  linear-gradient(135deg,#f4ead8,#e9dcc7 52%,#f8f0e2);
+ background-attachment:fixed;
+}
+.top{background:#24100d;border-bottom:3px solid #bd8742;box-shadow:0 4px 18px rgba(34,14,9,.16)}
+.top .wrap{height:54px}
+.brand{font:700 15px 'Anek Devanagari',sans-serif;letter-spacing:.25px}
+.back{padding:7px 12px;border:1px solid #d6b77d66;border-radius:3px 14px 3px 14px;background:#ffffff0a}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;padding:37px 0 32px;
+ background:
+  linear-gradient(90deg,rgba(37,13,11,.98),rgba(55,22,16,.94) 57%,rgba(39,27,43,.92)),
+  url('assets/gita-hero-temple.svg') right 3% center/auto 112% no-repeat;
+ border-bottom:5px solid transparent;border-image:linear-gradient(90deg,#8b4c24,#e1bd7a,#66815d,#8b4c24) 1;
+}
+.hero:before{content:"ॐ";position:absolute;z-index:-1;right:10%;top:50%;transform:translateY(-55%);font:clamp(140px,24vw,260px)/1 'Tiro Devanagari Marathi',serif;color:rgba(237,204,143,.09)}
+.hero:after{content:"ज्ञान • भक्ती • स्वाध्याय";position:absolute;right:5%;bottom:11px;color:#e7c994;font:600 10px 'Anek Devanagari',sans-serif;letter-spacing:2px}
+.hero .wrap{max-width:1120px}
+.eyebrow{display:inline-flex;padding:5px 11px;border:1px solid #d5ad6d66;border-radius:3px 13px 3px 13px;background:#ffffff0b;color:#f0cf91;letter-spacing:1px}
+.hero h1{font-size:clamp(31px,5vw,48px);line-height:1.34;margin:11px 0 8px;color:#fff5df;text-shadow:0 4px 22px #17080666}
+.hero p{max-width:850px;font-size:15px;line-height:1.95;color:#f0dfc3}
+.pills{gap:8px;margin-top:16px}
+.pill{border:1px solid #e5c99b70;border-radius:3px 13px 3px 13px;background:linear-gradient(130deg,#ffffff16,#ffffff08);padding:8px 14px;color:#fff2d9}
+.pill:hover,.pill:focus-visible{background:#d4a65c35;border-color:#edcb8c}
+main{padding:26px 0 58px}
+.panel,.chapterArt,.segment,.verse,.verseLink{box-shadow:0 6px 20px rgba(59,40,20,.065)}
+.overview{gap:13px}
+.panel{position:relative;overflow:hidden;padding:20px 21px;border:1px solid #ddcfb5;border-radius:5px 17px 5px 17px;background:linear-gradient(135deg,rgba(255,252,242,.98),rgba(250,245,233,.95))}
+.panel:after{content:"";position:absolute;right:-30px;bottom:-48px;width:110px;height:110px;border:1px solid #b88a4a25;border-radius:50%;box-shadow:0 0 0 12px #b88a4a08,0 0 0 26px #b88a4a06;pointer-events:none}
+.panel h2{font-size:21px;color:#4a2419;margin-bottom:8px}
+.panel p{font-size:14px;line-height:1.95;color:#6b5843}
+.panel.accent{background:linear-gradient(135deg,#f8edda,#ead6b2);border-color:#d9c19b}
+.panel.accent h2{color:#70451f}
+.chapterArt{
+ position:relative;overflow:hidden;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:22px;
+ padding:14px;border:1px solid #d4bd96;border-radius:5px 19px 5px 19px;
+ background:linear-gradient(120deg,#fff8e9,#ead5b2);box-shadow:0 10px 26px rgba(73,47,20,.10);
+}
+.chapterArt:before{content:"";position:absolute;inset:7px;border:1px solid #b88a4a3b;border-radius:3px 14px 3px 14px;pointer-events:none}
+.chapterArt img{position:relative;z-index:1;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #c8a675;border-radius:3px 13px 3px 13px;box-shadow:0 6px 16px #4a2d1a20}
+.chapterArt h2{font-size:25px;color:#472016;line-height:1.4}
+.chapterArt p{font-size:14px;line-height:2;color:#66503a}
+.chapterArt small{color:#976d3e}
+.outline{margin:28px 0 32px;padding:2px 0 0}
+.outline h2,.verseHead h2{font-size:25px;color:#3e1b14}
+.outline>p{font-size:13px;color:#806c56;margin:4px 0 14px}
+.segments{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.segment{
+ position:relative;overflow:hidden;min-height:100px;padding:13px 14px 12px;
+ border:1px solid #dfcfb3;border-radius:4px 13px 4px 13px;
+ background:linear-gradient(145deg,#fffaf0,#f2e6d1);box-shadow:0 4px 13px #4b2b160a;
+}
+.segment:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#c08a43,#6f855d)}
+.segment b{font:700 12px 'Anek Devanagari',sans-serif;color:#9a642b}
+.segment span{font-size:12px;line-height:1.65;color:#604d39}
+.verseHead{margin:32px 0 15px;padding:15px 17px;border:1px solid #ddc9a5;border-radius:4px 16px 4px 16px;background:linear-gradient(110deg,#fff9eb,#f0e1c4);box-shadow:0 5px 17px #4b2b1609}
+.verseHead h2{font-size:24px}
+.verseHead p{color:#806c56!important;font-size:12px!important}
+.tools input{border:1px solid #d9c7a8;border-radius:3px 12px 3px 12px;background:#fffdf7;padding:10px 13px}
+.tools button{border:1px solid #5b3524;border-radius:3px 12px 3px 12px;background:#472016;color:#fff2dc}
+.verseLink{
+ position:relative;overflow:hidden;align-items:center;gap:15px;padding:15px 18px;margin:10px 0;
+ border:1px solid #d9d0c0;border-left:4px solid #5d7952;border-radius:4px 15px 4px 15px;
+ background:linear-gradient(110deg,#fffaf0 0%,#fffdf8 65%,#f6efdf 100%);
+ box-shadow:0 5px 15px rgba(64,43,22,.055);
+}
+.verseLink:after{content:"";position:absolute;right:-26px;top:-34px;width:90px;height:90px;border:1px solid #b98b4a25;border-radius:50%;pointer-events:none}
+.verseLink:hover,.verseLink:focus-visible{transform:translateY(-2px);border-color:#c39a5f;border-left-color:#a66c2e;box-shadow:0 10px 22px rgba(64,43,22,.11);outline:2px solid #c39a5f55;outline-offset:2px}
+.verseLink .verseNo{flex:0 0 43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#f6edda,#e7d4af);border:1px solid #d8bd8e;color:#6d4723;font:700 13px 'Anek Devanagari',sans-serif;box-shadow:inset 0 0 0 3px #fff9ed}
+.verseLinkBody{gap:5px}
+.verseLink .speaker{font-size:12px;color:#8c5d2c;letter-spacing:.2px}
+.verseLink .sanskrit{font-size:18px;line-height:1.8;color:#332016}
+.verseHint{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#56734d;margin-top:2px}
+.verseHint:after{content:"↗";font-size:13px}
+.notice{border:1px solid #ddc7a0;border-radius:4px 13px 4px 13px;background:linear-gradient(110deg,#f7edda,#efe1c8);color:#70583b}
+.footnav{border-top:1px solid #d8c7a8;padding-top:17px}
+.footnav a{display:inline-flex;padding:9px 13px;border:1px solid #dcc59e;border-radius:3px 12px 3px 12px;background:#fff8e9;color:#69441f}
+footer{background:#24100d;border-top:4px solid #b77a32}
+@media(max-width:760px){
+ body{background-attachment:scroll}
+ .top .wrap{height:47px}
+ .hero{padding:25px 0 28px;background-position:center,right -80px center;background-size:auto,auto 105%}
+ .hero:before{right:0;font-size:150px}
+ .hero:after{right:12px;bottom:8px;font-size:9px;letter-spacing:1px}
+ .hero h1{font-size:28px;line-height:1.4}
+ .hero p{font-size:13px;line-height:1.85}
+ .pills{gap:6px;margin-top:12px}
+ .pill{padding:6px 10px;font-size:11px}
+ main{padding:17px 0 38px}
+ .overview{grid-template-columns:1fr;gap:9px}
+ .panel{padding:14px 15px}
+ .panel h2{font-size:18px}
+ .panel p{font-size:12px;line-height:1.75}
+ .chapterArt{grid-template-columns:1fr;gap:12px;padding:10px;margin:13px 0 22px}
+ .chapterArt img{width:100%;aspect-ratio:16/9;height:auto;max-height:none}
+ .chapterArt h2{font-size:20px}
+ .chapterArt p{font-size:13px;line-height:1.8}
+ .outline{margin:21px 0 24px}
+ .outline h2,.verseHead h2{font-size:20px}
+ .segments{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .segment{min-height:0;padding:10px 10px 10px 12px}
+ .segment b{font-size:10px}
+ .segment span{font-size:11px;line-height:1.55}
+ .verseHead{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;margin:22px 0 12px}
+ .verseHead h2{font-size:19px}
+ .verseHead p{font-size:10px!important}
+ .tools{display:flex;flex:1 1 100%;margin-top:3px}
+ .tools input{width:100%;min-width:0;font-size:12px;padding:9px 10px}
+ .verseLink{padding:12px 11px;gap:10px;margin:8px 0;border-radius:4px 13px 4px 13px}
+ .verseLink .verseNo{flex-basis:35px;height:35px;font-size:11px}
+ .verseLink .speaker{font-size:10px}
+ .verseLink .sanskrit{font-size:16px;line-height:1.7}
+ .verseHint{font-size:10px}
+ .notice{font-size:11px;line-height:1.75;padding:11px 12px}
+ .footnav{gap:8px}
+ .footnav a{font-size:11px;padding:8px 10px}
+}
+@media(max-width:390px){
+ .wrap{width:calc(100% - 24px)}
+ .verseLink .sanskrit{font-size:15px}
+ .verseLink{gap:8px;padding:11px 9px}
+ .verseLink .verseNo{flex-basis:32px;height:32px}
+}
+
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ <span>ज्ञानपीठ</span></a><a class="back" href="bhagavad-gita.html">← सर्व १८ अध्याय</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • अध्यायनिहाय स्वाध्याय</div><h1 id="title">अध्याय अभ्यास</h1><p id="summary"></p><div class="pills" id="pills"></div></div></section>
