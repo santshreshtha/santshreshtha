@@ -672,5 +672,14 @@ $('notice').textContent=n===1?'संपादकीय नोंद: या अ
  .verseLink .speaker{font-size:12px!important}
  .verseHint{font-size:11px!important}
 }
+
+/* Better framing for devotional artwork: keep Krishna and Arjuna faces inside the card crop */
+.verseThumb{object-position:center 24%!important}
+@media(max-width:1024px){
+ .verseThumb{height:220px!important;object-position:center 22%!important}
+}
+@media(max-width:390px){
+ .verseThumb{height:205px!important;object-position:center 20%!important}
+}
 </style>
 </body></html>
