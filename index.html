@@ -2393,7 +2393,7 @@ if(varkariSearchInput&&varkariGallery&&varkariSearchStatus){
     varkariSearchStatus.textContent=query?(visibleCount?visibleCount+' छायाचित्रे सापडली.':'जुळणारे छायाचित्र सापडले नाही. नावाचा दुसरा भाग टाइप करून पाहा.'):'एकूण '+varkariCards.length+' छायाचित्रे उपलब्ध आहेत.';
   });
 }
-// Feedback opens a pre-filled WhatsApp message; the visitor confirms by pressing Send.
+// Feedback opens WhatsApp directly in the current tab; the visitor confirms by pressing Send.
 const feedbackForm=document.getElementById('feedbackForm');
 if(feedbackForm){
   feedbackForm.addEventListener('submit',event=>{
@@ -2402,11 +2402,10 @@ if(feedbackForm){
     const message=document.getElementById('feedbackMessage').value.trim();
     const status=document.getElementById('feedbackStatus');
     if(!message){status.textContent='कृपया अभिप्राय लिहा.';return;}
-    const payload='नमस्कार संतश्रेष्ठ! वेबसाइटसाठी माझा अभिप्राय:\\n'+(name?'नाव: '+name+'\\n':'')+'अभिप्राय: '+message;
+    const payload='नमस्कार संतश्रेष्ठ! वेबसाइटसाठी माझा अभिप्राय:\n'+(name?'नाव: '+name+'\n':'')+'अभिप्राय: '+message;
     const whatsappUrl='https://wa.me/917738789594?text='+encodeURIComponent(payload);
-    const opened=window.open(whatsappUrl,'_blank','noopener,noreferrer');
-    if(opened){status.textContent='WhatsApp उघडले आहे. कृपया मेसेज तपासून Send दाबा.';}
-    else{status.textContent='WhatsApp उघडता आले नाही. कृपया पॉप-अप परवानगी द्या किंवा पुन्हा प्रयत्न करा.';}
+    status.textContent='WhatsApp उघडत आहे... मेसेज तपासून Send दाबा.';
+    window.location.assign(whatsappUrl);
   });
 }
 </script></body></html>
