@@ -2555,6 +2555,53 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
  header .nav>nav .navIcon{display:inline-grid!important;place-items:center!important;flex:0 0 22px!important;font-size:18px!important}
 }
 
+
+/* Final menu layout correction for phone browsers requesting Desktop site */
+@media (min-width:821px) and (max-width:1100px){
+ header .nav>nav,
+ header .nav>nav.open{
+  display:grid!important;
+  width:auto!important;
+  min-width:0!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:none!important;
+  grid-auto-flow:row!important;
+  grid-auto-columns:auto!important;
+  justify-content:normal!important;
+  justify-items:stretch!important;
+  align-content:start!important;
+  align-items:stretch!important;
+  column-gap:12px!important;
+  row-gap:9px!important;
+ }
+ header .nav>nav:not(.open){display:none!important}
+ header .nav>nav>a{
+  display:flex!important;
+  position:static!important;
+  float:none!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  justify-self:stretch!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+  min-height:54px!important;
+  padding:10px 13px!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  text-align:left!important;
+  white-space:normal!important;
+ }
+ header .nav>nav>a:before{display:none!important}
+ header .nav>nav>a .navIcon{
+  width:25px!important;min-width:25px!important;flex:0 0 25px!important;
+  text-align:center!important;font-size:19px!important;
+ }
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
