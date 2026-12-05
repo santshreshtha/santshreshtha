@@ -2004,6 +2004,61 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
  #daily-thought .dailyThoughtTop{font-size:12px!important}
  #daily-thought .photoNote{font-size:11px!important}
 }
+
+/* STAGE 4 — photographic quick-access cards inspired by the reference */
+.quickReference{
+ padding:34px 0 42px!important;
+ background:linear-gradient(180deg,#f8e8c9 0%,#fff4dd 48%,#f2dfbb 100%)!important;
+ border-top:2px solid #dfb56c!important;
+ border-bottom:2px solid #dfb56c!important;
+}
+.quickReference .quickHeading{text-align:center;margin:0 auto 22px}
+.quickReference .quickHeading>span{font-size:12px;letter-spacing:1.2px;color:#9a642d;font-weight:800}
+.quickReference .quickHeading h2{font-size:clamp(23px,2.5vw,32px);color:#70251a;margin:6px 0 0}
+.quickReference .quickGrid{
+ display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ gap:13px!important;
+}
+.quickReference .quickGrid a{
+ display:flex!important;flex-direction:column!important;min-width:0!important;
+ min-height:0!important;padding:7px!important;gap:0!important;
+ overflow:hidden!important;text-decoration:none!important;
+ border:1px solid #dfbf87!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#fffdf6,#f9e9c9)!important;
+ box-shadow:0 7px 18px rgba(89,48,18,.12)!important;
+ transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.quickReference .quickGrid a:hover{
+ transform:translateY(-4px)!important;
+ box-shadow:0 12px 24px rgba(89,48,18,.19)!important;
+}
+.quickReference .quickGrid a img{
+ display:block!important;width:100%!important;height:104px!important;
+ object-fit:cover!important;object-position:center 35%!important;
+ border-radius:11px!important;padding:0!important;
+ background:#e7d2ae!important;
+}
+.quickReference .quickGrid a span{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-height:43px!important;padding:7px 3px 3px!important;
+ text-align:center!important;font-family:"Tiro Devanagari Marathi",serif!important;
+ font-size:clamp(13px,1.05vw,16px)!important;line-height:1.35!important;
+ font-weight:800!important;color:#70251a!important;
+}
+@media(max-width:1000px){
+ .quickReference .quickGrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .quickReference .quickGrid a img{height:118px!important}
+}
+@media(max-width:600px){
+ .quickReference{padding:25px 0 30px!important}
+ .quickReference .wrap{width:calc(100% - 22px)!important}
+ .quickReference .quickHeading{margin-bottom:16px}
+ .quickReference .quickHeading h2{font-size:22px}
+ .quickReference .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .quickReference .quickGrid a{padding:6px!important;border-radius:14px!important}
+ .quickReference .quickGrid a img{height:112px!important;border-radius:9px!important}
+ .quickReference .quickGrid a span{font-size:14px!important;min-height:39px!important}
+}
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
@@ -2043,7 +2098,22 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
 </section>
 <section id="daily-thought" class="soft"><img class="dailySaintLeft" src="assets/tukaram-real.webp" alt="संत तुकाराम महाराज"><img class="dailyVitthalRight" src="assets/vitthal-real.webp" alt="पांडुरंग"><div class="wrap"><div class="head"><div class="eyebrow">दररोज एक नवा विचार • मनन आणि आचरण</div><h2>आजचा संतविचार</h2><p>संतवाङ्मयातील मूल्यांवर आधारित एक छोटा विचार — वाचा, मनन करा आणि जीवनात उतरवण्याचा प्रयत्न करा.</p></div><div class="dailyThoughtCard"><div class="dailyThoughtTop"><span>🪔 आजचे चिंतन</span><span id="dailyThoughtDate"></span></div><blockquote id="dailyThoughtText">जे दुःखी आहेत त्यांना आपले मानून आधार देणे, हीच खरी भक्ती आहे.</blockquote><p id="dailyThoughtMeaning">भक्ती केवळ पूजेत नसते; ती आपल्या वागण्यातून, करुणेतून आणि सेवेतून प्रकट होते.</p><div class="dailyThoughtFooter">॥ राम कृष्ण हरी ॥</div></div><p class="photoNote">टीप: येथे दिलेले दैनिक चिंतन संतविचारांवर आधारित संपादकीय मांडणी आहे; ते संतांचे शब्दशः उद्धरण नाही.</p></div></section>
 
-<div class="quick"><div class="wrap quickGrid"><a href="#study"><b>📖</b><span>भगवद्गीता</span></a><a href="#study"><b>🏹</b><span>रामायण</span></a><a href="#study"><b>☸️</b><span>महाभारत</span></a><a href="#literature"><b>📚</b><span>तुकाराम गाथा</span></a><a href="#literature"><b>📖</b><span>ज्ञानेश्वरी</span></a><a href="#literature"><b>🙏</b><span>संतचरित्र</span></a><a href="#videos"><b>🎵</b><span>अभंग / कीर्तन</span></a><a href="#videos"><b>🎬</b><span>प्रेरणादायी व्हिडिओ</span></a><a href="abhang-sangrah.html"><b>🎵</b><span>अभंग भावार्थ</span></a><a href="sant-tirthakshetre.html"><b>🛕</b><span>संत तीर्थक्षेत्रे</span></a><a href="sant-vichar-abhyas.html"><b>🪔</b><span>संतविचार अभ्यास</span></a><a href="#events"><b>📅</b><span>कार्यक्रम</span></a><a href="#gallery"><b>📷</b><span>छायाचित्रे</span></a><a href="#about"><b>👥</b><span>आमच्याबद्दल</span></a></div></div>
+<section class="quick quickReference" aria-label="संतश्रेष्ठ प्रमुख विभाग"><div class="wrap"><div class="quickHeading"><span>भक्ती • ज्ञान • वारकरी परंपरा</span><h2>संत साहित्य आणि अभ्यासाचे विभाग</h2></div><div class="quickGrid">
+<a href="#study"><img src="assets/gita-kurukshetra.jpg" alt="कुरुक्षेत्रातील श्रीमद्भगवद्गीता संवाद"><span>भगवद्गीता</span></a>
+<a href="#study"><img src="assets/pandharpur-hero.webp" alt="भारतीय आध्यात्मिक परंपरा"><span>रामायण</span></a>
+<a href="#study"><img src="assets/gita-arjuna-vishada.jpg" alt="अर्जुन आणि श्रीकृष्ण"><span>महाभारत</span></a>
+<a href="#literature"><img src="assets/sant-tukaram.jpg" alt="संत तुकाराम महाराज"><span>तुकाराम गाथा</span></a>
+<a href="#literature"><img src="assets/sant-dnyaneshwar.jpg" alt="संत ज्ञानेश्वर माउली"><span>ज्ञानेश्वरी</span></a>
+<a href="#literature"><img src="assets/sant-namdev.jpg" alt="संत नामदेव महाराज"><span>संतचरित्र</span></a>
+<a href="#videos"><img src="assets/sant-eknath.jpg" alt="संत एकनाथ महाराज"><span>अभंग / कीर्तन</span></a>
+<a href="#videos"><img src="assets/sant-tukaram.jpg" alt="संत तुकाराम महाराज"><span>प्रेरणादायी व्हिडिओ</span></a>
+<a href="abhang-sangrah.html"><img src="assets/sant-tukaram.jpg" alt="संत तुकाराम महाराज"><span>अभंग भावार्थ</span></a>
+<a href="sant-tirthakshetre.html"><img src="assets/pandharpur-hero.webp" alt="पंढरपूरची वारी"><span>संत तीर्थक्षेत्रे</span></a>
+<a href="sant-vichar-abhyas.html"><img src="assets/sant-dnyaneshwar.jpg" alt="संत ज्ञानेश्वर माउली"><span>संतविचार अभ्यास</span></a>
+<a href="#events"><img src="assets/pandharpur-hero.webp" alt="वारीचा भक्ती सोहळा"><span>कार्यक्रम</span></a>
+<a href="#gallery"><img src="assets/sant-chokhamela.jpg" alt="संत परंपरेतील छायाचित्र"><span>छायाचित्रे</span></a>
+<a href="#about"><img src="assets/portrait.jpg" alt="संतश्रेष्ठ उपक्रम"><span>आमच्याबद्दल</span></a>
+</div></div></section>
 <section class="searchBand" aria-label="ज्ञानकोश शोधा"><div class="wrap searchPanel"><div><div class="eyebrow">तुमच्या जिज्ञासेचा शोध</div><h2>काय वाचायचे आहे आज?</h2><p>संतचरित्र, ग्रंथ, अभंग, तीर्थक्षेत्र किंवा संतविचार — एका शोधात शोधा.</p></div><div class="searchArea"><label class="srOnly" for="siteSearch">ज्ञानकोशात शोधा</label><div class="searchControl"><input id="siteSearch" type="search" placeholder="उदा. संत तुकाराम, ज्ञानेश्वरी, पंढरपूर..." autocomplete="off"><button type="button" class="searchButton" onclick="document.getElementById('siteSearch').dispatchEvent(new Event('input'))">शोधा <span aria-hidden="true">⌕</span></button></div><div id="searchResults" class="searchResults" aria-live="polite"><span>शोध सुरू करण्यासाठी वरील चौकटीत शब्द टाइप करा.</span></div></div></div></section>
 <section id="literature"><div class="wrap"><div class="head"><div class="eyebrow">ज्ञानाचा अमृतस्रोत</div><h2>संत साहित्य आणि संतविचार</h2><p>संतवाङ्मयातील भक्ती, समता, सदाचार आणि जीवनमूल्ये सोप्या मराठी भाषेत समजून घेऊया.</p></div><div class="cards"><article class="card"><div class="icon">📿</div><h3>तुकाराम गाथा</h3><p>अभंगांच्या माध्यमातून भक्ती, समाजप्रबोधन आणि जीवनाला दिशा देणारे विचार.</p></article><article class="card"><div class="icon">🌼</div><h3>ज्ञानेश्वरी</h3><p>ज्ञानेश्वर माउलींचे तत्त्वज्ञान आणि भगवद्गीतेचा भावार्थ समजून घेण्याचा प्रयत्न.</p></article><article class="card"><div class="icon">🚩</div><h3>संत परंपरा</h3><p>महाराष्ट्रातील संतांचे कार्य, वारकरी संप्रदाय आणि भक्तीची समृद्ध परंपरा.</p></article></div></div></section>
 <section id="saint-life" class="soft"><div class="wrap"><div class="head"><div class="eyebrow">संतांचे जीवन • विचार • कार्य</div><h2>महाराष्ट्रातील संतचरित्र</h2><p>संतांच्या जीवनातील प्रसंग, त्यांची शिकवण आणि समाजासाठी केलेले कार्य जाणून घेऊया.</p></div><div class="cards">
