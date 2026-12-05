@@ -661,8 +661,7 @@ $('prev').href='bhagavad-gita-adhyay.html?chapter='+Math.max(1,n-1);$('next').hr
 if(view==='marathi'){cards.forEach(c=>{const has=c.querySelector('.detail').children.length>0;if(has){c.classList.add('open');const b=c.querySelector('.toggle');if(b)b.textContent='भाष्य बंद करा'}});$('verseCount').textContent='मराठी भावार्थ व उपलब्ध विवेचन उघडले आहे.';setTimeout(()=>$('verses').scrollIntoView({behavior:'smooth',block:'start'}),120)}else if(view==='sanskrit'){cards.forEach(c=>{c.classList.remove('open')});$('verseCount').textContent='संस्कृत मूळपाठ — श्लोकनिहाय वाचन';setTimeout(()=>$('verses').scrollIntoView({behavior:'smooth',block:'start'}),120)}
 $('notice').textContent=n===1?'संपादकीय नोंद: या अध्यायातील वारकरी चिंतन हे संतपरंपरेच्या मूल्यांवर आधारित स्वतंत्र चिंतन आहे; ते मूळ श्लोकाचा शब्दशः अर्थ नाही. श्लोक १.४१–१.४३ मधील सामाजिक संकल्पना तत्कालीन संदर्भात समजून घ्याव्यात; त्यांचा उपयोग जातिभेद किंवा स्त्रीदोषारोपाचे समर्थन करण्यासाठी केलेला नाही.':'संपादकीय नोंद: उपलब्ध संस्कृत पाठ हा अभ्यासाचा आधार आहे. मराठी भाष्य व इतर अभ्यासघटक स्रोतपडताळणी आणि संपादकीय लेखनानंतर टप्प्याटप्प्याने जोडले जातील.';
 })();
-</script></body></html>
-<style>
+</script></script><style>
 /* Chapter 1: spacious illustrated verse cards */
 #verses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
 .verseLink{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto 1fr;gap:10px 13px;padding:12px;margin:0;min-width:0;min-height:100%;border-radius:16px;background:linear-gradient(155deg,#fffefa,#fbf5e9);border:1px solid #dfcfb8;box-shadow:0 5px 18px rgba(69,44,25,.07)}
@@ -681,3 +680,4 @@ $('notice').textContent=n===1?'संपादकीय नोंद: या अ
 }
 @media(max-width:390px){.verseThumb{height:165px}.verseLink .sanskrit{font-size:17px}}
 </style>
+</body></html>
