@@ -2059,6 +2059,85 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
  .quickReference .quickGrid a img{height:112px!important;border-radius:9px!important}
  .quickReference .quickGrid a span{font-size:14px!important;min-height:39px!important}
 }
+
+/* STAGE 5 — premium devotional knowledge search panel */
+.searchBand{
+ padding:34px 0 38px!important;
+ background:linear-gradient(180deg,#f3e2c4 0%,#fff6e4 52%,#f2dfbf 100%)!important;
+ border-top:1px solid #e4c38c!important;border-bottom:1px solid #e4c38c!important;
+}
+.searchPanel{
+ position:relative!important;overflow:hidden!important;
+ grid-template-columns:minmax(250px,.85fr) minmax(0,1.25fr)!important;
+ gap:clamp(20px,3vw,42px)!important;align-items:center!important;
+ padding:clamp(22px,3vw,34px)!important;
+ border:2px solid #d9b16e!important;border-radius:23px!important;
+ background:linear-gradient(125deg,#fffdf5 0%,#fff3d9 58%,#f9e8c7 100%)!important;
+ box-shadow:0 0 0 5px #e8c98c33,0 14px 30px rgba(75,37,13,.12)!important;
+}
+.searchPanel:after{
+ content:"";position:absolute;right:-50px;top:-70px;width:210px;height:210px;
+ border:1px solid #c48b4430;border-radius:50%;
+ box-shadow:0 0 0 18px #c48b4410,0 0 0 38px #c48b440a;
+ pointer-events:none;
+}
+.searchPanel>div:first-child{position:relative;z-index:1}
+.searchPanel .eyebrow{
+ color:#a16a2d!important;font-size:12px!important;
+ font-weight:800!important;letter-spacing:1px!important;
+}
+.searchPanel h2{
+ color:#76231a!important;font-size:clamp(25px,2.6vw,36px)!important;
+ line-height:1.3!important;margin:7px 0 9px!important;
+}
+.searchPanel p{color:#76543b!important;font-size:15px!important;line-height:1.8!important}
+.searchArea{position:relative;z-index:2}
+.searchControl{
+ display:flex!important;gap:9px!important;align-items:stretch!important;
+ padding:7px!important;border:1px solid #d6b47d!important;
+ border-radius:17px!important;background:#fffdf8!important;
+ box-shadow:0 5px 16px rgba(91,49,17,.09)!important;
+}
+.searchArea input{
+ flex:1 1 auto!important;min-width:0!important;
+ padding:14px 16px!important;border:0!important;border-radius:11px!important;
+ background:#fff!important;color:#44271b!important;
+ font:16px "Hind Vadodara",sans-serif!important;box-shadow:none!important;
+}
+.searchArea input:focus{outline:2px solid #d5a65d!important;outline-offset:1px!important}
+.searchButton{
+ flex:0 0 auto!important;min-width:112px!important;
+ border:0!important;border-radius:12px!important;padding:0 20px!important;
+ background:linear-gradient(145deg,#a51e15,#70110c)!important;
+ color:#fff1d2!important;font:700 16px "Hind Vadodara",sans-serif!important;
+ box-shadow:0 4px 10px #5b140e2b!important;cursor:pointer!important;
+}
+.searchButton:hover{filter:brightness(1.08)}
+.searchResults{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;margin-top:12px!important;
+ color:#76543b!important;font-size:13px!important;
+}
+.searchResults>a{
+ display:block!important;min-width:0!important;
+ padding:10px 12px!important;border:1px solid #ead6b3!important;
+ border-radius:11px!important;background:rgba(255,255,255,.82)!important;
+ color:#6b2b1d!important;font-weight:700!important;line-height:1.5!important;
+ text-decoration:none!important;
+}
+.searchResults>a:hover{border-color:#c58b43!important;background:#fff8e8!important}
+.searchResults>a small{color:#98714b!important;font-weight:500!important}
+@media(max-width:700px){
+ .searchBand{padding:23px 0 27px!important}
+ .searchPanel{grid-template-columns:1fr!important;gap:15px!important;padding:19px 15px!important;border-radius:18px!important}
+ .searchPanel h2{font-size:25px!important}
+ .searchPanel p{font-size:14px!important}
+ .searchControl{gap:6px!important;padding:5px!important}
+ .searchArea input{font-size:14px!important;padding:12px 10px!important}
+ .searchButton{min-width:78px!important;padding:0 11px!important;font-size:14px!important}
+ .searchResults{grid-template-columns:1fr!important;gap:6px!important}
+ .searchResults>a{padding:9px 11px!important}
+}
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
