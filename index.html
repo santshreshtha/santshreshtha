@@ -2324,6 +2324,89 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
  }
 }
 
+
+/* Premium header refinement — balanced desktop and mobile identity */
+header{
+ background:linear-gradient(180deg,#fffdf8 0%,#fff6e5 100%);
+ border-bottom:2px solid #d6a34e;
+ box-shadow:0 7px 22px rgba(49,18,10,.12);
+}
+header .nav{
+ min-height:92px;
+ height:auto;
+ padding:10px 0;
+ gap:22px;
+}
+header .brand{
+ flex:0 0 auto;
+ gap:15px;
+ align-items:center;
+ text-shadow:none;
+}
+header .seal{
+ width:64px;
+ height:64px;
+ border:3px solid #d8a64d;
+ padding:2px;
+ background:#fffaf0;
+ box-shadow:0 0 0 4px rgba(198,143,62,.16),0 5px 15px rgba(64,26,13,.2);
+}
+header .brandName{
+ font-family:"Tiro Devanagari Marathi","Hind Vadodara",serif!important;
+ font-size:clamp(34px,2.8vw,41px)!important;
+ font-weight:700;
+ line-height:1.12;
+ letter-spacing:0!important;
+ padding:0 5px 7px!important;
+ color:#762719!important;
+ text-shadow:0 1px 0 #fff!important;
+}
+header .brandName:before{display:none}
+header .brandName:after{
+ height:2px;
+ bottom:0;
+ background:linear-gradient(90deg,transparent,#bd8138,#f0d18d,#bd8138,transparent);
+}
+header .brand small{
+ margin-top:5px;
+ font-family:"Hind Vadodara",sans-serif;
+ font-size:12px!important;
+ line-height:1.35;
+ letter-spacing:.2px!important;
+ font-weight:600;
+ color:#98602c;
+}
+header .toggle{
+ width:50px;
+ height:48px;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ border:1px solid #d8b36d;
+ border-radius:14px;
+ background:linear-gradient(145deg,#fffaf0,#f8e8c9);
+ color:#762719;
+ box-shadow:0 3px 9px rgba(80,35,15,.08);
+ font-size:25px;
+}
+header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
+@media(max-width:900px){
+ header .nav{min-height:88px;padding:9px 0;gap:12px}
+ header .seal{width:58px;height:58px}
+ header .brand{gap:12px}
+ header .brandName{font-size:clamp(30px,6vw,36px)!important}
+ header .brand small{font-size:11px!important}
+ header .toggle{display:flex;flex:0 0 48px}
+}
+@media(max-width:390px){
+ header .nav{min-height:82px;padding:8px 0;gap:8px}
+ header .brand{gap:9px}
+ header .seal{width:51px;height:51px}
+ header .brandName{font-size:29px!important;line-height:1.12}
+ header .brand small{font-size:10px!important;letter-spacing:0!important}
+ header .toggle{width:44px;height:44px;flex-basis:44px;border-radius:12px;font-size:23px}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
