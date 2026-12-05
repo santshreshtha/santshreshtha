@@ -2283,6 +2283,27 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
  .brand small{font-size:10px!important}
 }
 
+
+/* Mobile wordmark: use the Marathi display typeface from the reference */
+@media(max-width:700px){
+ .brandName{
+  font-family:"Tiro Devanagari Marathi",serif!important;
+  font-size:34px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  letter-spacing:0!important;
+ }
+ .brand small{
+  font-family:"Hind Vadodara",sans-serif!important;
+  font-size:11px!important;
+  font-weight:600!important;
+ }
+}
+@media(max-width:380px){
+ .brandName{font-size:30px!important}
+ .brand small{font-size:10px!important}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
