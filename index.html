@@ -1794,6 +1794,109 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
  .brand small{font-size:9px}
  .toggle{padding:7px 10px;font-size:21px}
 }
+
+/* STAGE 2 — cinematic Varkari hero composition using real WebP/JPG assets */
+.hero-reference{
+ min-height:560px;
+ padding:34px 0 42px;
+ background-color:#3a0b07;
+ background-image:
+  linear-gradient(90deg,rgba(48,6,4,.91) 0%,rgba(57,10,5,.83) 34%,rgba(55,10,5,.48) 66%,rgba(36,5,3,.18) 100%),
+  url("assets/pandharpur-hero-premium.webp");
+ background-position:center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ border-bottom:7px solid #e3b45c;
+}
+.heroReferenceGrid{
+ max-width:1440px;
+ grid-template-columns:minmax(245px,.78fr) minmax(420px,1.42fr) minmax(220px,.72fr);
+ gap:clamp(16px,2vw,28px);
+ min-height:470px;
+}
+.heroReferencePortrait{
+ width:100%;max-width:360px;margin:auto;
+ padding:7px;border:3px solid #f2c96f;border-radius:30px;
+ background:linear-gradient(145deg,#fff0b2,#b66b25 52%,#ffe19a);
+ box-shadow:0 0 0 5px #f5d58a44,0 17px 44px #140503a8;
+}
+.heroReferencePortrait .portrait{
+ display:block;width:100%;height:420px;max-height:420px;
+ object-fit:cover;object-position:center 34%;
+ border:2px solid #81411e;border-radius:21px;box-shadow:none;
+}
+.heroReferenceCopy{padding:8px 4px;text-align:center}
+.heroReferenceCopy .eyebrow{
+ font-size:clamp(13px,1.35vw,17px);color:#ffe08b;
+ letter-spacing:1.2px;text-shadow:0 2px 7px #160502;
+}
+.heroTitleLine{gap:10px;margin:6px 0}
+.heroTitleLine h1{
+ font-size:clamp(62px,6.3vw,94px);line-height:1.12;
+ color:#ffd978;
+ filter:drop-shadow(0 3px 0 #68270b) drop-shadow(0 8px 12px #160502);
+}
+.heroInstrument{font-size:clamp(40px,4.7vw,66px)}
+.heroReferenceCopy h2{
+ font-size:clamp(23px,2.5vw,34px);line-height:1.35;
+ color:#fff1d6;margin:3px 0 5px;
+}
+.heroReferenceCopy p{
+ max-width:690px;margin:8px auto 0;
+ font-size:clamp(15px,1.45vw,19px);line-height:1.7;
+ color:#ffebcc;
+}
+.heroReferenceCopy .actions{justify-content:center;margin-top:19px;gap:12px}
+.heroReferenceCopy .btn{min-height:44px;padding:11px 20px}
+.heroReferenceCopy .heroMantra{
+ margin-top:14px;color:#ffdc68;font-size:clamp(24px,2.5vw,35px);
+ text-shadow:0 2px 7px #1c0602;
+}
+.heroReferenceSide{
+ width:100%;max-width:300px;gap:12px;
+}
+.heroReferenceSide .heroVitthal{
+ width:100%;height:310px;max-height:330px;
+ object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(0 9px 15px #160502c9);
+}
+.heroReferenceSide .heroBlessing{
+ max-width:270px;padding:13px 14px;
+ border:2px solid #edbd63;
+ background:linear-gradient(145deg,#fff1c9,#e6b05a 62%,#ffe3a0);
+ box-shadow:0 7px 20px #17060388;
+}
+.heroReferenceSide .heroBlessing strong{font-size:clamp(22px,2vw,29px);line-height:1.35}
+.heroReferenceSide .heroBlessing span{font-size:13px;line-height:1.5}
+.heroScripture{gap:10px;font-size:27px}
+@media(max-width:1100px) and (min-width:901px){
+ .heroReferenceGrid{grid-template-columns:minmax(180px,.7fr) minmax(300px,1.3fr) minmax(170px,.7fr);gap:12px}
+ .heroReferencePortrait .portrait{height:340px;max-height:340px}
+ .heroReferenceSide .heroVitthal{height:245px}
+ .heroReferenceCopy .btn{font-size:13px;padding:10px 13px}
+}
+@media(max-width:900px){
+ .hero-reference{min-height:0;padding:28px 0 34px}
+ .heroReferenceGrid{grid-template-columns:minmax(180px,.72fr) minmax(0,1.28fr);gap:18px}
+ .heroReferenceSide{grid-column:1/-1;display:flex!important;flex-direction:row!important;justify-content:center;max-width:560px}
+ .heroReferenceSide .heroVitthal{width:46%;height:220px}
+ .heroReferenceSide .heroBlessing{width:48%;max-width:260px}
+}
+@media(max-width:700px){
+ .hero-reference{padding:23px 0 28px}
+ .heroReferenceGrid{grid-template-columns:1fr;gap:15px;text-align:center}
+ .heroReferencePortrait{width:min(78%,290px);max-width:290px}
+ .heroReferencePortrait .portrait{height:275px;max-height:275px}
+ .heroReferenceCopy{padding:0 4px}
+ .heroTitleLine h1{font-size:clamp(48px,12vw,64px)}
+ .heroReferenceCopy h2{font-size:21px}
+ .heroReferenceCopy p{font-size:15px;line-height:1.65}
+ .heroReferenceCopy .actions{flex-direction:column;align-items:center}
+ .heroReferenceCopy .btn{width:min(100%,285px);font-size:14px}
+ .heroReferenceSide{grid-column:auto;width:min(90%,300px);flex-direction:column!important;gap:9px}
+ .heroReferenceSide .heroVitthal{width:100%;height:230px}
+ .heroReferenceSide .heroBlessing{width:100%;max-width:270px}
+}
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
