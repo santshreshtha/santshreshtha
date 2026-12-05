@@ -2515,6 +2515,46 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
  }
 }
 
+
+/* Reliable compact header for narrow desktop-site viewports and touch tablets */
+@media (min-width:821px) and (max-width:1100px){
+ header .nav{
+  min-height:88px!important;height:auto!important;
+  padding:9px 16px!important;gap:14px!important;
+  justify-content:space-between!important;position:relative!important;
+ }
+ header .brand{min-width:0!important;flex:0 1 auto!important;gap:12px!important}
+ header .seal{width:62px!important;height:62px!important;flex:0 0 62px!important}
+ header .brandName{font-size:35px!important;line-height:1.12!important;white-space:nowrap}
+ header .brand small{font-size:11px!important;letter-spacing:.1px!important}
+ header .toggle{
+  display:flex!important;flex:0 0 48px!important;width:48px!important;height:48px!important;
+  align-items:center!important;justify-content:center!important;font-size:25px!important;
+ }
+ header .nav>nav{
+  display:none!important;position:absolute!important;top:100%!important;
+  left:12px!important;right:12px!important;width:auto!important;min-width:0!important;
+  z-index:30;padding:12px!important;
+  background:#fffaf2!important;border:1px solid #e6cfaa!important;border-radius:15px!important;
+  box-shadow:0 14px 32px rgba(49,18,10,.2)!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;grid-auto-columns:minmax(0,1fr)!important;
+  justify-content:stretch!important;justify-items:stretch!important;
+  align-content:start!important;align-items:stretch!important;
+  gap:8px!important;max-height:70vh!important;overflow-y:auto!important;
+ }
+ header .nav>nav.open{display:grid!important}
+ header .nav>nav a{
+  display:flex!important;width:100%!important;min-width:0!important;min-height:48px!important;
+  box-sizing:border-box!important;align-items:center!important;justify-content:flex-start!important;
+  gap:9px!important;padding:10px 11px!important;
+  border:1px solid #f0dfc6!important;border-radius:10px!important;background:#fffdf8!important;
+  font-size:13px!important;line-height:1.35!important;white-space:normal!important;
+ }
+ header .nav>nav a.active{background:#7f2419!important;color:#fff5df!important;border-color:#7f2419!important}
+ header .nav>nav .navIcon{display:inline-grid!important;place-items:center!important;flex:0 0 22px!important;font-size:18px!important}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
