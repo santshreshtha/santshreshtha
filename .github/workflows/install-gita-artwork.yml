@@ -1,0 +1,50 @@
+name: Install Bhagavad Gita chapter artwork
+on:
+  push:
+    branches:
+      - replace-gita-chapter-card-art
+permissions:
+  contents: write
+jobs:
+  install-artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: replace-gita-chapter-card-art
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract chapter images and update cards
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib
+          archive = pathlib.Path("assets/gita_chapter_images_clean.zip")
+          with zipfile.ZipFile(archive) as z:
+              members = [n for n in z.namelist() if n.lower().endswith(".webp")]
+              assert len(members) == 18, f"Expected 18 WebP images, found {len(members)}"
+              for name in members:
+                  target = pathlib.Path("assets") / pathlib.Path(name).name
+                  target.write_bytes(z.read(name))
+          html = pathlib.Path("bhagavad-gita.html")
+          content = html.read_text(encoding="utf-8")
+          old = "const artByChapter={1:'assets/gita-kurukshetra.jpg',2:'assets/gita-arjuna-vishada.jpg',11:'assets/gita-vishvarupa.jpg'};const scene=artByChapter[c.number]||'assets/gita-kurukshetra.jpg';"
+          names = [
+            "01-arjuna-vishada.webp","02-sankhya-yoga.webp","03-karma-yoga.webp",
+            "04-jnana-karma-sannyasa.webp","05-karma-sannyasa.webp","06-dhyana-yoga.webp",
+            "07-jnana-vijnana.webp","08-akshara-brahma.webp","09-raja-vidya-raja-guhya.webp",
+            "10-vibhuti-yoga.webp","11-vishvarupa-darshana.webp","12-bhakti-yoga.webp",
+            "13-kshetra-kshetrajna.webp","14-guna-traya.webp","15-purushottama.webp",
+            "16-daivasura-sampad.webp","17-shraddha-traya.webp","18-moksha-sannyasa.webp"
+          ]
+          new = "const artByChapter={" + ",".join(f"{i+1}:'assets/{n}'" for i,n in enumerate(names)) + "};const scene=artByChapter[c.number]||'assets/01-arjuna-vishada.webp';"
+          if old not in content:
+              raise SystemExit("Expected chapter-card image mapping not found; refusing unrelated edits.")
+          html.write_text(content.replace(old,new,1), encoding="utf-8")
+          PY
+      - name: Commit generated assets and remove temporary workflow
+        run: |
+          rm .github/workflows/install-gita-artwork.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.webp bhagavad-gita.html .github/workflows/install-gita-artwork.yml
+          git commit -m "Add unique artwork for all 18 Gita chapters"
+          git push origin replace-gita-chapter-card-art
