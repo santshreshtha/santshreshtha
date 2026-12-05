@@ -1923,6 +1923,87 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
  .heroReferenceSide{min-height:0}
  .heroReferenceSide .heroBlessing{margin:0 auto}
 }
+
+/* STAGE 3 — reference-style daily Santvichar with photographic saint portraits */
+.soft{background-image:none!important}
+#daily-thought{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ padding:68px 0 64px!important;
+ background:linear-gradient(180deg,#f5e3c4 0%,#fff4df 38%,#f1dfbd 100%)!important;
+ border-top:3px solid #d6a451!important;border-bottom:3px solid #d6a451!important;
+}
+#daily-thought:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.78),transparent 68%);
+}
+#daily-thought .wrap{
+ position:relative!important;z-index:3!important;
+ width:min(100% - 36px,1120px)!important;max-width:1120px!important;
+}
+#daily-thought .head{margin-bottom:24px!important}
+#daily-thought .head .eyebrow{color:#98602c;font-weight:700;letter-spacing:.5px}
+#daily-thought .head h2{
+ color:#7e2118!important;font-size:clamp(30px,3.2vw,43px)!important;
+ text-shadow:0 1px #fff8e8;
+}
+#daily-thought .head p{color:#72503a!important;max-width:720px;margin-inline:auto;line-height:1.7}
+#daily-thought .dailySaintLeft,
+#daily-thought .dailyVitthalRight{
+ position:absolute!important;z-index:1!important;bottom:0!important;
+ width:clamp(145px,17vw,245px)!important;height:355px!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ padding:0!important;background:transparent!important;
+ filter:drop-shadow(0 9px 14px rgba(89,47,20,.24))!important;
+ pointer-events:none!important;
+}
+#daily-thought .dailySaintLeft{left:0!important}
+#daily-thought .dailyVitthalRight{right:0!important}
+#daily-thought .dailyThoughtCard{
+ position:relative!important;z-index:3!important;
+ width:min(100%,790px)!important;max-width:790px!important;
+ margin:0 auto!important;padding:32px clamp(22px,4vw,48px)!important;
+ border:2px solid #d9ad62!important;border-radius:24px!important;
+ background:linear-gradient(145deg,rgba(255,252,241,.98),rgba(250,231,197,.97))!important;
+ box-shadow:0 0 0 6px rgba(231,194,121,.25),0 18px 38px rgba(78,39,15,.16)!important;
+}
+#daily-thought .dailyThoughtTop{color:#965625!important}
+#daily-thought .dailyThoughtCard blockquote{
+ color:#78241b!important;font-size:clamp(25px,2.7vw,36px)!important;
+ line-height:1.55!important;font-weight:800!important;margin:20px auto 12px!important;
+}
+#daily-thought .dailyThoughtCard>p{
+ color:#5f402d!important;font-size:clamp(15px,1.3vw,18px)!important;
+ line-height:1.8!important;
+}
+#daily-thought .dailyThoughtFooter{color:#9a5425!important;font-size:21px!important}
+#daily-thought .photoNote{color:#80634a!important;text-align:center;margin-top:15px!important}
+@media(max-width:1100px){
+ #daily-thought .dailySaintLeft,#daily-thought .dailyVitthalRight{
+  width:150px!important;height:270px!important;opacity:.96;
+ }
+ #daily-thought .dailyThoughtCard{width:min(100%,720px)!important}
+}
+@media(max-width:700px){
+ #daily-thought{padding:38px 0 32px!important}
+ #daily-thought .wrap{width:calc(100% - 24px)!important}
+ #daily-thought .head{margin-bottom:16px!important}
+ #daily-thought .head h2{font-size:29px!important}
+ #daily-thought .head p{font-size:14px!important}
+ #daily-thought .dailySaintLeft,#daily-thought .dailyVitthalRight{
+  position:relative!important;display:inline-block!important;
+  width:34%!important;height:150px!important;bottom:auto!important;
+  vertical-align:bottom!important;margin:0 2%!important;opacity:1!important;
+ }
+ #daily-thought .dailySaintLeft{left:auto!important}
+ #daily-thought .dailyVitthalRight{right:auto!important}
+ #daily-thought .dailyThoughtCard{
+  width:100%!important;padding:20px 15px!important;border-radius:19px!important;
+ }
+ #daily-thought .dailyThoughtCard blockquote{font-size:22px!important;line-height:1.55!important}
+ #daily-thought .dailyThoughtCard>p{font-size:14px!important}
+ #daily-thought .dailyThoughtTop{font-size:12px!important}
+ #daily-thought .photoNote{font-size:11px!important}
+}
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
