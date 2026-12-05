@@ -2254,6 +2254,35 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
 .feedbackForm{display:grid;gap:9px;margin-top:14px}.feedbackForm label{font-weight:700;color:#553729}.feedbackForm input,.feedbackForm textarea{width:100%;font:inherit;color:var(--ink);background:#fffdf8;border:1px solid #d9c5a5;border-radius:12px;padding:11px 13px;outline-offset:3px}.feedbackForm textarea{resize:vertical;min-height:112px;line-height:1.6}.feedbackForm .btn{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:700}.feedbackStatus{min-height:24px;margin:2px 0 8px;color:#72594a;font-size:13px;line-height:1.5}.searchResults{min-height:24px}
 @media(max-width:600px){.feedbackForm .btn{width:100%}}
 
+
+/* Mobile brand typography: clearer Marathi wordmark */
+@media(max-width:700px){
+ .brand{gap:12px;align-items:center}
+ .brandName{
+  font-family:"Hind Vadodara",sans-serif!important;
+  font-size:30px!important;
+  font-weight:700!important;
+  line-height:1.18!important;
+  letter-spacing:0!important;
+  padding:0 0 5px!important;
+  color:#702719!important;
+  text-shadow:0 1px 0 #fff4dc!important;
+ }
+ .brandName:before{display:none}
+ .brandName:after{height:2px;bottom:0}
+ .brand small{
+  font-family:"Hind Vadodara",sans-serif!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  letter-spacing:.2px!important;
+  line-height:1.3!important;
+ }
+}
+@media(max-width:380px){
+ .brandName{font-size:27px!important}
+ .brand small{font-size:10px!important}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
