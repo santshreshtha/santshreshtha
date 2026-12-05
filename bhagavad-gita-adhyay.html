@@ -533,10 +533,51 @@ footer{background:#24100d;border-top:4px solid #b77a32}
  .verseLink .verseNo{flex-basis:32px;height:32px}
 }
 
+
+/* Refined shloka catalogue: remove redundant chapter flow and use editorial verse tiles */
+.outline{display:none!important}
+.verseHead{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:30px 0 17px;padding:19px 21px;border:1px solid #d9c39d;border-radius:5px 18px 5px 18px;background:linear-gradient(115deg,#fff9ec,#efdfc2);box-shadow:0 7px 20px rgba(66,43,20,.07)}
+.verseHead:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(#c28b43,#587750)}
+.verseHead h2{font-size:clamp(21px,3vw,27px);color:#3b1b14}
+.verseHead p{font-size:13px!important;color:#77634d!important}
+.tools input{width:245px;border:1px solid #d6c29e;background:#fffdf8;border-radius:4px 13px 4px 13px;padding:11px 14px;box-shadow:inset 0 1px 3px #4a32100a}
+#verses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch}
+.verseLink{position:relative;display:flex;gap:14px;align-items:flex-start;min-width:0;min-height:142px;margin:0;padding:17px 17px 16px;border:1px solid #dfd0b7;border-radius:5px 17px 5px 17px;background:linear-gradient(145deg,#fffdf7 0%,#fbf4e7 100%);box-shadow:0 5px 16px rgba(58,37,18,.055);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.verseLink:before{content:"";position:absolute;inset:6px;border:1px solid rgba(180,132,65,.16);border-radius:3px 12px 3px 12px;pointer-events:none}
+.verseLink:after{content:"";position:absolute;right:-26px;top:-36px;width:104px;height:104px;border:1px solid rgba(178,128,58,.17);border-radius:50%;box-shadow:0 0 0 12px rgba(178,128,58,.045),0 0 0 25px rgba(178,128,58,.025);pointer-events:none}
+.verseLink:hover,.verseLink:focus-visible{transform:translateY(-3px);border-color:#bd965e;box-shadow:0 12px 25px rgba(58,37,18,.11);outline:2px solid rgba(189,135,66,.35);outline-offset:2px}
+.verseLink .verseNo{position:relative;z-index:1;flex:0 0 43px;height:43px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f8edda,#e7d2aa);border:1px solid #d7b77f;color:#71451d;font:700 13px 'Anek Devanagari',sans-serif;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.verseLinkBody{position:relative;z-index:1;display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.verseLink .speaker{display:inline-flex;align-self:flex-start;margin:0;padding:3px 9px;border:1px solid #e8d8bc;border-radius:3px 10px 3px 10px;background:#f7edda;color:#8b5d2b;font-size:11px;font-weight:700}
+.verseLink .sanskrit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:17px/1.75 'Tiro Devanagari Marathi',serif;color:#352116;white-space:pre-line}
+.verseHint{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:7px;color:#55704c;font-size:11px;font-weight:700}
+.verseHint:after{content:"↗";font-size:14px}
+.verseLink:nth-child(4n+2){background:linear-gradient(145deg,#f5f7f1,#fffdf7)}
+.verseLink:nth-child(4n+2) .verseNo{background:linear-gradient(145deg,#edf2e5,#dce8d0);border-color:#c1d0b2;color:#4e6b43}
+.verseLink:nth-child(4n+3){background:linear-gradient(145deg,#f2f5fa,#fffdf8)}
+.verseLink:nth-child(4n+3) .verseNo{background:linear-gradient(145deg,#e9eff8,#d7e3f2);border-color:#c4d3e5;color:#466486}
+.verseLink:nth-child(4n){background:linear-gradient(145deg,#f8f1f8,#fffdf8)}
+.verseLink:nth-child(4n) .verseNo{background:linear-gradient(145deg,#f2e9f3,#e5d6e9);border-color:#d6c1da;color:#79577d}
+.verseLink[hidden]{display:none!important}
+@media(max-width:760px){
+ .verseHead{display:block;margin:21px 0 13px;padding:15px 15px 14px}
+ .verseHead h2{font-size:21px}
+ .verseHead p{font-size:11px!important}
+ .tools{display:flex;margin-top:10px}
+ .tools input{width:100%;font-size:12px;padding:10px 12px}
+ #verses{grid-template-columns:1fr;gap:9px}
+ .verseLink{min-height:unset;padding:14px 13px;gap:11px;border-radius:4px 14px 4px 14px}
+ .verseLink .verseNo{flex-basis:37px;height:37px;font-size:11px}
+ .verseLink .speaker{font-size:10px;padding:2px 8px}
+ .verseLink .sanskrit{font-size:16px;line-height:1.7;-webkit-line-clamp:3}
+ .verseHint{font-size:10px;padding-top:5px}
+}
+@media(min-width:761px){#verses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ <span>ज्ञानपीठ</span></a><a class="back" href="bhagavad-gita.html">← सर्व १८ अध्याय</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • अध्यायनिहाय स्वाध्याय</div><h1 id="title">अध्याय अभ्यास</h1><p id="summary"></p><div class="pills" id="pills"></div></div></section>
-<main class="wrap"><section class="overview" id="overview"></section><section id="chapterArt"></section><section class="outline" id="outline"></section><section class="verseHead"><div><h2>श्लोकनिहाय अभ्यास</h2><p id="verseCount" style="margin:4px 0 0;color:#786354;font-size:14px">श्लोक निवडा आणि अर्थ-विवेचन उघडा.</p></div><div class="tools"><input id="filter" type="search" placeholder="श्लोक क्रमांक किंवा शब्द शोधा…" aria-label="श्लोक शोधा"></div></section><section id="verses"></section><div class="footnav"><a id="prev" href="#">← मागील अध्याय</a><a id="next" href="#">पुढील अध्याय →</a></div><section class="notice" id="notice"></section></main><footer>॥ राम कृष्ण हरी ॥ • संतश्रेष्ठ वारकरी ज्ञानपीठ</footer>
+<main class="wrap"><section class="overview" id="overview"></section><section id="chapterArt"></section><section class="verseHead"><div><h2>श्लोकनिहाय अभ्यास</h2><p id="verseCount" style="margin:4px 0 0;color:#786354;font-size:14px">श्लोक निवडा आणि अर्थ-विवेचन उघडा.</p></div><div class="tools"><input id="filter" type="search" placeholder="श्लोक क्रमांक किंवा शब्द शोधा…" aria-label="श्लोक शोधा"></div></section><section id="verses"></section><div class="footnav"><a id="prev" href="#">← मागील अध्याय</a><a id="next" href="#">पुढील अध्याय →</a></div><section class="notice" id="notice"></section></main><footer>॥ राम कृष्ण हरी ॥ • संतश्रेष्ठ वारकरी ज्ञानपीठ</footer>
 <script src="assets/gita-chapters.js"></script><script src="assets/gita-study-ch1.js"></script><script src="assets/gita-marathi-study.js"></script>
 <script>
 (function(){
@@ -548,18 +589,6 @@ const pill=(label,mode)=>{const a=document.createElement('a');a.className='pill'
 const overview=$('overview');const p1=document.createElement('article');p1.className='panel';const h1=document.createElement('h2');h1.textContent='अध्यायाचा संदर्भ';const tx=document.createElement('p');tx.textContent=ch.summary;p1.append(h1,tx);overview.append(p1);
 const p2=document.createElement('article');p2.className='panel accent';const h2=document.createElement('h2');h2.textContent='अभ्यासाची दिशा';const tx2=document.createElement('p');tx2.textContent=n===1?'अर्जुनाच्या विषादाचा प्रसंग, त्यामागील नैतिक प्रश्न, मनाची अवस्था आणि पुढील ज्ञानसंवादाची पूर्वपीठिका समजून घ्या.':'प्रथम अध्यायाचा संदर्भ समजून घ्या. श्लोक वाचताना वक्ता, प्रसंग, मुख्य संकल्पना आणि अध्यायाच्या एकूण विचारप्रवाहाशी त्याचा संबंध नोंदवा.';p2.append(h2,tx2);overview.append(p2);
 if(n===1){const art=document.createElement('section');art.className='chapterArt';const img=document.createElement('img');img.src='assets/gita-kurukshetra.svg';img.alt='कुरुक्षेत्रावर श्रीकृष्ण आणि अर्जुनाचा रथ';const copy=document.createElement('div');const ah=document.createElement('h2');ah.textContent='कुरुक्षेत्र : गीता संवादाची पार्श्वभूमी';const ap=document.createElement('p');ap.textContent='युद्धभूमीवर उभा असलेला अर्जुन, सारथी श्रीकृष्ण आणि समोर उभी असलेली आप्तस्वकीयांची सेना—याच मानवी द्वंद्वातून गीतेचा संवाद सुरू होतो. हे चित्र अध्यायाच्या कथाप्रसंगाचे स्वतंत्र कलात्मक रूपांकन आहे.';const note=document.createElement('small');note.textContent='मूळ डिजिटल चित्ररचना • संतश्रेष्ठ अभ्यासपीठ';copy.append(ah,ap,note);art.append(img,copy);$('chapterArt').append(art)}
-const outline=$('outline');const oh=document.createElement('h2');oh.textContent='अध्यायाचा विचारप्रवाह';const op=document.createElement('p');op.textContent='अध्यायातील प्रमुख टप्पे एका नजरेत';outline.append(oh,op);
-const sections=n===1?[
- ['१–११','कौरव-पांडव सैन्यरचना','धृतराष्ट्राचा प्रश्न, दुर्योधनाचे निरीक्षण आणि प्रमुख योद्ध्यांचा उल्लेख.'],
- ['१२–१९','शंखनाद आणि युद्धघोष','दोन्ही बाजूंची युद्धसज्जता आणि रणभूमीवरील वातावरण.'],
- ['२०–२७','अर्जुनाची विनंती आणि स्वजनदर्शन','अर्जुन रथ मध्यभागी नेण्यास सांगतो आणि दोन्ही बाजूंचे आप्त पाहतो.'],
- ['२८–३०','शारीरिक व मानसिक विषाद','अर्जुनाच्या मनातील करुणा, भीती आणि अस्थिरतेची लक्षणे.'],
- ['३१–३५','विजयाच्या अर्थाविषयी प्रश्न','राज्य, सुख आणि स्वकीयांच्या वधाचा नैतिक प्रश्न.'],
- ['३६–३९','पाप, लोभ आणि कर्तव्य','युद्धाच्या नैतिक परिणामांबद्दल अर्जुनाचे युक्तिवाद.'],
- ['४०–४४','कुलधर्म आणि सामाजिक चिंता','कुटुंबपरंपरा व समाजव्यवस्थेबद्दल अर्जुनाची भीती; ऐतिहासिक संदर्भासह वाचन.'],
- ['४५–४७','अर्जुनाचा अंतिम विषाद','अर्जुन शस्त्र खाली ठेवतो; पुढील अध्यायातील ज्ञानसंवादाची पूर्वपीठिका तयार होते.']
- ]:[['प्रारंभ','विषयाची ओळख','श्लोकांचा क्रमाने अभ्यास करून अध्यायाचा मुख्य विचार समजून घ्या.']];
-const sg=document.createElement('div');sg.className='segments';sections.forEach(([a,b,c])=>{const x=document.createElement('div');x.className='segment';const z=document.createElement('b');z.textContent=a;const y=document.createElement('span');y.textContent=b+' — '+c;x.append(z,y);sg.append(x)});outline.append(sg);
 const root=$('verses');const cards=[];
 ch.verses.forEach(v=>{
  const item=study.find(x=>Number(x.n)===Number(v.n)),editorial=marathiStudy.find(x=>Number(x.verse)===Number(v.n));
