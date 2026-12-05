@@ -616,6 +616,23 @@ footer{background:#24100d;border-top:4px solid #b77a32}
 <script src="assets/gita-chapters.js"></script><script src="assets/gita-study-ch1.js"></script><script src="assets/gita-marathi-study.js"></script>
 <script>
 (function(){
+function makeVerseArt(num){
+ const group=num<=1?0:num<=6?1:num<=11?2:num<=19?3:num<=27?4:num<=35?5:6;
+ const palettes=[['#382019','#a66a37','#e8c98f'],['#253044','#a96b3c','#e5c58a'],['#293b37','#a87945','#e9d8b2'],['#38251c','#b17a3e','#f0d9a4'],['#30202a','#9b6541','#e8c48b'],['#3b2925','#a36c43','#e9d3ad'],['#34201d','#93603c','#e8cfa0']];
+ const p=palettes[group],shift=(num*17)%76,star=(num*13)%100;
+ let scene='';
+ if(group===0) scene='<path d="M65 195V95l42-36 42 36v100M80 195v-55h54v55" fill="#d9b77d" opacity=".8"/><circle cx="108" cy="112" r="16" fill="#4b2920"/><path d="M92 132q16-18 32 0l9 47H83z" fill="#7b4930"/><path d="M160 92q24 8 28 29l-13 15-17-14" fill="none" stroke="#e6ca91" stroke-width="5"/>';
+ if(group===1) scene='<path d="M20 176h260" stroke="#d8bb87" stroke-width="3"/><path d="M48 174l14-48 14 48m-14-48v-35m-7 13 7-13 7 13M115 174l14-48 14 48m-14-48v-35m-7 13 7-13 7 13M188 174l14-48 14 48m-14-48v-35m-7 13 7-13 7 13" fill="none" stroke="#e6c78e" stroke-width="5"/><path d="M20 195l34-20 30 20 30-20 30 20 30-20 30 20 30-20 36 20" fill="none" stroke="#b7864d" stroke-width="4"/>';
+ if(group===2) scene='<path d="M54 177h210M70 177l20-40 20 40m-20-40v-55m-8 14 8-14 8 14M145 177l20-40 20 40m-20-40v-55m-8 14 8-14 8 14" fill="none" stroke="#e5c58d" stroke-width="5"/><path d="M92 83q-30-22-12-42 26-19 40 8 8 22-28 34z" fill="#d9b47a"/><path d="M190 92q-27-22-10-42 26-18 39 8 8 22-29 34z" fill="#d9b47a"/>';
+ if(group===3) scene='<path d="M46 178h205l-18-14H65z" fill="#c99b5c"/><path d="M76 162q30-40 70-20l35 20" fill="none" stroke="#e8cf9c" stroke-width="7"/><circle cx="111" cy="125" r="15" fill="#d8b17b"/><path d="M95 145l-12 35h57l-13-35z" fill="#855033"/><path d="M130 150l60-66" stroke="#e9d19b" stroke-width="6"/><path d="M180 82l30-15" stroke="#e9d19b" stroke-width="4"/>';
+ if(group===4) scene='<path d="M42 178h215" stroke="#d8b77e" stroke-width="4"/><path d="M82 177l15-38 15 38m-15-38V90m-9 16 9-16 9 16M170 177l15-38 15 38m-15-38V90m-9 16 9-16 9 16" fill="none" stroke="#d9b57a" stroke-width="5"/><path d="M110 110q20-22 40 0" fill="none" stroke="#eddbb5" stroke-width="5"/><path d="M132 118l-13 22 25 0z" fill="#b87b45"/>';
+ if(group===5) scene='<path d="M35 180h230" stroke="#d8b77e" stroke-width="4"/><circle cx="92" cy="118" r="14" fill="#d6b27c"/><path d="M78 135l-12 43h53l-12-43z" fill="#85533a"/><circle cx="170" cy="118" r="14" fill="#d6b27c"/><path d="M156 135l-12 43h53l-12-43z" fill="#6f4936"/><path d="M105 145q28-24 52 0" fill="none" stroke="#eddbb5" stroke-width="5"/>';
+ if(group===6) scene='<path d="M36 180h230" stroke="#d8b77e" stroke-width="4"/><path d="M64 150q35-34 72 0v30H64z" fill="#85533a"/><circle cx="102" cy="119" r="14" fill="#d6b27c"/><path d="M168 168l34-74 32 74" fill="none" stroke="#e7c991" stroke-width="6"/><path d="M190 96q14-12 28 0" fill="none" stroke="#e7c991" stroke-width="4"/>';
+ const stars=Array.from({length:12},(_,i)=>'<circle cx="'+(20+(i*37+star)%260)+'" cy="'+(18+(i*19+shift)%65)+'" r="'+(1+(i%3))+'" fill="#f6e5bf" opacity=".65"/>').join('');
+ const variation='<path d="M'+(30+shift%70)+' 205q45 -'+(20+num%30)+' 90 0t90 0" fill="none" stroke="#d6ad70" stroke-width="2" opacity=".65"/>';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient><radialGradient id="sun"><stop stop-color="'+p[2]+'"/><stop offset="1" stop-color="'+p[2]+'" stop-opacity="0"/></radialGradient></defs><rect width="300" height="220" rx="14" fill="url(#g)"/><circle cx="'+(210+shift%45)+'" cy="'+(58+num%24)+'" r="75" fill="url(#sun)" opacity=".8"/>'+stars+'<path d="M0 160l48-40 42 27 42-55 45 49 45-36 78 51v64H0z" fill="#1c1718" opacity=".5"/>'+scene+variation+'<path d="M0 196q65-15 120 0t180 0v24H0z" fill="#211916" opacity=".45"/><path d="M14 14h272v192H14z" fill="none" stroke="#e7c991" stroke-opacity=".45" stroke-width="1.5" rx="10"/></svg>';
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
 const params=new URLSearchParams(location.search),n=Math.max(1,Math.min(18,Number(params.get('chapter'))||1)),view=params.get('view')||'';
 const chapters=window.SANTSHRESHTHA_GITA||[],ch=chapters.find(x=>x.number===n),study=(window.SANTSHRESHTHA_GITA_STUDY||{})[String(n)]||[],marathiStudy=(window.SANTSHRESHTHA_GITA_MARATHI_STUDY||{})[String(n)]||[];
 const $=id=>document.getElementById(id);if(!ch){$('title').textContent='अध्याय उपलब्ध नाही';return}
@@ -632,7 +649,7 @@ ch.verses.forEach(v=>{
  const body=document.createElement('span');body.className='verseLinkBody';
  const lines=v.text.split('\n').map(s=>s.trim()).filter(Boolean);
  const speaker=document.createElement('span');speaker.className='speaker';speaker.textContent=(lines.length>1?lines[0]:'श्रीमद्भगवद्गीता').replace(' ।','');
- const sans=document.createElement('span');sans.className='sanskrit';sans.textContent=lines.length>1?lines.slice(1).join('\n'):(lines[0]||v.text);const thumb=document.createElement('img');thumb.className='verseThumb';const verseScene=n===11?'assets/gita-vishvarupa.jpg':n===1?(Number(v.n)>=20?'assets/gita-arjuna-vishada.jpg':'assets/gita-kurukshetra.jpg'):n===2?'assets/gita-arjuna-vishada.jpg':'assets/gita-kurukshetra.jpg';thumb.src=verseScene;thumb.alt='श्लोक '+v.n+' साठी प्रसंगसूचक चित्र';thumb.loading='lazy';thumb.onerror=()=>{thumb.onerror=null;thumb.src='assets/granth-gita.svg'};
+ const sans=document.createElement('span');sans.className='sanskrit';sans.textContent=lines.length>1?lines.slice(1).join('\n'):(lines[0]||v.text);const thumb=document.createElement('img');thumb.className='verseThumb';const verseScene=n===11?'assets/gita-vishvarupa.jpg':n===1?(Number(v.n)>=20?'assets/gita-arjuna-vishada.jpg':'assets/gita-kurukshetra.jpg'):n===2?'assets/gita-arjuna-vishada.jpg':'assets/gita-kurukshetra.jpg';thumb.src=n===1?makeVerseArt(Number(v.n)):verseScene;thumb.alt='श्लोक '+v.n+' साठी प्रसंगसूचक चित्र';thumb.loading='lazy';thumb.onerror=()=>{thumb.onerror=null;thumb.src='assets/granth-gita.svg'};
  const hint=document.createElement('span');hint.className='verseHint';hint.textContent=(item||editorial)?'सविस्तर अर्थ व अभ्यास वाचा →':'या श्लोकाचा स्वतंत्र अभ्यास उघडा →';
  body.append(speaker,sans,hint);card.append(thumb,no,body);
  const search=[v.n,v.text,item?[item.meaning,item.commentary,item.vistaritBhashya,item.varkari].join(' '):'',editorial?[editorial.marathiTranslation,editorial.context,editorial.varkariReflection].join(' '):''].join(' ').toLowerCase();
@@ -645,3 +662,22 @@ if(view==='marathi'){cards.forEach(c=>{const has=c.querySelector('.detail').chil
 $('notice').textContent=n===1?'संपादकीय नोंद: या अध्यायातील वारकरी चिंतन हे संतपरंपरेच्या मूल्यांवर आधारित स्वतंत्र चिंतन आहे; ते मूळ श्लोकाचा शब्दशः अर्थ नाही. श्लोक १.४१–१.४३ मधील सामाजिक संकल्पना तत्कालीन संदर्भात समजून घ्याव्यात; त्यांचा उपयोग जातिभेद किंवा स्त्रीदोषारोपाचे समर्थन करण्यासाठी केलेला नाही.':'संपादकीय नोंद: उपलब्ध संस्कृत पाठ हा अभ्यासाचा आधार आहे. मराठी भाष्य व इतर अभ्यासघटक स्रोतपडताळणी आणि संपादकीय लेखनानंतर टप्प्याटप्प्याने जोडले जातील.';
 })();
 </script></body></html>
+<style>
+/* Chapter 1: spacious illustrated verse cards */
+#verses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.verseLink{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto 1fr;gap:10px 13px;padding:12px;margin:0;min-width:0;min-height:100%;border-radius:16px;background:linear-gradient(155deg,#fffefa,#fbf5e9);border:1px solid #dfcfb8;box-shadow:0 5px 18px rgba(69,44,25,.07)}
+.verseThumb{grid-column:1/-1;width:100%;height:190px;object-fit:cover;border-radius:11px;border:1px solid #d9c19a;background:#3a251d;box-shadow:inset 0 0 0 1px #fff5}
+.verseLink .verseNo{grid-column:1;grid-row:2;width:48px;height:48px;flex:none;border-radius:12px;font-size:15px;align-self:start}
+.verseLinkBody{grid-column:2;grid-row:2;gap:7px}
+.verseLink .speaker{font-size:13px;padding:4px 10px}
+.verseLink .sanskrit{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:19px;line-height:1.95;white-space:pre-line}
+.verseHint{font-size:12px;margin-top:3px}
+@media(max-width:760px){
+ #verses{grid-template-columns:1fr;gap:13px}
+ .verseLink{padding:12px;gap:9px 11px}
+ .verseThumb{height:190px}
+ .verseLink .verseNo{width:43px;height:43px}
+ .verseLink .sanskrit{font-size:18px;line-height:1.9}
+}
+@media(max-width:390px){.verseThumb{height:165px}.verseLink .sanskrit{font-size:17px}}
+</style>
