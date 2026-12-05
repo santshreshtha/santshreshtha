@@ -131,6 +131,83 @@ main{padding:24px 0 54px}
  .studyStep .sub{padding:12px 13px}
  .nav a{font-size:12px}
 }
+
+/* Premium reader experience — editorial devotional study layout */
+:root{--ink:#2b1b14;--wine:#35120e;--gold:#b98745;--gold-soft:#ead7b5;--paper:#fffdf8}
+body{background-color:#f4eee3}
+.top{box-shadow:0 3px 16px rgba(35,14,10,.18)}
+.brand{letter-spacing:.2px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #c99a5a}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 14% 110%,rgba(209,160,91,.2),transparent 42%),linear-gradient(90deg,rgba(34,10,8,.18),transparent 70%)}
+.hero .wrap{position:relative}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid rgba(228,190,130,.34);border-radius:30px;background:rgba(28,9,7,.22)}
+.hero h1{text-shadow:0 3px 18px rgba(0,0,0,.2);letter-spacing:.1px}
+.hero p{max-width:790px;text-wrap:pretty}
+.verseCard{position:relative;overflow:hidden;border:1px solid #d8c29d;background:linear-gradient(145deg,#fffdf8 0%,#f5eddf 100%);box-shadow:0 12px 34px rgba(66,42,20,.09)}
+.verseCard:before,.verseCard:after{content:"";position:absolute;width:110px;height:110px;border:1px solid rgba(181,132,65,.2);border-radius:50%;pointer-events:none}
+.verseCard:before{top:-74px;right:-35px}
+.verseCard:after{bottom:-82px;left:-45px}
+.verseCard .verseLabel{background:#f4e8d2;border:1px solid #e7d3b0;color:#805323}
+.verseCard .sanskrit{position:relative;background:linear-gradient(135deg,#e8f0fc,#dce8f8);border:1px solid #bfd0e8;border-left:4px solid #567eac;box-shadow:inset 0 1px rgba(255,255,255,.9);text-wrap:balance}
+.verseCard .translation{position:relative;background:linear-gradient(135deg,#edf7ee,#e4f1e5);border:1px solid #c9dfcb;border-left:4px solid #5b9166}
+.studyIntro{position:relative;margin-top:34px;margin-bottom:17px;padding:17px 19px;border:1px solid #e3d4bd;border-radius:16px;background:linear-gradient(110deg,rgba(255,253,247,.96),rgba(246,235,215,.88));box-shadow:0 5px 18px rgba(70,47,25,.045)}
+.studyKicker{display:inline-flex;padding:4px 9px;border-radius:20px;background:#f1e3c9;color:#825627;letter-spacing:.4px}
+.studyIntro h2{font-size:clamp(22px,3.5vw,29px);letter-spacing:.1px}
+.studyIntro p{font-size:14px}
+.studyCount{background:#3b1711;color:#f8e8ce;border-color:#8e6438;box-shadow:0 3px 10px rgba(52,20,14,.12)}
+.studyStep{position:relative;border:1px solid #e4d8c7;border-left:4px solid var(--step-accent);border-radius:16px;margin:13px 0;background:rgba(255,254,250,.97);box-shadow:0 5px 18px rgba(58,39,22,.055);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.studyStep:hover{transform:translateY(-1px);box-shadow:0 9px 24px rgba(58,39,22,.09)}
+.studyStep summary{position:relative;min-height:72px;padding:16px 19px;background:linear-gradient(105deg,var(--step-bg),#fffefa 82%);gap:14px}
+.stepNumber{width:39px;height:39px;flex-basis:39px;border-radius:13px;background:linear-gradient(145deg,#fff,#f7f0e5);box-shadow:0 2px 7px rgba(53,32,15,.07);font-size:13px}
+.stepTitle{font-size:18px;letter-spacing:.1px}
+.stepHint{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.72);padding:5px 11px;font-size:11px}
+.stepHint:after{content:"＋";font-size:14px;line-height:1;color:var(--step-accent)}
+.studyStep[open]{border-color:color-mix(in srgb,var(--step-accent) 35%,#e4d8c7);box-shadow:0 10px 28px rgba(58,39,22,.085)}
+.studyStep[open] summary{background:linear-gradient(105deg,var(--step-bg),#fffaf0 95%)}
+.studyStep[open] .stepHint:after{content:"−"}
+.stepContent{padding:21px 27px 25px 72px;font-size:15.5px;line-height:2.05;letter-spacing:.05px;color:#493a2e}
+.studyStep .sub{padding:18px 27px 19px 72px}
+.studyStep .sub h3{font-size:15px;color:color-mix(in srgb,var(--step-accent) 78%,#39251b)}
+.studyStep .sub p{font-size:14.5px;line-height:2;color:#514236}
+.studyStep .words{row-gap:10px}
+.studyStep .words dt{padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.65);align-self:start}
+.studyStep .words dd{padding:5px 0}
+.studyStep.contextBlock{--step-accent:#317b72;--step-bg:#eaf6f2}
+.studyStep.padacchedaBlock,.studyStep.anvayaBlock{--step-accent:#52769b;--step-bg:#edf3fa}
+.studyStep.wordsBlock{--step-accent:#7561a1;--step-bg:#f2effa}
+.studyStep.bhashyaBlock{--step-accent:#a36b2e;--step-bg:#fbf0df}
+.studyStep.dnyaneshwariBlock{--step-accent:#84569d;--step-bg:#f5eef9}
+.studyStep.reflectionBlock{--step-accent:#4d8157;--step-bg:#edf5e9}
+.studyStep.pravachanBlock{--step-accent:#a85e55;--step-bg:#fbefec}
+.studyStep.editorialBlock{--step-accent:#687681;--step-bg:#eff2f4}
+.studyStep.sourcesBlock{--step-accent:#47798d;--step-bg:#edf5f7}
+.nav{margin-top:27px;padding:20px 0}
+.nav a{display:inline-flex;align-items:center;gap:8px;padding:12px 17px;border-radius:30px;background:linear-gradient(135deg,#fffaf0,#f0e2c9);border:1px solid #ddc69f;box-shadow:0 4px 12px rgba(65,42,20,.06)}
+.nav a:hover{background:#3b1711;color:#fff1d7}
+.notice{border-radius:14px}
+@media(max-width:700px){
+ .hero{padding:23px 0 22px}
+ .hero h1{font-size:29px}
+ .hero p{font-size:13px;line-height:1.85}
+ .verseCard{padding:17px 14px;border-radius:16px}
+ .verseCard .sanskrit{font-size:21px;line-height:1.95;padding:16px 11px}
+ .studyIntro{padding:14px;margin-top:25px}
+ .studyCount{align-self:flex-start}
+ .studyStep{margin:11px 0;border-radius:14px}
+ .studyStep summary{min-height:64px;padding:12px 11px;gap:10px}
+ .stepNumber{width:33px;height:33px;flex-basis:33px;border-radius:11px}
+ .stepTitle{font-size:15.5px;line-height:1.45}
+ .stepHint{font-size:10px;padding:4px 8px}
+ .stepHint:after{font-size:12px}
+ .stepContent{padding:16px 14px 19px;font-size:14px;line-height:1.95}
+ .studyStep .sub{padding:15px 14px}
+ .studyStep .sub p{font-size:13.5px;line-height:1.9}
+ .studyStep .words{gap:3px}
+ .studyStep .words dt{margin-top:5px}
+ .nav a{padding:10px 12px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.studyStep{transition:none}.studyStep:hover{transform:none}}
+
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ ज्ञानपीठ</a><a class="back" id="back" href="bhagavad-gita-adhyay.html">← अध्यायाकडे परत</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • स्वतंत्र श्लोक अभ्यास</div><h1 id="title">श्लोक अभ्यास</h1><p id="summary"></p></div></section>
