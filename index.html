@@ -1897,6 +1897,32 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
  .heroReferenceSide .heroVitthal{width:100%;height:230px}
  .heroReferenceSide .heroBlessing{width:100%;max-width:270px}
 }
+
+/* Replace the unclear standalone Vitthal cutout with the clearer Vitthal already composed into the premium Pandharpur hero photograph */
+.hero-reference{
+ background-image:
+  linear-gradient(90deg,rgba(48,6,4,.86) 0%,rgba(57,10,5,.70) 35%,rgba(55,10,5,.18) 72%,rgba(36,5,3,.05) 100%),
+  url("assets/pandharpur-hero-premium.webp");
+ background-position:center right;
+ background-size:cover;
+}
+.heroReferenceSide .heroVitthal{display:none!important}
+.heroReferenceSide{
+ justify-content:flex-end;
+ min-height:260px;
+}
+.heroReferenceSide .heroBlessing{
+ margin-top:auto;
+ margin-bottom:14px;
+ backdrop-filter:blur(2px);
+}
+@media(max-width:900px){
+ .heroReferenceSide{min-height:185px}
+}
+@media(max-width:700px){
+ .heroReferenceSide{min-height:0}
+ .heroReferenceSide .heroBlessing{margin:0 auto}
+}
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
