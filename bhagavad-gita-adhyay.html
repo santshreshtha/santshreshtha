@@ -662,5 +662,15 @@ $('notice').textContent=n===1?'संपादकीय नोंद: या अ
  .verseLink .sanskrit{font-size:18px;line-height:1.9}
 }
 @media(max-width:390px){.verseThumb{height:165px}.verseLink .sanskrit{font-size:17px}}
+
+/* Phone/tablet layout: keep verse cards full-width even in narrow in-app browsers */
+@media(max-width:1024px){
+ #verses{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+ .verseLink{width:100%;box-sizing:border-box}
+ .verseThumb{width:100%!important;height:190px!important;flex-basis:auto!important;object-fit:cover}
+ .verseLink .sanskrit{font-size:18px!important;line-height:1.85!important;-webkit-line-clamp:unset!important}
+ .verseLink .speaker{font-size:12px!important}
+ .verseHint{font-size:11px!important}
+}
 </style>
 </body></html>
