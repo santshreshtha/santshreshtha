@@ -2192,6 +2192,32 @@ nav a.active .navIcon,nav a:first-child .navIcon{color:#ffe3a0}
   header .nav>nav a{font-size:12px;padding:9px 8px;gap:7px}
   .brandName{font-size:26px}
 }
+/* Hero + brand mobile layout correction */
+@media(max-width:700px){
+  .brandName{font-size:27px!important;line-height:1.12;padding-bottom:6px}
+  .brand small{font-size:9px;letter-spacing:.35px}
+  .seal{width:43px;height:43px}
+  .hero.hero-reference{padding:38px 0 34px;background-image:linear-gradient(180deg,rgba(35,7,5,.84),rgba(55,13,8,.76)),url("assets/pandharpur-hero-premium.webp");background-position:center;background-size:cover}
+  .heroReferenceGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:min(100%,560px);max-width:560px;padding-left:18px;padding-right:18px}
+  .heroReferencePortrait{display:none!important}
+  .heroReferenceSide{display:none!important}
+  .heroReferenceCopy{width:100%;min-width:0;text-align:center}
+  .heroReferenceCopy .eyebrow{font-size:13px;letter-spacing:.2px;line-height:1.5}
+  .heroTitleLine{gap:5px;margin:7px 0 3px}
+  .heroTitleLine h1{font-size:clamp(40px,11vw,54px);line-height:1.2;white-space:nowrap}
+  .heroInstrument{font-size:clamp(27px,8vw,38px)}
+  .heroReferenceCopy h2{font-size:clamp(19px,5.4vw,24px);line-height:1.45}
+  .heroOrnament{max-width:230px;margin:12px auto 6px}
+  .heroReferenceCopy p{max-width:480px;font-size:15px;line-height:1.75;margin:10px auto 0}
+  .heroReferenceCopy .actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(100%,390px);margin:18px auto 0}
+  .heroReferenceCopy .actions .btn{width:100%;box-sizing:border-box;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:14px;padding:12px 15px}
+  .heroReferenceCopy .heroMantra{font-size:25px;margin-top:17px}
+}
+@media(max-width:390px){
+  .brandName{font-size:24px!important}
+  .heroTitleLine h1{font-size:40px}
+  .heroReferenceCopy p{font-size:14px}
+}
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
