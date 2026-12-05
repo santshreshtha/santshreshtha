@@ -604,7 +604,12 @@ footer{background:#24100d;border-top:4px solid #b77a32}
 .hero:after{border-color:#f2d8a21f}
 @media(max-width:600px){.hero{background-position:center,62% center;background-size:cover}.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(35,13,10,.94),rgba(52,19,14,.80) 72%,rgba(54,24,15,.42))}.hero .wrap{z-index:1}}
 
-</style></head><body>
+
+/* Desktop hero image fit: show the complete devotional artwork without enlarging it to fill the whole banner. */
+@media (min-width: 601px){
+ .hero{background-size:100% 100%, auto 100%;background-position:center, right center;background-repeat:no-repeat,no-repeat}
+}
+\n</style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">🚩 संतश्रेष्ठ <span>ज्ञानपीठ</span></a><a class="back" href="bhagavad-gita.html">← सर्व १८ अध्याय</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">श्रीमद्भगवद्गीता • अध्यायनिहाय स्वाध्याय</div><h1 id="title">अध्याय अभ्यास</h1><p id="summary"></p><div class="pills" id="pills"></div></div></section>
 <main class="wrap"><section class="overview" id="overview"></section><section id="chapterArt"></section><section class="verseHead"><div><h2>श्लोकनिहाय अभ्यास</h2><p id="verseCount" style="margin:4px 0 0;color:#786354;font-size:14px">श्लोक निवडा आणि अर्थ-विवेचन उघडा.</p></div><div class="tools"><input id="filter" type="search" placeholder="श्लोक क्रमांक किंवा शब्द शोधा…" aria-label="श्लोक शोधा"></div></section><section id="verses"></section><div class="footnav"><a id="prev" href="#">← मागील अध्याय</a><a id="next" href="#">पुढील अध्याय →</a></div><section class="notice" id="notice"></section></main><footer>॥ राम कृष्ण हरी ॥ • संतश्रेष्ठ वारकरी ज्ञानपीठ</footer>
