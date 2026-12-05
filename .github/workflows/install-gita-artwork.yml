@@ -17,7 +17,9 @@ jobs:
         run: |
           python - <<'PY'
           import zipfile, pathlib
-          archive = pathlib.Path("assets/gita_chapter_images_clean.zip")
+          import urllib.request
+          archive = pathlib.Path("/tmp/gita_chapter_images_clean.zip")
+          urllib.request.urlretrieve("https://raw.githubusercontent.com/santshreshtha/santshreshtha/main/assets/gita_chapter_images_clean.zip", archive)
           with zipfile.ZipFile(archive) as z:
               members = [n for n in z.namelist() if n.lower().endswith(".webp")]
               assert len(members) == 18, f"Expected 18 WebP images, found {len(members)}"
