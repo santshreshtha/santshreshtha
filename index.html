@@ -3016,6 +3016,26 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
   #home.hero.hero-reference .heroReferenceSide .vitthalShrine{height:150px!important;flex-basis:120px!important}
 }
 
+
+/* Render the deity as a normal HTML image; SVG image subresources are blocked in some browsers. */
+#home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+}
+#home.hero.hero-reference .heroReferenceSide .vitthalShrine .heroVitthalPhoto{
+  position:absolute!important;z-index:1!important;
+  left:18.75%!important;top:16.8%!important;
+  width:62.5%!important;height:65.8%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center center!important;
+  display:block!important;
+}
+#home.hero.hero-reference .heroReferenceSide .vitthalShrine .heroVitthal{
+  position:absolute!important;z-index:2!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:fill!important;display:block!important;
+}
+
 </style><style>
 /* One complete custom Vitthal artwork: no duplicate frame or reused lower-section portrait. */
 #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
@@ -3065,7 +3085,7 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
       <div class="heroMantra">॥ राम कृष्ण हरी ॥</div>
     </div>
     <div class="heroSide heroReferenceSide">
-      <div class="vitthalShrine"><img class="heroVitthal" src="assets/vitthal-hero-shrine.svg" alt="सुवर्ण प्रभावळीत विराजमान श्री विठ्ठल" width="560" height="760" loading="eager" decoding="async"></div>
+      <div class="vitthalShrine"><img class="heroVitthalPhoto" src="assets/vitthal-real.webp" alt="" width="350" height="500" loading="eager" decoding="async"><img class="heroVitthal" src="assets/vitthal-hero-shrine.svg" alt="सुवर्ण प्रभावळीत विराजमान श्री विठ्ठल" width="560" height="760" loading="eager" decoding="async"></div>
       <div class="heroBlessing"><strong>पंढरीची वारी<br>भक्तीचा सोहळा</strong><span>चंद्रभागेच्या तीरावर<br>संतविचारांची अखंड परंपरा</span></div>
       <div class="heroScripture" aria-hidden="true"><span>🌼</span><b>📖</b><span>🪔</span></div>
     </div>
