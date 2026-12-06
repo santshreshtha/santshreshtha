@@ -2884,6 +2884,95 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
  #home.hero.hero-reference .heroReferenceSide .heroBlessing{flex-basis:54%!important;width:54%!important;min-height:88px!important;padding:8px 6px!important}
 }
 
+
+/* FINAL FIX: the Vitthal cutout was intentionally hidden by an older hero treatment.
+   Restore it above the blessing card on desktop and beside it on compact screens. */
+#home.hero.hero-reference .heroReferenceSide .heroVitthal{
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+ width:min(100%,220px)!important;
+ max-width:220px!important;
+ height:260px!important;
+ max-height:none!important;
+ object-fit:contain!important;
+ object-position:center bottom!important;
+ margin:0 auto -8px!important;
+ filter:drop-shadow(0 10px 16px rgba(16,4,2,.72)) drop-shadow(0 0 10px rgba(255,201,112,.24))!important;
+}
+#home.hero.hero-reference .heroReferenceSide{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:flex-end!important;
+ gap:8px!important;
+ min-height:285px!important;
+}
+#home.hero.hero-reference .heroReferenceSide .heroBlessing{
+ margin:0 auto 12px!important;
+}
+@media(max-width:900px){
+ #home.hero.hero-reference .heroReferenceSide{
+  flex-direction:row!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:min(100%,560px)!important;
+  max-width:560px!important;
+  min-height:0!important;
+  margin:10px auto 0!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroVitthal{
+  flex:0 1 42%!important;
+  width:42%!important;
+  max-width:185px!important;
+  height:210px!important;
+  margin:0!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing{
+  flex:0 1 52%!important;
+  width:52%!important;
+  max-width:245px!important;
+  margin:0!important;
+ }
+}
+@media(max-width:700px){
+ #home.hero.hero-reference .heroReferenceSide{
+  display:flex!important;
+  flex-direction:row!important;
+  width:min(100%,420px)!important;
+  max-width:420px!important;
+  min-height:0!important;
+  margin:18px auto 0!important;
+  padding:10px 8px!important;
+  border:1px solid rgba(244,202,112,.42)!important;
+  border-radius:18px!important;
+  background:linear-gradient(110deg,rgba(91,31,15,.44),rgba(164,93,34,.20),rgba(68,18,11,.44))!important;
+  box-shadow:inset 0 0 22px rgba(255,211,133,.08),0 8px 24px rgba(20,4,2,.18)!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroVitthal{
+  flex:0 1 43%!important;
+  width:43%!important;
+  max-width:160px!important;
+  height:175px!important;
+  margin:0!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing{
+  flex:0 1 53%!important;
+  width:53%!important;
+  max-width:220px!important;
+  min-height:95px!important;
+  margin:0!important;
+  padding:10px 7px!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing strong{font-size:clamp(14px,4vw,18px)!important}
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing span{font-size:clamp(9px,2.7vw,11px)!important}
+}
+@media(max-width:380px){
+ #home.hero.hero-reference .heroReferenceSide .heroVitthal{height:145px!important;flex-basis:41%!important;width:41%!important}
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing{flex-basis:55%!important;width:55%!important}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
