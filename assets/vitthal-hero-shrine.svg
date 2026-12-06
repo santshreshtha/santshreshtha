@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="760" viewBox="0 0 560 760">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b7"/><stop offset=".28" stop-color="#d69a35"/><stop offset=".55" stop-color="#fff0ad"/><stop offset=".78" stop-color="#a85b17"/><stop offset="1" stop-color="#f9d778"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffd878" stop-opacity=".45"/><stop offset=".7" stop-color="#d88b28" stop-opacity=".18"/><stop offset="1" stop-color="#5a1d0c" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#130502" flood-opacity=".7"/></filter>
+</defs>
+<ellipse cx="280" cy="350" rx="235" ry="315" fill="url(#halo)"/>
+<ellipse cx="280" cy="350" rx="196" ry="292" fill="none" stroke="#f4c96f" stroke-width="18" opacity=".16" filter="url(#glow)"/>
+<path d="M88 690V255Q88 54 280 28Q472 54 472 255V690" fill="none" stroke="url(#gold)" stroke-width="19" filter="url(#shadow)"/>
+<path d="M111 690V258Q111 79 280 55Q449 79 449 258V690" fill="none" stroke="#ffe7a0" stroke-width="3" opacity=".85"/>
+<path d="M116 250Q280 -15 444 250" fill="none" stroke="url(#gold)" stroke-width="15"/>
+<path d="M143 238Q280 39 417 238" fill="none" stroke="#fff0b2" stroke-width="3" opacity=".8"/>
+<g fill="url(#gold)" stroke="#8b4b13" stroke-width="2">
+ <circle cx="280" cy="43" r="13"/><circle cx="180" cy="107" r="8"/><circle cx="380" cy="107" r="8"/>
+ <circle cx="111" cy="325" r="8"/><circle cx="449" cy="325" r="8"/>
+ <path d="M280 5l10 19-10 19-10-19z"/>
+</g>
+<g fill="#f5d47d" opacity=".9">
+ <circle cx="145" cy="174" r="5"/><circle cx="415" cy="174" r="5"/><circle cx="126" cy="420" r="4"/><circle cx="434" cy="420" r="4"/>
+</g>
+<image href="vitthal-real.webp" x="105" y="128" width="350" height="500" preserveAspectRatio="xMidYMid meet" filter="url(#shadow)"/>
+<path d="M110 654Q280 680 450 654L476 706Q280 748 84 706Z" fill="#4b1a0c" stroke="url(#gold)" stroke-width="7"/>
+<path d="M145 682Q280 704 415 682" fill="none" stroke="#ffdf8a" stroke-width="3"/>
+<g transform="translate(45 455)" fill="url(#gold)" stroke="#8d4a10" stroke-width="2">
+ <path d="M20 65Q0 47 15 25Q24 10 31 0Q38 10 47 25Q62 47 42 65Z"/><path d="M31 20Q19 40 31 52Q43 40 31 20Z" fill="#ff9d26"/>
+</g>
+<g transform="translate(475 455)" fill="url(#gold)" stroke="#8d4a10" stroke-width="2">
+ <path d="M20 65Q0 47 15 25Q24 10 31 0Q38 10 47 25Q62 47 42 65Z"/><path d="M31 20Q19 40 31 52Q43 40 31 20Z" fill="#ff9d26"/>
+</g>
+</svg>
