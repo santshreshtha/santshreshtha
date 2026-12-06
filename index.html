@@ -2764,6 +2764,126 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
  .hero.hero-reference .heroReferenceSide .heroBlessing{min-height:88px!important;padding:9px 7px!important}
 }
 
+
+/* Mobile hero alignment fix: explicitly stack the copy, then center the Vitthal panel */
+@media(max-width:700px){
+ #home.hero.hero-reference{overflow:hidden!important;padding:30px 0 30px!important}
+ #home.hero.hero-reference .heroReferenceGrid{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:18px!important;
+  width:calc(100% - 28px)!important;
+  max-width:560px!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+ }
+ #home.hero.hero-reference .heroReferencePortrait{display:none!important}
+ #home.hero.hero-reference .heroReferenceCopy{
+  order:1!important;
+  display:flex!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  text-align:center!important;
+  align-items:center!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide{
+  order:2!important;
+  display:flex!important;
+  position:static!important;
+  inset:auto!important;
+  float:none!important;
+  transform:none!important;
+  flex:0 0 auto!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  width:min(100%,360px)!important;
+  min-width:0!important;
+  max-width:360px!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:2px auto 0!important;
+  padding:10px 12px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+  border:1px solid rgba(244,202,112,.48)!important;
+  border-radius:18px!important;
+  background:linear-gradient(110deg,rgba(91,31,15,.48),rgba(164,93,34,.24),rgba(68,18,11,.48))!important;
+  box-shadow:inset 0 0 22px rgba(255,211,133,.10),0 8px 24px rgba(20,4,2,.20)!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroVitthal{
+  display:block!important;
+  visibility:visible!important;
+  position:static!important;
+  inset:auto!important;
+  flex:0 0 44%!important;
+  width:44%!important;
+  min-width:0!important;
+  max-width:148px!important;
+  height:158px!important;
+  max-height:158px!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  transform:none!important;
+  filter:drop-shadow(0 7px 12px rgba(20,5,2,.65)) drop-shadow(0 0 12px rgba(255,198,99,.24))!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing{
+  display:flex!important;
+  position:static!important;
+  inset:auto!important;
+  flex:0 1 52%!important;
+  width:52%!important;
+  min-width:0!important;
+  max-width:190px!important;
+  min-height:96px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:11px 8px!important;
+  box-sizing:border-box!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  transform:none!important;
+  text-align:center!important;
+  border:1px solid #f2c875!important;
+  border-radius:6px 15px 6px 15px!important;
+  background:linear-gradient(145deg,#fff0c8 0%,#e8b65f 58%,#f9dfa0 100%)!important;
+  box-shadow:0 7px 17px rgba(22,6,2,.32),inset 0 1px rgba(255,255,255,.7)!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing:before{font-size:18px!important;margin-bottom:2px!important}
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing strong{
+  display:block!important;
+  font-size:clamp(14px,4vw,17px)!important;
+  line-height:1.35!important;
+  color:#69250f!important;
+  white-space:normal!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing span{
+  display:block!important;
+  margin-top:4px!important;
+  font-size:clamp(9px,2.7vw,11px)!important;
+  line-height:1.4!important;
+  color:#6b351b!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .heroScripture{display:none!important}
+}
+@media(max-width:380px){
+ #home.hero.hero-reference .heroReferenceGrid{width:calc(100% - 22px)!important;gap:15px!important}
+ #home.hero.hero-reference .heroReferenceSide{width:min(100%,330px)!important;gap:8px!important;padding:8px!important}
+ #home.hero.hero-reference .heroReferenceSide .heroVitthal{flex-basis:42%!important;width:42%!important;height:140px!important;max-height:140px!important}
+ #home.hero.hero-reference .heroReferenceSide .heroBlessing{flex-basis:54%!important;width:54%!important;min-height:88px!important;padding:8px 6px!important}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
