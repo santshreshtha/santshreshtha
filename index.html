@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="mr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#32130d"><link rel="preload" as="image" href="assets/pandharpur-hero-premium.webp" fetchpriority="high">
-<meta name="description" content="संतश्रेष्ठ — संत परंपरेचा डिजिटल प्रवास. संत ज्ञानेश्वर, नामदेव, एकनाथ, तुकाराम, जनाबाई, चोखामेळा यांचे चरित्र, संत साहित्य, वारकरी परंपरा, अभंग, कीर्तन आणि ग्रंथ अभ्यास."><meta property="og:type" content="website"><meta property="og:title" content="संतश्रेष्ठ | संत परंपरेचा डिजिटल प्रवास"><meta property="og:description" content="महाराष्ट्राच्या संतपरंपरेचा, संतसाहित्याचा आणि वारकरी विचारांचा डिजिटल ज्ञानप्रवास."><meta property="og:url" content="https://santshreshtha.github.io/santshreshtha/"><link rel="canonical" href="https://santshreshtha.github.io/santshreshtha/"><meta property="og:image" content="https://santshreshtha.github.io/santshreshtha/assets/logo.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://santshreshtha.github.io/santshreshtha/assets/logo.webp">
+<meta name="description" content="संतश्रेष्ठ — वारकरी परंपरेचा डिजिटल परिवार आणि संत परंपरेचा डिजिटल प्रवास. संत ज्ञानेश्वर, नामदेव, एकनाथ, तुकाराम, जनाबाई, चोखामेळा यांचे चरित्र, संत साहित्य, वारकरी परंपरा, अभंग, कीर्तन आणि ग्रंथ अभ्यास."><meta property="og:type" content="website"><meta property="og:title" content="संतश्रेष्ठ | संत परंपरेचा डिजिटल प्रवास"><meta property="og:description" content="वारकरी परंपरेचा डिजिटल परिवार — महाराष्ट्राच्या संतपरंपरेचा, संतसाहित्याचा आणि विठ्ठलभक्तीच्या विचारांचा ज्ञानप्रवास."><meta property="og:url" content="https://santshreshtha.github.io/santshreshtha/"><link rel="canonical" href="https://santshreshtha.github.io/santshreshtha/"><meta property="og:image" content="https://santshreshtha.github.io/santshreshtha/assets/logo.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://santshreshtha.github.io/santshreshtha/assets/logo.webp">
 <title>संतश्रेष्ठ | संत परंपरेचा डिजिटल प्रवास</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Yatra+One&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
 <style>
@@ -1663,11 +1663,77 @@ header{
   }
 }
 
+
+/* Santshreshtha brand identity: Warkari digital family */
+.warkariFamily{
+  position:relative;overflow:hidden;
+  padding:66px 0 70px;
+  background:
+    radial-gradient(ellipse at 8% 22%,rgba(220,168,86,.16),transparent 34%),
+    radial-gradient(ellipse at 92% 78%,rgba(132,55,25,.08),transparent 34%),
+    linear-gradient(180deg,#fff8e9 0%,#f3e1bd 100%);
+  border-top:1px solid #ead3a6;border-bottom:1px solid #dfc18a;
+}
+.warkariFamily:before,.warkariFamily:after{
+  content:"";position:absolute;pointer-events:none;border:1px solid rgba(174,117,52,.17);
+  width:260px;height:260px;border-radius:50%;
+}
+.warkariFamily:before{left:-170px;top:20px;box-shadow:0 0 0 14px rgba(174,117,52,.035),0 0 0 28px rgba(174,117,52,.025)}
+.warkariFamily:after{right:-180px;bottom:-90px;box-shadow:0 0 0 14px rgba(174,117,52,.035),0 0 0 28px rgba(174,117,52,.025)}
+.warkariFamily .head{position:relative;z-index:1;margin-bottom:30px}
+.warkariFamilyIntro{
+  position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;
+  align-items:stretch;gap:22px;margin:0 auto 22px;max-width:1080px;
+}
+.warkariFamilyVisual{position:relative;min-height:260px;overflow:hidden;border:5px solid #fff7e7;border-radius:22px;box-shadow:0 12px 32px rgba(70,34,13,.18)}
+.warkariFamilyVisual img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover}
+.warkariFamilySeal{
+  position:absolute;left:16px;bottom:15px;padding:9px 18px;
+  color:#fff0c8;background:rgba(57,20,12,.82);border:1px solid rgba(246,207,133,.8);
+  border-radius:999px;font-family:"Tiro Devanagari Marathi",serif;font-weight:700;
+  box-shadow:0 5px 15px rgba(0,0,0,.22)
+}
+.warkariFamilyMessage{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(22px,3.2vw,38px);border:1px solid #e4c58d;border-radius:20px;
+  background:linear-gradient(145deg,#fffdf6,#fff0d3);
+  box-shadow:0 10px 28px rgba(76,39,16,.09),inset 0 1px #fff;
+}
+.warkariFamilyKicker{color:#a65a22;font-size:13px;font-weight:700;letter-spacing:1px}
+.warkariFamilyMessage h3{margin:8px 0 10px;color:#542417;font-family:"Tiro Devanagari Marathi",serif;font-size:clamp(23px,3vw,31px);line-height:1.35}
+.warkariFamilyMessage p{margin:0 0 10px;color:#6d5140;line-height:1.85}
+.warkariFamilyLink{display:inline-flex;align-items:center;gap:8px;margin-top:7px;color:#8b451c;font-weight:700}
+.warkariFamilyLink span{font-size:19px}
+.warkariPillars{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;margin:auto}
+.warkariPillar{
+  padding:22px 20px;text-align:center;border:1px solid #e5c994;border-radius:17px;
+  background:rgba(255,253,247,.82);box-shadow:0 7px 20px rgba(76,39,16,.06)
+}
+.warkariPillarIcon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:#f7e5c3;font-size:23px}
+.warkariPillar h3{margin:0 0 7px;color:#572719;font-size:19px}
+.warkariPillar p{margin:0;color:#765b48;line-height:1.7;font-size:14px}
+.warkariFamilyActions{position:relative;z-index:1;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.warkariFamilyActions .outline{color:#713c21;border-color:#c28b4d}
+@media(max-width:760px){
+  .warkariFamily{padding:48px 0 52px}
+  .warkariFamilyIntro{grid-template-columns:1fr;gap:14px}
+  .warkariFamilyVisual,.warkariFamilyVisual img{min-height:205px}
+  .warkariFamilyMessage{padding:22px}
+  .warkariPillars{grid-template-columns:1fr;gap:11px}
+  .warkariPillar{display:grid;grid-template-columns:48px 1fr;column-gap:12px;text-align:left;padding:15px}
+  .warkariPillarIcon{grid-column:1;grid-row:1/3;margin:0}
+  .warkariPillar h3{grid-column:2;align-self:end;font-size:17px}
+  .warkariPillar p{grid-column:2;font-size:13px}
+  .warkariFamilyActions{gap:8px}
+  .warkariFamilyActions .btn{flex:1 1 150px;padding:10px 12px;font-size:13px}
+}
+
 </style>
 </head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
-<header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
+<header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
 <a class="active" href="#home"><span class="navIcon" aria-hidden="true">⌂</span><span>मुख्यपृष्ठ</span></a>
+<a href="#warkari-family"><span class="navIcon" aria-hidden="true">🙏</span><span>वारकरी परिवार</span></a>
 <a href="#literature"><span class="navIcon" aria-hidden="true">📖</span><span>संत साहित्य</span></a>
 <a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♫</span><span>अभंग भावार्थ</span></a>
 <a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">🛕</span><span>तीर्थक्षेत्रे</span></a>
@@ -1702,6 +1768,50 @@ header{
   </div>
 </section>
 <section id="daily-thought" class="soft"><img class="dailySaintLeft" src="assets/tukaram-real.webp" alt="संत तुकाराम महाराज"><img class="dailyVitthalRight" src="assets/vitthal-real.webp" alt="पांडुरंग"><div class="wrap"><div class="head"><div class="eyebrow">दररोज एक नवा विचार • मनन आणि आचरण</div><h2>आजचा संतविचार</h2><p>संतवाङ्मयातील मूल्यांवर आधारित एक छोटा विचार — वाचा, मनन करा आणि जीवनात उतरवण्याचा प्रयत्न करा.</p></div><div class="dailyThoughtCard"><div class="dailyThoughtTop"><span>🪔 आजचे चिंतन</span><span id="dailyThoughtDate"></span></div><blockquote id="dailyThoughtText">जे दुःखी आहेत त्यांना आपले मानून आधार देणे, हीच खरी भक्ती आहे.</blockquote><p id="dailyThoughtMeaning">भक्ती केवळ पूजेत नसते; ती आपल्या वागण्यातून, करुणेतून आणि सेवेतून प्रकट होते.</p><div class="dailyThoughtFooter">॥ राम कृष्ण हरी ॥</div></div><p class="photoNote">टीप: येथे दिलेले दैनिक चिंतन संतविचारांवर आधारित संपादकीय मांडणी आहे; ते संतांचे शब्दशः उद्धरण नाही.</p></div></section>
+
+<section id="warkari-family" class="warkariFamily" aria-labelledby="warkariFamilyTitle">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">विठ्ठलनाम • संतविचार • आपुलकी</div>
+      <h2 id="warkariFamilyTitle">वारकरी परंपरेचा डिजिटल परिवार</h2>
+      <p>संतश्रेष्ठ हा संतसाहित्य, विठ्ठलभक्ती आणि वारकरी विचारांशी जोडणारा आपुलकीचा ज्ञानप्रवास आहे. संतांचे विचार समजून घेऊया आणि त्यातील चांगुलपणा आपल्या आचरणात आणूया.</p>
+    </div>
+    <div class="warkariFamilyIntro">
+      <div class="warkariFamilyVisual">
+        <img src="assets/pandharpur-hero-premium.webp" alt="पंढरपूरच्या विठ्ठल मंदिराचा आणि चंद्रभागा परिसराचा देखावा" loading="lazy" decoding="async">
+        <div class="warkariFamilySeal">॥ राम कृष्ण हरी ॥</div>
+      </div>
+      <div class="warkariFamilyMessage">
+        <span class="warkariFamilyKicker">संतश्रेष्ठची भावना</span>
+        <h3>भक्ती मनात, संतविचार आचरणात</h3>
+        <p>वारकरी परंपरेतून प्रेरणा घेत, संतांचे साहित्य आणि विचार सोप्या मराठीत सर्वांपर्यंत पोहोचवण्याचा आमचा प्रयत्न आहे.</p>
+        <p>इथे प्रत्येक जिज्ञासू वाचक, भक्त आणि संतविचारांचा अभ्यास करू इच्छिणारा आपला सहप्रवासी आहे.</p>
+        <a class="warkariFamilyLink" href="#literature">संतसाहित्याच्या प्रवासाला सुरुवात करा <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="warkariPillars">
+      <article class="warkariPillar">
+        <span class="warkariPillarIcon" aria-hidden="true">🙏</span>
+        <h3>नामस्मरण आणि भक्ती</h3>
+        <p>विठ्ठलनाम, भजन, अभंग आणि कीर्तनातून भक्तिभाव जपूया.</p>
+      </article>
+      <article class="warkariPillar">
+        <span class="warkariPillarIcon" aria-hidden="true">📖</span>
+        <h3>संतविचार आणि ज्ञान</h3>
+        <p>संतसाहित्य समजून घेऊन त्यातील जीवनमूल्यांचे चिंतन करूया.</p>
+      </article>
+      <article class="warkariPillar">
+        <span class="warkariPillarIcon" aria-hidden="true">🤝</span>
+        <h3>सेवा आणि माणुसकी</h3>
+        <p>आदर, समता, करुणा आणि परस्परांना आधार देण्याची भावना वाढवूया.</p>
+      </article>
+    </div>
+    <div class="warkariFamilyActions">
+      <a class="btn gold" href="#bhakti">अभंग आणि कीर्तन परंपरा</a>
+      <a class="btn outline" href="#videos">संतश्रेष्ठ व्हिडिओ पाहा</a>
+    </div>
+  </div>
+</section>
 
 <section class="quick quickReference" aria-label="संतश्रेष्ठ प्रमुख विभाग"><div class="wrap"><div class="quickHeading"><span>भक्ती • ज्ञान • वारकरी परंपरा</span><h2>संत साहित्य आणि अभ्यासाचे विभाग</h2></div><div class="quickGrid">
 <a href="#study"><img src="assets/gita-kurukshetra.jpg" alt="कुरुक्षेत्रातील श्रीमद्भगवद्गीता संवाद"><span>भगवद्गीता</span></a>
@@ -1784,7 +1894,7 @@ header{
 <p class="photoNote">वारकरी संप्रदायातील मानकऱ्यांची छायाचित्रे संतश्रेष्ठसाठी उपलब्ध करून दिलेली आहेत. प्रत्येक छायाचित्रावर टॅप केल्यास मूळ फोटो स्वतंत्रपणे उघडेल. संतांच्या पारंपरिक प्रतिमा या ऐतिहासिक छायाचित्रे असल्याचा दावा नाही.</p></div></section>
 <section class="soft" id="about"><div class="wrap two"><div><img class="aboutPhoto" src="assets/portrait.jpg" alt="राजवीर — संतश्रेष्ठ"></div><div><div class="eyebrow">आमच्याविषयी</div><h2>संतविचारांचा डिजिटल सेतू</h2><p>नमस्कार! मी राजवीर. संतश्रेष्ठच्या माध्यमातून संत साहित्य, वारकरी संप्रदाय, अध्यात्म आणि प्रेरणादायी विचार डिजिटल माध्यमातून लोकांपर्यंत पोहोचवण्याचा माझा प्रयत्न आहे.</p><p>आपल्या संतपरंपरेचा अमूल्य वारसा नव्या पिढीपर्यंत पोहोचावा, संतांचे विचार दैनंदिन जीवनात उपयोगी पडावेत आणि भक्तीबरोबरच माणुसकीची जाणीव दृढ व्हावी, हीच संतश्रेष्ठची भावना.</p></div></div></section>
 <section class="soft" id="contact"><div class="wrap"><div class="head"><div class="eyebrow">आपला संवाद</div><h2>संपर्क आणि अभिप्राय</h2><p>आपल्या सूचना, अनुभव आणि अभिप्राय संतश्रेष्ठच्या प्रवासासाठी मोलाचे आहेत.</p></div><div class="contactGrid"><div class="contactBox"><h3>संतश्रेष्ठशी जोडलेले राहा</h3><p>नवीन व्हिडिओ आणि संतविचारांसाठी आमच्या अधिकृत YouTube वाहिनीला भेट द्या.</p><a class="btn gold" href="https://youtube.com/channel/UC7BSP0qO0ZomJJvxZOkndTQ" target="_blank" rel="noopener">YouTube वाहिनी ↗</a></div><div class="contactBox"><h3>आपला अभिप्राय महत्त्वाचा आहे</h3><p>आपली सूचना किंवा अनुभव खाली लिहा. अभिप्राय थेट संतश्रेष्ठच्या WhatsApp वर पाठवण्यासाठी खालील बटण दाबा.</p><form id="feedbackForm" class="feedbackForm" action="https://wa.me/917738789594" method="get" target="_blank"><label for="feedbackMessage">आपला अभिप्राय</label><textarea id="feedbackMessage" name="text" rows="4" maxlength="1000" required placeholder="आपली सूचना किंवा अभिप्राय येथे लिहा..."></textarea><button class="btn gold" type="submit">WhatsApp वर अभिप्राय पाठवा ↗</button><p id="feedbackStatus" class="feedbackStatus" role="status" aria-live="polite">WhatsApp उघडेल. मेसेज तपासून Send दाबा.</p></form><a class="btn outline" href="https://youtube.com/channel/UC7BSP0qO0ZomJJvxZOkndTQ" target="_blank" rel="noopener">YouTube वाहिनी उघडा ↗</a></div></div></div></section></main>
-<footer><div class="wrap"><strong>संतश्रेष्ठ</strong><p>संत परंपरेचा डिजिटल प्रवास</p><small>© <span id="year"></span> संतश्रेष्ठ. सर्व हक्क राखीव.</small><p><a href="sitemap.html" style="color:#f4dfbd;text-decoration:underline">वेबसाईट विषयसूची</a> · <a href="#home" style="color:#f4dfbd;text-decoration:underline">पुन्हा वर जा ↑</a></p></div></footer><script>document.getElementById('year').textContent=new Date().getFullYear();const dailyThoughts=[{text:"जे दुःखी आहेत त्यांना आपले मानून आधार देणे, हीच खरी भक्ती आहे.",meaning:"संत तुकाराम महाराजांच्या 'जे का रंजले गांजले' या अभंगातून करुणा आणि माणुसकीचे महत्त्व समजते."},{text:"नामस्मरण मनाला स्थिरता देते; पण त्या नामाचा गोडवा आपल्या वागण्यातही दिसू द्या.",meaning:"भक्ती आणि सदाचार यांची सांगड घातली, तर दैनंदिन जीवन अधिक अर्थपूर्ण होते."},{text:"दुसऱ्याचा मान राखणे हीसुद्धा ईश्वरसेवेचीच एक वाट आहे.",meaning:"प्रत्येक व्यक्तीशी आदराने वागणे, समतेची भावना जपणे आणि कटुता टाळणे हे संतविचारांचे आचरण आहे."},{text:"अहंकार कमी झाला की शिकण्याची आणि प्रेमाने जोडले जाण्याची जागा वाढते.",meaning:"नम्रता माणसाला मोठे करते. आपले ज्ञान, पद किंवा संपत्ती यांचा गर्व न करता सेवाभाव ठेवावा."},{text:"संकटात असलेल्या माणसाला धीर देणारा शब्दही मोठी सेवा ठरू शकतो.",meaning:"करुणा केवळ मोठ्या कृतीत नसते; वेळेवर दिलेला आधार आणि समजूतदारपणाही महत्त्वाचा असतो."},{text:"आपले काम प्रामाणिकपणे करा आणि त्यात सेवा व सद्भावना जपा.",meaning:"कर्तव्यनिष्ठा, प्रामाणिकपणा आणि परोपकार यांतून अध्यात्म व्यवहारात उतरते."},{text:"वाणी गोड ठेवा; कारण शब्दांनी मन जोडलेही जाते आणि दुखावलेही जाते.",meaning:"संयमित, सत्य आणि प्रेमळ बोलणे हे चांगल्या जीवनाचे महत्त्वाचे लक्षण आहे."}];const now=new Date();const dayIndex=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/86400000)%dailyThoughts.length;const dailyThought=dailyThoughts[dayIndex];const thoughtText=document.getElementById('dailyThoughtText');if(thoughtText){thoughtText.textContent=dailyThought.text;document.getElementById('dailyThoughtMeaning').textContent=dailyThought.meaning;document.getElementById('dailyThoughtDate').textContent=new Intl.DateTimeFormat('mr-IN',{day:'numeric',month:'long',year:'numeric'}).format(now);}const knowledgePages=[["ह.भ.प. गुरुवर्य उज्वलानंद महाराज","index.html#varkari-ujvalanand","वारकरी मानकरी"],["ह.भ.प. गुरुवर्य मारुती महाराज कानेगावकर","index.html#varkari-maruti","वारकरी मानकरी"],["ह.भ.प. गुरुवर्य विठ्ठलदादा वासकर महाराज","index.html#varkari-vitthal-dada","वारकरी मानकरी"],["ह.भ.प. ज्ञानेश्वर माऊली पठाडे","index.html#varkari-dnyaneshwar-pathade","वारकरी मानकरी"],["ह.भ.प. शिवलीलाताई पाटील महाराज","index.html#varkari-shivalila","वारकरी मानकरी"],["ह.भ.प. सद्गुरू गुरुबाबा महाराज औसेकर","index.html#varkari-gurubaba","वारकरी मानकरी"],["ह.भ.प. माऊली महाराज कदम (छोटे माऊली)","index.html#varkari-chhote-mauli","वारकरी मानकरी"],["ह.भ.प. गुरुवर्य महेश बाबा महाराज माकणीकर","index.html#varkari-mahesh-baba","वारकरी मानकरी"],["ह.भ.प. गुरुवर्य माऊली महाराज कुऱ्हाडे","index.html#varkari-mauli-kurhade","वारकरी मानकरी"],["ह.भ.प. सद्गुरू गहिनीनाथ महाराज औसेकर","index.html#varkari-gahininath","वारकरी मानकरी"],["ह.भ.प. अविनाश भारती महाराज","index.html#varkari-avinash-bharati","वारकरी मानकरी"],["भगवद्गीता","bhagavad-gita.html","ग्रंथ • कर्मयोग • भक्तियोग"],["रामायण","ramayana.html","ग्रंथ • श्रीरामकथा"],["महाभारत","mahabharata.html","ग्रंथ • धर्मसंकटे"],["तुकाराम गाथा","tukaram-gatha.html","संत साहित्य • अभंग"],["ज्ञानेश्वरी","dnyaneshwari.html","संत साहित्य • ओवीभावार्थ"],["संत परंपरा","sant-parampara.html","वारकरी संप्रदाय"],["संत ज्ञानेश्वर माउली","sant-dnyaneshwar.html","संतचरित्र"],["संत नामदेव महाराज","sant-namdev.html","संतचरित्र"],["संत एकनाथ महाराज","sant-eknath.html","संतचरित्र"],["संत तुकाराम महाराज","sant-tukaram.html","संतचरित्र"],["संत जनाबाई","sant-janabai.html","संतचरित्र"],["संत चोखामेळा","sant-chokhamela.html","संतचरित्र"],["अभंग संग्रह आणि भावार्थ","abhang-sangrah.html","अभंग • चिंतन"],["संत तीर्थक्षेत्रे","sant-tirthakshetre.html","देहू • आळंदी • पंढरपूर"],["देहू तीर्थक्षेत्र","tirth-dehu.html","संत तुकाराम महाराज"],["आळंदी तीर्थक्षेत्र","tirth-alandi.html","संत ज्ञानेश्वर माउली"],["पंढरपूर तीर्थक्षेत्र","tirth-pandharpur.html","श्री विठ्ठल-रुक्मिणी"],["पैठण तीर्थक्षेत्र","tirth-paithan.html","संत एकनाथ महाराज"],["शेगाव तीर्थक्षेत्र","tirth-shegaon.html","श्री गजानन महाराज"],["सज्जनगड तीर्थक्षेत्र","tirth-sajjangad.html","समर्थ रामदास स्वामी"],["संतविचार अभ्यास","sant-vichar-abhyas.html","भक्ती • समता • सेवा"],["संत कान्होपात्रा","sant-kanhopatra.html","संतचरित्र"],["संत सावता माळी","sant-savata-mali.html","संतचरित्र"],["समर्थ रामदास स्वामी","samarth-ramdas.html","संतचरित्र"],["श्री गजानन महाराज","gajanan-maharaj.html","संतचरित्र"],["स्वामी विवेकानंद","swami-vivekananda.html","महनीय विभूती"]];const searchInput=document.getElementById('siteSearch');const searchOutput=document.getElementById('searchResults');if(searchInput){searchInput.addEventListener('input',()=>{const q=searchInput.value.trim().toLocaleLowerCase('mr');if(!q){searchOutput.innerHTML='<span>शोध सुरू करण्यासाठी वरील चौकटीत शब्द टाइप करा.</span>';return;}const found=knowledgePages.filter(x=>(x[0]+' '+x[2]).toLocaleLowerCase('mr').includes(q)).slice(0,7);searchOutput.innerHTML=found.length?found.map(x=>'<a href="'+x[1]+'">'+x[0]+' <small>— '+x[2]+'</small> ↗</a>').join(''):'<span>हा विषय सध्या सापडला नाही. वेगळा शब्द वापरून पाहा किंवा विषय सुचवा.</span>';});}document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));\n// Stage 14: make the Varkari gallery search functional.
+<footer><div class="wrap"><strong>संतश्रेष्ठ</strong><p>वारकरी परंपरेचा डिजिटल परिवार • संत परंपरेचा डिजिटल प्रवास</p><small>© <span id="year"></span> संतश्रेष्ठ. सर्व हक्क राखीव.</small><p><a href="sitemap.html" style="color:#f4dfbd;text-decoration:underline">वेबसाईट विषयसूची</a> · <a href="#home" style="color:#f4dfbd;text-decoration:underline">पुन्हा वर जा ↑</a></p></div></footer><script>document.getElementById('year').textContent=new Date().getFullYear();const dailyThoughts=[{text:"जे दुःखी आहेत त्यांना आपले मानून आधार देणे, हीच खरी भक्ती आहे.",meaning:"संत तुकाराम महाराजांच्या 'जे का रंजले गांजले' या अभंगातून करुणा आणि माणुसकीचे महत्त्व समजते."},{text:"नामस्मरण मनाला स्थिरता देते; पण त्या नामाचा गोडवा आपल्या वागण्यातही दिसू द्या.",meaning:"भक्ती आणि सदाचार यांची सांगड घातली, तर दैनंदिन जीवन अधिक अर्थपूर्ण होते."},{text:"दुसऱ्याचा मान राखणे हीसुद्धा ईश्वरसेवेचीच एक वाट आहे.",meaning:"प्रत्येक व्यक्तीशी आदराने वागणे, समतेची भावना जपणे आणि कटुता टाळणे हे संतविचारांचे आचरण आहे."},{text:"अहंकार कमी झाला की शिकण्याची आणि प्रेमाने जोडले जाण्याची जागा वाढते.",meaning:"नम्रता माणसाला मोठे करते. आपले ज्ञान, पद किंवा संपत्ती यांचा गर्व न करता सेवाभाव ठेवावा."},{text:"संकटात असलेल्या माणसाला धीर देणारा शब्दही मोठी सेवा ठरू शकतो.",meaning:"करुणा केवळ मोठ्या कृतीत नसते; वेळेवर दिलेला आधार आणि समजूतदारपणाही महत्त्वाचा असतो."},{text:"आपले काम प्रामाणिकपणे करा आणि त्यात सेवा व सद्भावना जपा.",meaning:"कर्तव्यनिष्ठा, प्रामाणिकपणा आणि परोपकार यांतून अध्यात्म व्यवहारात उतरते."},{text:"वाणी गोड ठेवा; कारण शब्दांनी मन जोडलेही जाते आणि दुखावलेही जाते.",meaning:"संयमित, सत्य आणि प्रेमळ बोलणे हे चांगल्या जीवनाचे महत्त्वाचे लक्षण आहे."}];const now=new Date();const dayIndex=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/86400000)%dailyThoughts.length;const dailyThought=dailyThoughts[dayIndex];const thoughtText=document.getElementById('dailyThoughtText');if(thoughtText){thoughtText.textContent=dailyThought.text;document.getElementById('dailyThoughtMeaning').textContent=dailyThought.meaning;document.getElementById('dailyThoughtDate').textContent=new Intl.DateTimeFormat('mr-IN',{day:'numeric',month:'long',year:'numeric'}).format(now);}const knowledgePages=[["ह.भ.प. गुरुवर्य उज्वलानंद महाराज","index.html#varkari-ujvalanand","वारकरी मानकरी"],["ह.भ.प. गुरुवर्य मारुती महाराज कानेगावकर","index.html#varkari-maruti","वारकरी मानकरी"],["ह.भ.प. गुरुवर्य विठ्ठलदादा वासकर महाराज","index.html#varkari-vitthal-dada","वारकरी मानकरी"],["ह.भ.प. ज्ञानेश्वर माऊली पठाडे","index.html#varkari-dnyaneshwar-pathade","वारकरी मानकरी"],["ह.भ.प. शिवलीलाताई पाटील महाराज","index.html#varkari-shivalila","वारकरी मानकरी"],["ह.भ.प. सद्गुरू गुरुबाबा महाराज औसेकर","index.html#varkari-gurubaba","वारकरी मानकरी"],["ह.भ.प. माऊली महाराज कदम (छोटे माऊली)","index.html#varkari-chhote-mauli","वारकरी मानकरी"],["ह.भ.प. गुरुवर्य महेश बाबा महाराज माकणीकर","index.html#varkari-mahesh-baba","वारकरी मानकरी"],["ह.भ.प. गुरुवर्य माऊली महाराज कुऱ्हाडे","index.html#varkari-mauli-kurhade","वारकरी मानकरी"],["ह.भ.प. सद्गुरू गहिनीनाथ महाराज औसेकर","index.html#varkari-gahininath","वारकरी मानकरी"],["ह.भ.प. अविनाश भारती महाराज","index.html#varkari-avinash-bharati","वारकरी मानकरी"],["भगवद्गीता","bhagavad-gita.html","ग्रंथ • कर्मयोग • भक्तियोग"],["रामायण","ramayana.html","ग्रंथ • श्रीरामकथा"],["महाभारत","mahabharata.html","ग्रंथ • धर्मसंकटे"],["तुकाराम गाथा","tukaram-gatha.html","संत साहित्य • अभंग"],["ज्ञानेश्वरी","dnyaneshwari.html","संत साहित्य • ओवीभावार्थ"],["संत परंपरा","sant-parampara.html","वारकरी संप्रदाय"],["संत ज्ञानेश्वर माउली","sant-dnyaneshwar.html","संतचरित्र"],["संत नामदेव महाराज","sant-namdev.html","संतचरित्र"],["संत एकनाथ महाराज","sant-eknath.html","संतचरित्र"],["संत तुकाराम महाराज","sant-tukaram.html","संतचरित्र"],["संत जनाबाई","sant-janabai.html","संतचरित्र"],["संत चोखामेळा","sant-chokhamela.html","संतचरित्र"],["अभंग संग्रह आणि भावार्थ","abhang-sangrah.html","अभंग • चिंतन"],["संत तीर्थक्षेत्रे","sant-tirthakshetre.html","देहू • आळंदी • पंढरपूर"],["देहू तीर्थक्षेत्र","tirth-dehu.html","संत तुकाराम महाराज"],["आळंदी तीर्थक्षेत्र","tirth-alandi.html","संत ज्ञानेश्वर माउली"],["पंढरपूर तीर्थक्षेत्र","tirth-pandharpur.html","श्री विठ्ठल-रुक्मिणी"],["पैठण तीर्थक्षेत्र","tirth-paithan.html","संत एकनाथ महाराज"],["शेगाव तीर्थक्षेत्र","tirth-shegaon.html","श्री गजानन महाराज"],["सज्जनगड तीर्थक्षेत्र","tirth-sajjangad.html","समर्थ रामदास स्वामी"],["संतविचार अभ्यास","sant-vichar-abhyas.html","भक्ती • समता • सेवा"],["संत कान्होपात्रा","sant-kanhopatra.html","संतचरित्र"],["संत सावता माळी","sant-savata-mali.html","संतचरित्र"],["समर्थ रामदास स्वामी","samarth-ramdas.html","संतचरित्र"],["श्री गजानन महाराज","gajanan-maharaj.html","संतचरित्र"],["स्वामी विवेकानंद","swami-vivekananda.html","महनीय विभूती"]];const searchInput=document.getElementById('siteSearch');const searchOutput=document.getElementById('searchResults');if(searchInput){searchInput.addEventListener('input',()=>{const q=searchInput.value.trim().toLocaleLowerCase('mr');if(!q){searchOutput.innerHTML='<span>शोध सुरू करण्यासाठी वरील चौकटीत शब्द टाइप करा.</span>';return;}const found=knowledgePages.filter(x=>(x[0]+' '+x[2]).toLocaleLowerCase('mr').includes(q)).slice(0,7);searchOutput.innerHTML=found.length?found.map(x=>'<a href="'+x[1]+'">'+x[0]+' <small>— '+x[2]+'</small> ↗</a>').join(''):'<span>हा विषय सध्या सापडला नाही. वेगळा शब्द वापरून पाहा किंवा विषय सुचवा.</span>';});}document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));\n// Stage 14: make the Varkari gallery search functional.
 const varkariSearchInput=document.getElementById('varkariSearch');
 const varkariGallery=document.getElementById('varkariGallery');
 const varkariSearchStatus=document.getElementById('varkariSearchStatus');
