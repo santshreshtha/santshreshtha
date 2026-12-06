@@ -1408,6 +1408,75 @@ header{
   #home.hero.hero-reference .heroReferenceSide .heroScripture{display:none!important}
 }
 
+
+/* Santshreshtha: larger Vitthal and a more ornate Wari blessing plaque */
+@media (max-width:760px){
+  #home.hero.hero-reference .heroReferenceSide{
+    width:min(100%,420px)!important;
+    max-width:420px!important;
+    gap:14px!important;
+    padding:9px 8px 10px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+    flex:0 0 clamp(154px,43vw,178px)!important;
+    width:clamp(154px,43vw,178px)!important;
+    max-width:178px!important;
+    height:clamp(190px,52vw,218px)!important;
+    min-height:190px!important;
+    background:radial-gradient(ellipse at 50% 55%,rgba(255,218,143,.34),rgba(202,124,40,.10) 54%,transparent 74%)!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .vitthalShrine:before{
+    left:3%!important;right:3%!important;top:1%!important;bottom:3%!important;
+    border-width:4px!important;
+    box-shadow:0 0 0 4px rgba(245,199,105,.13),0 0 22px rgba(255,196,89,.34)!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .vitthalShrine .heroVitthal{
+    width:100%!important;height:100%!important;max-width:none!important;
+    object-fit:contain!important;object-position:center bottom!important;
+    filter:drop-shadow(0 10px 13px rgba(20,5,2,.72)) drop-shadow(0 0 12px rgba(255,198,99,.26))!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing{
+    position:relative!important;isolation:isolate!important;
+    flex:1 1 0!important;width:auto!important;max-width:220px!important;
+    min-width:0!important;min-height:118px!important;
+    padding:15px 10px 13px!important;
+    border:1px solid #f6d58c!important;
+    border-radius:18px 5px 18px 5px!important;
+    background:
+      linear-gradient(145deg,rgba(255,249,224,.98),rgba(255,225,165,.98) 48%,rgba(224,166,82,.98))!important;
+    box-shadow:0 9px 22px rgba(20,5,2,.38),inset 0 0 0 3px rgba(255,255,255,.42),inset 0 0 0 5px rgba(153,89,32,.12)!important;
+    transform:none!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing:before{
+    content:"✥  ✦  ✥"!important;display:block!important;
+    margin:0 0 7px!important;color:#9a5a20!important;
+    font-size:13px!important;letter-spacing:3px!important;line-height:1!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing:after{
+    content:"";position:absolute;z-index:-1;inset:7px;
+    border:1px solid rgba(151,91,36,.38);
+    border-radius:12px 3px 12px 3px;
+    pointer-events:none;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing strong{
+    color:#69250f!important;font-size:clamp(15px,3.8vw,18px)!important;
+    line-height:1.38!important;text-shadow:0 1px rgba(255,255,255,.8)!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing span{
+    margin-top:7px!important;color:#70401e!important;
+    font-size:clamp(10px,2.7vw,12px)!important;line-height:1.48!important;
+  }
+}
+@media (max-width:390px){
+  #home.hero.hero-reference .heroReferenceSide{gap:9px!important}
+  #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+    flex-basis:150px!important;width:150px!important;height:190px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing{
+    min-height:112px!important;padding:13px 8px 11px!important;
+  }
+}
+
 </style>
 </head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
