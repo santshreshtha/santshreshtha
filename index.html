@@ -2602,6 +2602,75 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
  }
 }
 
+
+/* Santshreshtha hero: integrate the Vitthal cutout with the Pandharpur sunset */
+@media(min-width:701px){
+ .hero-reference{
+  background-color:#3b0b07!important;
+  background-image:
+   radial-gradient(ellipse at 88% 46%,rgba(255,184,69,.20) 0%,rgba(255,184,69,.07) 24%,transparent 48%),
+   linear-gradient(90deg,rgba(39,6,5,.90) 0%,rgba(49,9,6,.76) 38%,rgba(49,9,6,.24) 72%,rgba(32,5,3,.16) 100%),
+   url("assets/pandharpur-hero-premium.webp")!important;
+  background-position:center right!important;
+  background-size:cover!important;
+ }
+ .heroReferenceSide{
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:0!important;
+  min-height:340px!important;
+  max-width:310px!important;
+  width:100%!important;
+  margin-left:auto!important;
+ }
+ .heroReferenceSide:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:3%;
+  left:4%;
+  right:4%;
+  height:72%;
+  background:radial-gradient(ellipse at 50% 48%,rgba(255,201,105,.36) 0%,rgba(246,157,49,.17) 38%,rgba(126,47,15,.08) 62%,transparent 76%);
+  filter:blur(9px);
+  pointer-events:none;
+ }
+ .heroReferenceSide .heroVitthal{
+  display:block!important;
+  position:relative!important;
+  z-index:1!important;
+  width:100%!important;
+  max-width:300px!important;
+  height:clamp(255px,27vw,350px)!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  margin:0 auto -8px!important;
+  filter:drop-shadow(0 9px 12px rgba(15,4,2,.62)) drop-shadow(0 0 17px rgba(255,186,76,.30))!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 82%,rgba(0,0,0,.88) 91%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 82%,rgba(0,0,0,.88) 91%,transparent 100%);
+ }
+ .heroReferenceSide .heroBlessing{
+  position:relative!important;
+  z-index:2!important;
+  margin:0 auto 10px!important;
+  max-width:260px!important;
+  border:1px solid rgba(255,224,160,.88)!important;
+  border-radius:14px 5px 14px 5px!important;
+  background:linear-gradient(145deg,rgba(255,239,197,.97),rgba(224,164,73,.96))!important;
+  box-shadow:0 8px 24px rgba(16,4,2,.42),inset 0 1px 0 rgba(255,255,255,.65)!important;
+  backdrop-filter:blur(5px);
+ }
+}
+@media(min-width:701px) and (max-width:900px){
+ .heroReferenceSide{min-height:250px!important;max-width:245px!important}
+ .heroReferenceSide .heroVitthal{height:230px!important;max-width:230px!important}
+ .heroReferenceSide .heroBlessing{max-width:220px!important}
+}
+
 </style></head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
