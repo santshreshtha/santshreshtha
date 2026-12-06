@@ -1728,6 +1728,47 @@ header{
   .warkariFamilyActions .btn{flex:1 1 150px;padding:10px 12px;font-size:13px}
 }
 
+
+/* Santshreshtha: improve Warkari family mobile readability and signature motto */
+.warkariFamily .head p{
+  max-width:760px;margin:0 auto;font-size:16px;line-height:1.9;
+}
+.warkariFamilyMessage p{font-size:16px;line-height:1.9}
+.warkariPillarIcon{
+  width:56px;height:56px;margin:0 auto 12px;
+  border:1px solid #e6c47f;
+  background:radial-gradient(circle at 35% 28%,#fff9e9,#f2d9a6);
+  box-shadow:0 4px 12px rgba(128,75,25,.10),inset 0 1px rgba(255,255,255,.9);
+  font-size:25px;
+}
+.warkariPillar h3{font-family:"Tiro Devanagari Marathi",serif}
+.warkariMotto{
+  position:relative;z-index:1;max-width:850px;margin:26px auto 0;
+  padding:18px 22px 15px;text-align:center;
+  border:1px solid #d9b56e;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,251,237,.96),rgba(246,224,180,.96),rgba(255,250,232,.96));
+  box-shadow:0 8px 22px rgba(82,43,16,.08),inset 0 0 0 4px rgba(255,255,255,.55);
+}
+.warkariMottoOrnament{display:block;color:#a66a2a;font-size:18px;line-height:1;margin-bottom:5px}
+.warkariMotto p{
+  margin:0;color:#612c1b;font-family:"Tiro Devanagari Marathi",serif;
+  font-size:clamp(17px,2.1vw,22px);font-weight:700;line-height:1.6;
+}
+.warkariMotto p i{padding:0 5px;color:#b67a35;font-style:normal}
+.warkariMottoSub{display:block;margin-top:5px;color:#96602b;font-size:14px;font-weight:700}
+@media(max-width:760px){
+  .warkariFamily .head p{font-size:15px;line-height:1.85}
+  .warkariFamilyMessage p{font-size:15px;line-height:1.85}
+  .warkariPillar{padding:16px 15px;column-gap:13px}
+  .warkariPillarIcon{width:52px;height:52px;font-size:24px}
+  .warkariPillar h3{font-size:18px;line-height:1.45}
+  .warkariPillar p{font-size:14px;line-height:1.75}
+  .warkariMotto{margin-top:20px;padding:15px 12px 13px;border-radius:13px}
+  .warkariMotto p{font-size:16px;line-height:1.7}
+  .warkariMotto p i{padding:0 2px}
+  .warkariMottoSub{font-size:13px}
+}
+
 </style>
 </head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
@@ -1805,6 +1846,11 @@ header{
         <h3>सेवा आणि माणुसकी</h3>
         <p>आदर, समता, करुणा आणि परस्परांना आधार देण्याची भावना वाढवूया.</p>
       </article>
+    </div>
+    <div class="warkariMotto" role="note" aria-label="संतश्रेष्ठचे ब्रीदवाक्य">
+      <span class="warkariMottoOrnament" aria-hidden="true">✥</span>
+      <p>भक्तीचा आधार <i>•</i> संतविचारांचा वारसा <i>•</i> वारकरी परंपरेचा सन्मान</p>
+      <span class="warkariMottoSub">॥ राम कृष्ण हरी ॥</span>
     </div>
     <div class="warkariFamilyActions">
       <a class="btn gold" href="#bhakti">अभंग आणि कीर्तन परंपरा</a>
