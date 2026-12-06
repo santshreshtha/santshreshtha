@@ -1477,6 +1477,104 @@ header{
   }
 }
 
+
+/* Santshreshtha brand direction: devotional identity first, creator portrait in About */
+#home.hero.hero-reference .heroReferenceGrid{
+  grid-template-columns:minmax(0,1.18fr) minmax(250px,.82fr)!important;
+  grid-template-rows:auto!important;
+  align-items:center!important;
+  gap:clamp(22px,4vw,58px)!important;
+  width:min(1180px,94%)!important;
+}
+#home.hero.hero-reference .heroReferencePortrait{display:none!important}
+#home.hero.hero-reference .heroReferenceCopy{
+  grid-column:1!important;grid-row:1!important;
+  width:100%!important;max-width:690px!important;
+  margin-inline:auto!important;
+}
+#home.hero.hero-reference .heroReferenceSide{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;position:relative!important;
+  width:100%!important;max-width:390px!important;
+  min-height:420px!important;height:auto!important;
+  margin:0 auto!important;padding:12px 8px!important;
+  flex-direction:column!important;justify-content:center!important;
+  align-items:center!important;gap:12px!important;
+}
+#home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+  flex:0 0 auto!important;width:min(100%,340px)!important;
+  max-width:340px!important;height:clamp(300px,34vw,410px)!important;
+  min-height:300px!important;
+  background:radial-gradient(ellipse at 50% 55%,rgba(255,218,143,.34),rgba(202,124,40,.10) 54%,transparent 74%)!important;
+}
+#home.hero.hero-reference .heroReferenceSide .heroBlessing{
+  position:relative!important;inset:auto!important;
+  width:min(100%,290px)!important;max-width:290px!important;
+  min-height:112px!important;margin:0!important;
+  padding:15px 18px!important;transform:none!important;
+}
+@media (max-width:760px){
+  #home.hero.hero-reference{padding:28px 0 32px!important}
+  #home.hero.hero-reference .heroReferenceGrid{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;gap:14px!important;
+    width:calc(100% - 30px)!important;max-width:560px!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy{
+    grid-column:1!important;grid-row:1!important;
+    max-width:520px!important;margin:0 auto!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy .eyebrow{
+    font-size:clamp(10px,2.2vw,13px)!important;
+  }
+  #home.hero.hero-reference .heroTitleLine h1{
+    font-size:clamp(38px,8vw,54px)!important;line-height:1.25!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy h2{
+    font-size:clamp(17px,3.8vw,22px)!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy p{
+    max-width:480px!important;font-size:clamp(12px,2.5vw,14px)!important;
+    line-height:1.65!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy .actions{
+    flex-direction:row!important;flex-wrap:wrap!important;
+    justify-content:center!important;align-items:center!important;
+    width:100%!important;max-width:440px!important;gap:8px!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy .btn{
+    width:auto!important;flex:1 1 170px!important;max-width:220px!important;
+    min-height:40px!important;font-size:clamp(11px,2.4vw,13px)!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide{
+    grid-column:1!important;grid-row:2!important;
+    width:min(100%,440px)!important;max-width:440px!important;
+    min-height:0!important;height:auto!important;
+    margin:0 auto!important;padding:8px 10px 10px!important;
+    flex-direction:row!important;align-items:center!important;
+    justify-content:center!important;gap:12px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+    flex:0 0 clamp(190px,48vw,230px)!important;
+    width:clamp(190px,48vw,230px)!important;max-width:230px!important;
+    height:clamp(225px,58vw,270px)!important;min-height:225px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing{
+    flex:1 1 0!important;width:auto!important;max-width:210px!important;
+    min-height:120px!important;padding:14px 9px!important;
+  }
+}
+@media (max-width:390px){
+  #home.hero.hero-reference .heroReferenceGrid{width:calc(100% - 22px)!important}
+  #home.hero.hero-reference .heroReferenceSide{gap:7px!important;padding-inline:2px!important}
+  #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+    flex-basis:174px!important;width:174px!important;height:215px!important;min-height:215px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing{
+    min-height:110px!important;padding:12px 7px!important;
+  }
+}
+
 </style>
 </head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
