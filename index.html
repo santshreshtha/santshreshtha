@@ -3036,6 +3036,28 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
   object-fit:fill!important;display:block!important;
 }
 
+
+/* Use the separate devotional Vitthal artwork for the hero, never the daily-thought photo. */
+#home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;align-items:flex-end!important;justify-content:center!important;
+  background:radial-gradient(ellipse at 50% 44%,rgba(255,211,116,.27),rgba(255,211,116,0) 68%)!important;
+  overflow:visible!important;
+}
+#home.hero.hero-reference .heroReferenceSide .vitthalShrine:before{
+  content:"";position:absolute;z-index:0;left:7%;right:7%;top:1%;bottom:4%;
+  border:3px solid rgba(245,199,105,.92);border-bottom:0;
+  border-radius:50% 50% 0 0/40% 40% 0 0;
+  box-shadow:0 0 0 5px rgba(245,199,105,.10),0 0 24px rgba(255,196,89,.22);
+}
+#home.hero.hero-reference .heroReferenceSide .vitthalShrine .heroVitthal{
+  position:relative!important;z-index:1!important;inset:auto!important;
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  filter:drop-shadow(0 10px 14px rgba(20,5,2,.62))!important;
+}
+
 </style><style>
 /* One complete custom Vitthal artwork: no duplicate frame or reused lower-section portrait. */
 #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
@@ -3085,7 +3107,7 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
       <div class="heroMantra">॥ राम कृष्ण हरी ॥</div>
     </div>
     <div class="heroSide heroReferenceSide">
-      <div class="vitthalShrine"><img class="heroVitthalPhoto" src="assets/vitthal-real.webp" alt="" width="350" height="500" loading="eager" decoding="async"><img class="heroVitthal" src="assets/vitthal-hero-shrine.svg" alt="सुवर्ण प्रभावळीत विराजमान श्री विठ्ठल" width="560" height="760" loading="eager" decoding="async"></div>
+      <div class="vitthalShrine"><img class="heroVitthal" src="assets/vitthal-transparent.webp" alt="सुवर्ण वस्त्रांतील श्री विठ्ठल" width="350" height="500" loading="eager" decoding="async"></div>
       <div class="heroBlessing"><strong>पंढरीची वारी<br>भक्तीचा सोहळा</strong><span>चंद्रभागेच्या तीरावर<br>संतविचारांची अखंड परंपरा</span></div>
       <div class="heroScripture" aria-hidden="true"><span>🌼</span><b>📖</b><span>🪔</span></div>
     </div>
