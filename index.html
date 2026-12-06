@@ -2973,6 +2973,49 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
  #home.hero.hero-reference .heroReferenceSide .heroBlessing{flex-basis:55%!important;width:55%!important}
 }
 
+
+/* Final mobile refinement: keep the hero balanced on common phone widths. */
+@media(max-width:760px){
+  #home.hero.hero-reference .heroReferenceGrid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:16px!important;
+    text-align:center!important;
+  }
+  #home.hero.hero-reference .heroReferencePortrait{order:1!important;display:flex!important;justify-content:center!important}
+  #home.hero.hero-reference .heroReferenceCopy{order:2!important}
+  #home.hero.hero-reference .heroReferenceSide{
+    order:3!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:10px!important;
+    width:min(100%,420px)!important;
+    max-width:420px!important;
+    min-height:0!important;
+    margin:8px auto 0!important;
+    padding:8px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+    flex:0 1 145px!important;
+    width:min(42%,145px)!important;
+    height:180px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing{
+    flex:1 1 0!important;
+    width:auto!important;
+    max-width:220px!important;
+    min-height:95px!important;
+    margin:0!important;
+    padding:10px 8px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing strong{font-size:clamp(14px,3.8vw,18px)!important}
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing span{font-size:clamp(10px,2.8vw,12px)!important}
+}
+@media(max-width:390px){
+  #home.hero.hero-reference .heroReferenceSide .vitthalShrine{height:150px!important;flex-basis:120px!important}
+}
+
 </style><style>
 /* One complete custom Vitthal artwork: no duplicate frame or reused lower-section portrait. */
 #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
@@ -3022,7 +3065,7 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
       <div class="heroMantra">॥ राम कृष्ण हरी ॥</div>
     </div>
     <div class="heroSide heroReferenceSide">
-      <div class="vitthalShrine"><img class="heroVitthal" src="assets/vitthal-hero-final.webp" alt="सुवर्ण प्रभावळीत विराजमान श्री विठ्ठल"></div>
+      <div class="vitthalShrine"><img class="heroVitthal" src="assets/vitthal-hero-final.webp" alt="सुवर्ण प्रभावळीत विराजमान श्री विठ्ठल" width="600" height="750" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/vitthal-real.webp';"></div>
       <div class="heroBlessing"><strong>पंढरीची वारी<br>भक्तीचा सोहळा</strong><span>चंद्रभागेच्या तीरावर<br>संतविचारांची अखंड परंपरा</span></div>
       <div class="heroScripture" aria-hidden="true"><span>🌼</span><b>📖</b><span>🪔</span></div>
     </div>
