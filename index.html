@@ -2973,7 +2973,30 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
  #home.hero.hero-reference .heroReferenceSide .heroBlessing{flex-basis:55%!important;width:55%!important}
 }
 
-</style></head><body>
+</style><style>
+/* Final hero shrine fix: keep the statue as a normal HTML image layered over the decorative frame.
+   This avoids browsers refusing an external image embedded inside an SVG. */
+#home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+  position:relative;display:block;flex:0 1 270px;width:min(100%,270px);height:300px;
+  background-image:url("assets/vitthal-hero-shrine.svg");background-repeat:no-repeat;
+  background-position:center;background-size:100% 100%;overflow:visible;
+}
+#home.hero.hero-reference .heroReferenceSide .vitthalShrine .heroVitthal{
+  position:absolute!important;left:15%!important;top:10%!important;
+  width:70%!important;height:78%!important;max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  display:block!important;filter:drop-shadow(0 9px 10px #170502bb)!important;
+}
+@media(max-width:700px){
+ #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+  flex:0 1 205px!important;width:min(100%,205px)!important;height:250px!important;
+ }
+ #home.hero.hero-reference .heroReferenceSide .vitthalShrine .heroVitthal{
+  left:15%!important;top:10%!important;width:70%!important;height:78%!important;
+ }
+}
+</style>
+</head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन">
 <a class="active" href="#home"><span class="navIcon" aria-hidden="true">⌂</span><span>मुख्यपृष्ठ</span></a>
@@ -3004,7 +3027,7 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
       <div class="heroMantra">॥ राम कृष्ण हरी ॥</div>
     </div>
     <div class="heroSide heroReferenceSide">
-      <img class="heroVitthal" src="assets/vitthal-hero-shrine.svg" alt="श्री विठ्ठलाची प्रतिमा">
+      <div class="vitthalShrine"><img class="heroVitthal" src="assets/vitthal-real.webp" alt="श्री विठ्ठलाची प्रतिमा"></div>
       <div class="heroBlessing"><strong>पंढरीची वारी<br>भक्तीचा सोहळा</strong><span>चंद्रभागेच्या तीरावर<br>संतविचारांची अखंड परंपरा</span></div>
       <div class="heroScripture" aria-hidden="true"><span>🌼</span><b>📖</b><span>🪔</span></div>
     </div>
