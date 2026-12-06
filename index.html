@@ -1328,6 +1328,86 @@ header{
 }
 
 
+
+/* Santshreshtha: final responsive hero refinement */
+@media (max-width:760px){
+  #home.hero.hero-reference{padding:26px 0 30px!important;min-height:0!important}
+  #home.hero.hero-reference .heroReferenceGrid{
+    display:grid!important;
+    grid-template-columns:clamp(104px,22vw,145px) minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;
+    gap:12px!important;
+    width:calc(100% - 28px)!important;
+    max-width:560px!important;
+    padding:0!important;
+  }
+  #home.hero.hero-reference .heroReferencePortrait{
+    display:block!important;grid-column:1!important;grid-row:1!important;
+    width:100%!important;margin:0!important;padding:4px!important;
+  }
+  #home.hero.hero-reference .heroReferencePortrait .portrait{
+    display:block!important;width:100%!important;height:auto!important;
+    aspect-ratio:3/4!important;object-fit:cover!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy{
+    display:flex!important;grid-column:2!important;grid-row:1!important;
+    width:100%!important;min-width:0!important;margin:0!important;
+    padding:0!important;flex-direction:column!important;align-items:center!important;
+    text-align:center!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy .eyebrow{
+    font-size:clamp(9px,1.7vw,12px)!important;line-height:1.45!important;
+  }
+  #home.hero.hero-reference .heroTitleLine{gap:5px!important;margin:5px 0!important}
+  #home.hero.hero-reference .heroTitleLine h1{
+    font-size:clamp(30px,5.4vw,42px)!important;line-height:1.25!important;
+    white-space:normal!important;
+  }
+  #home.hero.hero-reference .heroInstrument{font-size:clamp(22px,3.5vw,30px)!important}
+  #home.hero.hero-reference .heroReferenceCopy h2{
+    font-size:clamp(14px,2.5vw,19px)!important;line-height:1.4!important;margin:5px 0!important;
+  }
+  #home.hero.hero-reference .heroOrnament{width:70%!important;margin:7px auto 3px!important}
+  #home.hero.hero-reference .heroReferenceCopy p{
+    font-size:clamp(11px,1.8vw,13px)!important;line-height:1.55!important;margin:5px auto 0!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy .actions{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:7px!important;width:min(100%,260px)!important;margin:10px auto 0!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy .btn{
+    width:100%!important;min-height:36px!important;padding:8px 9px!important;
+    font-size:clamp(10px,1.7vw,12px)!important;white-space:normal!important;
+  }
+  #home.hero.hero-reference .heroReferenceCopy .heroMantra{
+    font-size:clamp(16px,2.7vw,20px)!important;margin-top:8px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide{
+    display:flex!important;grid-column:1/-1!important;grid-row:2!important;
+    position:relative!important;inset:auto!important;order:initial!important;
+    width:min(100%,390px)!important;max-width:390px!important;min-height:0!important;
+    height:auto!important;margin:4px auto 0!important;padding:7px 8px!important;
+    flex-direction:row!important;align-items:center!important;justify-content:center!important;
+    gap:12px!important;overflow:visible!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
+    flex:0 1 145px!important;width:min(42%,145px)!important;height:155px!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing{
+    position:relative!important;inset:auto!important;flex:1 1 0!important;
+    width:auto!important;max-width:210px!important;min-height:92px!important;
+    margin:0!important;padding:10px 8px!important;transform:none!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing strong{
+    font-size:clamp(14px,2.8vw,17px)!important;line-height:1.35!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroBlessing span{
+    font-size:clamp(10px,1.8vw,12px)!important;line-height:1.45!important;
+  }
+  #home.hero.hero-reference .heroReferenceSide .heroScripture{display:none!important}
+}
+
 </style>
 </head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
