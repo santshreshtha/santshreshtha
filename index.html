@@ -2974,25 +2974,20 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
 }
 
 </style><style>
-/* Final hero shrine fix: keep the statue as a normal HTML image layered over the decorative frame.
-   This avoids browsers refusing an external image embedded inside an SVG. */
+/* One complete custom Vitthal artwork: no duplicate frame or reused lower-section portrait. */
 #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
-  position:relative;display:block;flex:0 1 270px;width:min(100%,270px);height:300px;
-  background-image:url("assets/vitthal-hero-shrine.svg");background-repeat:no-repeat;
-  background-position:center;background-size:100% 100%;overflow:visible;
+  position:relative;display:block;flex:0 1 270px;width:min(100%,270px);height:338px;
+  background:none!important;overflow:visible;
 }
 #home.hero.hero-reference .heroReferenceSide .vitthalShrine .heroVitthal{
-  position:absolute!important;left:15%!important;top:10%!important;
-  width:70%!important;height:78%!important;max-width:none!important;max-height:none!important;
-  object-fit:contain!important;object-position:center bottom!important;
-  display:block!important;filter:drop-shadow(0 9px 10px #170502bb)!important;
+  position:relative!important;inset:auto!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center center!important;
+  filter:drop-shadow(0 10px 14px #17050299)!important;
 }
 @media(max-width:700px){
  #home.hero.hero-reference .heroReferenceSide .vitthalShrine{
-  flex:0 1 205px!important;width:min(100%,205px)!important;height:250px!important;
- }
- #home.hero.hero-reference .heroReferenceSide .vitthalShrine .heroVitthal{
-  left:15%!important;top:10%!important;width:70%!important;height:78%!important;
+  flex:0 1 205px!important;width:min(100%,205px)!important;height:256px!important;
  }
 }
 </style>
@@ -3027,7 +3022,7 @@ header .toggle:focus-visible{outline:3px solid #bd762d;outline-offset:3px}
       <div class="heroMantra">॥ राम कृष्ण हरी ॥</div>
     </div>
     <div class="heroSide heroReferenceSide">
-      <div class="vitthalShrine"><img class="heroVitthal" src="assets/vitthal-transparent.webp" alt="श्री विठ्ठलाची प्रतिमा"></div>
+      <div class="vitthalShrine"><img class="heroVitthal" src="assets/vitthal-hero-final.webp" alt="सुवर्ण प्रभावळीत विराजमान श्री विठ्ठल"></div>
       <div class="heroBlessing"><strong>पंढरीची वारी<br>भक्तीचा सोहळा</strong><span>चंद्रभागेच्या तीरावर<br>संतविचारांची अखंड परंपरा</span></div>
       <div class="heroScripture" aria-hidden="true"><span>🌼</span><b>📖</b><span>🪔</span></div>
     </div>
