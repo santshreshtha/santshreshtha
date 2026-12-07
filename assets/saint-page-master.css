@@ -118,3 +118,20 @@ main.wrap > nav.contents a{background:#fffdf7!important;color:#3c6049!important;
  main.wrap > section.panel.deepStudy,
  main.wrap > section.panel.sources{padding:22px 19px!important;margin:15px 0!important}
 }
+
+/* Portrait frame parity: match the Dnyaneshwar reference frame across saint pages */
+.hero .heroPortrait .portraitFrame{
+  padding:12px!important;
+  background:#fffdf5!important;
+  border:1px solid #d6c39f!important;
+  border-radius:5px!important;
+  box-shadow:10px 10px 0 rgba(177,133,72,.17),0 12px 30px rgba(52,76,53,.11)!important;
+  overflow:hidden!important;
+}
+.hero .heroPortrait .portraitFrame img{
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#fffdf5!important;
+  border-radius:2px!important;
+}
+.hero .heroPortrait figcaption{margin-top:16px!important}
