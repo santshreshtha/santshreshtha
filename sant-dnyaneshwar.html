@@ -193,127 +193,27 @@ main.wrap > section.panel a:hover{color:#98672c!important}
 #sources{background:linear-gradient(135deg,#e2eee2 0%,#f5f8f1 100%)!important}
 @media(max-width:600px){main.wrap > section.panel p,main.wrap > section.panel li{font-size:15px;line-height:1.9}}
 </style><style>
-/* Remove all decorative underlines from chapter content */
-main.wrap > section.panel,
-main.wrap > section.panel *{
- text-decoration:none!important;
- text-decoration-line:none!important;
-}
-main.wrap > section.panel a,
-main.wrap > section.panel a:link,
-main.wrap > section.panel a:visited,
-main.wrap > section.panel a:hover,
-main.wrap > section.panel a:active{
- color:#315b49!important;
- text-decoration:none!important;
- text-decoration-line:none!important;
- border:0!important;
- border-bottom:0!important;
- box-shadow:none!important;
-}
-main.wrap > section.panel a:focus-visible{
- outline:2px solid #9a7540!important;
- outline-offset:3px;
- border-radius:3px;
-}
-</style><style>
-/* Keep links visibly identifiable; remove lines from non-link text only */
-main.wrap > section.panel,
-main.wrap > section.panel h2,
-main.wrap > section.panel h3,
-main.wrap > section.panel p,
-main.wrap > section.panel li,
-main.wrap > section.panel strong,
-main.wrap > section.panel span{
- text-decoration:none!important;
- text-decoration-line:none!important;
-}
-main.wrap > section.panel a,
-main.wrap > section.panel a:link,
-main.wrap > section.panel a:visited{
- color:#176b78!important;
- text-decoration:underline!important;
- text-decoration-line:underline!important;
- text-decoration-color:#4b9aa0!important;
- text-decoration-thickness:1px!important;
- text-underline-offset:3px!important;
- border:0!important;
- border-bottom:0!important;
- box-shadow:none!important;
-}
-main.wrap > section.panel a:hover,
-main.wrap > section.panel a:focus-visible{
- color:#a26722!important;
- text-decoration-color:#c88b3d!important;
-}
-</style><style>
-/* Exact typography rule: no underline on ordinary chapter text; underline only real links */
-main.wrap > section.panel,
-main.wrap > section.panel *:not(a),
-main.wrap > section.panel *:not(a)::before,
-main.wrap > section.panel *:not(a)::after{
- text-decoration:none!important;
- text-decoration-line:none!important;
-}
-main.wrap > section.panel a,
-main.wrap > section.panel a:link,
-main.wrap > section.panel a:visited{
- color:#176b78!important;
- text-decoration:underline!important;
- text-decoration-line:underline!important;
- text-decoration-color:#36858d!important;
- text-decoration-thickness:1px!important;
- text-underline-offset:3px!important;
- border:0!important;
-}
-main.wrap > section.panel a:hover,
-main.wrap > section.panel a:focus-visible{
- color:#a26722!important;
- text-decoration-color:#c88b3d!important;
-}
-</style><style>
-/* Hard reset text decorations; identify hyperlinks with a separate bottom border */
-main.wrap > section.panel,
-main.wrap > section.panel *{
- text-decoration:none!important;
- text-decoration-line:none!important;
-}
-main.wrap > section.panel a,
-main.wrap > section.panel a:link,
-main.wrap > section.panel a:visited{
- color:#176b78!important;
- text-decoration:none!important;
- text-decoration-line:none!important;
- border:0!important;
- border-bottom:1px solid #36858d!important;
- padding-bottom:1px;
- box-shadow:none!important;
-}
-main.wrap > section.panel a:hover,
-main.wrap > section.panel a:focus-visible{
- color:#a26722!important;
- border-bottom:1px solid #c88b3d!important;
-}
-</style><style>
-/* Correct link presentation after closing the contents navigation anchor */
-main.wrap > section.panel,
+/* Final link treatment: underline real links only, never ordinary text */
 main.wrap > section.panel *:not(a){
- text-decoration:none!important;
- text-decoration-line:none!important;
+  text-decoration:none!important;
+  text-decoration-line:none!important;
 }
 main.wrap > section.panel a,
 main.wrap > section.panel a:link,
 main.wrap > section.panel a:visited{
- color:#176b78!important;
- text-decoration:none!important;
- border:0!important;
- border-bottom:1px solid #36858d!important;
- padding-bottom:1px;
+  color:#176b78!important;
+  text-decoration:underline!important;
+  text-decoration-line:underline!important;
+  text-decoration-color:#36858d!important;
+  text-decoration-thickness:1px!important;
+  text-underline-offset:3px!important;
+  border:0!important;
+  box-shadow:none!important;
 }
 main.wrap > section.panel a:hover,
 main.wrap > section.panel a:focus-visible{
- color:#a26722!important;
- border-bottom-color:#c88b3d!important;
+  color:#a26722!important;
+  text-decoration-color:#c88b3d!important;
 }
 </style></head><body><div class="readProgress" id="readProgress"></div>
 <header><div class="wrap nav"><a class="brand" href="index.html">🚩 संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></a><a class="back" href="sant-charitra.html">← संतचरित्र</a></div></header>
