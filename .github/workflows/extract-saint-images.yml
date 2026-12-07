@@ -23,7 +23,9 @@ jobs:
       - name: Extract WebP images
         run: |
           mkdir -p assets
-          unzip -o assets/santshreshtha_local_saint_images.zip '*.webp' -d assets
+          mkdir -p /tmp/sant-images
+          unzip -o assets/santshreshtha_local_saint_images.zip '*.webp' -d /tmp/sant-images
+          cp /tmp/sant-images/assets/*.webp assets/
           echo "Extracted image files:"
           find assets -maxdepth 1 -type f -name '*.webp' -printf '%f %s bytes\n' | sort
           test "$(find assets -maxdepth 1 -type f -name '*.webp' | wc -l)" -ge 11
