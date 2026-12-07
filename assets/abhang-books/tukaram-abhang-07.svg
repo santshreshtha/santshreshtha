@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-label="कलियुगामाजी करावें कीर्तन">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#ddc18b"/><stop offset="1" stop-color="#b88d53"/></linearGradient><linearGradient id="book" x2="1" y2="1"><stop stop-color="#5b3219"/><stop offset="1" stop-color="#1e120b"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b4"/><stop offset=".5" stop-color="#e6bd65"/><stop offset="1" stop-color="#9b6320"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<rect width="480" height="340" fill="url(#bg)"/><path d="M0 0h480v340H0z" fill="#4b2b18" opacity=".08"/><path d="M18 18h444v304H18z" fill="none" stroke="#f7e4b7" stroke-opacity=".42"/>
+<ellipse cx="246" cy="302" rx="165" ry="17" fill="#25160e" opacity=".35" filter="url(#shadow)"/>
+<g transform="translate(91 15) rotate(-4 150 150)">
+<path d="M26 12Q22 4 40 3L316 0q18 0 22 16l12 270q1 17-17 19L45 319q-18 1-19-17z" fill="#17110e"/>
+<path d="M4 0L292 0q19 0 22 17l12 270q2 17-17 18L22 315q-17 1-18-17z" fill="url(#book)" stroke="url(#gold)" stroke-width="6"/>
+<path d="M20 18L286 17l15 251-265 20z" fill="none" stroke="url(#gold)" stroke-width="3"/>
+<path d="M30 28L277 27l13 231-247 19z" fill="none" stroke="#f1d17a" stroke-width="1.5"/>
+<path d="M4 0l22 10 15 300-19 5z" fill="#0f0b0a" opacity=".65"/><path d="M18 15l5 283" stroke="#f1d17a" stroke-width="3" opacity=".8"/>
+<g fill="url(#gold)" font-family="'Noto Serif Devanagari','Noto Sans Devanagari',serif" text-anchor="middle">
+<text x="157" y="78" font-size="17" letter-spacing="3">संतश्रेष्ठ • अभंग संग्रह</text>
+<path d="M82 91h150" stroke="#e6bd65" stroke-width="1.5"/>
+<text x="157" y="137" font-size="24" font-weight="bold">कलियुगामाजी करावें कीर्तन</text>
+<text x="157" y="177" font-size="18">कीर्तनमहिमा • नामसाधना</text>
+<text x="157" y="235" font-size="48">✥</text>
+<text x="157" y="268" font-size="14" letter-spacing="4">गाथा अभंग ९६</text>
+</g></g><g fill="#f1d17a" opacity=".9"><circle cx="37" cy="36" r="5"/><circle cx="443" cy="304" r="6"/></g></svg>
