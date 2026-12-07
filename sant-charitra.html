@@ -132,6 +132,38 @@ footer{background:#210d09;color:#f4dfbd;text-align:center;padding:25px}footer st
   .unifiedSaintGrid .unifiedTextCard .descPlate{min-height:66px;font-size:11px;padding:7px 8px}
 }
 
+
+/* Responsive finish: comfortable two-column cards on phone-sized viewports */
+@media (max-width:760px){
+  .wrap{width:min(100% - 28px,680px)}
+  .unifiedSaintGrid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .unifiedSaintGrid .saintPhotoCard{border-radius:14px}
+  .unifiedSaintGrid .saintPhotoCard img,
+  .unifiedSaintGrid .unifiedImageCard img{
+    width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;
+  }
+  .unifiedSaintGrid .saintPhotoCard .photoName{
+    min-height:48px;font-size:14px;padding:8px 6px;
+  }
+  .unifiedSaintGrid .unifiedImageCard .descPlate{
+    min-height:76px;font-size:12px;line-height:1.55;padding:9px 9px 11px;
+  }
+  .unifiedSaintGrid .unifiedTextCard .namePlate{min-height:0;font-size:16px}
+  .unifiedSaintGrid .unifiedTextCard .descPlate{min-height:76px;font-size:12px;line-height:1.55}
+}
+@media (max-width:380px){
+  .unifiedSaintGrid{gap:8px}
+  .unifiedSaintGrid .saintPhotoCard .photoName{font-size:12px}
+  .unifiedSaintGrid .unifiedImageCard .descPlate,
+  .unifiedSaintGrid .unifiedTextCard .descPlate{font-size:11px}
+}
+.unifiedSaintGrid .saintPhotoCard:focus-visible{
+  outline:3px solid #bd762d;outline-offset:3px;
+}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">🚩 संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></a><a class="back" href="index.html#saint-life">← मुख्यपृष्ठ</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">संतश्रेष्ठ • संतचरित्र अभ्यास</div><h1>संतचरित्र आणि संतदर्शन</h1><p>महाराष्ट्राच्या भक्तीपरंपरेला समृद्ध करणाऱ्या संतांचे जीवन, साहित्य, सामाजिक योगदान आणि शिकवण समजून घेण्याचा हा अभ्यासप्रवास. संतांच्या जीवनाविषयी काही तपशील परंपरागत चरित्रकथांवर आधारित आहेत; म्हणून ऐतिहासिक माहिती आणि भक्तिपरंपरेतील कथन यांतील फरक लक्षात घेऊन वाचावे.</p></div></section>
