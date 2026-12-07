@@ -64,6 +64,19 @@ footer{background:#210d09;color:#f4dfbd;text-align:center;padding:25px}footer st
 .saintPhotoCard{position:relative;text-align:center;text-decoration:none}
 .saintPhotoCard .photoName{display:block;padding:10px 8px 12px;color:#542417;font:700 17px "Tiro Devanagari Marathi","Hind Vadodara",sans-serif;line-height:1.45;background:linear-gradient(180deg,#fffaf1,#fff1d8);border-top:1px solid #ead8b9}
 @media(max-width:560px){.saintPhotoCard .photoName{font-size:14px;padding:8px 5px;min-height:48px;display:grid;place-items:center}}
+
+/* संत छायाचित्रांची संतुलित मांडणी: मोठ्या स्क्रीनवर 4, टॅबलेटवर 3, मोबाईलवर 2 */
+.saintGrid,.resourceGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.saintPhotoCard img{height:205px}
+@media(max-width:900px){
+ .saintGrid,.resourceGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+ .saintPhotoCard img{height:190px}
+}
+@media(max-width:560px){
+ .saintGrid,.resourceGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .saintPhotoCard img{height:165px}
+}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">🚩 संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></a><a class="back" href="index.html#saint-life">← मुख्यपृष्ठ</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">संतश्रेष्ठ • संतचरित्र अभ्यास</div><h1>संतचरित्र आणि संतदर्शन</h1><p>महाराष्ट्राच्या भक्तीपरंपरेला समृद्ध करणाऱ्या संतांचे जीवन, साहित्य, सामाजिक योगदान आणि शिकवण समजून घेण्याचा हा अभ्यासप्रवास. संतांच्या जीवनाविषयी काही तपशील परंपरागत चरित्रकथांवर आधारित आहेत; म्हणून ऐतिहासिक माहिती आणि भक्तिपरंपरेतील कथन यांतील फरक लक्षात घेऊन वाचावे.</p></div></section>
