@@ -5,67 +5,48 @@
 
 
 
-/* Santshreshtha — premium granth collection */
-body{min-height:100vh;background:radial-gradient(ellipse at 8% 0%,rgba(211,190,143,.22),transparent 34%),radial-gradient(ellipse at 100% 65%,rgba(190,207,181,.22),transparent 36%),#f2f0e6;color:#304638}
-main.wrap{width:min(1160px,94%);margin:0 auto;padding:34px 0 58px}
-.abhangList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.abhangItem{position:relative;min-width:0;border:1px solid #ded7c5;border-radius:16px;background:linear-gradient(145deg,#fffefa 0%,#faf8ef 100%);overflow:hidden;box-shadow:0 7px 20px rgba(47,61,42,.075),inset 0 0 0 3px rgba(255,255,255,.7);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-.abhangItem:before{content:"";position:absolute;z-index:1;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#c89b59,#e5d3ad 50%,#66836c)}
-.abhangItem:hover{transform:translateY(-3px);border-color:#c5a46f;box-shadow:0 13px 28px rgba(47,61,42,.12),inset 0 0 0 3px rgba(255,255,255,.8)}
+
+/* Santshreshtha — illustrated abhang library, aligned with saint collection */
+body{min-height:100vh;background:linear-gradient(145deg,#e9eee2,#f5efdf 55%,#e9eee5);color:#304538}
+main.wrap{width:min(1080px,92%);margin:0 auto;padding:28px 0 60px}
+.abhangList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.abhangItem{min-width:0;overflow:hidden;border:1px solid #d9e2d4;border-radius:13px;background:linear-gradient(145deg,#fffefa,#f1f5eb);box-shadow:0 9px 24px rgba(52,75,53,.08);transition:transform .2s,border-color .2s,box-shadow .2s}
+.abhangItem:hover{transform:translateY(-3px);border-color:#bd8240;box-shadow:0 13px 26px rgba(52,75,53,.14)}
 .abhangItem[hidden]{display:none}
-.abhangItem summary{position:relative;display:flex;min-height:176px;flex-direction:column;align-items:flex-start;justify-content:center;gap:11px;padding:24px 58px 24px 27px;cursor:pointer;list-style:none;isolation:isolate}
+.abhangItem summary{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:13px;min-height:0;cursor:pointer;list-style:none}
 .abhangItem summary::-webkit-details-marker{display:none}
-.abhangItem summary:before{content:"॥";position:absolute;z-index:-1;right:18px;bottom:3px;color:rgba(183,151,99,.10);font:76px/1 "Tiro Devanagari Marathi",serif}
-.abhangItem summary:after{content:"＋";position:absolute;right:18px;top:18px;display:grid;place-items:center;width:31px;height:31px;border:1px solid #e7dcc7;border-radius:50%;background:#fffdf6;color:#91632d;font-size:17px;font-weight:600;box-shadow:0 2px 7px rgba(75,63,39,.07)}
-.abhangNumber{display:inline-flex;align-items:center;min-height:25px;padding:3px 10px;border:1px solid #e8ddc7;border-radius:20px;background:#f7f1e4;color:#8b682f;font-size:11px;font-weight:700;letter-spacing:.25px}
-.abhangItem summary strong{font:23px/1.48 "Tiro Devanagari Marathi",serif;color:#2f5944;max-width:100%}
-.abhangTheme{font-size:13px;line-height:1.55;color:#778173;letter-spacing:.1px}
-.abhangItem:nth-child(3n+2){background:linear-gradient(145deg,#fffefa 0%,#f4f6ed 100%)}
-.abhangItem:nth-child(3n){background:linear-gradient(145deg,#fffefa 0%,#f8f2e7 100%)}
-.abhangItem[open]{grid-column:1/-1;border-color:#c5a46f;background:#fffefa;transform:none;box-shadow:0 12px 30px rgba(47,61,42,.10),inset 0 0 0 3px rgba(255,255,255,.8)}
-.abhangItem[open]:before{width:5px}
-.abhangItem[open] summary{min-height:0;padding:18px 58px 18px 27px;background:linear-gradient(100deg,#f1f4e9,#fbf6e9);border-bottom:1px solid #e6decd;gap:7px}
-.abhangItem[open] summary:before{font-size:56px;bottom:-2px}
-.abhangItem[open] summary:after{content:"−"}
-.abhangItem[open] summary strong{font-size:22px}
-.abhangBody{padding:22px clamp(16px,3vw,34px) 30px;background:linear-gradient(180deg,#fffefa,#fffdf8)}
+.abhangItem summary:after{content:"＋";position:absolute;right:20px;top:20px;z-index:2;display:grid;place-items:center;width:29px;height:29px;border:1px solid #ead9b8;border-radius:50%;background:#fffdf7;color:#8d632e;font-size:18px;box-shadow:0 3px 9px #39271318}
+.abhangCover{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;border:1px solid #d8c59e;box-shadow:0 7px 16px #2b382b22;margin:0 0 13px;background:#d4b17a}
+.abhangNumber{display:inline-flex;align-self:flex-start;padding:4px 9px;border-radius:20px;background:#f7f0df;border:1px solid #eadfc8;color:#8d682f;font-size:11px;font-weight:700;margin-bottom:6px}
+.abhangItem summary strong{font:20px/1.5 "Tiro Devanagari Marathi",serif;color:#315846}
+.abhangTheme{font-size:13px;line-height:1.6;color:#687567;margin-top:5px}
+.abhangItem[open]{grid-column:1/-1;border-color:#bd8240;background:#fffdf7;transform:none}
+.abhangItem[open] summary{display:grid;grid-template-columns:104px 1fr;grid-template-rows:auto auto auto;column-gap:15px;align-items:center;padding:15px 52px 15px 16px;background:#f4f2e8;border-bottom:1px solid #e6ddc9}
+.abhangItem[open] summary:after{content:"−";right:15px;top:15px}
+.abhangItem[open] .abhangCover{grid-row:1/4;width:104px;height:82px;aspect-ratio:auto;object-fit:cover;margin:0}
+.abhangItem[open] .abhangNumber{margin:0}
+.abhangItem[open] summary strong{font-size:21px}
+.abhangItem[open] .abhangTheme{margin-top:0}
+.abhangBody{padding:20px clamp(15px,3vw,30px) 28px;background:#fffdf8}
 .abhangBody .tag{border:1px solid #e4ddc9;background:#f4f1e5;color:#6f754e}
-.abhangBody h2,.abhangBody h3{margin:22px 0 10px;color:#315846}
+.abhangBody h2,.abhangBody h3{margin:21px 0 9px;color:#315846}
 .abhangBody h2{font:24px "Tiro Devanagari Marathi",serif}
 .abhangBody h3{font-size:18px;color:#8a6332;padding-left:11px;border-left:3px solid #c49a5a}
 .abhangBody p,.abhangBody li{font-size:16px;line-height:1.9;color:#536258}
-.abhangBody .verse{position:relative;margin:14px 0 12px;padding:25px 18px;border:1px solid #e7ddc7;border-radius:12px;background:linear-gradient(135deg,#f5f5e9,#fff7e8);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7);font-size:19px;line-height:2.15;color:#355b45}
+.abhangBody .verse{margin:14px 0;padding:22px 18px;border:1px solid #e7ddc7;border-radius:12px;background:linear-gradient(135deg,#f5f5e9,#fff7e8);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7);font-size:19px;line-height:2.15;color:#355b45}
 .abhangBody .subtle{font:13px "Hind Vadodara",sans-serif!important;color:#817e70}
-.abhangExtra{margin-top:22px;padding:4px 0 0;border-top:1px solid #e9e3d6}
+.abhangExtra{margin-top:21px;padding-top:8px;border-top:1px solid #e9e3d6}
 .abhangExtra h2{font:23px "Tiro Devanagari Marathi",serif;color:#315846}
 .abhangExtra h3{font-size:18px;color:#8a6332}
 .abhangBody .steps{gap:12px}
 .abhangBody .step{padding:15px 17px;border:1px solid #e8e4d8;border-radius:10px;background:#fffefa}
 .abhangBody .note{border-left-color:#c49a5a;background:#f8f3e8}
-@media(max-width:900px){main.wrap{width:min(780px,92%);padding-top:26px}.abhangList{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
-@media(max-width:560px),(hover:none) and (pointer:coarse){
- main.wrap{width:calc(100% - 26px);padding:17px 0 30px}
- .abhangList{grid-template-columns:1fr;gap:12px}
- .abhangItem{border-radius:14px}
- .abhangItem summary{min-height:126px;padding:17px 52px 17px 22px;gap:7px}
- .abhangItem summary:after{right:13px;top:14px;width:29px;height:29px}
- .abhangNumber{min-height:22px;font-size:10px;padding:2px 9px}
- .abhangItem summary strong{font-size:21px;line-height:1.42}
- .abhangTheme{font-size:12px}
- .abhangItem[open]{grid-column:1}
- .abhangItem[open] summary{min-height:0;padding:15px 52px 15px 22px}
- .abhangItem[open] summary strong{font-size:20px}
- .abhangBody{padding:13px 15px 21px}
- .abhangBody h2{font-size:21px}
- .abhangBody h3{font-size:17px}
- .abhangBody p,.abhangBody li{font-size:15px;line-height:1.85}
- .abhangBody .verse{padding:17px 10px;font-size:16px;line-height:2}
- .abhangExtra{margin-top:18px}
-}
+@media(max-width:760px){main.wrap{width:94%;padding:20px 0 40px}.abhangList{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.abhangItem summary{padding:10px}.abhangCover{margin-bottom:10px}.abhangItem summary strong{font-size:17px}.abhangTheme{font-size:12px}.abhangItem[open]{grid-column:1/-1}}
+@media(max-width:420px){.abhangList{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.abhangItem summary{padding:8px}.abhangCover{aspect-ratio:4/3;margin-bottom:8px}.abhangItem summary:after{right:13px;top:13px;width:25px;height:25px;font-size:16px}.abhangNumber{font-size:9px;padding:3px 7px;margin-bottom:4px}.abhangItem summary strong{font-size:15px;line-height:1.4}.abhangTheme{font-size:10px;line-height:1.4}.abhangItem[open]{grid-column:1/-1}.abhangItem[open] summary{grid-template-columns:74px 1fr;gap:3px 10px;padding:10px 42px 10px 10px}.abhangItem[open] .abhangCover{width:74px;height:65px}.abhangItem[open] summary strong{font-size:17px}.abhangBody{padding:12px 13px 20px}.abhangBody h2{font-size:21px}.abhangBody h3{font-size:17px}.abhangBody p,.abhangBody li{font-size:14px;line-height:1.85}.abhangBody .verse{padding:16px 9px;font-size:15px;line-height:2}}
 
 </style></head><body>
 <main class="wrap"><div class="abhangList"><details class="abhangItem" id="je-ka-ranjale">
-<summary><span class="abhangNumber">लोकप्रचलित अभंग</span><strong>जे का रंजले गांजले</strong><span class="abhangTheme">करुणा • संतलक्षण • परदुःखाची जाणीव</span></summary>
+<summary><img class="abhangCover" src="assets/abhang-books/tukaram-abhang-01.svg" alt="जे का रंजले गांजले अभंगाचे ग्रंथ मुखपृष्ठ" loading="lazy"><span class="abhangNumber">लोकप्रचलित अभंग</span><strong>जे का रंजले गांजले</strong><span class="abhangTheme">करुणा • संतलक्षण • परदुःखाची जाणीव</span></summary>
 <div class="abhangBody"><span class="tag">कीर्तन अभ्यास • करुणा • संतलक्षण</span><h2>अभंग : जे का रंजले गांजले</h2><div class="verse">जे का रंजले गांजले ।<br>त्यासि म्हणे जो आपुले ॥१॥<br><br>तोचि साधु ओळखावा ।<br>देव तेथेंचि जाणावा ॥२॥<br><br>मृदु सबाह्य नवनीत ।<br>तैसें सज्जनांचें चित्त ॥३॥<br><br>ज्यासि अपंगिता नाहीं ।<br>त्यासि धरी जो हृदयीं ॥४॥<br><br>दया करणें जें पुत्रासी ।<br>तेचि दासा आणि दासी ॥५॥<br><br>तुका म्हणे सांगूं किती ।<br>तोचि भगवंताची मूर्ति ॥६॥</div><p class="subtle">टीप: येथे दिलेला पाठ प्रचलित पाठरूपावर आधारित नमुना आहे. सार्वजनिक प्रकाशनापूर्वी निवडलेल्या प्रमाणित गाथा आवृत्तीतील शब्दरूप व अभंग क्रमांक तपासून नोंदवावेत.</p><section class="abhangExtra"><h2>१. अभंगाचा मध्यवर्ती विचार</h2><p>या अभंगाचा केंद्रबिंदू म्हणजे दुसऱ्याच्या दुःखाशी आपलेपणाने जोडले जाणे. संतत्वाची ओळख केवळ बाह्य वेष, बोलणे किंवा धार्मिक विधींनी होत नाही; दुःखी माणसाला आपले मानणारी करुणा, समभाव आणि कृतीतून दिसणारी दया ही खरी कसोटी आहे.</p><p><strong>कीर्तनाचे मुख्य सूत्र:</strong> “परदुःखाची जाणीव आणि निःस्वार्थ मदत — हीच भक्तीची जिवंत अभिव्यक्ती.”</p></section>
 <section class="abhangExtra"><h2>२. ओळीवार शब्दार्थ आणि भावार्थ</h2><div class="steps">
 <div class="step"><b>पहिली ओळ — “जे का रंजले गांजले”</b><p><strong>शब्दार्थ:</strong> रंजले म्हणजे दुःखाने व्यथित झालेले; गांजले म्हणजे संकटांनी त्रस्त झालेले.</p><p><strong>भावार्थ:</strong> समाजातील दुःखी, वंचित, अडचणीत असलेल्या माणसांकडे संतांची दृष्टी जाते. भक्तीची सुरुवात दुसऱ्याचे दुःख ओळखण्यापासून होते.</p></div>
@@ -89,7 +70,7 @@ main.wrap{width:min(1160px,94%);margin:0 auto;padding:34px 0 58px}
 <section class="abhangExtra"><h2>९. संदर्भ आणि पुढील अभ्यास</h2><p>मूळ अभंगासाठी तुकाराम गाथेची प्रमाणित संपादित आवृत्ती वापरावी. विकिस्रोतावरील पाठ हा तुलना-संदर्भ म्हणून पाहता येईल; अंतिम अभंग क्रमांक व शब्दरूपासाठी निवडलेली मुद्रित आवृत्ती नोंदवावी.</p><p><a href="https://mr.wikisource.org/wiki/तुकाराम_गाथा" target="_blank" rel="noopener">विकिस्रोत — तुकाराम गाथा ↗</a></p><div class="note">हा पहिला नमुना अभ्यासलेख आहे. पुढील प्रत्येक अभंगासाठीही याच सविस्तर चौकटीत मूळ पाठ, भावार्थ, निरूपण आणि संदर्भाधारित दृष्टांत जोडले जातील. पुराणकथा, संतचरित्रातील प्रसंग आणि ऐतिहासिक संदर्भ स्वतंत्र पडताळणीशिवाय तथ्य म्हणून लिहिले जाणार नाहीत.</div></section></div>
 </details>
 <details class="abhangItem" id="sundar-te-dhyan">
-      <summary><span class="abhangNumber">गाथा अभंग २</span><strong>सुंदर तें ध्यान उभे विटेवरी</strong><span class="abhangTheme">विठ्ठलरूप दर्शन • भक्ती</span></summary>
+      <summary><img class="abhangCover" src="assets/abhang-books/tukaram-abhang-02.svg" alt="सुंदर तें ध्यान उभे विटेवरी अभंगाचे ग्रंथ मुखपृष्ठ" loading="lazy"><span class="abhangNumber">गाथा अभंग २</span><strong>सुंदर तें ध्यान उभे विटेवरी</strong><span class="abhangTheme">विठ्ठलरूप दर्शन • भक्ती</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">सुंदर तें ध्यान उभे विटेवरी । कर कटावरी ठेवूनियां ॥१॥<br><br>तुळसीचे हार गळां कासे पीतांबर । आवडे निरंतर तें चि रूप ॥ध्रु.॥<br><br>मकरकुंडलें तळपती श्रवणीं । कंठीं कौस्तुभमणि विराजित ॥२॥<br><br>तुका म्हणे माझें हें चि सर्व सुख । पाहीन श्रीमुख आवडीनें ॥३॥</div>
         <p class="subtle">संदर्भ: तुकाराम गाथा, गाथा १ ते ३००, अभंग २. स्रोत: मराठी विकिस्रोत.</p>
@@ -100,7 +81,7 @@ main.wrap{width:min(1160px,94%);margin:0 auto;padding:34px 0 58px}
       </div>
     </details>
 <details class="abhangItem" id="vishnumay-jag">
-      <summary><span class="abhangNumber">गाथा अभंग ४६</span><strong>विष्णुमय जग वैष्णवांचा धर्म</strong><span class="abhangTheme">समता • सर्वभूतांतील ईश्वर</span></summary>
+      <summary><img class="abhangCover" src="assets/abhang-books/tukaram-abhang-03.svg" alt="विष्णुमय जग वैष्णवांचा धर्म अभंगाचे ग्रंथ मुखपृष्ठ" loading="lazy"><span class="abhangNumber">गाथा अभंग ४६</span><strong>विष्णुमय जग वैष्णवांचा धर्म</strong><span class="abhangTheme">समता • सर्वभूतांतील ईश्वर</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">विष्णुमय जग वैष्णवांचा धर्म । भेदाभेदभ्रम अमंगळ ॥१॥<br><br>अइका जी तुम्ही भक्त भागवत । कराल तें हित सत्य करा ॥ध्रु.॥<br><br>कोणा ही जिवाचा न घडो मत्सर । वर्म सर्वेश्वरपूजनाचें ॥२॥<br><br>तुका म्हणे एका देहाचे अवयव । सुख दुःख जीव भोग पावे ॥३॥</div>
         <p class="subtle">संदर्भ: तुकाराम गाथा, गाथा १ ते ३००, अभंग ४६. स्रोत: मराठी विकिस्रोत.</p>
@@ -111,7 +92,7 @@ main.wrap{width:min(1160px,94%);margin:0 auto;padding:34px 0 58px}
       </div>
     </details>
 <details class="abhangItem" id="hira-ain">
-      <summary><span class="abhangNumber">गाथा अभंग ५०</span><strong>हिरा ठेवितां ऐरणीं</strong><span class="abhangTheme">संतलक्षण • संकटातील स्थैर्य</span></summary>
+      <summary><img class="abhangCover" src="assets/abhang-books/tukaram-abhang-04.svg" alt="हिरा ठेवितां ऐरणीं अभंगाचे ग्रंथ मुखपृष्ठ" loading="lazy"><span class="abhangNumber">गाथा अभंग ५०</span><strong>हिरा ठेवितां ऐरणीं</strong><span class="abhangTheme">संतलक्षण • संकटातील स्थैर्य</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">हिरा ठेवितां ऐरणीं । वांचे मारितां जो घणीं ॥१॥<br><br>तोचि मोल पावे खरा । करणीचा होय चुरा ॥ध्रु.॥<br><br>मोहरा होय तोचि अंगें । सूत न जळे ज्याचे संगें ॥२॥<br><br>तुका म्हणे तोचि संत । सोसी जगाचे आघात ॥३॥</div>
         <p class="subtle">संदर्भ: तुकाराम गाथा, गाथा १ ते ३००, अभंग ५०. स्रोत: मराठी विकिस्रोत.</p>
@@ -122,7 +103,7 @@ main.wrap{width:min(1160px,94%);margin:0 auto;padding:34px 0 58px}
       </div>
     </details>
 <details class="abhangItem" id="paravya-nari">
-      <summary><span class="abhangNumber">गाथा अभंग ६१</span><strong>पराविया नारी माउलीसमान</strong><span class="abhangTheme">सदाचार • संयम • सत्यवाणी</span></summary>
+      <summary><img class="abhangCover" src="assets/abhang-books/tukaram-abhang-05.svg" alt="पराविया नारी माउलीसमान अभंगाचे ग्रंथ मुखपृष्ठ" loading="lazy"><span class="abhangNumber">गाथा अभंग ६१</span><strong>पराविया नारी माउलीसमान</strong><span class="abhangTheme">सदाचार • संयम • सत्यवाणी</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">पराविया नारी माउलीसमान । मानिलिया धन काय वेचे ॥१॥<br><br>न करितां परनिंदा द्रव्य अभिलाष । काय तुमचें यास वेचे सांगा ॥ध्रु.॥<br><br>बैसलिये ठायी म्हणतां रामराम । काय होय श्रम ऐसें सांगा ॥२॥<br><br>संताचे वचनीं मानितां विश्वास । काय तुमचें यास वेचे सांगा ॥३॥<br><br>खरें बोलतां कोण लागती सायास । काय वेचे यास ऐसें सांगा ॥४॥<br><br>तुका म्हणे देव जोडे याचसाटीं । आणीक ते आटी न लगे कांहीं ॥५॥</div>
         <p class="subtle">संदर्भ: तुकाराम गाथा, गाथा १ ते ३००, अभंग ६१. स्रोत: मराठी विकिस्रोत.</p>
@@ -133,7 +114,7 @@ main.wrap{width:min(1160px,94%);margin:0 auto;padding:34px 0 58px}
       </div>
     </details>
 <details class="abhangItem" id="shuddhabija">
-      <summary><span class="abhangNumber">गाथा अभंग ६२</span><strong>शुद्धबीजा पोटीं</strong><span class="abhangTheme">सद्गुण • निर्मळ वाणी • आचरण</span></summary>
+      <summary><img class="abhangCover" src="assets/abhang-books/tukaram-abhang-06.svg" alt="शुद्धबीजा पोटीं अभंगाचे ग्रंथ मुखपृष्ठ" loading="lazy"><span class="abhangNumber">गाथा अभंग ६२</span><strong>शुद्धबीजा पोटीं</strong><span class="abhangTheme">सद्गुण • निर्मळ वाणी • आचरण</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">शुद्धबीजा पोटीं । फळें रसाळ गोमटीं ॥१॥<br><br>मुखीं अमृताची वाणी । देह वेचावा कारणीं ॥ध्रु.॥<br><br>सर्वांगीं निर्मळ । चित्त जैसें गंगाजळ ॥२॥<br><br>तुका म्हणे जाती । ताप दर्शनें विश्रांती ॥३॥</div>
         <p class="subtle">संदर्भ: तुकाराम गाथा, गाथा १ ते ३००, अभंग ६२. स्रोत: मराठी विकिस्रोत.</p>
@@ -144,7 +125,7 @@ main.wrap{width:min(1160px,94%);margin:0 auto;padding:34px 0 58px}
       </div>
     </details>
 <details class="abhangItem" id="kaliyug-kirtan">
-      <summary><span class="abhangNumber">गाथा अभंग ९६</span><strong>कलियुगामाजी करावें कीर्तन</strong><span class="abhangTheme">कीर्तनमहिमा • नामसाधना</span></summary>
+      <summary><img class="abhangCover" src="assets/abhang-books/tukaram-abhang-07.svg" alt="कलियुगामाजी करावें कीर्तन अभंगाचे ग्रंथ मुखपृष्ठ" loading="lazy"><span class="abhangNumber">गाथा अभंग ९६</span><strong>कलियुगामाजी करावें कीर्तन</strong><span class="abhangTheme">कीर्तनमहिमा • नामसाधना</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">युक्ताहार न लगे आणिक साधनें । अल्प नारायणें दाखविलें ॥१॥<br><br>कलियुगामाजी करावें कीर्तन । तेणें नारायण देइल भेटी ॥ध्रु.॥<br><br>न लगे हा लौकिक सांडावा वेव्हार । घ्यावें वनांतर भस्म दंड ॥२॥<br><br>तुका म्हणे मज आणि उपाव । दिसती ते वाव नामाविण ॥३॥</div>
         <p class="subtle">संदर्भ: तुकाराम गाथा, गाथा १ ते ३००, अभंग ९६. स्रोत: मराठी विकिस्रोत.</p>
