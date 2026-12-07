@@ -1,0 +1,28 @@
+/* Santshreshtha Master Saint Page Design v1
+   Approved reference: sant-tukaram.html
+   Shared visual language for individual saint biography pages.
+*/
+:root{--ss-forest:#244c3b;--ss-leaf:#54745d;--ss-saffron:#bd8240;--ss-ink:#263b30;--ss-muted:#58685c;--ss-paper:#fffdf7;--ss-border:#d9e2d4}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{background:linear-gradient(145deg,#e9eee2 0%,#f2ead9 52%,#e9eee5 100%)!important;color:var(--ss-ink)!important;font-family:"Hind Vadodara",sans-serif}
+header{background:rgba(250,249,240,.97)!important;border-bottom:1px solid var(--ss-border)!important;box-shadow:0 3px 18px rgba(47,78,61,.055)}
+.brand,.top a{color:var(--ss-forest)!important}.brand small{color:#9b7440!important}
+.back{color:var(--ss-forest)!important;background:#fbfcf8!important;border:1px solid var(--ss-border)!important}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 12% 90%,rgba(172,199,169,.5),transparent 42%),radial-gradient(ellipse at 90% 8%,rgba(225,184,113,.45),transparent 40%),linear-gradient(115deg,#dce9dc 0%,#f2edda 54%,#f5e4c8 100%)!important;color:#30483c!important;border-bottom:1px solid var(--ss-border)!important}
+.hero h1{color:var(--ss-forest)!important;text-shadow:none!important}.hero p{color:#536357!important;line-height:1.95}
+.eyebrow{color:#86632f!important}.period{background:#f9f5e8!important;border:1px solid #d8c69f!important;color:#64563a!important}
+main{background:transparent!important}
+.panel,.profile{background:linear-gradient(145deg,rgba(255,254,248,.98),rgba(246,248,239,.98))!important;border:1px solid var(--ss-border)!important;border-radius:12px!important;box-shadow:0 7px 20px rgba(54,76,57,.08)!important}
+.panel h2,.profile h2{color:var(--ss-forest)!important}.panel h3,.profile h3{color:#98652e!important}
+.panel p,.panel li,.profile p,.profile li{color:#536258!important;line-height:1.95}
+.panel a,.profile a{color:#276b70!important;text-underline-offset:3px}
+.note{background:#f4ecd8!important;border-left:4px solid var(--ss-saffron)!important;color:#5b543f!important}
+.contents{background:rgba(237,241,230,.98)!important;border:1px solid #d3ddce!important;border-radius:8px!important}
+.contents a{background:#fbfaf3!important;color:#3d624d!important;border:1px solid #d2ddcf!important;border-radius:5px!important}
+.contents a:hover,.contents a:focus,.contents a[aria-current="location"]{background:var(--ss-forest)!important;color:#fff!important;border-color:var(--ss-forest)!important}
+.saint-image,.portrait,.saintPortrait{display:block;max-width:min(420px,90%)!important;margin:22px auto!important;padding:10px!important;background:#fffdf5!important;border:1px solid #d6c39f!important;border-radius:5px!important;box-shadow:10px 10px 0 rgba(177,133,72,.15),0 12px 30px #344c351b!important}
+.saint-image img,.portrait,.saintPortrait img{max-width:100%;height:auto;object-fit:contain!important;transform:none!important;rotate:0deg!important}
+footer{background:linear-gradient(115deg,#315647,#496c56)!important;color:#f8f4e8!important;border-top:3px solid var(--ss-saffron)!important}
+.backTop{background:var(--ss-forest)!important;color:#fff8e9!important;border:1px solid var(--ss-saffron)!important}
+@media(max-width:780px){.hero{padding:30px 0!important}.hero h1{font-size:clamp(34px,9vw,52px)!important}.hero p{font-size:16px!important}.panel,.profile{padding:20px 17px!important;margin:14px 0!important}.panel h2,.profile h2{font-size:22px!important;line-height:1.5}.panel p,.panel li,.profile p,.profile li{font-size:15.5px!important;line-height:1.95!important}.contents{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.contents a{flex:0 0 auto;font-size:12px!important;padding:7px 11px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
