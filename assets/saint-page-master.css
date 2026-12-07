@@ -135,3 +135,33 @@ main.wrap > nav.contents a{background:#fffdf7!important;color:#3c6049!important;
   border-radius:2px!important;
 }
 .hero .heroPortrait figcaption{margin-top:16px!important}
+
+/* Hero balance pass: give the portrait more presence and remove excess column gap */
+.hero .heroGrid{
+  grid-template-columns:minmax(0,1fr) minmax(300px,.95fr)!important;
+  gap:clamp(18px,3vw,34px)!important;
+}
+.hero .heroPortrait{
+  width:100%!important;
+  max-width:430px!important;
+  justify-self:center!important;
+}
+.hero .heroPortrait .portraitFrame{
+  width:100%!important;
+  max-width:430px!important;
+}
+.hero .heroPortraitWide .portraitFrame img{
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+}
+@media(max-width:780px){
+  .hero .heroGrid{
+    grid-template-columns:1fr!important;
+    gap:22px!important;
+  }
+  .hero .heroPortrait{
+    width:min(100%,430px)!important;
+    max-width:430px!important;
+  }
+}
