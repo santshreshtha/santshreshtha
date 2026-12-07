@@ -1,0 +1,40 @@
+name: Extract Santshreshtha local saint images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/santshreshtha_local_saint_images.zip"
+      - ".github/workflows/extract-saint-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Extract WebP images
+        run: |
+          mkdir -p assets
+          unzip -o assets/santshreshtha_local_saint_images.zip '*.webp' -d assets
+          echo "Extracted image files:"
+          find assets -maxdepth 1 -type f -name '*.webp' -printf '%f %s bytes\n' | sort
+          test "$(find assets -maxdepth 1 -type f -name '*.webp' | wc -l)" -ge 11
+      - name: Commit extracted images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.webp
+          if git diff --cached --quiet; then
+            echo "No image changes to commit"
+          else
+            git commit -m "Add locally stored Sant Charitra images"
+            git push origin HEAD:main
+          fi
