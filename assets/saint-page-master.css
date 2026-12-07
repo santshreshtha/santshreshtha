@@ -94,3 +94,27 @@ main.wrap{max-width:1040px!important;padding:34px 0 70px!important}
  .hero .heroCopy{padding:0 1px!important}
  .hero h1{font-size:clamp(38px,10vw,52px)!important;line-height:1.22!important;max-width:13ch}
 }
+
+/* Unified final reading-card finish across every saint biography */
+main.wrap > section.panel,
+main.wrap > section.panel.deepStudy,
+main.wrap > section.panel.sources{
+  background:#fffdf8!important;
+  background-image:none!important;
+  border:1px solid #dce3d7!important;
+  border-radius:8px!important;
+  box-shadow:0 9px 28px rgba(52,75,53,.08)!important;
+}
+main.wrap > section.panel:before{background:linear-gradient(#c58c48,#e4d3ad)!important}
+main.wrap > section.panel h2{color:#2e5943!important}
+main.wrap > section.panel h3{color:#98652e!important}
+main.wrap > section.panel p,
+main.wrap > section.panel li{color:#536258!important}
+main.wrap > section.panel a{color:#276b70!important;text-underline-offset:3px}
+main.wrap > nav.contents{background:#f7f8f0ed!important;border:1px solid #d5dfd1!important}
+main.wrap > nav.contents a{background:#fffdf7!important;color:#3c6049!important;border:1px solid #d8e1d4!important}
+@media(max-width:780px){
+ main.wrap > section.panel,
+ main.wrap > section.panel.deepStudy,
+ main.wrap > section.panel.sources{padding:22px 19px!important;margin:15px 0!important}
+}
