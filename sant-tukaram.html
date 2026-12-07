@@ -101,6 +101,27 @@ footer{padding:35px 15px!important;background:linear-gradient(110deg,#244c3b,#46
   background:transparent!important;
 }
 </style>
+<style id="tukaram-abhang-library">
+/* In-page abhang reader: expandable, accessible, and consistent with the master design */
+.abhang-library{display:grid;gap:14px;margin:20px 0}
+.abhang-card{border:1px solid rgba(52,91,70,.22);border-left:4px solid #b58a4b;border-radius:14px;background:#fffdf7;overflow:hidden;box-shadow:0 5px 16px rgba(52,65,48,.06)}
+.abhang-card summary{list-style:none;cursor:pointer;padding:17px 18px;display:grid;gap:5px;position:relative;padding-right:48px}
+.abhang-card summary::-webkit-details-marker{display:none}
+.abhang-card summary:after{content:"＋";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:#315b46;font-weight:600}
+.abhang-card[open] summary:after{content:"−"}
+.abhang-card summary:focus-visible{outline:3px solid rgba(181,138,75,.55);outline-offset:-3px}
+.abhang-number{font-size:.78rem;color:#9a7440;font-weight:700;letter-spacing:.04em}
+.abhang-title{font-size:1.14rem;color:#315b46;font-weight:700}
+.abhang-hint{font-size:.82rem;color:#77766c}
+.abhang-content{padding:2px 20px 20px;border-top:1px solid rgba(52,91,70,.12)}
+.abhang-verses{margin:16px auto;padding:18px 16px;max-width:560px;text-align:center;border-radius:12px;background:linear-gradient(135deg,#f4f5e9,#fff5df);color:#31533f;font-size:1.08rem;line-height:2}
+.abhang-verses p{margin:0 0 10px}
+.abhang-verses p:last-child{margin-bottom:0}
+.abhang-content h4{margin:16px 0 6px;color:#9a7440;font-size:1rem}
+.abhang-content p{line-height:1.9}
+.abhang-ref{font-size:.82rem;color:#77766c;border-top:1px dashed rgba(52,91,70,.2);padding-top:10px}
+@media(max-width:600px){.abhang-card summary{padding:15px 44px 15px 14px}.abhang-content{padding:2px 13px 16px}.abhang-verses{font-size:1rem;padding:15px 10px}}
+</style>
 </head><body><div class="readProgress" id="readProgress"></div>
 <header><div class="wrap nav"><a class="brand" href="index.html">🚩 संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></a><a class="back" href="sant-charitra.html">← संतचरित्र</a></div></header>
 <section class="hero"><div class="wrap heroGrid"><div class="heroCopy"><div class="eyebrow"><span class="eyebrowMark">🚩</span> संतश्रेष्ठ <span class="eyebrowDot">•</span> संतचरित्र अभ्यास</div><p class="heroKicker">अभंगवाणीचा अमर स्वर</p><h1>संत तुकाराम<br><em>महाराज</em></h1><div class="period">प्रचलित कालमान · इ.स. १६०८/१६०९ – १६४९/१६५०</div><p class="heroIntro">देहूच्या भूमीतून उमटलेली विठ्ठलभक्तीची वाणी. आत्मपरीक्षण, समतेचा विचार आणि लोकभाषेतील अभंगांनी मराठी मनावर अढळ ठसा उमटवणारे संतकवी.</p><div class="heroTags"><span>विठ्ठलभक्ती</span><span>तुकाराम गाथा</span><span>वारकरी परंपरा</span></div><a class="heroJump" href="#life">चरित्र वाचायला सुरुवात करा <span>↓</span></a></div><figure class="saint-image heroPortrait heroPortraitWide"><div class="portraitFrame" style="transform:none!important;rotate:0deg!important"><img src="assets/sant-tukaram.jpg" alt="संत तुकाराम महाराज" loading="eager" fetchpriority="high"></div><figcaption>देहूचे संतकवी · अभंगवाणीचे अमर वारस</figcaption></figure><div class="heroOrnament" aria-hidden="true">॥ राम कृष्ण हरी ॥</div></div></section>
@@ -153,17 +174,72 @@ footer{padding:35px 15px!important;background:linear-gradient(110deg,#244c3b,#46
 <h3>समता आणि मानवी प्रतिष्ठा</h3><p>वारकरी भक्तिपरंपरेतील लोकभाषेतील अभंग, सामूहिक कीर्तन आणि वारी यांमुळे भक्तीचा अनुभव व्यापक समाजापर्यंत पोहोचला. तुकारामांच्या अभंगांत जातिभेद, अस्पृश्यता आणि कर्मकांडाच्या दाव्यांवर टीका करणारे विचार आढळतात. आधुनिक अभ्यासकांनी या अभंगांचा सामाजिक इतिहासाच्या संदर्भातही अभ्यास केला आहे.</p>
 <h3>संसार आणि परमार्थ</h3><p>त्यांच्या कवितेत संसारातील जबाबदाऱ्या आणि परमार्थ यांचा संवाद आहे. व्यवहारात प्रामाणिक राहणे, दुसऱ्याचे दुःख जाणणे, लोभ व अहंकार कमी करणे आणि विठ्ठलनामात मन स्थिर ठेवणे हा त्यांच्या शिकवणीचा व्यावहारिक अर्थ आहे.</p>
 </section>
-<section class="panel" id="abhanga-study"><h2>७. निवडक अभंग : आशय आणि जीवनदृष्टी</h2>
-<p>तुकाराम महाराजांची अभंगवाणी समजून घेण्यासाठी काही लोकप्रिय अभंगांचे आशयसूत्र पाहणे उपयुक्त ठरते. खालील नोंदी या अभंगांचा संक्षिप्त भावार्थ सांगतात; त्या मूळ अभंगांच्या ओळी किंवा संपूर्ण भाष्य नाहीत.</p>
-<h3>‘सुंदर ते ध्यान’ — विठ्ठलरूपाचे ध्यान</h3>
-<p>या अभंगात विटेवर उभ्या असलेल्या विठ्ठलाच्या रूपाचे भक्तिभावाने ध्यान केले आहे. सगुण रूपाचे दर्शन मनात स्थिर करून भक्तीला एकाग्रता देणारा हा अभंग वारकरी भजनपरंपरेत विशेष परिचित आहे.</p>
-<h3>‘वृक्षवल्ली आम्हां सोयरी’ — निसर्गाशी नाते</h3>
-<p>या अभंगाचा आशय झाडे, वेली, वनराई आणि निसर्गातील सजीव यांच्याशी आपले जिव्हाळ्याचे नाते जोडतो. निसर्गाकडे केवळ उपयोगाच्या वस्तू म्हणून न पाहता सहजीवनाच्या भावनेने पाहण्याची दृष्टी यातून व्यक्त होते.</p>
-<h3>‘जे का रंजले गांजले’ — करुणा आणि परदुःख जाणणे</h3>
-<p>दुःखी, पीडित आणि दुर्बल माणसांशी आपलेपणाने वागणे हे संतत्वाचे लक्षण आहे, असा या अभंगाचा मध्यवर्ती संदेश मानला जातो. भक्तीची खरी कसोटी दुसऱ्याच्या वेदनेशी जोडल्या जाणाऱ्या करुणेत आहे, हे यातून अधोरेखित होते.</p>
-<h3>‘बोलावा विठ्ठल पाहावा विठ्ठल’ — नामस्मरणातील तन्मयता</h3>
-<p>विठ्ठलनाम, स्मरण आणि दर्शन यांत मन रमवण्याची भक्ताची आकांक्षा या अभंगातून व्यक्त होते. नामस्मरण हे केवळ उच्चार न राहता मनाची दिशा आणि जीवनातील आधार कसे बनते, याचा हा भावार्थ सांगतो.</p>
-<p class="sourceNote">या अभंगांच्या क्रमांकात आणि शब्दपाठात गाथेच्या आवृत्तीनुसार फरक असू शकतो. अभ्यास करताना वापरलेली आवृत्ती तपासावी.</p>
+<section class="panel" id="abhanga-study">
+<h2>७. निवडक अभंग : वाचा, समजून घ्या आणि चिंतन करा</h2>
+<p>खालील अभंगांच्या नावावर स्पर्श केल्यास त्यांचा पाठ आणि सोपा भावार्थ याच पानावर उघडेल. प्रत्येक अभंग स्वतंत्रपणे उघडता किंवा बंद करता येईल.</p>
+<div class="abhang-library">
+<details class="abhang-card">
+<summary><span class="abhang-number">अभंग १</span><span class="abhang-title">सुंदर ते ध्यान उभे विटेवरी</span><span class="abhang-hint">विठ्ठलरूपाचे ध्यान · वाचण्यासाठी स्पर्श करा</span></summary>
+<div class="abhang-content">
+<div class="abhang-verses">
+<p>सुंदर तें ध्यान उभे विटेवरी ।<br>कर कटावरी ठेवूनियां ॥१॥</p>
+<p>तुळसीचे हार गळां कासे पीतांबर ।<br>आवडे निरंतर तें चि रूप ॥ध्रु.॥</p>
+<p>मकरकुंडलें तळपती श्रवणीं ।<br>कंठीं कौस्तुभमणि विराजित ॥२॥</p>
+<p>तुका म्हणे माझें हें चि सर्व सुख ।<br>पाहीन श्रीमुख आवडीनें ॥३॥</p>
+</div>
+<h4>भावार्थ</h4>
+<p>विटेवर हात कमरेवर ठेवून उभे असलेले विठ्ठलाचे मनोहर रूप तुकोबांच्या मनात सतत वसले आहे. तुळशीहार, पीतांबर, मकरकुंडले आणि कौस्तुभमणी यांनी सजलेले ते रूप पाहण्यातच त्यांना परमसुख वाटते.</p>
+<p class="abhang-ref">पाठसंदर्भ: तुकाराम गाथा, अभंग २ (काही लोकप्रिय सूचींमध्ये क्रमांक वेगळा आढळतो).</p>
+</div>
+</details>
+<details class="abhang-card">
+<summary><span class="abhang-number">अभंग २</span><span class="abhang-title">वृक्षवल्ली आम्हां सोयरी</span><span class="abhang-hint">निसर्गाशी आपलेपणाचे नाते · वाचण्यासाठी स्पर्श करा</span></summary>
+<div class="abhang-content">
+<div class="abhang-verses">
+<p>वृक्षवल्ली आम्हां सोयरीं वनचरें ।<br>पक्षी ही सुस्वरें आळविती ॥१॥</p>
+<p>येणे सुखे रुचे एकांताचा वास ।<br>नाहीं गुणदोष अंगा येत ॥२॥</p>
+<p>आकाश मंडप पृथ्वी आसन ।<br>रमे तेथें मन क्रीडा करी ॥३॥</p>
+<p>कंथा कमंडलु देह उपचारा ।<br>जाणवितो वारा अवसरु ॥४॥</p>
+<p>हरिकथा भोजन परवडी विस्तार ।<br>करोनि प्रकार सेवूं रुची ॥५॥</p>
+<p>तुका म्हणे होय मनासी संवाद ।<br>आपुलाचि वाद आपणांसी ॥६॥</p>
+</div>
+<h4>भावार्थ</h4>
+<p>झाडे-वेली, वनातील प्राणी आणि गाणारे पक्षी हेच आपले सोयरे आहेत, अशी निसर्गाशी एकरूप झालेली भावना या अभंगात आहे. आकाशाचे छत आणि पृथ्वीचे आसन मानून साधेपणात आनंद शोधण्याची दृष्टी तुकोबा देतात.</p>
+<p class="abhang-ref">टीप: या अभंगाच्या काही पाठांत शब्दरूपे व चरणरचना किंचित वेगळी आढळते.</p>
+</div>
+</details>
+<details class="abhang-card">
+<summary><span class="abhang-number">अभंग ३</span><span class="abhang-title">जे का रंजले गांजले</span><span class="abhang-hint">करुणा आणि खरे संतत्व · वाचण्यासाठी स्पर्श करा</span></summary>
+<div class="abhang-content">
+<div class="abhang-verses">
+<p>जे का रंजले गांजले ।<br>त्यासि म्हणे जो आपुले ॥१॥</p>
+<p>तोचि साधु ओळखावा ।<br>देव तेथेंचि जाणावा ॥२॥</p>
+<p>मृदु सबाह्य नवनीत ।<br>तैसें सज्जनांचें चित्त ॥३॥</p>
+<p>ज्यासि अपंगिता नाहीं ।<br>त्यासि धरी जो हृदयीं ॥४॥</p>
+<p>दया करणें जें पुत्रासी ।<br>तेचि दासा आणि दासी ॥५॥</p>
+<p>तुका म्हणे सांगूं किती ।<br>तोचि भगवंताची मूर्ति ॥६॥</p>
+</div>
+<h4>भावार्थ</h4>
+<p>दुःखी, पीडित आणि उपेक्षित माणसांना जो आपले मानतो, त्यालाच खरा साधू म्हणावे. दुसऱ्याचे दुःख समजून घेणे, मायेने जवळ करणे आणि सर्वांशी करुणेने वागणे, हीच खरी भक्ती आहे.</p>
+<p class="abhang-ref">अभ्यासासाठी: महाराष्ट्र राज्याच्या शालेय पाठ्यपुस्तकातील संत तुकाराम विषयक पाठातही हा अभंग दिला आहे.</p>
+</div>
+</details>
+<details class="abhang-card">
+<summary><span class="abhang-number">अभंग ४</span><span class="abhang-title">बोलावा विठ्ठल पाहावा विठ्ठल</span><span class="abhang-hint">नामस्मरणातील तन्मयता · वाचण्यासाठी स्पर्श करा</span></summary>
+<div class="abhang-content">
+<div class="abhang-verses">
+<p>बोलावा विठ्ठल पाहावा विठ्ठल ।<br>करावा विठ्ठल जीवभाव ॥१॥</p>
+<p>येणें सोसें मन जालें हांवभरी ।<br>परती माघारी घेत नाहीं ॥ध्रु.॥</p>
+<p>बंधनापासूनि उकलली गांठी ।<br>देतां आली मिठी सावकाशें ॥२॥</p>
+<p>तुका म्हणे देह भारिला विठ्ठलें ।<br>कामक्रोधें केलें घर रितें ॥३॥</p>
+</div>
+<h4>भावार्थ</h4>
+<p>विठ्ठलाचे नाम घ्यावे, त्याचेच दर्शन मनात ठेवावे आणि संपूर्ण जीवभाव त्याला अर्पण करावा, अशी भक्ताची तळमळ या अभंगात व्यक्त होते. विठ्ठलभक्तीने मन भरल्यावर काम-क्रोधासारख्या विकारांना मनात जागा उरत नाही, असा तुकोबांचा अनुभव आहे.</p>
+<p class="abhang-ref">पाठसंदर्भ: तुकाराम गाथा, अभंग १३३१ (काही आवृत्त्यांत क्रमांक बदलू शकतो).</p>
+</div>
+</details>
+</div>
+<p class="sourceNote">अभंगांचे पाठ गाथेच्या आवृत्तीनुसार किंचित बदलू शकतात. येथे प्रचलित पाठ दिले आहेत. अभ्यास किंवा उद्धरणासाठी वापरलेल्या मुद्रित गाथेतील पाठ व क्रमांक तपासावा.</p>
 </section>
 <section class="panel" id="reading-guide"><h2>८. तुकाराम गाथेचा अभ्यास कसा करावा?</h2>
 <ul>
