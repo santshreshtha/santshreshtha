@@ -72,3 +72,25 @@ main.wrap{max-width:1040px!important;padding:34px 0 70px!important}
 .heroNoPortrait{margin:0!important;position:relative;z-index:1}
 .heroNoPortrait .portraitFrame{min-height:300px;display:grid;place-items:center;background:linear-gradient(145deg,#e7eee2,#f6e7ce);color:#54745d}
 .noPortraitSymbol{font:clamp(24px,4vw,42px) "Tiro Devanagari Marathi",serif;text-align:center;padding:35px}
+
+/* Final proportion pass — identical portrait frame and hero alignment */
+.hero .heroGrid{grid-template-columns:minmax(0,1.08fr) minmax(280px,.82fr);align-items:center}
+.hero .heroCopy{align-self:center;min-width:0}
+.hero .heroPortrait{width:100%;max-width:360px;justify-self:center;align-self:center;margin:0 auto!important}
+.hero .heroPortrait .portraitFrame{box-sizing:border-box;width:100%;max-width:360px;aspect-ratio:4/5;height:auto;min-height:0;padding:10px;background:#fffdf5;border:1px solid #d6c39f;border-radius:5px;box-shadow:14px 14px 0 rgba(177,133,72,.16),0 14px 32px #344c3518;overflow:hidden;transform:none!important;rotate:0deg!important}
+.hero .heroPortrait .portraitFrame img{display:block;width:100%;height:100%;max-height:none;aspect-ratio:unset;object-fit:contain;object-position:center center;background:#f7f3e8;border-radius:2px;transform:none!important;rotate:0deg!important}
+.hero .heroPortrait figcaption{min-height:2.4em;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.6;margin-top:13px;padding:0 8px}
+.hero h1{max-width:12ch;text-wrap:balance}
+@media(max-width:780px){
+ .hero .heroGrid{align-items:stretch}
+ .hero .heroPortrait{width:min(100%,360px)!important;max-width:360px!important}
+ .hero .heroPortrait .portraitFrame{width:100%!important;max-width:360px!important;aspect-ratio:4/5!important;height:auto!important;margin:0 auto!important}
+ .hero .heroPortrait .portraitFrame img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important}
+ .hero .heroCopy{align-self:stretch}
+}
+@media(max-width:600px){
+ .hero .heroPortrait{width:min(100%,330px)!important;max-width:330px!important}
+ .hero .heroPortrait .portraitFrame{max-width:330px!important}
+ .hero .heroCopy{padding:0 1px!important}
+ .hero h1{font-size:clamp(38px,10vw,52px)!important;line-height:1.22!important;max-width:13ch}
+}
