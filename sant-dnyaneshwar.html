@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eaf1e7"><meta name="description" content="संत ज्ञानेश्वर माउली यांचे जीवन, साहित्य, कार्य आणि शिकवण — संतश्रेष्ठ."><title>संत ज्ञानेश्वर माउली | संतश्रेष्ठ</title>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eaf1e7"><meta name="description" content="संत ज्ञानेश्वर माउलींचे जीवनचरित्र, ज्ञानेश्वरी, अमृतानुभव, तत्त्वज्ञान, वारकरी परंपरेतील स्थान आणि संदर्भग्रंथ — संतश्रेष्ठ."><meta property="og:type" content="article"><meta property="og:title" content="संत ज्ञानेश्वर माउली | संतश्रेष्ठ"><meta property="og:description" content="ज्ञानेश्वर माउलींचे जीवन, साहित्य, तत्त्वज्ञान आणि वारसा यांचा संदर्भाधारित मराठी परिचय."><meta name="twitter:card" content="summary"><title>संत ज्ञानेश्वर माउली | संतश्रेष्ठ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#32130d;--gold:#f2c879;--cream:#fff7e8;--paper:#fffdf8;--ink:#2d180f;--muted:#72594a;--line:#ead8b9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Hind Vadodara",sans-serif}.wrap{width:min(920px,92%);margin:auto}
@@ -217,6 +217,35 @@ main.wrap > section.panel a:hover,
 main.wrap > section.panel a:focus-visible{
   color:#a26722!important;
   text-decoration-color:#c88b3d!important;
+}
+
+/* Final mobile navigation and accessibility polish */
+.contents{
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+}
+.contents a{scroll-snap-align:start}
+.contents a:focus-visible,
+.back:focus-visible,
+.brand:focus-visible,
+.backTop:focus-visible,
+main.wrap > section.panel a:focus-visible{
+  outline:2px solid #b17b35;
+  outline-offset:3px;
+}
+@media(max-width:520px){
+  header .nav{gap:8px}
+  .brand{font-size:19px;line-height:1.2}
+  .brand small{font-size:10px}
+  .back{font-size:14px;padding:7px 10px}
+  .contents{scroll-padding-inline:12px}
+  .hero .wrap{width:92%}
+  .saint-image{max-width:min(290px,82vw)!important}
+  .panel{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+  .panel{transition:none!important}
 }
 </style></head><body><div class="readProgress" id="readProgress"></div>
 <header><div class="wrap nav"><a class="brand" href="index.html">🚩 संतश्रेष्ठ<small>संत परंपरेचा डिजिटल प्रवास</small></a><a class="back" href="sant-charitra.html">← संतचरित्र</a></div></header>
