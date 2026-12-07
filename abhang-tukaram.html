@@ -2,17 +2,58 @@
 :root{--g:#315846;--gold:#bd8240;--p:#fffdf7;--l:#d9e2d4;--m:#687567}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e9eee2,#f5efdf 55%,#e9eee5);color:#304538;font-family:"Hind Vadodara",sans-serif}.wrap{width:min(1000px,92%);margin:auto}header{position:sticky;top:0;z-index:5;background:#fbfaf2ed;border-bottom:1px solid var(--l)}.nav{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:22px;font-weight:700;color:var(--g);text-decoration:none}.back{border:1px solid var(--l);border-radius:30px;padding:8px 13px;color:var(--g);text-decoration:none}.hero{padding:35px 0;background:linear-gradient(115deg,#dce9dc,#f2edda 55%,#f5e4c8);border-bottom:1px solid var(--l)}.eyebrow{font-size:13px;color:#86632f;font-weight:700}.hero h1{font:clamp(30px,5vw,46px) "Tiro Devanagari Marathi",serif;color:var(--g);margin:8px 0}.hero p{line-height:1.85;color:#536357;max-width:780px}.meta{display:flex;flex-wrap:wrap;gap:8px}.meta span{padding:6px 11px;border-radius:30px;background:#fffdf5;border:1px solid var(--l);font-size:12px;color:#5b6a5b}main{padding:24px 0 60px}.panel{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:clamp(17px,3vw,26px);margin:16px 0;box-shadow:0 8px 25px #304b350a}.panel h2{font:24px "Tiro Devanagari Marathi",serif;color:var(--g);margin:0 0 9px}.panel h3{font-size:18px;color:#8a6332;margin:18px 0 6px}.panel p,.panel li{line-height:1.85;color:#536258}.verse{background:linear-gradient(135deg,#f1f5e9,#fff5df);border:1px solid #e1e8d8;border-radius:9px;padding:20px;text-align:center;font:18px/2 "Tiro Devanagari Marathi",serif;color:var(--g);white-space:pre-line}.subtle{font-size:13px;color:#817e70!important}.steps{display:grid;gap:10px}.step{padding:14px;border:1px solid var(--l);border-radius:9px;background:#fffefa}.step b{display:block;color:var(--g);margin-bottom:4px}.step p{margin:0}.tag{display:inline-block;background:#edf2e8;border-radius:30px;padding:5px 10px;color:#315846;font-size:12px;font-weight:700}.note{padding:14px;background:#f7f2e5;border-left:4px solid var(--gold);border-radius:7px;line-height:1.8;color:#5c5a49}.accordion details{border:1px solid var(--l);border-radius:9px;margin:10px 0;background:#fffefa}.accordion summary{padding:14px 16px;cursor:pointer;color:var(--g);font-weight:700}.accordion .inside{padding:0 16px 16px}.accordion p{margin:7px 0}
 .searchLabel{display:block;font-weight:700;color:var(--g);margin:16px 0 6px}.abhangSearch{width:100%;padding:13px 15px;border:1px solid var(--l);border-radius:10px;background:#fff;font:16px "Hind Vadodara",sans-serif;color:#304538}.abhangSearch:focus{outline:3px solid #bd824044;border-color:var(--gold)}.abhangList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;align-items:start}.abhangItem{border:1px solid #d9e2d4;border-radius:13px;background:linear-gradient(145deg,#fffefa,#f3f6ed);overflow:hidden;box-shadow:0 5px 16px #304b350d;transition:border-color .2s,box-shadow .2s}.abhangItem:hover{border-color:#bd8240;box-shadow:0 9px 22px #304b3515}.abhangItem[hidden]{display:none}.abhangItem summary{cursor:pointer;list-style:none;position:relative;min-height:142px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:20px 42px 20px 18px}.abhangItem summary::-webkit-details-marker{display:none}.abhangItem summary:after{content:"＋";position:absolute;right:17px;top:18px;color:#91632d;font-size:20px;font-weight:700}.abhangItem[open]{grid-column:1/-1;background:#fffefa;border-color:#bd8240}.abhangItem[open] summary{min-height:0;background:#f5f6ed;border-bottom:1px solid #e7ecdf}.abhangItem[open] summary:after{content:"−"}.abhangItem summary strong{font:20px "Tiro Devanagari Marathi",serif;color:var(--g);line-height:1.5}.abhangNumber{font-size:12px;color:#94672f;font-weight:700;letter-spacing:.2px}.abhangTheme{color:#718071;font-size:13px;line-height:1.5}.abhangBody{padding:0 20px 20px}.abhangBody h3{font-size:17px;color:#8a6332;margin:18px 0 7px}.abhangBody p,.abhangBody li{color:#536258;line-height:1.85}.abhangBody ul{padding-left:20px}.abhangBody .verse{font-size:17px;line-height:2.1}.abhangBody .subtle{font:12px "Hind Vadodara",sans-serif!important}@media(max-width:760px){.abhangList{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.abhangItem summary{min-height:132px;padding:17px 34px 17px 14px}.abhangItem summary strong{font-size:18px}.abhangItem[open]{grid-column:1/-1}}@media(max-width:420px){.abhangList{grid-template-columns:1fr;gap:10px}.abhangItem summary{min-height:96px;padding:15px 40px 15px 15px}.abhangItem summary strong{font-size:18px}.abhangItem[open]{grid-column:1}.abhangBody{padding:0 13px 16px}.abhangBody .verse{font-size:15px;padding:14px 9px}}
 .actions{display:flex;gap:10px;flex-wrap:wrap}.actions a{padding:9px 13px;border:1px solid var(--l);border-radius:30px;color:#276b70;font-weight:700;text-decoration:none}footer{background:#263e31;color:#e9efdf;text-align:center;padding:20px}@media(max-width:560px){.verse{font-size:16px;padding:14px 8px}.panel h2{font-size:21px}}
-</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">🚩 संतश्रेष्ठ</a><a class="back" href="abhang-sangrah.html">← संतांचे अभंग</a></div></header><section class="hero"><div class="wrap"><div class="eyebrow">संतश्रेष्ठ • कीर्तनकार अभ्यास केंद्र</div><h1>संत तुकाराम महाराजांचे अभंग</h1><p>कीर्तनकार आणि भजनकारांसाठी निवडक अभंगांचा सखोल अभ्यास. प्रत्येक अभंगातून भावार्थ समजून घेणे, दृष्टांत निवडणे आणि श्रोत्यांपर्यंत विचार पोहोचवणे हा या विभागाचा उद्देश.</p><div class="meta"><span>मूळ अभंग</span><span>ओळीवार भावार्थ</span><span>कीर्तन निरूपण</span><span>दृष्टांत व उदाहरणे</span></div></div></section><main class="wrap">
-<section class="panel"><h2>अभंग निवडा</h2><p>खालील अभंगाची अभ्यासरचना ही पुढील सर्व अभंगांसाठीचा नमुना आहे. संग्रहात अभंग क्रमांक, प्रमाणित पाठस्रोत आणि पाठभेद नोंदवले जातील.</p><div class="actions"><a href="#abhang-1">अभंग १ — जे का रंजले गांजले</a><a href="https://mr.wikisource.org/wiki/तुकाराम_गाथा" target="_blank" rel="noopener">मूळ गाथा स्रोत ↗</a></div></section>
-<article class="panel" id="abhang-1"><span class="tag">कीर्तन अभ्यास • करुणा • संतलक्षण</span><h2>अभंग : जे का रंजले गांजले</h2><div class="verse">जे का रंजले गांजले ।<br>त्यासि म्हणे जो आपुले ॥१॥<br><br>तोचि साधु ओळखावा ।<br>देव तेथेंचि जाणावा ॥२॥<br><br>मृदु सबाह्य नवनीत ।<br>तैसें सज्जनांचें चित्त ॥३॥<br><br>ज्यासि अपंगिता नाहीं ।<br>त्यासि धरी जो हृदयीं ॥४॥<br><br>दया करणें जें पुत्रासी ।<br>तेचि दासा आणि दासी ॥५॥<br><br>तुका म्हणे सांगूं किती ।<br>तोचि भगवंताची मूर्ति ॥६॥</div><p class="subtle">टीप: येथे दिलेला पाठ प्रचलित पाठरूपावर आधारित नमुना आहे. सार्वजनिक प्रकाशनापूर्वी निवडलेल्या प्रमाणित गाथा आवृत्तीतील शब्दरूप व अभंग क्रमांक तपासून नोंदवावेत.</p></article>
 
-<section class="panel" id="popular-abhangs">
-  <h2>कीर्तनात प्रचलित निवडक अभंग संग्रह</h2>
-  <p>खालील अभंग गाथेतील उपलब्ध पाठावरून निवडले आहेत. प्रत्येक अभंग उघडल्यावर संपूर्ण पाठ, संदर्भ, मुख्य भावार्थ आणि कीर्तनासाठी उपयोगी मांडणी दिली आहे. हा पहिला निवडक संच आहे; पुढील टप्प्यांत अधिक अभंग पडताळून जोडले जातील.</p>
-  <label for="abhangSearch" class="searchLabel">अभंग किंवा विषय शोधा</label>
-  <input id="abhangSearch" class="abhangSearch" type="search" placeholder="उदा. विठ्ठल, समता, कीर्तन, सदाचार..." aria-label="अभंग शोधा">
-  <div id="abhangList" class="abhangList">
-    <details class="abhangItem" id="sundar-te-dhyan">
+/* अभंग पान: फक्त स्वतंत्र कार्ड्स */
+.abhangList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px auto 40px;align-items:start}
+.abhangItem{border:1px solid #d9e2d4;border-radius:13px;background:linear-gradient(145deg,#fffefa,#f3f6ed);overflow:hidden;box-shadow:0 5px 16px #304b350d;transition:border-color .2s,box-shadow .2s}
+.abhangItem:hover{border-color:#bd8240;box-shadow:0 9px 22px #304b3515}
+.abhangItem[hidden]{display:none}
+.abhangItem summary{cursor:pointer;list-style:none;position:relative;min-height:142px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:20px 42px 20px 18px}
+.abhangItem summary::-webkit-details-marker{display:none}
+.abhangItem summary:after{content:"＋";position:absolute;right:17px;top:18px;color:#91632d;font-size:20px;font-weight:700}
+.abhangItem[open]{grid-column:1/-1;background:#fffefa;border-color:#bd8240}
+.abhangItem[open] summary{min-height:0;background:#f5f6ed;border-bottom:1px solid #e7ecdf}
+.abhangItem[open] summary:after{content:"−"}
+.abhangItem summary strong{font:20px "Tiro Devanagari Marathi",serif;color:var(--g);line-height:1.5}
+.abhangNumber{font-size:12px;color:#94672f;font-weight:700}
+.abhangTheme{color:#718071;font-size:13px;line-height:1.5}
+.abhangBody{padding:16px 20px 20px}
+.abhangBody h2,.abhangBody h3{color:var(--g);margin:18px 0 8px}
+.abhangBody p,.abhangBody li{color:#536258;line-height:1.85}
+.abhangBody .verse{font-size:17px;line-height:2.1}
+.abhangBody .subtle{font:12px "Hind Vadodara",sans-serif!important}
+.abhangExtra{padding-top:10px;margin-top:16px;border-top:1px solid #e7ecdf}
+.abhangExtra h2{font:22px "Tiro Devanagari Marathi",serif}
+.abhangExtra h3{font-size:17px;color:#8a6332}
+@media(max-width:760px){.abhangList{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.abhangItem summary{min-height:132px;padding:17px 34px 17px 14px}.abhangItem summary strong{font-size:18px}.abhangItem[open]{grid-column:1/-1}}
+@media(max-width:420px){.abhangList{grid-template-columns:1fr;gap:10px}.abhangItem summary{min-height:96px;padding:15px 40px 15px 15px}.abhangItem summary strong{font-size:18px}.abhangItem[open]{grid-column:1}.abhangBody{padding:12px 13px 16px}.abhangBody .verse{font-size:15px;padding:14px 9px}}
+
+</style></head><body>
+<main class="wrap"><div class="abhangList"><details class="abhangItem" id="je-ka-ranjale">
+<summary><span class="abhangNumber">लोकप्रचलित अभंग</span><strong>जे का रंजले गांजले</strong><span class="abhangTheme">करुणा • संतलक्षण • परदुःखाची जाणीव</span></summary>
+<div class="abhangBody"><span class="tag">कीर्तन अभ्यास • करुणा • संतलक्षण</span><h2>अभंग : जे का रंजले गांजले</h2><div class="verse">जे का रंजले गांजले ।<br>त्यासि म्हणे जो आपुले ॥१॥<br><br>तोचि साधु ओळखावा ।<br>देव तेथेंचि जाणावा ॥२॥<br><br>मृदु सबाह्य नवनीत ।<br>तैसें सज्जनांचें चित्त ॥३॥<br><br>ज्यासि अपंगिता नाहीं ।<br>त्यासि धरी जो हृदयीं ॥४॥<br><br>दया करणें जें पुत्रासी ।<br>तेचि दासा आणि दासी ॥५॥<br><br>तुका म्हणे सांगूं किती ।<br>तोचि भगवंताची मूर्ति ॥६॥</div><p class="subtle">टीप: येथे दिलेला पाठ प्रचलित पाठरूपावर आधारित नमुना आहे. सार्वजनिक प्रकाशनापूर्वी निवडलेल्या प्रमाणित गाथा आवृत्तीतील शब्दरूप व अभंग क्रमांक तपासून नोंदवावेत.</p><section class="abhangExtra"><h2>१. अभंगाचा मध्यवर्ती विचार</h2><p>या अभंगाचा केंद्रबिंदू म्हणजे दुसऱ्याच्या दुःखाशी आपलेपणाने जोडले जाणे. संतत्वाची ओळख केवळ बाह्य वेष, बोलणे किंवा धार्मिक विधींनी होत नाही; दुःखी माणसाला आपले मानणारी करुणा, समभाव आणि कृतीतून दिसणारी दया ही खरी कसोटी आहे.</p><p><strong>कीर्तनाचे मुख्य सूत्र:</strong> “परदुःखाची जाणीव आणि निःस्वार्थ मदत — हीच भक्तीची जिवंत अभिव्यक्ती.”</p></section>
+<section class="abhangExtra"><h2>२. ओळीवार शब्दार्थ आणि भावार्थ</h2><div class="steps">
+<div class="step"><b>पहिली ओळ — “जे का रंजले गांजले”</b><p><strong>शब्दार्थ:</strong> रंजले म्हणजे दुःखाने व्यथित झालेले; गांजले म्हणजे संकटांनी त्रस्त झालेले.</p><p><strong>भावार्थ:</strong> समाजातील दुःखी, वंचित, अडचणीत असलेल्या माणसांकडे संतांची दृष्टी जाते. भक्तीची सुरुवात दुसऱ्याचे दुःख ओळखण्यापासून होते.</p></div>
+<div class="step"><b>दुसरी ओळ — “त्यासि म्हणे जो आपुले”</b><p><strong>शब्दार्थ:</strong> त्यांना जो आपले मानतो.</p><p><strong>भावार्थ:</strong> केवळ दया दाखवणे नव्हे, तर परकेपणाची भिंत दूर करून त्या व्यक्तीला आपलेपण देणे हा या ओळीचा आशय आहे.</p></div>
+<div class="step"><b>तिसरी-चौथी ओळ — साधूची ओळख</b><p><strong>भावार्थ:</strong> संतत्वाची खरी खूण करुणामय आचरण आहे. देवत्वाचा अनुभव अशा माणुसकीच्या कृतीतून प्रकट होतो, असा तुकोबांचा संदेश आहे.</p></div>
+<div class="step"><b>पाचवी-सहावी ओळ — सर्वांशी समान दया</b><p><strong>भावार्थ:</strong> जशी आपुलकी आपल्या मुलासाठी असते, तशीच दया सेवक, दुर्बल आणि इतर माणसांशीही असावी. अशा अंतःकरणात भगवंताचे दर्शन घडते.</p></div>
+</div></section>
+<section class="abhangExtra"><h2>३. कीर्तनासाठी पूर्वरंगाची मांडणी</h2><div class="steps">
+<div class="step"><b>प्रवेश</b><p>भक्ती म्हणजे काय? देवपूजा, जप, व्रत यांच्याबरोबरच माणसामाणसांतील वर्तनात भक्ती कशी उतरते, हा प्रश्न श्रोत्यांसमोर ठेवा.</p></div>
+<div class="step"><b>विषयाची उकल</b><p>“देवाला शोधण्यासाठी मंदिरात जाणे महत्त्वाचे; पण दुःखी माणसाला आधार देताना देवत्वाचा अनुभव कसा येतो?” या विचारातून अभंगाकडे या.</p></div>
+<div class="step"><b>अभंग प्रवेश</b><p>अभंग पूर्ण म्हणावा. त्यानंतर प्रत्येक चरणातील “आपुले”, “साधु”, “दया” या शब्दांवर थांबून अर्थ उलगडावा.</p></div>
+<div class="step"><b>मुख्य निरूपण</b><p>करुणा ही भावना म्हणून न राहता कृतीत उतरली पाहिजे. मदत करताना मान-सन्मान राखणे, भेद न करणे आणि प्रसिद्धीची अपेक्षा न ठेवणे हे मुद्दे स्पष्ट करा.</p></div>
+</div></section>
+<section class="abhangExtra"><h2>४. अभंगाला अनुसरून दृष्टांत</h2><p><strong>दृष्टांत १ — दैनंदिन जीवनातील उदाहरण (कल्पित/स्पष्टीकरणासाठी):</strong> गावात एखादे कुटुंब संकटात सापडते. काही लोक त्यांच्याविषयी चर्चा करतात; पण एक व्यक्ती कोणतीही प्रसिद्धी न घेता त्यांच्या गरजेची चौकशी करते, आवश्यक मदत गोळा करते आणि त्यांचा स्वाभिमान जपते. या कृतीत “त्यासि म्हणे जो आपुले” हा भाव दिसतो.</p><p><strong>दृष्टांताचा अभंगाशी संबंध:</strong> मदत करणाऱ्याने दुःखी व्यक्तीला उपकाराचा विषय न मानता आपले मानले. त्यामुळे अभंगातील करुणा प्रत्यक्ष आचरणात उतरते.</p><p><strong>कीर्तनातील सांगण्याची पद्धत:</strong> आधी संकटातील कुटुंबाचे चित्र उभे करा. मग दोन प्रतिक्रिया दाखवा — केवळ बोलणारे आणि प्रत्यक्ष आधार देणारे. शेवटी श्रोत्यांना विचारा: “आपण कोणत्या बाजूला उभे राहणार?” त्यानंतर पहिल्या चरणाकडे परत या.</p>
+<div class="note">हा आधुनिक जीवनातील स्पष्टीकरणात्मक दृष्टांत आहे; ऐतिहासिक घटना किंवा संतचरित्रातील प्रसंग म्हणून सांगू नये.</div>
+<h3>दृष्टांत जोडताना लक्षात ठेवायचे</h3><ul><li>दृष्टांत अभंगातील नेमका कोणता विचार स्पष्ट करतो, हे आधी ठरवा.</li><li>दृष्टांत लांबवून अभंगाचा मूळ अर्थ झाकू नका.</li><li>ऐतिहासिक किंवा पुराणातील कथा सांगताना स्वतंत्र विश्वसनीय संदर्भ द्या.</li></ul></section>
+<section class="abhangExtra"><h2>५. कीर्तनात वापरण्यासाठी मुद्देसूद निरूपण</h2><ol><li>संतत्वाची ओळख बाह्य रूपावरून नव्हे, आचरणावरून होते.</li><li>दुःखी माणसाला आपले मानणे ही करुणेची पहिली पायरी आहे.</li><li>दया करताना समोरच्या व्यक्तीचा स्वाभिमान जपला पाहिजे.</li><li>भक्ती आणि माणुसकी या परस्परविरोधी नसून एकमेकांना पूर्ण करणाऱ्या गोष्टी आहेत.</li><li>देवभक्तीचा परिणाम आपल्या व्यवहारात दिसला पाहिजे.</li></ol></section>
+<section class="abhangExtra"><h2>६. श्रोत्यांशी संवादासाठी प्रश्न</h2><ul><li>आपल्या आजूबाजूला दुःखात असलेल्या व्यक्तीला आपण कधी आपले मानले?</li><li>मदत करताना प्रसिद्धीची अपेक्षा ठेवली तर त्या दयेचे स्वरूप बदलते का?</li><li>आपल्या घरात, कामाच्या ठिकाणी किंवा गावात हा अभंग आपण कसा जगू शकतो?</li></ul></section>
+<section class="abhangExtra"><h2>७. उत्तररंग आणि समारोप</h2><p>पूर्वरंगातील प्रश्न पुन्हा उचलून सांगा की भक्तीचा खरा कस व्यवहारात लागतो. विठ्ठलाचे नाम घेणारे ओठ आणि दुःखिताला आधार देणारे हात — दोन्ही एकत्र आले तरच अभंगाचा संदेश जीवनात उतरतो. श्रोत्यांना एखादी छोटी, शक्य कृती ठरवण्यास प्रवृत्त करा: गरजू व्यक्तीची विचारपूस, मदतीची व्यवस्था किंवा अपमान न करता सन्मानाने सहकार्य.</p><p><strong>समारोपाचे सूत्र:</strong> “दुःखिताला आपले मानणारे अंतःकरण जिथे आहे, तिथेच भक्तीचा खरा प्रकाश आहे.”</p></section>
+<section class="abhangExtra"><h2>८. कीर्तनकारासाठी तयारीची तपासणी</h2><ul><li>मूळ अभंग आणि पाठभेद तपासले आहेत का?</li><li>प्रत्येक चरणाचा अर्थ स्वतःला स्पष्ट झाला आहे का?</li><li>दृष्टांत अभंगाच्या विचाराशी थेट जोडलेला आहे का?</li><li>ऐतिहासिक कथा आणि कल्पित उदाहरण वेगळे सांगितले आहेत का?</li><li>पूर्वरंग, निरूपण आणि उत्तररंग यांची सलगता राखली आहे का?</li></ul></section>
+<section class="abhangExtra"><h2>९. संदर्भ आणि पुढील अभ्यास</h2><p>मूळ अभंगासाठी तुकाराम गाथेची प्रमाणित संपादित आवृत्ती वापरावी. विकिस्रोतावरील पाठ हा तुलना-संदर्भ म्हणून पाहता येईल; अंतिम अभंग क्रमांक व शब्दरूपासाठी निवडलेली मुद्रित आवृत्ती नोंदवावी.</p><p><a href="https://mr.wikisource.org/wiki/तुकाराम_गाथा" target="_blank" rel="noopener">विकिस्रोत — तुकाराम गाथा ↗</a></p><div class="note">हा पहिला नमुना अभ्यासलेख आहे. पुढील प्रत्येक अभंगासाठीही याच सविस्तर चौकटीत मूळ पाठ, भावार्थ, निरूपण आणि संदर्भाधारित दृष्टांत जोडले जातील. पुराणकथा, संतचरित्रातील प्रसंग आणि ऐतिहासिक संदर्भ स्वतंत्र पडताळणीशिवाय तथ्य म्हणून लिहिले जाणार नाहीत.</div></section></div>
+</details>
+<details class="abhangItem" id="sundar-te-dhyan">
       <summary><span class="abhangNumber">गाथा अभंग २</span><strong>सुंदर तें ध्यान उभे विटेवरी</strong><span class="abhangTheme">विठ्ठलरूप दर्शन • भक्ती</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">सुंदर तें ध्यान उभे विटेवरी । कर कटावरी ठेवूनियां ॥१॥<br><br>तुळसीचे हार गळां कासे पीतांबर । आवडे निरंतर तें चि रूप ॥ध्रु.॥<br><br>मकरकुंडलें तळपती श्रवणीं । कंठीं कौस्तुभमणि विराजित ॥२॥<br><br>तुका म्हणे माझें हें चि सर्व सुख । पाहीन श्रीमुख आवडीनें ॥३॥</div>
@@ -23,7 +64,7 @@
         <h3>श्रोत्यांशी संवाद</h3><p>आपल्या दैनंदिन जीवनात मन एकाग्र करण्यासाठी आपण कोणती भक्तिपर सवय जोपासू शकतो?</p>
       </div>
     </details>
-    <details class="abhangItem" id="vishnumay-jag">
+<details class="abhangItem" id="vishnumay-jag">
       <summary><span class="abhangNumber">गाथा अभंग ४६</span><strong>विष्णुमय जग वैष्णवांचा धर्म</strong><span class="abhangTheme">समता • सर्वभूतांतील ईश्वर</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">विष्णुमय जग वैष्णवांचा धर्म । भेदाभेदभ्रम अमंगळ ॥१॥<br><br>अइका जी तुम्ही भक्त भागवत । कराल तें हित सत्य करा ॥ध्रु.॥<br><br>कोणा ही जिवाचा न घडो मत्सर । वर्म सर्वेश्वरपूजनाचें ॥२॥<br><br>तुका म्हणे एका देहाचे अवयव । सुख दुःख जीव भोग पावे ॥३॥</div>
@@ -34,7 +75,7 @@
         <h3>श्रोत्यांशी संवाद</h3><p>मत्सर न करता दुसऱ्याच्या यशात सहभागी होणे ही भक्तीची कृती कशी ठरू शकते?</p>
       </div>
     </details>
-    <details class="abhangItem" id="hira-ain">
+<details class="abhangItem" id="hira-ain">
       <summary><span class="abhangNumber">गाथा अभंग ५०</span><strong>हिरा ठेवितां ऐरणीं</strong><span class="abhangTheme">संतलक्षण • संकटातील स्थैर्य</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">हिरा ठेवितां ऐरणीं । वांचे मारितां जो घणीं ॥१॥<br><br>तोचि मोल पावे खरा । करणीचा होय चुरा ॥ध्रु.॥<br><br>मोहरा होय तोचि अंगें । सूत न जळे ज्याचे संगें ॥२॥<br><br>तुका म्हणे तोचि संत । सोसी जगाचे आघात ॥३॥</div>
@@ -45,7 +86,7 @@
         <h3>श्रोत्यांशी संवाद</h3><p>कठीण प्रसंगी आपली कोणती मूल्ये सर्वप्रथम जपली पाहिजेत?</p>
       </div>
     </details>
-    <details class="abhangItem" id="paravya-nari">
+<details class="abhangItem" id="paravya-nari">
       <summary><span class="abhangNumber">गाथा अभंग ६१</span><strong>पराविया नारी माउलीसमान</strong><span class="abhangTheme">सदाचार • संयम • सत्यवाणी</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">पराविया नारी माउलीसमान । मानिलिया धन काय वेचे ॥१॥<br><br>न करितां परनिंदा द्रव्य अभिलाष । काय तुमचें यास वेचे सांगा ॥ध्रु.॥<br><br>बैसलिये ठायी म्हणतां रामराम । काय होय श्रम ऐसें सांगा ॥२॥<br><br>संताचे वचनीं मानितां विश्वास । काय तुमचें यास वेचे सांगा ॥३॥<br><br>खरें बोलतां कोण लागती सायास । काय वेचे यास ऐसें सांगा ॥४॥<br><br>तुका म्हणे देव जोडे याचसाटीं । आणीक ते आटी न लगे कांहीं ॥५॥</div>
@@ -56,7 +97,7 @@
         <h3>श्रोत्यांशी संवाद</h3><p>आपल्या बोलण्यातून परनिंदा कमी करण्यासाठी कोणता छोटा बदल करता येईल?</p>
       </div>
     </details>
-    <details class="abhangItem" id="shuddhabija">
+<details class="abhangItem" id="shuddhabija">
       <summary><span class="abhangNumber">गाथा अभंग ६२</span><strong>शुद्धबीजा पोटीं</strong><span class="abhangTheme">सद्गुण • निर्मळ वाणी • आचरण</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">शुद्धबीजा पोटीं । फळें रसाळ गोमटीं ॥१॥<br><br>मुखीं अमृताची वाणी । देह वेचावा कारणीं ॥ध्रु.॥<br><br>सर्वांगीं निर्मळ । चित्त जैसें गंगाजळ ॥२॥<br><br>तुका म्हणे जाती । ताप दर्शनें विश्रांती ॥३॥</div>
@@ -67,7 +108,7 @@
         <h3>श्रोत्यांशी संवाद</h3><p>आपल्या बोलण्यामागील हेतू आणि प्रत्यक्ष कृती यांत सुसंगती कशी राखता येईल?</p>
       </div>
     </details>
-    <details class="abhangItem" id="kaliyug-kirtan">
+<details class="abhangItem" id="kaliyug-kirtan">
       <summary><span class="abhangNumber">गाथा अभंग ९६</span><strong>कलियुगामाजी करावें कीर्तन</strong><span class="abhangTheme">कीर्तनमहिमा • नामसाधना</span></summary>
       <div class="abhangBody">
         <h3>मूळ अभंग</h3><div class="verse">युक्ताहार न लगे आणिक साधनें । अल्प नारायणें दाखविलें ॥१॥<br><br>कलियुगामाजी करावें कीर्तन । तेणें नारायण देइल भेटी ॥ध्रु.॥<br><br>न लगे हा लौकिक सांडावा वेव्हार । घ्यावें वनांतर भस्म दंड ॥२॥<br><br>तुका म्हणे मज आणि उपाव । दिसती ते वाव नामाविण ॥३॥</div>
@@ -77,33 +118,5 @@
         <h3>पूर्वरंग ते उत्तररंग</h3><ul><li><b>पूर्वरंग:</b> अध्यात्मासाठी संसारत्याग आवश्यक आहे का?</li><li><b>निरूपण:</b> 'व्यवहार' आणि 'नामसाधना' यांची सांगड कशी घालता येते ते स्पष्ट करा.</li><li><b>दृष्टांत:</b> दैनंदिन कामे करताना मनात नामस्मरण आणि व्यवहारात प्रामाणिकपणा जपणारी व्यक्ती.</li><li><b>उत्तररंग:</b> कीर्तनातून ऐकलेला विचार जीवनात उतरवणे हीच श्रवणभक्तीची पुढची पायरी आहे.</li></ul>
         <h3>श्रोत्यांशी संवाद</h3><p>आपल्या रोजच्या व्यवहारात नामस्मरणासाठी कोणती नियमित वेळ किंवा पद्धत ठेवता येईल?</p>
       </div>
-    </details>
-  </div>
-  <div class="note">पाठसंदर्भ: <a href="https://mr.wikisource.org/wiki/तुकाराम_गाथा/गाथा_१_ते_३००" target="_blank" rel="noopener">मराठी विकिस्रोत — तुकाराम गाथा, अभंग १ ते ३०० ↗</a>. गाथेच्या इतर मुद्रित आवृत्त्यांत क्रमांक किंवा शब्दरूप बदलू शकते. येथे नमूद क्रमांक या विकिस्रोत आवृत्तीचे आहेत.</div>
-</section>
-
-<section class="panel"><h2>१. अभंगाचा मध्यवर्ती विचार</h2><p>या अभंगाचा केंद्रबिंदू म्हणजे दुसऱ्याच्या दुःखाशी आपलेपणाने जोडले जाणे. संतत्वाची ओळख केवळ बाह्य वेष, बोलणे किंवा धार्मिक विधींनी होत नाही; दुःखी माणसाला आपले मानणारी करुणा, समभाव आणि कृतीतून दिसणारी दया ही खरी कसोटी आहे.</p><p><strong>कीर्तनाचे मुख्य सूत्र:</strong> “परदुःखाची जाणीव आणि निःस्वार्थ मदत — हीच भक्तीची जिवंत अभिव्यक्ती.”</p></section>
-<section class="panel"><h2>२. ओळीवार शब्दार्थ आणि भावार्थ</h2><div class="steps">
-<div class="step"><b>पहिली ओळ — “जे का रंजले गांजले”</b><p><strong>शब्दार्थ:</strong> रंजले म्हणजे दुःखाने व्यथित झालेले; गांजले म्हणजे संकटांनी त्रस्त झालेले.</p><p><strong>भावार्थ:</strong> समाजातील दुःखी, वंचित, अडचणीत असलेल्या माणसांकडे संतांची दृष्टी जाते. भक्तीची सुरुवात दुसऱ्याचे दुःख ओळखण्यापासून होते.</p></div>
-<div class="step"><b>दुसरी ओळ — “त्यासि म्हणे जो आपुले”</b><p><strong>शब्दार्थ:</strong> त्यांना जो आपले मानतो.</p><p><strong>भावार्थ:</strong> केवळ दया दाखवणे नव्हे, तर परकेपणाची भिंत दूर करून त्या व्यक्तीला आपलेपण देणे हा या ओळीचा आशय आहे.</p></div>
-<div class="step"><b>तिसरी-चौथी ओळ — साधूची ओळख</b><p><strong>भावार्थ:</strong> संतत्वाची खरी खूण करुणामय आचरण आहे. देवत्वाचा अनुभव अशा माणुसकीच्या कृतीतून प्रकट होतो, असा तुकोबांचा संदेश आहे.</p></div>
-<div class="step"><b>पाचवी-सहावी ओळ — सर्वांशी समान दया</b><p><strong>भावार्थ:</strong> जशी आपुलकी आपल्या मुलासाठी असते, तशीच दया सेवक, दुर्बल आणि इतर माणसांशीही असावी. अशा अंतःकरणात भगवंताचे दर्शन घडते.</p></div>
-</div></section>
-<section class="panel"><h2>३. कीर्तनासाठी पूर्वरंगाची मांडणी</h2><div class="steps">
-<div class="step"><b>प्रवेश</b><p>भक्ती म्हणजे काय? देवपूजा, जप, व्रत यांच्याबरोबरच माणसामाणसांतील वर्तनात भक्ती कशी उतरते, हा प्रश्न श्रोत्यांसमोर ठेवा.</p></div>
-<div class="step"><b>विषयाची उकल</b><p>“देवाला शोधण्यासाठी मंदिरात जाणे महत्त्वाचे; पण दुःखी माणसाला आधार देताना देवत्वाचा अनुभव कसा येतो?” या विचारातून अभंगाकडे या.</p></div>
-<div class="step"><b>अभंग प्रवेश</b><p>अभंग पूर्ण म्हणावा. त्यानंतर प्रत्येक चरणातील “आपुले”, “साधु”, “दया” या शब्दांवर थांबून अर्थ उलगडावा.</p></div>
-<div class="step"><b>मुख्य निरूपण</b><p>करुणा ही भावना म्हणून न राहता कृतीत उतरली पाहिजे. मदत करताना मान-सन्मान राखणे, भेद न करणे आणि प्रसिद्धीची अपेक्षा न ठेवणे हे मुद्दे स्पष्ट करा.</p></div>
-</div></section>
-<section class="panel"><h2>४. अभंगाला अनुसरून दृष्टांत</h2><p><strong>दृष्टांत १ — दैनंदिन जीवनातील उदाहरण (कल्पित/स्पष्टीकरणासाठी):</strong> गावात एखादे कुटुंब संकटात सापडते. काही लोक त्यांच्याविषयी चर्चा करतात; पण एक व्यक्ती कोणतीही प्रसिद्धी न घेता त्यांच्या गरजेची चौकशी करते, आवश्यक मदत गोळा करते आणि त्यांचा स्वाभिमान जपते. या कृतीत “त्यासि म्हणे जो आपुले” हा भाव दिसतो.</p><p><strong>दृष्टांताचा अभंगाशी संबंध:</strong> मदत करणाऱ्याने दुःखी व्यक्तीला उपकाराचा विषय न मानता आपले मानले. त्यामुळे अभंगातील करुणा प्रत्यक्ष आचरणात उतरते.</p><p><strong>कीर्तनातील सांगण्याची पद्धत:</strong> आधी संकटातील कुटुंबाचे चित्र उभे करा. मग दोन प्रतिक्रिया दाखवा — केवळ बोलणारे आणि प्रत्यक्ष आधार देणारे. शेवटी श्रोत्यांना विचारा: “आपण कोणत्या बाजूला उभे राहणार?” त्यानंतर पहिल्या चरणाकडे परत या.</p>
-<div class="note">हा आधुनिक जीवनातील स्पष्टीकरणात्मक दृष्टांत आहे; ऐतिहासिक घटना किंवा संतचरित्रातील प्रसंग म्हणून सांगू नये.</div>
-<h3>दृष्टांत जोडताना लक्षात ठेवायचे</h3><ul><li>दृष्टांत अभंगातील नेमका कोणता विचार स्पष्ट करतो, हे आधी ठरवा.</li><li>दृष्टांत लांबवून अभंगाचा मूळ अर्थ झाकू नका.</li><li>ऐतिहासिक किंवा पुराणातील कथा सांगताना स्वतंत्र विश्वसनीय संदर्भ द्या.</li></ul></section>
-<section class="panel"><h2>५. कीर्तनात वापरण्यासाठी मुद्देसूद निरूपण</h2><ol><li>संतत्वाची ओळख बाह्य रूपावरून नव्हे, आचरणावरून होते.</li><li>दुःखी माणसाला आपले मानणे ही करुणेची पहिली पायरी आहे.</li><li>दया करताना समोरच्या व्यक्तीचा स्वाभिमान जपला पाहिजे.</li><li>भक्ती आणि माणुसकी या परस्परविरोधी नसून एकमेकांना पूर्ण करणाऱ्या गोष्टी आहेत.</li><li>देवभक्तीचा परिणाम आपल्या व्यवहारात दिसला पाहिजे.</li></ol></section>
-<section class="panel"><h2>६. श्रोत्यांशी संवादासाठी प्रश्न</h2><ul><li>आपल्या आजूबाजूला दुःखात असलेल्या व्यक्तीला आपण कधी आपले मानले?</li><li>मदत करताना प्रसिद्धीची अपेक्षा ठेवली तर त्या दयेचे स्वरूप बदलते का?</li><li>आपल्या घरात, कामाच्या ठिकाणी किंवा गावात हा अभंग आपण कसा जगू शकतो?</li></ul></section>
-<section class="panel"><h2>७. उत्तररंग आणि समारोप</h2><p>पूर्वरंगातील प्रश्न पुन्हा उचलून सांगा की भक्तीचा खरा कस व्यवहारात लागतो. विठ्ठलाचे नाम घेणारे ओठ आणि दुःखिताला आधार देणारे हात — दोन्ही एकत्र आले तरच अभंगाचा संदेश जीवनात उतरतो. श्रोत्यांना एखादी छोटी, शक्य कृती ठरवण्यास प्रवृत्त करा: गरजू व्यक्तीची विचारपूस, मदतीची व्यवस्था किंवा अपमान न करता सन्मानाने सहकार्य.</p><p><strong>समारोपाचे सूत्र:</strong> “दुःखिताला आपले मानणारे अंतःकरण जिथे आहे, तिथेच भक्तीचा खरा प्रकाश आहे.”</p></section>
-<section class="panel"><h2>८. कीर्तनकारासाठी तयारीची तपासणी</h2><ul><li>मूळ अभंग आणि पाठभेद तपासले आहेत का?</li><li>प्रत्येक चरणाचा अर्थ स्वतःला स्पष्ट झाला आहे का?</li><li>दृष्टांत अभंगाच्या विचाराशी थेट जोडलेला आहे का?</li><li>ऐतिहासिक कथा आणि कल्पित उदाहरण वेगळे सांगितले आहेत का?</li><li>पूर्वरंग, निरूपण आणि उत्तररंग यांची सलगता राखली आहे का?</li></ul></section>
-<section class="panel"><h2>९. संदर्भ आणि पुढील अभ्यास</h2><p>मूळ अभंगासाठी तुकाराम गाथेची प्रमाणित संपादित आवृत्ती वापरावी. विकिस्रोतावरील पाठ हा तुलना-संदर्भ म्हणून पाहता येईल; अंतिम अभंग क्रमांक व शब्दरूपासाठी निवडलेली मुद्रित आवृत्ती नोंदवावी.</p><p><a href="https://mr.wikisource.org/wiki/तुकाराम_गाथा" target="_blank" rel="noopener">विकिस्रोत — तुकाराम गाथा ↗</a></p><div class="note">हा पहिला नमुना अभ्यासलेख आहे. पुढील प्रत्येक अभंगासाठीही याच सविस्तर चौकटीत मूळ पाठ, भावार्थ, निरूपण आणि संदर्भाधारित दृष्टांत जोडले जातील. पुराणकथा, संतचरित्रातील प्रसंग आणि ऐतिहासिक संदर्भ स्वतंत्र पडताळणीशिवाय तथ्य म्हणून लिहिले जाणार नाहीत.</div></section></main><footer>॥ राम कृष्ण हरी ॥<br>संतश्रेष्ठ • कीर्तनकार अभ्यास केंद्र</footer>
-<script>
-(()=>{const input=document.getElementById('abhangSearch');const items=[...document.querySelectorAll('.abhangItem')];if(!input)return;input.addEventListener('input',()=>{const q=input.value.trim().toLocaleLowerCase('mr');items.forEach(item=>{item.hidden=!!q&&!item.textContent.toLocaleLowerCase('mr').includes(q);});});})();
-</script>
+    </details></div></main>
 </body></html>
