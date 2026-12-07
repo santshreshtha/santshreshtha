@@ -26,3 +26,45 @@ footer{background:linear-gradient(115deg,#315647,#496c56)!important;color:#f8f4e
 .backTop{background:var(--ss-forest)!important;color:#fff8e9!important;border:1px solid var(--ss-saffron)!important}
 @media(max-width:780px){.hero{padding:30px 0!important}.hero h1{font-size:clamp(34px,9vw,52px)!important}.hero p{font-size:16px!important}.panel,.profile{padding:20px 17px!important;margin:14px 0!important}.panel h2,.profile h2{font-size:22px!important;line-height:1.5}.panel p,.panel li,.profile p,.profile li{font-size:15.5px!important;line-height:1.95!important}.contents{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.contents a{flex:0 0 auto;font-size:12px!important;padding:7px 11px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Master layout parity: match the approved Tukaram page structure */
+.hero{padding:0!important}
+.heroGrid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.82fr);align-items:center;gap:clamp(24px,5vw,68px);min-height:470px}
+.heroCopy{position:relative;z-index:1;padding:12px 0 24px}
+.eyebrow{display:flex;align-items:center;gap:9px;letter-spacing:.04em;color:#48624e!important;font-size:14px}
+.eyebrowMark{font-size:20px}.eyebrowDot{color:#c08a45}
+.heroKicker{margin:30px 0 4px!important;color:#a16b32!important;font-size:16px!important;font-weight:700;letter-spacing:.08em}
+.hero h1{font:clamp(42px,6.6vw,72px)/1.25 "Tiro Devanagari Marathi",serif!important;letter-spacing:-.025em;color:#294f3c!important;margin:0 0 17px!important}
+.hero h1 em{font-style:normal;color:#a56e32}
+.period{display:inline-block!important;border:1px solid #c8d5c5!important;background:#ffffff75!important;color:#526b56!important;border-radius:6px!important;padding:7px 12px!important;font-size:13px!important;margin:0!important}
+.heroIntro{max-width:590px;color:#536357!important;font-size:18px!important;line-height:2!important;margin:18px 0!important}
+.heroTags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 25px}
+.heroTags span{font-size:13px;color:#48634e;background:#ffffffa8;border:1px solid #d3dfd0;border-radius:30px;padding:6px 12px}
+.heroJump{display:inline-flex;align-items:center;gap:20px;text-decoration:none!important;color:#fffaf0!important;background:#315846;padding:11px 17px;border-radius:5px;font-weight:600;box-shadow:0 7px 18px #294f3c22}
+.heroJump span{font-size:20px;color:#f0c77d}
+.heroPortrait{margin:0!important;position:relative;z-index:1}
+.portraitFrame{padding:12px;background:#fffdf5;border:1px solid #d6c39f;box-shadow:18px 18px 0 rgba(177,133,72,.18),0 18px 45px #344c3520;border-radius:5px;transform:none!important;rotate:0deg!important}
+.portraitFrame img{display:block;width:100%;height:clamp(300px,39vw,450px);object-fit:cover;object-position:center;border-radius:2px}
+.heroPortrait figcaption{text-align:center;color:#6a715e!important;font-size:13px!important;margin-top:20px!important;letter-spacing:.04em}
+.heroOrnament{position:absolute;bottom:3px;left:0;color:#9eaf9b55;font:clamp(18px,2.5vw,27px) "Tiro Devanagari Marathi",serif;letter-spacing:.14em}
+main.wrap{max-width:1040px!important;padding:34px 0 70px!important}
+.contents{position:sticky;top:68px;z-index:4;padding:12px!important;gap:8px!important;background:#f7f8f0ed!important;border:1px solid #d5dfd1!important;border-radius:8px!important;box-shadow:0 8px 22px #304d3910;backdrop-filter:blur(12px)}
+.contents a{font-size:13px!important;padding:8px 14px!important;border-radius:4px!important;background:#fffdf7!important;border:1px solid #d8e1d4!important;color:#3c6049!important}
+.contents a:hover,.contents a:focus,.contents a[aria-current="location"]{background:#315846!important;color:#fff!important;border-color:#315846!important}
+.panel{position:relative;padding:clamp(22px,3.5vw,36px)!important;margin:22px 0!important;border:1px solid #dce3d7!important;border-radius:8px!important;background:#fffdf8!important;box-shadow:0 9px 28px #344b3510!important}
+.panel:before{content:"";position:absolute;left:0;top:25px;bottom:25px;width:3px;background:linear-gradient(#c58c48,#e4d3ad);border-radius:0 3px 3px 0}
+.panel h2{font-size:clamp(22px,3vw,29px)!important;line-height:1.55!important;margin:0 0 18px!important;color:#2e5943!important}
+.panel h3{font-size:19px!important;color:#98652e!important;margin:24px 0 8px!important}
+.panel p,.panel li{font-size:16px!important;line-height:2!important;color:#536258!important}
+.panel p+p{margin-top:13px!important}.panel li{margin:6px 0!important}.panel strong{color:#355b45}
+.quickProfile{margin:20px 0 26px;padding:20px 22px;background:linear-gradient(120deg,#f9f8ef,#fffdf7);border:1px solid #d7e1d3;border-radius:8px;box-shadow:0 8px 24px #344b350a}
+.quickHeading{display:flex;align-items:center;gap:12px;margin-bottom:15px;color:#315846;font-weight:700;font-size:17px}
+.quickHeading small{font-size:12px;font-weight:500;color:#8b7759}.quickRule{height:1px;flex:1;background:linear-gradient(90deg,#c99a59,transparent)}
+.quickGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quickItem{display:flex;align-items:center;gap:10px;min-width:0;padding:12px 10px;background:#fffefa;border:1px solid #e5e7d9;border-radius:6px}
+.quickIcon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#edf2e8;font-size:16px}
+.quickItem small{display:block;color:#7b806e;font-size:11px;line-height:1.5}
+.quickItem strong{display:block;color:#315846;font-size:14px;line-height:1.55;font-weight:600}
+@media(max-width:780px){.heroGrid{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:22px!important;min-height:0!important}.heroPortrait{order:0!important;width:min(100%,430px)!important;margin:0 auto!important}.heroCopy{order:1!important;width:100%!important;padding:0!important}.portraitFrame{width:100%!important;max-width:430px!important;margin:0 auto!important}.portraitFrame img{height:auto!important;max-height:390px!important;object-fit:contain!important}.heroOrnament{display:none!important}}
+@media(max-width:700px){.quickProfile{padding:17px 14px;margin:16px 0 20px}.quickGrid{grid-template-columns:1fr 1fr;gap:8px}.quickItem{padding:10px 8px;gap:8px}.quickIcon{flex-basis:30px;height:30px;font-size:14px}.quickItem small{font-size:10px}.quickItem strong{font-size:12px}.quickHeading{font-size:16px}}
+@media(max-width:600px){.hero{padding:0!important}.heroGrid{gap:18px!important}.heroCopy{padding:0!important}.heroKicker{margin-top:17px!important}.hero h1{font-size:clamp(39px,11vw,55px)!important}.heroIntro{font-size:16px!important;line-height:1.9!important}.heroPortrait figcaption{margin-top:12px!important}main.wrap{padding-top:20px!important}.contents{top:61px!important;margin:0 -1%!important;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.contents a{font-size:12px!important;padding:7px 11px!important;flex:0 0 auto}.panel{margin:15px 0!important;padding:22px 19px!important}.panel h2{font-size:22px!important}.panel p,.panel li{font-size:15.5px!important;line-height:1.95!important}}
