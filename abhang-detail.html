@@ -180,6 +180,23 @@ if(body){
     const keep=new Set(children.slice(0,3));
     children.slice(3,firstStudy).forEach(el=>el.remove());
   }
+  /* Apply mobile stacking directly to the injected study markup as a reliable fallback. */
+  const mobileStudy = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
+  body.querySelectorAll(".steps").forEach(group=>{
+    if(mobileStudy){
+      group.style.setProperty("display","flex","important");
+      group.style.setProperty("flex-direction","column","important");
+      group.style.setProperty("width","100%","important");
+      group.style.setProperty("gap","12px","important");
+      group.querySelectorAll(".step").forEach(item=>{
+        item.style.setProperty("display","block","important");
+        item.style.setProperty("width","100%","important");
+        item.style.setProperty("max-width","100%","important");
+        item.style.setProperty("min-width","0","important");
+        item.style.setProperty("box-sizing","border-box","important");
+      });
+    }
+  });
   body.querySelectorAll(".lineMeaningPending").forEach(el=>{
     el.textContent="या अभंगाच्या या ओळीचा स्वतंत्र अर्थ आणि संदर्भ प्रमाणित पाठाशी पडताळून पूर्ण केला जात आहे.";
   });
