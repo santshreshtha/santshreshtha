@@ -434,6 +434,100 @@ body{background:
  #detailHost .subtle,.bottom small{font-size:22px!important}
 }
 
+
+/* FINAL READABILITY UPDATE: increase every established text tier by exactly 4px.
+   The same size is used consistently for the same content role throughout the page. */
+.intro h1{font-size:46px!important;line-height:1.35!important}
+.intro p{font-size:42px!important;line-height:1.5!important}
+.eyebrow{font-size:29px!important;line-height:1.5!important}
+.brand{font-size:30px!important}
+.brand small{font-size:29px!important}
+.back{font-size:29px!important}
+.detailHost .abhangNumber,
+.detailHost .abhangTheme{font-size:29px!important;line-height:1.5!important}
+.detailHost .abhangItem summary>strong{font-size:42px!important;line-height:1.45!important}
+#detailHost .abhangBody h3,
+#detailHost .abhangExtra h2{font-size:39px!important;line-height:1.5!important}
+#detailHost .abhangBody p,
+#detailHost .abhangBody li,
+#detailHost .abhangExtra p,
+#detailHost .abhangExtra li,
+#detailHost .step p{font-size:38px!important;line-height:1.85!important}
+#detailHost .abhangBody .verse{font-size:40px!important;line-height:2!important}
+#detailHost .step b{font-size:30px!important;line-height:1.5!important;padding:5px 11px!important}
+#detailHost .abhangBody figure.abhangPhoto figcaption,
+#detailHost .subtle,
+.bottom small{font-size:29px!important;line-height:1.55!important}
+
+/* Make every numbered study section visibly colour-graded, including sections 10 onward.
+   Each heading receives a clear, soft gradient and a coloured accent edge. */
+.detailHost .abhangBody h3,
+.detailHost .abhangExtra h2{
+ display:flex!important;align-items:center!important;gap:12px!important;
+ padding:15px 18px!important;border:1px solid #dce5d5!important;
+ border-left:6px solid #648767!important;border-radius:12px!important;
+ background:linear-gradient(105deg,#e7efe2 0%,#f4f1e5 100%)!important;
+ color:#315b40!important;box-shadow:0 4px 12px #344c3010!important;
+}
+.detailHost .abhangBody h3:nth-of-type(3n+2){
+ background:linear-gradient(105deg,#f5ead5 0%,#fbf5e9 100%)!important;
+ border-color:#eadfc8!important;border-left-color:#bd9655!important;color:#75552f!important;
+}
+.detailHost .abhangBody h3:nth-of-type(3n){
+ background:linear-gradient(105deg,#e6edf3 0%,#f4f3ed 100%)!important;
+ border-color:#dce5ed!important;border-left-color:#718da6!important;color:#405d75!important;
+}
+.detailHost .abhangBody h3:before,
+.detailHost .abhangExtra h2:before{font-size:18px!important;color:#bd9655!important}
+.detailHost .abhangExtra{
+ background:linear-gradient(140deg,#edf3e8 0%,#f7f1e4 55%,#f3eadd 100%)!important;
+ border:1px solid #dfe5d5!important;border-radius:15px!important;
+}
+.detailHost .step{
+ background:linear-gradient(135deg,#eaf2e6 0%,#f7f1e4 100%)!important;
+ border:1px solid #dfe7d8!important;border-radius:13px!important;
+}
+.detailHost .step:nth-child(4n+2){
+ background:linear-gradient(135deg,#f7eddb 0%,#f4eadb 100%)!important;border-color:#eadfc8!important;
+}
+.detailHost .step:nth-child(4n+3){
+ background:linear-gradient(135deg,#e8eff5 0%,#f3f1e9 100%)!important;border-color:#dce5ed!important;
+}
+.detailHost .step:nth-child(4n){
+ background:linear-gradient(135deg,#f0eaf3 0%,#f6efe4 100%)!important;border-color:#e8deed!important;
+}
+.detailHost .step b{
+ display:inline-block!important;padding:7px 13px!important;border-radius:22px!important;
+ background:linear-gradient(110deg,#f2e4c8,#eee9d9)!important;
+ color:#72532e!important;border:1px solid #e6d6b7!important;
+}
+.detailHost .abhangBody .verse{
+ background:
+ radial-gradient(circle at 92% 8%,#e5ecd9 0,transparent 27%),
+ radial-gradient(circle at 5% 95%,#f0dfc4 0,transparent 28%),
+ linear-gradient(145deg,#f2efdf,#e9efe5)!important;
+ border-left:5px solid #72906d!important;
+}
+@media(max-width:700px){
+ .intro h1{font-size:38px!important;line-height:1.4!important}
+ .intro p{font-size:34px!important;line-height:1.55!important}
+ .eyebrow{font-size:26px!important}
+ .brand{font-size:28px!important}
+ .brand small{font-size:26px!important}
+ .back{font-size:26px!important}
+ .detailHost .abhangNumber,.detailHost .abhangTheme{font-size:26px!important}
+ .detailHost .abhangItem summary>strong{font-size:36px!important;line-height:1.45!important}
+ #detailHost .abhangBody h3,#detailHost .abhangExtra h2{font-size:34px!important;line-height:1.5!important}
+ #detailHost .abhangBody p,#detailHost .abhangBody li,
+ #detailHost .abhangExtra p,#detailHost .abhangExtra li,
+ #detailHost .step p{font-size:34px!important;line-height:1.8!important}
+ #detailHost .abhangBody .verse{font-size:36px!important;line-height:1.9!important}
+ #detailHost .step b{font-size:28px!important;line-height:1.5!important}
+ #detailHost .abhangBody figure.abhangPhoto figcaption,
+ #detailHost .subtle,.bottom small{font-size:26px!important}
+ .detailHost .abhangBody h3,.detailHost .abhangExtra h2{padding:13px 14px!important}
+}
+
 </style></head>
 <body><header class="top"><div class="nav"><div class="brand">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल प्रवास</small></div><a class="back" href="abhang-tukaram.html">← अभंग संग्रहाकडे परत</a></div></header>
 <main class="wrap"><div class="intro"><span class="eyebrow">संतश्रेष्ठ • तुकाराम गाथा अभ्यास</span><h1>अभंगाचा भावार्थ व कीर्तन निरूपण</h1><p>मूळ अभंग, शब्दार्थ, भावार्थ आणि कीर्तनासाठी सविस्तर अभ्यास</p></div><div class="detailHost" id="detailHost"><div class="empty">अभंग उघडला जात आहे…</div></div></main><footer class="bottom">॥ राम कृष्ण हरी ॥<br><small>संतश्रेष्ठ • संतविचारांचा अभ्यास, आचरण आणि प्रसार</small></footer>
