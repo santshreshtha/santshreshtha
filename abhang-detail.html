@@ -158,6 +158,21 @@ body{margin:0;background:radial-gradient(ellipse at 8% 12%,#e3eadc 0,transparent
   #detailHost .steps > .step{display:block!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;grid-column:auto!important;box-sizing:border-box!important}
 }
 
+
+/* Reading-size preview: only the expanded Tukaram Abhang detail content — 40px desktop, 30px mobile. */
+#detailHost .abhangBody p,
+#detailHost .abhangBody li,
+#detailHost .abhangExtra p,
+#detailHost .abhangExtra li,
+#detailHost .step p{font-size:40px!important;line-height:1.9!important}
+@media(max-width:700px){
+ #detailHost .abhangBody p,
+ #detailHost .abhangBody li,
+ #detailHost .abhangExtra p,
+ #detailHost .abhangExtra li,
+ #detailHost .step p{font-size:30px!important;line-height:1.85!important}
+}
+
 /* FINAL RESPONSIVE RULE — one study card per row on phones and narrow tablets.
    Kept last so older layout declarations cannot override it. */
 @media screen and (max-width: 900px) {
