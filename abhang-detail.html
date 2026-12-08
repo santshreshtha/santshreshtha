@@ -157,6 +157,34 @@ body{margin:0;background:radial-gradient(ellipse at 8% 12%,#e3eadc 0,transparent
   #detailHost .steps{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:100%!important}
   #detailHost .steps > .step{display:block!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;grid-column:auto!important;box-sizing:border-box!important}
 }
+
+/* FINAL RESPONSIVE RULE — one study card per row on phones and narrow tablets.
+   Kept last so older layout declarations cannot override it. */
+@media screen and (max-width: 900px) {
+  html body #detailHost .abhangBody .steps,
+  html body #detailHost .abhangExtra .steps,
+  html body #detailHost .steps {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: row !important;
+  }
+  html body #detailHost .steps > .step,
+  html body #detailHost .abhangBody .steps > .step,
+  html body #detailHost .abhangExtra .steps > .step {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-column: auto !important;
+    box-sizing: border-box !important;
+  }
+}
 </style></head>
 <body><header class="top"><div class="nav"><div class="brand">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल प्रवास</small></div><a class="back" href="abhang-tukaram.html">← अभंग संग्रहाकडे परत</a></div></header>
 <main class="wrap"><div class="intro"><span class="eyebrow">संतश्रेष्ठ • तुकाराम गाथा अभ्यास</span><h1>अभंगाचा भावार्थ व कीर्तन निरूपण</h1><p>मूळ अभंग, शब्दार्थ, भावार्थ आणि कीर्तनासाठी सविस्तर अभ्यास</p></div><div class="detailHost" id="detailHost"><div class="empty">अभंग उघडला जात आहे…</div></div></main><footer class="bottom">॥ राम कृष्ण हरी ॥<br><small>संतश्रेष्ठ • संतविचारांचा अभ्यास, आचरण आणि प्रसार</small></footer>
