@@ -7,8 +7,67 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#edf0e5,#f7f0df);color:#304538;font-family:"Hind Vadodara",sans-serif}.top{position:sticky;top:0;z-index:5;background:#fffaf2ed;border-bottom:1px solid #e6d8bd;backdrop-filter:blur(12px)}.nav{width:min(1100px,94%);min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font:700 23px "Tiro Devanagari Marathi",serif;color:#743a25}.brand small{display:block;font:11px "Hind Vadodara",sans-serif;color:#8d7043}.back{border:1px solid #d8c69e;background:#fffdf7;border-radius:30px;padding:9px 16px;color:#5d5038;text-decoration:none;font-weight:600}.wrap{width:min(1000px,94%);margin:28px auto 60px}.intro{margin-bottom:18px}.eyebrow{color:#98723b;font-size:12px;font-weight:700;letter-spacing:.5px}.intro h1{font:30px "Tiro Devanagari Marathi",serif;margin:5px 0;color:#284b38}.intro p{margin:0;color:#748071}.detailHost{background:#fffdf7;border:1px solid #e2d8c3;border-radius:20px;box-shadow:0 12px 34px #3a50301a;overflow:hidden}.detailHost .abhangItem{display:block!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;background:transparent!important}.detailHost .abhangItem summary{display:grid!important;grid-template-columns:110px 1fr;grid-template-rows:auto auto auto;gap:5px 18px;align-items:center;min-height:0;padding:24px 28px;background:linear-gradient(110deg,#f3f1e4,#fffaf0);border-bottom:1px solid #e9dfca;cursor:default}.detailHost .abhangItem summary:after{display:none!important}.detailHost .abhangCover,.detailHost .gathaTextCover{grid-column:1;grid-row:1/4;width:110px;height:110px;object-fit:contain;border-radius:12px}.detailHost .abhangNumber{grid-column:2}.detailHost .abhangItem summary strong{grid-column:2;font:26px "Tiro Devanagari Marathi",serif;color:#294d39}.detailHost .abhangTheme{grid-column:2}.detailHost .abhangBody{display:block!important;padding:24px clamp(15px,4vw,38px) 38px}.detailHost .abhangBody h3,.detailHost .abhangExtra h2{font:21px "Tiro Devanagari Marathi",serif;color:#315943;margin:28px 0 12px;padding:11px 15px;border-left:4px solid #c29a57;background:#f8f5e9;border-radius:8px}.detailHost .abhangBody p,.detailHost .abhangBody li{font-size:16px;line-height:1.95;color:#526257}.detailHost .abhangBody .verse{white-space:pre-line;background:linear-gradient(145deg,#f8f2df,#fffdf6);border:1px solid #e6d9bb;border-radius:13px;padding:23px;font:19px/2.15 "Tiro Devanagari Marathi",serif;color:#345541}.detailHost .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.detailHost .step{padding:16px;border:1px solid #e8e2d4;border-radius:12px;background:#fffefa}.detailHost .step b{color:#8a6332}.detailHost .abhangExtra{margin-top:24px}.detailHost ul,.detailHost ol{padding-left:24px}.empty{padding:35px;text-align:center;color:#785d34}.bottom{background:#263f32;color:#e9efdf;text-align:center;padding:20px;font-family:"Tiro Devanagari Marathi",serif}
-@media(max-width:600px){.wrap{margin:18px auto 36px}.intro h1{font-size:25px}.detailHost .abhangItem summary{grid-template-columns:72px 1fr;gap:4px 12px;padding:16px}.detailHost .abhangCover,.detailHost .gathaTextCover{width:72px;height:72px}.detailHost .abhangItem summary strong{font-size:20px}.detailHost .abhangBody{padding:14px 13px 26px}.detailHost .abhangBody h3,.detailHost .abhangExtra h2{font-size:18px;margin:22px 0 9px}.detailHost .abhangBody p,.detailHost .abhangBody li{font-size:14px;line-height:1.85}.detailHost .abhangBody .verse{font-size:16px;line-height:2;padding:15px 12px}.detailHost .steps{grid-template-columns:1fr}.nav{min-height:60px}.brand{font-size:20px}}
+:root{--forest:#244b38;--forest2:#37664c;--gold:#bd9655;--gold-light:#ead9b5;--ink:#304538;--muted:#718073;--paper:#fffdf7;--cream:#f5f0e2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 8% 12%,#e3eadc 0,transparent 34%),radial-gradient(ellipse at 94% 55%,#eee4ce 0,transparent 30%),#f3f0e4;color:var(--ink);font-family:"Hind Vadodara",sans-serif}
+.top{position:sticky;top:0;z-index:5;background:#fffaf2ed;border-bottom:1px solid #e3d5b9;backdrop-filter:blur(14px);box-shadow:0 3px 14px #273d2c0a}
+.nav{width:min(1100px,94%);min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:700 23px "Tiro Devanagari Marathi",serif;color:#743a25}
+.brand small{display:block;font:11px "Hind Vadodara",sans-serif;color:#8d7043}
+.back{border:1px solid #d8c69e;background:linear-gradient(135deg,#fffefa,#f5ecd8);border-radius:30px;padding:9px 16px;color:#5d5038;text-decoration:none;font-weight:600;box-shadow:0 3px 9px #785d3010}
+.wrap{width:min(1000px,94%);margin:30px auto 64px}
+.intro{position:relative;overflow:hidden;margin-bottom:20px;padding:25px 28px;border:1px solid #d9c69e;border-radius:18px;background:linear-gradient(112deg,#234a37 0%,#37654a 58%,#6b754c 100%);box-shadow:0 12px 28px #29463220;color:#fff9e9}
+.intro:after{content:"ॐ";position:absolute;right:24px;top:-28px;font:130px "Tiro Devanagari Marathi",serif;color:#f5dfaa;opacity:.12;pointer-events:none}
+.eyebrow{position:relative;z-index:1;color:#e7ce98;font-size:12px;font-weight:700;letter-spacing:.5px}
+.intro h1{position:relative;z-index:1;font:30px "Tiro Devanagari Marathi",serif;margin:7px 0;color:#fff5df}
+.intro p{position:relative;z-index:1;margin:0;color:#e5e8d8;font-size:14px}
+.detailHost{background:var(--paper);border:1px solid #e0d3b7;border-radius:20px;box-shadow:0 15px 38px #3a503018;overflow:hidden}
+.detailHost .abhangItem{display:block!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;background:transparent!important}
+.detailHost .abhangItem summary{display:grid!important;grid-template-columns:116px 1fr;grid-template-rows:auto auto auto;gap:5px 20px;align-items:center;min-height:0;padding:25px 30px;background:linear-gradient(105deg,#f0eddd,#fffaf0 68%,#f6edda);border-bottom:1px solid #e8dcc4;cursor:default}
+.detailHost .abhangItem summary:after{display:none!important}
+.detailHost .abhangCover,.detailHost .gathaTextCover{grid-column:1;grid-row:1/4;width:116px;height:116px;object-fit:contain;border-radius:15px;filter:drop-shadow(0 5px 5px #1c382522)}
+.detailHost .abhangNumber{grid-column:2;color:#9b743c;font-size:12px;font-weight:700}
+.detailHost .abhangItem summary strong{grid-column:2;font:27px/1.45 "Tiro Devanagari Marathi",serif;color:var(--forest)}
+.detailHost .abhangTheme{grid-column:2;color:#78836f}
+.detailHost .abhangBody{display:block!important;padding:25px clamp(15px,4vw,40px) 42px}
+.detailHost .abhangBody h3,.detailHost .abhangExtra h2{display:flex;align-items:center;gap:10px;font:20px "Tiro Devanagari Marathi",serif;color:#2f563e;margin:29px 0 13px;padding:12px 15px;border:1px solid #e8dfc9;border-left:4px solid var(--gold);border-radius:9px;background:linear-gradient(100deg,#f5f1e4,#fffdf7);box-shadow:0 3px 9px #344c3008}
+.detailHost .abhangBody h3:first-child{margin-top:0}
+.detailHost .abhangBody h3:before,.detailHost .abhangExtra h2:before{content:"✦";font-size:12px;color:var(--gold)}
+.detailHost .abhangBody p,.detailHost .abhangBody li{font-size:16px;line-height:1.95;color:#526257}
+.detailHost .abhangBody .verse{white-space:pre-line;background:radial-gradient(circle at 90% 8%,#efe3c6 0,transparent 28%),linear-gradient(145deg,#f8f2df,#fffdf7);border:1px solid #e4d5b4;border-radius:15px;padding:25px 27px;font:19px/2.2 "Tiro Devanagari Marathi",serif;color:#315541;box-shadow:inset 0 1px #fff,0 6px 16px #6c5a3210}
+.detailHost .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.detailHost .step{padding:16px 17px;border:1px solid #e7e1d2;border-radius:12px;background:linear-gradient(145deg,#fffefa,#f8f7ef);box-shadow:0 4px 12px #304b3508}
+.detailHost .step b{color:#8a6332}
+.detailHost .step p:last-child{margin-bottom:0}
+.detailHost .abhangExtra{margin:22px 0;padding:2px 17px 16px;border:1px solid #e8e0cf;border-radius:14px;background:#fffefa}
+.detailHost .abhangExtra h2{margin-top:17px}
+.detailHost ul,.detailHost ol{padding-left:24px}
+.detailHost li{padding-left:3px;margin:5px 0}
+.detailHost .subtle{padding:11px 14px;border-radius:9px;background:#f6f3e9;color:#82765f!important;font-size:12px!important}
+.empty{padding:35px;text-align:center;color:#785d34}
+.bottom{background:linear-gradient(110deg,#203e30,#315640);color:#f1e5c9;text-align:center;padding:23px;font:18px "Tiro Devanagari Marathi",serif;border-top:3px solid #b58b4e}
+.bottom small{font:11px "Hind Vadodara",sans-serif;color:#d9ddcb}
+@media(max-width:600px){
+.wrap{margin:17px auto 38px}
+.intro{padding:20px 17px;border-radius:14px;margin-bottom:14px}
+.intro:after{right:7px;top:-15px;font-size:95px}
+.intro h1{font-size:24px;max-width:85%}
+.intro p{font-size:12px;max-width:90%}
+.detailHost{border-radius:15px}
+.detailHost .abhangItem summary{grid-template-columns:76px 1fr;gap:4px 13px;padding:16px}
+.detailHost .abhangCover,.detailHost .gathaTextCover{width:76px;height:76px;border-radius:10px}
+.detailHost .abhangItem summary strong{font-size:20px}
+.detailHost .abhangBody{padding:16px 13px 28px}
+.detailHost .abhangBody h3,.detailHost .abhangExtra h2{font-size:17px;margin:23px 0 10px;padding:10px 11px}
+.detailHost .abhangBody p,.detailHost .abhangBody li{font-size:14px;line-height:1.9}
+.detailHost .abhangBody .verse{font-size:16px;line-height:2.05;padding:16px 13px;border-radius:11px}
+.detailHost .steps{grid-template-columns:1fr;gap:9px}
+.detailHost .step{padding:13px}
+.detailHost .abhangExtra{padding:2px 10px 12px;margin:17px 0}
+.nav{min-height:60px}
+.brand{font-size:20px}
+.back{font-size:12px;padding:8px 11px}
+}
 </style></head>
 <body><header class="top"><div class="nav"><div class="brand">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल प्रवास</small></div><a class="back" href="abhang-tukaram.html">← अभंग संग्रहाकडे परत</a></div></header>
 <main class="wrap"><div class="intro"><span class="eyebrow">संतश्रेष्ठ • तुकाराम गाथा अभ्यास</span><h1>अभंगाचा भावार्थ व कीर्तन निरूपण</h1><p>मूळ अभंग, शब्दार्थ, भावार्थ आणि कीर्तनासाठी सविस्तर अभ्यास</p></div><div class="detailHost" id="detailHost"><div class="empty">अभंग उघडला जात आहे…</div></div></main><footer class="bottom">॥ राम कृष्ण हरी ॥<br><small>संतश्रेष्ठ • संतविचारांचा अभ्यास, आचरण आणि प्रसार</small></footer>
