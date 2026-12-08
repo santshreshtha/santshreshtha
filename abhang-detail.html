@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="mr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#263f32">
 <title>अभंग अभ्यास | संतश्रेष्ठ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,6 +150,12 @@ body{margin:0;background:radial-gradient(ellipse at 8% 12%,#e3eadc 0,transparent
    min-width:0!important;
    box-sizing:border-box!important;
  }
+}
+
+/* Ensure phones use their real CSS viewport, then stack meaning cards */
+@media (max-width: 767px){
+  #detailHost .steps{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:100%!important}
+  #detailHost .steps > .step{display:block!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;grid-column:auto!important;box-sizing:border-box!important}
 }
 </style></head>
 <body><header class="top"><div class="nav"><div class="brand">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल प्रवास</small></div><a class="back" href="abhang-tukaram.html">← अभंग संग्रहाकडे परत</a></div></header>
