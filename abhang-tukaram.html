@@ -313,7 +313,7 @@ body{margin:0;background:#f1eee3;color:#304538;font-family:"Mukta",sans-serif}
 .abhangCover.bookCover .bookBrand{font-size:clamp(7px,1.7vw,11px);letter-spacing:.07em;color:#f5dfaa}
 .abhangCover.bookCover .bookTitle{font:clamp(12px,2.9vw,20px)/1.35 "Mukta",sans-serif;color:#fff0c5;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .abhangCover.bookCover .bookOrnament{font-size:clamp(13px,3vw,21px);line-height:1;color:#e8c777}
-.abhangCover.bookCover .bookMeta{font-size:clamp(7px,1.6vw,10px);color:#e8d19d;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abhangCover.bookCover .bookNumber{font-size:clamp(10px,2.1vw,14px);font-weight:700;color:#f4dfaa;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .abhangCover.bookCover .bookRule{width:65%;height:1px;background:linear-gradient(90deg,transparent,#e4c16e,transparent)}
 @media(max-width:650px){.abhangCover.bookCover{padding:9px}.abhangCover.bookCover .bookFace{width:80%;height:90%;padding:7px 5px;gap:4px}.abhangCover.bookCover .bookTitle{font-size:clamp(11px,3.1vw,16px)}}
 </style></head>
@@ -704,9 +704,9 @@ function decorateBookCover(card){
 const summary=card.querySelector(":scope > summary");if(!summary)return;
 let cover=summary.querySelector(".abhangCover,.gathaTextCover");
 if(!cover)return;
-const title=summary.querySelector("strong")?.textContent?.trim()||"तुकाराम महाराजांचा अभंग";
-const number=summary.querySelector(".abhangNumber")?.textContent?.trim()||("गाथा अभंग "+(card.dataset.gathaNumber||""));
-const theme=summary.querySelector(".abhangTheme")?.textContent?.trim()||"संतश्रेष्ठ • अभंग संग्रह";
+const title=summary.querySelector(":scope > strong")?.textContent?.trim()||"तुकाराम महाराजांचा अभंग";
+const number=summary.querySelector(":scope > .abhangNumber")?.textContent?.trim()||("गाथा अभंग "+(card.dataset.gathaNumber||""));
+const theme=summary.querySelector(":scope > .abhangTheme")?.textContent?.trim()||"संतश्रेष्ठ • अभंग संग्रह";
 if(cover.tagName==="IMG"){const fresh=document.createElement("div");fresh.className="abhangCover bookCover";cover.replaceWith(fresh);cover=fresh;}
 cover.className="abhangCover bookCover";
 cover.removeAttribute("style");cover.setAttribute("aria-label",title+" — ग्रंथ मुखपृष्ठ");
@@ -715,9 +715,8 @@ const brand=document.createElement("span");brand.className="bookBrand";brand.tex
 const rule=document.createElement("span");rule.className="bookRule";
 const heading=document.createElement("strong");heading.className="bookTitle";heading.textContent=title;
 const ornament=document.createElement("span");ornament.className="bookOrnament";ornament.textContent="✥";
-const meta=document.createElement("span");meta.className="bookMeta";meta.textContent=theme;
-const no=document.createElement("span");no.className="bookMeta";no.textContent=number;
-face.append(brand,rule,heading,ornament,meta,no);cover.replaceChildren(face);
+const no=document.createElement("span");no.className="bookNumber";no.textContent=number;
+face.append(brand,rule,heading,ornament,no);cover.replaceChildren(face);
 }
 function render(){
 const q=search.value.trim().toLocaleLowerCase("mr");let shown=0;
