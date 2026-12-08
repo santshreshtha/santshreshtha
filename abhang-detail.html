@@ -47,6 +47,26 @@ body{margin:0;background:radial-gradient(ellipse at 8% 12%,#e3eadc 0,transparent
 .empty{padding:35px;text-align:center;color:#785d34}
 .bottom{background:linear-gradient(110deg,#203e30,#315640);color:#f1e5c9;text-align:center;padding:23px;font:18px "Tiro Devanagari Marathi",serif;border-top:3px solid #b58b4e}
 .bottom small{font:11px "Hind Vadodara",sans-serif;color:#d9ddcb}
+
+/* Gentle devotional colour rhythm for long-form reading */
+.detailHost .abhangBody h3:nth-of-type(3n+1){background:linear-gradient(100deg,#edf4e9,#fbfcf5);border-color:#d9e6d2;border-left-color:#527a59;color:#315b40}
+.detailHost .abhangBody h3:nth-of-type(3n+2){background:linear-gradient(100deg,#f8f0df,#fffaf0);border-color:#eadfc8;border-left-color:#bd9655;color:#75552f}
+.detailHost .abhangBody h3:nth-of-type(3n){background:linear-gradient(100deg,#edf2f7,#fafcff);border-color:#dce5ed;border-left-color:#718da6;color:#405d75}
+.detailHost .abhangBody h3:nth-of-type(3n+1):before{color:#648767}
+.detailHost .abhangBody h3:nth-of-type(3n+2):before{color:#bd9655}
+.detailHost .abhangBody h3:nth-of-type(3n):before{color:#718da6}
+.detailHost .step:nth-child(4n+1){background:linear-gradient(145deg,#f1f6ed,#fffefa);border-color:#dfe9d8}
+.detailHost .step:nth-child(4n+2){background:linear-gradient(145deg,#fbf3e5,#fffefa);border-color:#eee2cb}
+.detailHost .step:nth-child(4n+3){background:linear-gradient(145deg,#eef3f8,#fffefa);border-color:#dfe7ef}
+.detailHost .step:nth-child(4n){background:linear-gradient(145deg,#f5eff7,#fffefa);border-color:#e8deed}
+.detailHost .step b{display:inline-block;margin-bottom:5px;padding:3px 9px;border-radius:20px;background:#eee5d2;color:#75572f;font-size:13px}
+.detailHost .abhangBody .verse{background:radial-gradient(circle at 92% 8%,#e5ecd9 0,transparent 27%),radial-gradient(circle at 5% 95%,#f3e5cd 0,transparent 28%),linear-gradient(145deg,#f7f4e7,#fffdf7);border-left:4px solid #72906d}
+.detailHost .abhangExtra{background:linear-gradient(145deg,#f4f7ee,#fffdf8 65%,#f8f0e3);border-color:#dfe5d5}
+.detailHost .subtle{border-left:3px solid #b9975c;background:linear-gradient(100deg,#f7f0df,#f3f5ed)}
+@media(max-width:600px){
+.detailHost .abhangBody h3{box-shadow:0 3px 9px #344c3008}
+.detailHost .step{box-shadow:0 3px 10px #304b3508}
+}
 @media(max-width:600px){
 .wrap{margin:17px auto 38px}
 .intro{padding:20px 17px;border-radius:14px;margin-bottom:14px}
