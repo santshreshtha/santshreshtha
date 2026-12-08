@@ -732,12 +732,21 @@ card.addEventListener("click",function(event){
 event.preventDefault();
 const id=this.dataset.abhang;
 const study=approvedStudies[id];
-if(!study)return;
-try{
-localStorage.setItem("santshreshthaSelectedAbhang",study);
-localStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");
-window.location.href="abhang-detail.html";
-}catch(error){alert("अभंग उघडता आला नाही. कृपया पुन्हा प्रयत्न करा.");}
+if(!study){
+  alert("या अभंगाची माहिती सापडली नाही. कृपया पुन्हा प्रयत्न करा.");
+  return;
+}
+let saved=false;
+/* sessionStorage is the primary hand-off; localStorage is a compatibility fallback. */
+try{sessionStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(error){}
+try{localStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(error){}
+try{sessionStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(error){}
+try{localStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(error){}
+if(!saved){
+  alert("या ब्राउझरमध्ये तात्पुरती साठवणूक बंद आहे. कृपया साइटची साठवणूक परवानगी सुरू करून पुन्हा प्रयत्न करा.");
+  return;
+}
+window.location.assign("abhang-detail.html");
 });
 });
 })();
