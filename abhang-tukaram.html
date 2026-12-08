@@ -709,4 +709,19 @@ status.textContent="लोड अर्धवट थांबला: "+e.message
 render();load();
 })();
 </script>
+<script>
+document.addEventListener("click",function(event){
+const summary=event.target.closest(".abhangItem > summary");
+if(!summary)return;
+const card=summary.parentElement;
+event.preventDefault();
+try{
+localStorage.setItem("santshreshthaSelectedAbhang",card.outerHTML);
+localStorage.setItem("santshreshthaAbhangReturn","abhang-tukaram.html");
+window.location.href="abhang-detail.html";
+}catch(error){
+alert("अभंगाचे पान उघडता आले नाही. कृपया पुन्हा प्रयत्न करा.");
+}
+});
+</script>
 </body></html>
