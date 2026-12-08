@@ -689,7 +689,36 @@ heading("९. संदर्भ आणि पाठभेदाची नों
 const note=document.createElement("p");note.className="subtle";note.textContent="मूळ पाठ: मराठी विकिस्रोत — तुकाराम गाथा. वरील निरूपण विभाग अभ्यासासाठीचा आराखडा आहे; प्रमाणित व संपादित अंतिम निरूपण म्हणून समजू नये.";body.append(note);
 d.append(sum,body);return d;
 }
-function render(){const q=search.value.trim().toLocaleLowerCase("mr");let shown=0;document.querySelectorAll(".abhangItem:not(.gathaDynamicCard)").forEach(card=>{const key=card.dataset.category;const match=key===active&&(!q||card.innerText.toLocaleLowerCase("mr").includes(q));card.hidden=!match;if(!match&&card.open)card.open=false;if(match)shown++;});sections.forEach(section=>{const key=section.dataset.themeSection;const list=section.querySelector(".gathaDynamicList");if(list){list.replaceChildren();dynamicCards.filter(p=>p.category===key&&(!q||p.searchText.includes(q))).forEach(p=>{list.append(makeCard(p));shown++;});const originalCount=section.querySelectorAll(".abhangList > .abhangItem:not(.gathaDynamicCard)").length;const totalCount=originalCount+dynamicCards.filter(p=>p.category===key).length;const badge=section.querySelector(".themeCount");if(badge)badge.textContent=totalCount+" अभंग";}section.hidden=key!==active||!section.querySelector(".abhangList .abhangItem:not([hidden])")&&!list?.children.length;});chips.forEach(c=>{const on=c.dataset.filter===active;c.classList.toggle("active",on);c.setAttribute("aria-pressed",String(on));});count.textContent=shown+" अभंग";filterName.textContent=names[active]||"निवडलेला विभाग";}
+function render(){
+const q=search.value.trim().toLocaleLowerCase("mr");let shown=0;
+function cardNumber(card){
+const raw=card.dataset.gathaNumber||card.querySelector(".abhangNumber")?.textContent||"";
+const m=raw.match(/[०-९0-9]+/);
+return m?Number(m[0].replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d))):Number.MAX_SAFE_INTEGER;
+}
+sections.forEach(section=>{
+const key=section.dataset.themeSection;
+const container=section.querySelector(".abhangList");
+if(!container)return;
+const staticItems=Array.from(container.children).filter(el=>el.matches(".abhangItem")&&!el.classList.contains("gathaDynamicCard"));
+const dynamicItems=dynamicCards.filter(p=>p.category===key).map(p=>makeCard(p));
+const allItems=[...staticItems,...dynamicItems].sort((a,b)=>cardNumber(a)-cardNumber(b));
+container.replaceChildren(...allItems);
+allItems.forEach(card=>{
+const matchesCategory=card.dataset.category===active;
+const matchesSearch=!q||card.innerText.toLocaleLowerCase("mr").includes(q);
+const visible=matchesCategory&&matchesSearch;
+card.hidden=!visible;
+if(!visible&&card.open)card.open=false;
+if(visible)shown++;
+});
+const badge=section.querySelector(".themeCount");
+if(badge)badge.textContent=allItems.length+" अभंग";
+section.hidden=key!==active||!allItems.some(card=>!card.hidden);
+});
+chips.forEach(c=>{const on=c.dataset.filter===active;c.classList.toggle("active",on);c.setAttribute("aria-pressed",String(on));});
+count.textContent=shown+" अभंग";filterName.textContent=names[active]||"निवडलेला विभाग";
+}
 chips.forEach(c=>c.addEventListener("click",()=>{active=c.dataset.filter;render();}));search.addEventListener("input",render);clear.addEventListener("click",()=>{search.value="";render();search.focus();});
 async function load(){
 if(!status)return;
