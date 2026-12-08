@@ -289,6 +289,22 @@ body{margin:0;background:#f1eee3;color:#304538;font-family:"Hind Vadodara",sans-
  .abhangFinder .categoryChip:before{width:20px!important;height:20px!important;flex-basis:20px!important;font-size:11px!important}
 }
 
+
+/* Horizontal category navigation with single-panel content */
+.abhangFinder .categoryChips{
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:9px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+ padding:11px 10px 14px!important;margin:16px 0 14px!important;
+ scrollbar-width:thin!important;scrollbar-color:#c6a36a #f1eadb!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;
+}
+.abhangFinder .categoryChip{flex:0 0 auto!important;white-space:nowrap!important}
+.abhangFinder .categoryChips::-webkit-scrollbar{height:4px}
+.abhangFinder .categoryChips::-webkit-scrollbar-track{background:#eee6d6;border-radius:10px}
+.abhangFinder .categoryChips::-webkit-scrollbar-thumb{background:#c6a36a;border-radius:10px}
+.themeSection[hidden]{display:none!important}
+@media(max-width:600px){.abhangFinder .categoryChips{gap:7px!important;padding:9px 7px 12px!important}.abhangFinder .categoryChip{font-size:11px!important}}
+
 </style></head>
 <body>
 <header class="siteHeader"><div class="siteNav"><a class="siteBrand" href="index.html"><span class="siteBrandMark">🚩</span><span>संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><a class="siteBack" href="abhang-sangrah.html">← संत साहित्य संग्रह</a></div></header>
@@ -588,5 +604,5 @@ body{margin:0;background:#f1eee3;color:#304538;font-family:"Hind Vadodara",sans-
 </section>
 </main>
 <footer class="pageFooter"><strong>॥ राम कृष्ण हरी ॥</strong><small>संतश्रेष्ठ • संतविचारांचा अभ्यास, आचरण आणि प्रसार</small></footer>
-<script>(function(){const cards=Array.from(document.querySelectorAll(".abhangItem"));const sections=Array.from(document.querySelectorAll(".themeSection"));const chips=Array.from(document.querySelectorAll(".categoryChip"));const search=document.getElementById("abhangSearch");const clear=document.getElementById("clearAbhangSearch");const count=document.getElementById("visibleCount");const filterName=document.getElementById("activeFilterName");if(!cards.length||!search)return;const names={bhakti:"विठ्ठलभक्ती व भगवद्भाव",naam:"नाममहिमा व नामस्मरण",vairagya:"वैराग्य व आत्मचिंतन",sadachar:"सदाचार व नीतीविचार",samaj:"समाजप्रबोधन व करुणा",prakruti:"निसर्ग व जीवनविचार",kirtan:"कीर्तन, संतसंग व वाणी"};let active="all";function update(){const q=search.value.trim().toLocaleLowerCase("mr");let shown=0;cards.forEach(card=>{const categoryOK=active==="all"||card.dataset.category===active;const textOK=!q||card.innerText.toLocaleLowerCase("mr").includes(q);const visible=categoryOK&&textOK;card.hidden=!visible;if(!visible&&card.open)card.open=false;if(visible)shown++;});sections.forEach(section=>{section.hidden=!Array.from(section.querySelectorAll(".abhangItem")).some(card=>!card.hidden);});count.textContent=shown+" अभंग";filterName.textContent=active==="all"?"सर्व विभाग":names[active];}chips.forEach(chip=>chip.addEventListener("click",()=>{const next=chip.dataset.filter||"all";active=active===next?"all":next;chips.forEach(c=>{const on=c.dataset.filter===active;c.classList.toggle("active",on);c.setAttribute("aria-pressed",String(on));});update();}));search.addEventListener("input",update);clear.addEventListener("click",()=>{search.value="";update();search.focus();});update();})();</script>
+<script>(function(){const cards=Array.from(document.querySelectorAll(".abhangItem"));const sections=Array.from(document.querySelectorAll(".themeSection"));const chips=Array.from(document.querySelectorAll(".categoryChip"));const search=document.getElementById("abhangSearch");const clear=document.getElementById("clearAbhangSearch");const count=document.getElementById("visibleCount");const filterName=document.getElementById("activeFilterName");if(!cards.length||!search||!chips.length)return;const names={bhakti:"विठ्ठलभक्ती व भगवद्भाव",naam:"नाममहिमा व नामस्मरण",vairagya:"वैराग्य व आत्मचिंतन",sadachar:"सदाचार व नीतीविचार",samaj:"समाजप्रबोधन व करुणा",prakruti:"निसर्ग व जीवनविचार",kirtan:"कीर्तन, संतसंग व वाणी"};let active=chips[0].dataset.filter;function update(){const q=search.value.trim().toLocaleLowerCase("mr");let shown=0;cards.forEach(card=>{const visible=card.dataset.category===active&&(!q||card.innerText.toLocaleLowerCase("mr").includes(q));card.hidden=!visible;if(!visible&&card.open)card.open=false;if(visible)shown++;});sections.forEach(section=>{section.hidden=section.dataset.themeSection!==active||!Array.from(section.querySelectorAll(".abhangItem")).some(card=>!card.hidden);});chips.forEach(c=>{const on=c.dataset.filter===active;c.classList.toggle("active",on);c.setAttribute("aria-pressed",String(on));});count.textContent=shown+" अभंग";filterName.textContent=names[active]||"निवडलेला विभाग";}chips.forEach(chip=>chip.addEventListener("click",()=>{active=chip.dataset.filter;update();}));search.addEventListener("input",update);clear.addEventListener("click",()=>{search.value="";update();search.focus();});update();})();</script>
 </body></html>
