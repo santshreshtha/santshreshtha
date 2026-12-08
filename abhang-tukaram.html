@@ -239,6 +239,56 @@ body{margin:0;background:#f1eee3;color:#304538;font-family:"Hind Vadodara",sans-
  .pageMain .themeSection:after{right:10px!important;bottom:5px!important;font-size:9px!important}
 }
 
+
+/* Premium devotional topic selector chips */
+.abhangFinder .categoryChips{
+  display:flex!important;flex-wrap:wrap!important;gap:10px!important;
+  margin:18px 0 16px!important;padding:13px!important;
+  border:1px solid #e5d7b9!important;border-radius:15px!important;
+  background:linear-gradient(135deg,#f8f2e4,#fffdf7)!important;
+  box-shadow:inset 0 1px 0 #fff,0 4px 13px rgba(73,54,25,.045)!important;
+}
+.abhangFinder .categoryChip{
+  position:relative!important;display:inline-flex!important;align-items:center!important;gap:7px!important;
+  min-height:39px!important;padding:8px 13px 8px 10px!important;
+  border:1px solid #ded3bc!important;border-radius:11px 22px 22px 11px!important;
+  background:linear-gradient(180deg,#fffefa,#f5f0e4)!important;
+  color:#53634f!important;font:600 13px "Hind Vadodara",sans-serif!important;
+  box-shadow:0 2px 5px rgba(64,51,29,.055)!important;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease!important;
+}
+.abhangFinder .categoryChip:before{
+  content:"";display:inline-grid;place-items:center;flex:0 0 23px;width:23px;height:23px;
+  border:1px solid #d9c69d;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff9e9,#ead8b2);
+  color:#795a2e;font:700 12px "Tiro Devanagari Marathi",serif;
+}
+.abhangFinder .categoryChip[data-filter="bhakti"]:before{content:"ॐ"}
+.abhangFinder .categoryChip[data-filter="naam"]:before{content:"॥"}
+.abhangFinder .categoryChip[data-filter="vairagya"]:before{content:"✧"}
+.abhangFinder .categoryChip[data-filter="sadachar"]:before{content:"ध"}
+.abhangFinder .categoryChip[data-filter="samaj"]:before{content:"से"}
+.abhangFinder .categoryChip[data-filter="prakruti"]:before{content:"❧"}
+.abhangFinder .categoryChip[data-filter="kirtan"]:before{content:"♫"}
+.abhangFinder .categoryChip:hover{
+  transform:translateY(-2px)!important;border-color:#bd9657!important;
+  background:linear-gradient(180deg,#fff9e9,#f1e3c5)!important;
+  color:#76562b!important;box-shadow:0 5px 12px rgba(92,67,30,.11)!important;
+}
+.abhangFinder .categoryChip.active{
+  transform:translateY(-1px)!important;border-color:#bd9657!important;
+  background:linear-gradient(115deg,#244b38,#396448)!important;
+  color:#fff4d8!important;box-shadow:0 5px 13px rgba(37,73,52,.22)!important;
+}
+.abhangFinder .categoryChip.active:before{
+  border-color:#e4c98e!important;background:linear-gradient(145deg,#fff8e7,#e5c98f)!important;color:#64471f!important;
+}
+.abhangFinder .categoryChip:focus-visible{outline:3px solid rgba(189,130,64,.35)!important;outline-offset:3px!important}
+@media(max-width:600px){
+ .abhangFinder .categoryChips{gap:7px!important;padding:10px!important;margin:14px 0!important}
+ .abhangFinder .categoryChip{min-height:35px!important;padding:6px 10px 6px 8px!important;font-size:11px!important;gap:6px!important}
+ .abhangFinder .categoryChip:before{width:20px!important;height:20px!important;flex-basis:20px!important;font-size:11px!important}
+}
+
 </style></head>
 <body>
 <header class="siteHeader"><div class="siteNav"><a class="siteBrand" href="index.html"><span class="siteBrandMark">🚩</span><span>संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><a class="siteBack" href="abhang-sangrah.html">← संत साहित्य संग्रह</a></div></header>
