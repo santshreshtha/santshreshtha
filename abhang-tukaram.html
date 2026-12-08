@@ -616,7 +616,42 @@ function parseVolume(wt){const blocks=[...wt.matchAll(/<poem[^>]*>([\s\S]*?)<\/p
 function makeCard(p){const d=document.createElement("details");d.className="abhangItem gathaDynamicCard";d.dataset.category=p.category;d.dataset.gathaNumber=String(p.number);const sum=document.createElement("summary");const cover=document.createElement("div");cover.className="gathaTextCover";const brand=document.createElement("span");brand.textContent="संतश्रेष्ठ • तुकाराम गाथा";const num=document.createElement("b");num.textContent="अभंग "+digits(p.number);const motif=document.createElement("i");motif.textContent="॥ राम कृष्ण हरी ॥";cover.append(brand,num,motif);const no=document.createElement("span");no.className="abhangNumber";no.textContent="गाथा अभंग "+digits(p.number);const title=document.createElement("strong");title.textContent=p.title;const theme=document.createElement("span");theme.className="abhangTheme";theme.textContent="मूळ गाथा • "+names[p.category];sum.append(cover,no,title,theme);const body=document.createElement("div");body.className="abhangBody";const verse=document.createElement("div");verse.className="verse";verse.textContent=p.lines.join("\n");const note=document.createElement("p");note.className="subtle";note.textContent="मूळ पाठ: मराठी विकिस्रोत तुकाराम गाथा. हा अभंग क्रमांकानुसार समाविष्ट आहे; आवृत्तीनुसार पाठभेद असू शकतात.";body.append(verse,note);d.append(sum,body);return d;}
 function render(){const q=search.value.trim().toLocaleLowerCase("mr");let shown=0;document.querySelectorAll(".abhangItem:not(.gathaDynamicCard)").forEach(card=>{const key=card.dataset.category;const match=key===active&&(!q||card.innerText.toLocaleLowerCase("mr").includes(q));card.hidden=!match;if(!match&&card.open)card.open=false;if(match)shown++;});sections.forEach(section=>{const key=section.dataset.themeSection;const list=section.querySelector(".gathaDynamicList");if(list){list.replaceChildren();dynamicCards.filter(p=>p.category===key&&(!q||p.searchText.includes(q))).forEach(p=>{list.append(makeCard(p));shown++;});const originalCount=section.querySelectorAll(".abhangList > .abhangItem:not(.gathaDynamicCard)").length;const totalCount=originalCount+dynamicCards.filter(p=>p.category===key).length;const badge=section.querySelector(".themeCount");if(badge)badge.textContent=totalCount+" अभंग";}section.hidden=key!==active||!section.querySelector(".abhangList .abhangItem:not([hidden])")&&!list?.children.length;});chips.forEach(c=>{const on=c.dataset.filter===active;c.classList.toggle("active",on);c.setAttribute("aria-pressed",String(on));});count.textContent=shown+" अभंग";filterName.textContent=names[active]||"निवडलेला विभाग";}
 chips.forEach(c=>c.addEventListener("click",()=>{active=c.dataset.filter;render();}));search.addEventListener("input",render);clear.addEventListener("click",()=>{search.value="";render();search.focus();});
-async function load(){if(!status)return;status.textContent="तुकाराम गाथेचा मूळ पाठ जोडला जात आहे…";const existing=new Set(Array.from(document.querySelectorAll(".abhangItem .abhangNumber")).map(e=>{const m=e.textContent.match(/[०-९0-9]+/);return m?Number(m[0].replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d))):0;}));const seen=new Set();try{for(let i=0;i<sourcePages.length;i++){const page=sourcePages[i];const params=new URLSearchParams({action:"parse",page,prop:"wikitext",format:"json",origin:"*"});const res=await fetch("https://mr.wikisource.org/w/api.php?"+params.toString());if(!res.ok)throw new Error("खंड "+(i+1)+" मिळाला नाही");const data=await res.json();const wt=data?.parse?.wikitext?.["*"]||data?.parse?.wikitext;if(typeof wt!=="string")throw new Error("खंड "+(i+1)+" चा मजकूर उपलब्ध नाही");for(const p of parseVolume(wt)){if(seen.has(p.number)||existing.has(p.number))continue;seen.add(p.number);const full=p.lines.join(" ");const title=(p.lines.find(x=>x.length>8)||("तुकाराम महाराजांचा अभंग "+digits(p.number))).split(/[।॥]/)[0].slice(0,58).trim();const category=topicOf(full);dynamicCards.push({number:p.number,lines:p.lines,title,category,searchText:(p.number+" "+title+" "+full).toLocaleLowerCase("mr")});}status.textContent="गाथेचे "+(i+1)+" / "+sourcePages.length+" खंड वाचले जात आहेत…";}dynamicCards.sort((a,b)=>a.number-b.number);render();status.textContent=dynamicCards.length+" अतिरिक्त अभंग या पानावर उपलब्ध झाले. विषयवर्गीकरण प्राथमिक शब्दाधारित मांडणी आहे. मूळ स्रोत: मराठी विकिस्रोत — तुकाराम गाथा (CC BY-SA)."; }catch(e){status.textContent="गाथेचा मूळ पाठ सध्या लोड झाला नाही. कृपया इंटरनेट जोडणी तपासा व पान पुन्हा उघडा. ("+e.message+")";}}
+async function load(){
+if(!status)return;
+status.textContent="तुकाराम गाथेचे सर्व खंड एकत्र मिळवले जात आहेत…";
+const existing=new Set(Array.from(document.querySelectorAll(".abhangItem .abhangNumber")).map(e=>{const m=e.textContent.match(/[०-९0-9]+/);return m?Number(m[0].replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d))):0;}));
+try{
+const titles=sourcePages.join("|");
+const params=new URLSearchParams({action:"query",prop:"revisions",rvprop:"content",rvslots:"main",titles,format:"json",formatversion:"2",origin:"*"});
+const response=await fetch("https://mr.wikisource.org/w/api.php?"+params.toString());
+if(!response.ok)throw new Error("विकिस्रोत API प्रतिसाद देत नाही ("+response.status+")");
+const data=await response.json();
+if(data.error)throw new Error(data.error.info||"मूळ स्रोताकडून त्रुटी");
+const pages=data?.query?.pages||[];
+if(!pages.length)throw new Error("गाथेची पाने मिळाली नाहीत");
+const seen=new Set();
+for(let i=0;i<pages.length;i++){
+const wt=pages[i]?.revisions?.[0]?.slots?.main?.content||pages[i]?.revisions?.[0]?.content;
+if(typeof wt!=="string")continue;
+const parsed=parseVolume(wt);
+for(const p of parsed){
+if(seen.has(p.number)||existing.has(p.number))continue;
+seen.add(p.number);
+const full=p.lines.join(" ");
+const title=(p.lines.find(x=>x.length>8)||("तुकाराम महाराजांचा अभंग "+digits(p.number))).split(/[।॥]/)[0].slice(0,58).trim();
+const category=topicOf(full);
+dynamicCards.push({number:p.number,lines:p.lines,title,category,searchText:(p.number+" "+title+" "+full).toLocaleLowerCase("mr")});
+}
+status.textContent="गाथेचे "+(i+1)+" / "+pages.length+" खंड तपासले जात आहेत…";
+}
+if(!dynamicCards.length)throw new Error("मूळ पानांचा मजकूर मिळाला; पण अभंग क्रमांक ओळखता आले नाहीत");
+dynamicCards.sort((a,b)=>a.number-b.number);
+render();
+status.textContent=dynamicCards.length+" अतिरिक्त अभंग आपल्या वेबसाइटवर लोड झाले. एकूण निवडक व नव्याने लोड झालेले अभंग विषयानुसार पाहता येतील.";
+}catch(e){
+status.textContent="संपूर्ण गाथा लोड करण्यात अडचण आली: "+e.message+". कृपया थोड्या वेळाने पान रिफ्रेश करा.";
+}
+}
 render();load();
 })();
 </script>
