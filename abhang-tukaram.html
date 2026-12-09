@@ -839,7 +839,7 @@ chips.forEach(c=>{const on=c.dataset.filter===active;c.classList.toggle("active"
 count.textContent=shown+" अभंग";filterName.textContent=names[active]||"निवडलेला विभाग";
 }
 chips.forEach(c=>c.addEventListener("click",()=>{active=c.dataset.filter;render();}));search.addEventListener("input",render);clear.addEventListener("click",()=>{search.value="";render();search.focus();});
-status.textContent="तुकाराम गाथेचा स्थानिक १ ते १५०० अभंगसंग्रह उघडत आहे…";
+if(status)status.textContent="तुकाराम गाथेचा स्थानिक १ ते १५०० अभंगसंग्रह उघडत आहे…";
 window.location.replace("final-abhang.html");
 })();
 </script>
