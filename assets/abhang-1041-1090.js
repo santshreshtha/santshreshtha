@@ -1,6 +1,6 @@
 /* Santshreshtha — Abhang 1041–1090, stored locally.
    Verse transcription source: TransLiteral, “Abhang Sangrah 1001–1100”
-   https://www.transliteral.org/pages/z71122044217/view
+   स्थानिक स्रोत-नोंद
    Source page states CC BY-NC-SA 4.0. This local derivative retains attribution.
    No runtime fetch or Wikisource dependency is used by this file. */
 (function () {
