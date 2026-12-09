@@ -737,9 +737,11 @@ body{min-height:100vh}
 <script src="assets/abhang-191-240.js"></script>
 <script src="assets/abhang-241-340-study.js"></script>
 <script src="assets/abhang-241-390-deep-study.js"></script>
+<script src="assets/abhang-391-440-study.js"></script>
 <script src="assets/abhang-241-290-local.js"></script>
 <script src="assets/abhang-291-340-local.js"></script>
 <script src="assets/abhang-341-390-local.js"></script>
+<script src="assets/abhang-391-440-local.js"></script>
 <script src="assets/abhang-1041-1090.js"></script>
 <script src="assets/abhang-1091-1140.js"></script>
 <script src="assets/abhang-1141-1190.js"></script>
@@ -793,6 +795,18 @@ Object.assign(approvedStudies, window.__abhangExtra291340 || {});
 /* Locally stored original Gatha verses 341–390; no external runtime request. */
 Object.assign(approvedStudies, window.__abhangExtra341390 || {});
 (window.__abhangLocal341390 || []).forEach(item=>{
+ const card=document.createElement("a");
+ card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(item.number);
+ const no=document.createElement("span"); no.className="cardNo"; no.textContent="अभंग क्रमांक "+String(item.number).replace(/[0-9]/g,d=>"०१२३४५६७८९"[+d]);
+ const title=document.createElement("strong"); title.textContent=item.title;
+ const theme=document.createElement("span"); theme.className="cardSub"; theme.textContent=item.theme;
+ const open=document.createElement("span"); open.className="cardOpen"; open.textContent="अभ्यास उघडा →";
+ card.append(no,title,theme,open); archiveGrid.append(card);
+});
+
+/* Locally stored original Gatha verses 391–440; no external runtime request. */
+Object.assign(approvedStudies, window.__abhangExtra391440 || {});
+(window.__abhangLocal391440 || []).forEach(item=>{
  const card=document.createElement("a");
  card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(item.number);
  const no=document.createElement("span"); no.className="cardNo"; no.textContent="अभंग क्रमांक "+String(item.number).replace(/[0-9]/g,d=>"०१२३४५६७८९"[+d]);
