@@ -12,5 +12,5 @@ window.__abhangExtra391440=window.__abhangExtra391440||{};
 Object.assign(window.__abhangExtra391440,window.__abhangExtra941990);
 })();
 
-/* पुढील स्थानिक तुकडा */
-(function(){var s=document.createElement("script");s.src="assets/abhang-991-1040-local.js";document.head.appendChild(s);})();
+if(!window.__santshreshthaDisableAbhangAutoChain){/* पुढील स्थानिक तुकडा */
+(function(){var s=document.createElement("script");s.src="assets/abhang-991-1040-local.js";document.head.appendChild(s);})();}
