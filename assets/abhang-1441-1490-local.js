@@ -10,4 +10,7 @@ if(typeof window.makeAbhang241340Study==="function"){poems.forEach(([number,line
 window.__abhangLocal391440=(window.__abhangLocal391440||[]).concat(data);
 window.__abhangExtra391440=window.__abhangExtra391440||{};
 Object.assign(window.__abhangExtra391440,window.__abhangExtra14411490);
+
+/* पुढील स्थानिक तुकडा: १४९१–१५०० */
+(function(){var s=document.createElement("script");s.src="assets/abhang-1491-1500-local.js";document.head.appendChild(s);})();
 })();
