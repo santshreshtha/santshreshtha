@@ -10,4 +10,8 @@ if(typeof window.makeAbhang241340Study==="function"){poems.forEach(([number,line
 window.__abhangLocal391440=(window.__abhangLocal391440||[]).concat(data);
 window.__abhangExtra391440=window.__abhangExtra391440||{};
 Object.assign(window.__abhangExtra391440,window.__abhangExtra14911500);
+
+/* Notify the archive page only after every sequential local batch has loaded. */
+window.__santshreshthaAllAbhangsReady=true;
+window.dispatchEvent(new Event("santshreshthaAbhangsReady"));
 })();
