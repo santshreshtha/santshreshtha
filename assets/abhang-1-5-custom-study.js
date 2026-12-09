@@ -49,7 +49,7 @@ window.applyAbhangCustomSections=function(studies){
   const body=root.querySelector(".abhangBody");if(!body)continue;
   body.querySelectorAll(".abhangExtra").forEach(section=>{
    const h=section.querySelector("h2");
-   if(h&&/^२[०-२]./.test(h.textContent.trim()))section.remove();
+   if(h&&/^(?:१८|१९|२०|२१|२२)\./.test(h.textContent.trim()))section.remove();
   });
   custom.forEach(([heading,text])=>{
    const section=document.createElement("section");section.className="abhangExtra";
