@@ -83,4 +83,10 @@ if(typeof window.makeAbhang241340Study==="function"){
 // Merge into the already-rendered local archive pipeline; only Gatha items 441–490.
 window.__abhangLocal391440=(window.__abhangLocal391440||[]).concat(window.__abhangLocal441490||[]);
 Object.assign(window.__abhangExtra391440,window.__abhangExtra441490||{});
+
+/* Next offline batch: Tukaram Gatha 491–540. */
+if(!window.__santshreshtha491540Loaded){
+ window.__santshreshtha491540Loaded=true;
+ document.write('<script src="assets/abhang-491-540-local.js"><' + '/script>');
+}
 })();
