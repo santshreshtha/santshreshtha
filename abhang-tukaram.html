@@ -839,52 +839,8 @@ chips.forEach(c=>{const on=c.dataset.filter===active;c.classList.toggle("active"
 count.textContent=shown+" अभंग";filterName.textContent=names[active]||"निवडलेला विभाग";
 }
 chips.forEach(c=>c.addEventListener("click",()=>{active=c.dataset.filter;render();}));search.addEventListener("input",render);clear.addEventListener("click",()=>{search.value="";render();search.focus();});
-async function load(){
-if(!status)return;
-status.textContent="तुकाराम गाथेचे १५ खंड जलद गतीने मिळवले जात आहेत…";
-const existing=new Set(Array.from(document.querySelectorAll(".abhangItem:not(.gathaDynamicCard) .abhangNumber")).map(e=>{const m=e.textContent.match(/[०-९0-9]+/);return m?Number(m[0].replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d))):0;}));
-existing.add(1); // अभंग १ अंतिम संग्रहात ठेवलेला आहे; विषयवार यादीत पुन्हा दाखवू नये.
-const seen=new Set();
-try{
-const batchSize=3;
-for(let start=0;start<sourcePages.length;start+=batchSize){
-const batch=sourcePages.slice(start,start+batchSize);
-const results=await Promise.all(batch.map(async(page,index)=>{
-const params=new URLSearchParams({action:"parse",page,prop:"text",format:"json",formatversion:"2",origin:"*"});
-const response=await fetch("https://mr.wikisource.org/w/api.php?"+params.toString());
-if(!response.ok)throw new Error("खंड "+(start+index+1)+" मिळाला नाही ("+response.status+")");
-const data=await response.json();
-if(data.error)throw new Error(data.error.info||"विकिस्रोत त्रुटी");
-const html=data?.parse?.text;
-if(typeof html!=="string")throw new Error("खंड "+(start+index+1)+" चा मजकूर उपलब्ध नाही");
-return {index:start+index,html};
-}));
-let added=0;
-results.sort((x,y)=>x.index-y.index).forEach(result=>{
-for(const p of parseVolume(result.html)){
-if(seen.has(p.number)||existing.has(p.number))continue;
-seen.add(p.number);
-const full=p.lines.join(" ");
-const title=(p.lines.find(x=>x.length>8)||("तुकाराम महाराजांचा अभंग "+digits(p.number))).split(/[।॥]/)[0].slice(0,58).trim();
-const category=topicOf(full);
-dynamicCards.push({number:p.number,lines:p.lines,title,category,searchText:(p.number+" "+title+" "+full).toLocaleLowerCase("mr")});
-added++;
-}
-});
-dynamicCards.sort((x,y)=>x.number-y.number);
-render();
-status.textContent=(Math.min(start+batchSize,sourcePages.length))+" / "+sourcePages.length+" खंड तपासले. "+added+" नवीन अभंग या टप्प्यात मिळाले; आतापर्यंत "+dynamicCards.length+" नवीन अभंग उपलब्ध.";
-}
-if(!dynamicCards.length)throw new Error("मूळ मजकूर मिळाला; पण अभंग ओळखता आले नाहीत.");
-const total=dynamicCards.length+existing.size;
-const heroFact=document.querySelector(".heroFacts span");
-if(heroFact)heroFact.textContent=digits(total)+" अभंग उपलब्ध";
-status.textContent="पूर्ण! "+digits(total)+" अभंग या पानावर उपलब्ध आहेत. कोणत्याही अभंगाच्या कार्डवरील + दाबल्यास संपूर्ण अभंग वाचता येईल. विषयवर्गीकरण प्राथमिक आहे.";
-}catch(e){
-status.textContent="लोड अर्धवट थांबला: "+e.message+" आतापर्यंत "+dynamicCards.length+" नवीन अभंग उपलब्ध आहेत.";
-}
-}
-render();load();
+status.textContent="तुकाराम गाथेचा स्थानिक १ ते १५०० अभंगसंग्रह उघडत आहे…";
+window.location.replace("final-abhang.html");
 })();
 </script>
 <script>
