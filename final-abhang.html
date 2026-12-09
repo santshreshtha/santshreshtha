@@ -736,6 +736,7 @@ body{min-height:100vh}
 <script src="assets/abhang-181-190.js"></script>
 <script src="assets/abhang-191-240.js"></script>
 <script src="assets/abhang-241-340-study.js"></script>
+<script src="assets/abhang-241-290-local.js"></script>
 <script src="assets/abhang-1041-1090.js"></script>
 <script src="assets/abhang-1091-1140.js"></script>
 <script src="assets/abhang-1141-1190.js"></script>
@@ -760,7 +761,20 @@ Object.assign(approvedStudies, window.__abhangExtra181190 || {});
 
 Object.assign(approvedStudies, window.__abhangExtra191240 || {});
 const archiveGrid=document.querySelector(".approvedGrid");
+
 const archiveStatus=document.getElementById("archiveLoadStatus");
+/* Locally stored original Gatha verses 241–290; no external runtime request. */
+Object.assign(approvedStudies, window.__abhangExtra241290 || {});
+(window.__abhangLocal241290 || []).forEach(item=>{
+ const card=document.createElement("a");
+ card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(item.number);
+ const no=document.createElement("span"); no.className="cardNo"; no.textContent="अभंग क्रमांक "+marDigits(item.number);
+ const title=document.createElement("strong"); title.textContent=item.title;
+ const theme=document.createElement("span"); theme.className="cardSub"; theme.textContent=item.theme;
+ const open=document.createElement("span"); open.className="cardOpen"; open.textContent="अभ्यास उघडा →";
+ card.append(no,title,theme,open); archiveGrid.append(card);
+});
+
 Object.assign(approvedStudies, window.__abhangExtra10411090 || {});
 Object.assign(approvedStudies, window.__abhangExtra10911140 || {});
 Object.assign(approvedStudies, window.__abhangExtra11411190 || {});
