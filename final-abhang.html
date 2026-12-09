@@ -786,7 +786,7 @@ function bindArchiveCard(card){
 }
 async function addLaterAbhangs(){
  try{
-  const pages=["तुकाराम गाथा/गाथा १ ते ३००","तुकाराम गाथा/गाथा ३०१ ते ६००","तुकाराम गाथा/गाथा ६०१ ते ९००"];
+  const pages=["तुकाराम गाथा/गाथा ९०१ ते १२००"];
   const all=[];
   for(const page of pages){
    const url="https://mr.wikisource.org/w/api.php?"+new URLSearchParams({action:"parse",page,prop:"text",format:"json",formatversion:"2",origin:"*"}).toString();
@@ -794,7 +794,7 @@ async function addLaterAbhangs(){
    const data=await response.json();if(data.error)throw new Error(data.error.info||"गाथा उपलब्ध नाही");
    all.push(...parseArchiveVolume(data.parse.text));
   }
-  const selected=all.filter(p=>p.number>=891&&p.number<=940).sort((a,b)=>a.number-b.number);
+  const selected=all.filter(p=>p.number>=891&&p.number<=990).sort((a,b)=>a.number-b.number);
   const present=new Set(Array.from(archiveGrid.querySelectorAll("[data-abhang]")).map(x=>Number(x.dataset.abhang)));
   let added=0;
   selected.forEach(p=>{
@@ -803,12 +803,12 @@ async function addLaterAbhangs(){
    const card=document.createElement("a");card.className="approvedCard";card.href="#";card.dataset.abhang=String(p.number);
    const sub=document.createElement("span");sub.className="cardNo";sub.textContent="अभंग क्रमांक "+marDigits(p.number);
    const strong=document.createElement("strong");strong.textContent=title;
-   const desc=document.createElement("span");desc.className="cardSub";desc.textContent="मूळ गाथा • १७ विभागांचा सविस्तर अभ्यास";
+   const desc=document.createElement("span");desc.className="cardSub";desc.textContent="मूळ गाथा • १७ विभागांचा अभ्यास आराखडा";
    const open=document.createElement("span");open.className="cardOpen";open.textContent="अभ्यास उघडा →";
    card.append(sub,strong,desc,open);archiveGrid.append(card);
    approvedStudies[String(p.number)]=makeArchiveStudy(p);bindArchiveCard(card);added++;
   });
-  archiveStatus.textContent="अभंग ८९१ ते ९४० मधील "+marDigits(added)+" नवीन कार्डे जोडली. एकूण संग्रह: "+marDigits(archiveGrid.querySelectorAll(".approvedCard").length)+" अभंग. प्रत्येक नव्या कार्डात मूळ पाठ व १७ विभागांचा अभ्यास आराखडा आहे; स्वतंत्र सखोल भावार्थाची पडताळणी बाकी आहे.";
+  archiveStatus.textContent="अभंग ८९१ ते ९९० मधील "+marDigits(added)+" नवीन कार्डे जोडली. एकूण संग्रह: "+marDigits(archiveGrid.querySelectorAll(".approvedCard").length)+" अभंग. प्रत्येक नव्या कार्डात मूळ पाठ व १७ विभागांचा अभ्यास आराखडा आहे; स्वतंत्र सखोल भावार्थाची पडताळणी बाकी आहे.";
  }catch(error){archiveStatus.textContent="८९१ ते ९४० अभंग सध्या जोडता आले नाहीत: "+error.message+" कृपया पान पुन्हा उघडा.";}
 }
 
