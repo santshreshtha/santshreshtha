@@ -11,3 +11,6 @@ window.__abhangLocal391440=(window.__abhangLocal391440||[]).concat(data);
 window.__abhangExtra391440=window.__abhangExtra391440||{};
 Object.assign(window.__abhangExtra391440,window.__abhangExtra13911440);
 })();
+
+/* पुढील स्थानिक तुकडा */
+(function(){var s=document.createElement("script");s.src="assets/abhang-1441-1490-local.js";document.head.appendChild(s);})();
