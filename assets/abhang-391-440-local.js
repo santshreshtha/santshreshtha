@@ -67,4 +67,10 @@ if(typeof window.makeAbhang241340Study==="function"){
   window.__abhangExtra391440[String(number)]=window.makeAbhang241340Study({number,lines});
  });
 }
+
+/* Load the next locally stored Tukaram Gatha volume before archive rendering. */
+if(!window.__santshreshtha441490Loaded){
+ window.__santshreshtha441490Loaded=true;
+ document.write('<script src="assets/abhang-441-490-local.js"><\\/script>');
+}
 })();
