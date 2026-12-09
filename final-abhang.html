@@ -794,7 +794,7 @@ async function addLaterAbhangs(){
    const data=await response.json();if(data.error)throw new Error(data.error.info||"गाथा उपलब्ध नाही");
    all.push(...parseArchiveVolume(data.parse.text));
   }
-  const selected=all.filter(p=>p.number>=241&&p.number<=540).sort((a,b)=>a.number-b.number);
+  const selected=all.filter(p=>p.number>=241&&p.number<=590).sort((a,b)=>a.number-b.number);
   const present=new Set(Array.from(archiveGrid.querySelectorAll("[data-abhang]")).map(x=>Number(x.dataset.abhang)));
   let added=0;
   selected.forEach(p=>{
@@ -808,8 +808,8 @@ async function addLaterAbhangs(){
    card.append(sub,strong,desc,open);archiveGrid.append(card);
    approvedStudies[String(p.number)]=makeArchiveStudy(p);bindArchiveCard(card);added++;
   });
-  archiveStatus.textContent="अभंग २४१ ते ५४० मधील "+marDigits(added)+" नवीन कार्डे जोडली. एकूण संग्रह: "+marDigits(archiveGrid.querySelectorAll(".approvedCard").length)+" अभंग. प्रत्येक नव्या कार्डात मूळ पाठ व १७ विभागांचा अभ्यास आराखडा आहे; स्वतंत्र सखोल भावार्थाची पडताळणी बाकी आहे.";
- }catch(error){archiveStatus.textContent="२४१ ते ४९० अभंग सध्या जोडता आले नाहीत: "+error.message+" कृपया पान पुन्हा उघडा.";}
+  archiveStatus.textContent="अभंग २४१ ते ५९० मधील "+marDigits(added)+" नवीन कार्डे जोडली. एकूण संग्रह: "+marDigits(archiveGrid.querySelectorAll(".approvedCard").length)+" अभंग. प्रत्येक नव्या कार्डात मूळ पाठ व १७ विभागांचा अभ्यास आराखडा आहे; स्वतंत्र सखोल भावार्थाची पडताळणी बाकी आहे.";
+ }catch(error){archiveStatus.textContent="२४१ ते ५९० अभंग सध्या जोडता आले नाहीत: "+error.message+" कृपया पान पुन्हा उघडा.";}
 }
 
 document.querySelectorAll(".approvedCard").forEach(card=>{
