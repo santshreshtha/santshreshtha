@@ -1,4 +1,4 @@
-/* Santshreshtha: expanded interpretive study layer for Tukaram Gatha 241–390.
+/* Santshreshtha: expanded interpretive study layer for Tukaram Gatha 241–1500.
    Appends a deeper, source-aware analysis to each locally stored abhang card.
    Interpretations are editorial study aids, not a replacement for a critical edition. */
 (function(){
