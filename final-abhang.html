@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#263f32">
-<meta name="description" content="संतश्रेष्ठ — तुकाराम गाथेतील अंतिम संग्रहातील अभंग १ ते ३९०.">
-<title>फायनल झालेले अभंग १ ते ३९० | संतश्रेष्ठ</title>
+<meta name="description" content="संतश्रेष्ठ — तुकाराम गाथेतील अंतिम संग्रहातील अभंग १ ते ४४०.">
+<title>फायनल झालेले अभंग १ ते ४४० | संतश्रेष्ठ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -794,7 +794,7 @@ async function addLaterAbhangs(){
    const data=await response.json();if(data.error)throw new Error(data.error.info||"गाथा उपलब्ध नाही");
    all.push(...parseArchiveVolume(data.parse.text));
   }
-  const selected=all.filter(p=>p.number>=241&&p.number<=390).sort((a,b)=>a.number-b.number);
+  const selected=all.filter(p=>p.number>=241&&p.number<=440).sort((a,b)=>a.number-b.number);
   const present=new Set(Array.from(archiveGrid.querySelectorAll("[data-abhang]")).map(x=>Number(x.dataset.abhang)));
   let added=0;
   selected.forEach(p=>{
@@ -808,8 +808,8 @@ async function addLaterAbhangs(){
    card.append(sub,strong,desc,open);archiveGrid.append(card);
    approvedStudies[String(p.number)]=makeArchiveStudy(p);bindArchiveCard(card);added++;
   });
-  archiveStatus.textContent="अभंग २४१ ते ३९० मधील "+marDigits(added)+" नवीन कार्डे जोडली. एकूण संग्रह: "+marDigits(archiveGrid.querySelectorAll(".approvedCard").length)+" अभंग. प्रत्येक नव्या कार्डात मूळ पाठ व १७ विभागांचा अभ्यास आराखडा आहे; स्वतंत्र सखोल भावार्थाची पडताळणी बाकी आहे.";
- }catch(error){archiveStatus.textContent="२४१ ते ३९० अभंग सध्या जोडता आले नाहीत: "+error.message+" कृपया पान पुन्हा उघडा.";}
+  archiveStatus.textContent="अभंग २४१ ते ४४० मधील "+marDigits(added)+" नवीन कार्डे जोडली. एकूण संग्रह: "+marDigits(archiveGrid.querySelectorAll(".approvedCard").length)+" अभंग. प्रत्येक नव्या कार्डात मूळ पाठ व १७ विभागांचा अभ्यास आराखडा आहे; स्वतंत्र सखोल भावार्थाची पडताळणी बाकी आहे.";
+ }catch(error){archiveStatus.textContent="२४१ ते ४४० अभंग सध्या जोडता आले नाहीत: "+error.message+" कृपया पान पुन्हा उघडा.";}
 }
 
 document.querySelectorAll(".approvedCard").forEach(card=>{
