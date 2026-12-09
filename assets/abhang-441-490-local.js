@@ -79,4 +79,8 @@ if(typeof window.makeAbhang241340Study==="function"){
    window.__abhangExtra441490[String(number)]=window.makeAbhang241340Study({number,lines});
  });
 }
+
+// Merge into the already-rendered local archive pipeline; only Gatha items 441–490.
+window.__abhangLocal391440=(window.__abhangLocal391440||[]).concat(window.__abhangLocal441490||[]);
+Object.assign(window.__abhangExtra391440,window.__abhangExtra441490||{});
 })();
