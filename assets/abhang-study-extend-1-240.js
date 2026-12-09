@@ -1,0 +1,63 @@
+/* Santshreshtha — extend the first 240 abhang studies to the same 22-part study structure.
+   This extension synthesizes existing per-abhang sections; it does not alter the original verse or existing commentary. */
+(function(){
+"use strict";
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clean=s=>String(s||"").replace(/\s+/g," ").trim();
+const digits=n=>String(n).replace(/[0-9]/g,d=>"०१२३४५६७८९"[+d]);
+function sectionText(body, pattern){
+ const section=[...body.querySelectorAll(".abhangExtra")].find(el=>{
+  const h=el.querySelector("h2");
+  return h && pattern.test(h.textContent||"");
+ });
+ if(!section) return "";
+ const copy=section.cloneNode(true);
+ const heading=copy.querySelector("h2");
+ if(heading) heading.remove();
+ return clean(copy.innerText||copy.textContent||"");
+}
+window.extendAbhangStudiesTo22=function(studies, maxNumber){
+ if(!studies || typeof studies!=="object") return;
+ const max=Math.min(Number(maxNumber)||240,240);
+ for(let n=1;n<=max;n++){
+  const key=String(n), html=studies[key];
+  if(typeof html!=="string" || !html) continue;
+  const root=document.createElement("div");
+  root.innerHTML=html;
+  const body=root.querySelector(".abhangBody");
+  if(!body) continue;
+  const existing=[...body.querySelectorAll(".abhangExtra h2")].length;
+  if(existing>=22) continue;
+  const verse=clean(body.querySelector(".verse")?.innerText||body.querySelector(".verse")?.textContent||"");
+  const main=sectionText(body,/मध्यवर्ती विचार/);
+  const words=sectionText(body,/शब्दार्थ|कठीण शब्द/);
+  const poetry=sectionText(body,/प्रतिमा|रूपक|काव्यभूमिका/);
+  const philosophy=sectionText(body,/तात्त्विक विचार|तत्त्वज्ञान/);
+  const warkari=sectionText(body,/वारकरी दृष्टी|भक्तीभाव/);
+  const life=sectionText(body,/जीवनव्यवहार|जीवनाशी संबंध|जीवनसंदेश/);
+  const practice=sectionText(body,/आचरणासाठी|भक्ती-अभ्यास/);
+  const questions=sectionText(body,/चिंतनप्रश्न|श्रोत्यांशी संवाद/);
+  const pre=sectionText(body,/पूर्वरंग/);
+  const nirupan=sectionText(body,/निरूपण/);
+  const example=sectionText(body,/दृष्टांत/);
+  const ending=sectionText(body,/समारोप|उत्तररंग/);
+  const caution=sectionText(body,/गैरसमज|मर्यादा/);
+  const safe=(value,fallback)=>esc(value||fallback);
+  const additions=[
+   ["१८. चरणरचना आणि भावप्रवाह",
+    "<p>या अभंगाचा अर्थ ठरवताना प्रत्येक चरण स्वतंत्रपणे वाचून थांबू नये. प्रारंभीचा विचार, ध्रुवपदातील भाव आणि शेवटच्या चरणातील निष्कर्ष यांचा परस्परसंबंध पाहावा. मूळ पाठात ज्या ठिकाणी ध्रुवपद दिले आहे, तेथे त्याचा भावार्थ इतर चरणांशी जोडून समजावावा.</p><p><strong>या अभंगाचा आधी नोंदवलेला मुख्य आशय:</strong> "+safe(main,"मध्यवर्ती विचाराचा स्वतंत्र आधार मूळ अभंगातील शब्दांशी जोडून तपासावा.")+"</p><p><strong>मूळ पाठाचा अभ्यास:</strong> "+safe(verse,"मूळ अभंगाचा पाठ उपलब्ध अभ्यासपानावरून वाचून चरणक्रम नोंदवावा.")+"</p>"],
+   ["१९. शब्दसंपदा, प्रतिमा आणि काव्यभाषा",
+    "<p>जुन्या मराठीतील शब्द, बोलीरूपे, उपमा आणि प्रतिमा यांचा अर्थ संदर्भासह घ्यावा. एखाद्या शब्दाचा आजचा अर्थ थेट जुन्या पाठावर लादू नये. प्रतिमा भक्तिपर, लोकजीवनाशी निगडित किंवा तात्त्विक आहे का, हे तिच्या आधी-पुढील चरणांवरून ठरवावे.</p><p><strong>शब्दार्थ व भाषिक नोंद:</strong> "+safe(words,"कठीण शब्द आढळल्यास प्रमाणित शब्दकोश व मुद्रित गाथेशी तुलना करून अर्थ निश्चित करावा.")+"</p><p><strong>काव्यप्रतिमा:</strong> "+safe(poetry,"प्रतिमा व रूपकांचा अर्थ मूळ चरणांच्या संदर्भातच स्पष्ट करावा.")+"</p>"],
+   ["२०. तात्त्विक धागा आणि वारकरी परंपरेतील संदर्भ",
+    "<p>अभंगातील भक्ती, विवेक, नामस्मरण, समता, संतसंग किंवा शरणागती यांपैकी जे सूत्र मूळ पाठातून स्पष्ट होते त्यालाच केंद्रस्थानी ठेवावे. सर्व संतविचार प्रत्येक अभंगात आहेत असे गृहीत धरू नये. परंपरेतील भावार्थ आणि ऐतिहासिक पुरावा यांत फरक राखावा.</p><p><strong>तात्त्विक विचार:</strong> "+safe(philosophy,"तात्त्विक निष्कर्ष मूळ चरणांच्या आधाराने स्वतंत्रपणे तपासावा.")+"</p><p><strong>वारकरी दृष्टी:</strong> "+safe(warkari,"वारकरी संदर्भ मांडताना अभंगातील प्रत्यक्ष शब्द आणि परंपरेतील स्पष्टीकरण वेगळे दाखवावे.")+"</p>"],
+   ["२१. जीवनव्यवहार, आचरण आणि आत्मपरीक्षण",
+    "<p>अभंगाचा संदेश केवळ वाचनापुरता न ठेवता विचार, वाणी, निर्णय आणि कृतीत कसा उतरवता येईल हे पाहावे. उपदेशाचा उपयोग करताना मूळ कवीचा आशय बदलू नये आणि आजच्या सामाजिक मूल्यांशी विसंगत वाटणाऱ्या विधानांना अंधानुकरणाचा नियम मानू नये.</p><p><strong>जीवनव्यवहारातील संदेश:</strong> "+safe(life,"या अभंगाचा व्यवहारातील उपयोग मूळ पाठाशी जोडून स्वतंत्रपणे स्पष्ट करावा.")+"</p><p><strong>आचरण व चिंतन:</strong> "+safe(practice,"अभंगातील संदेशातून एक व्यवहार्य कृती निवडून तिचे आत्मपरीक्षण करावे.")+" "+safe(questions,"अभंगातील मुख्य विचार आजच्या जीवनात कुठे लागू होतो, हा प्रश्न स्वतःला विचारावा.")+"</p><p><strong>अर्थमर्यादा:</strong> "+safe(caution,"संदिग्ध शब्द किंवा पाठभेद असल्यास अंदाजाने निश्चित अर्थ देऊ नये.")+"</p>"],
+   ["२२. कीर्तनकारासाठी विस्तारित मांडणी",
+    "<p>कीर्तन किंवा अभ्यासवर्गात प्रथम मूळ अभंग शुद्ध पाठाने म्हणावा. नंतर प्रसंग, शब्दार्थ, चरणनिहाय भाव, तात्त्विक सूत्र आणि जीवनोपयोग यांची क्रमवार मांडणी करावी. दृष्टांत हा अभंगातील विचार स्पष्ट करण्यापुरताच वापरावा; तो ऐतिहासिक घटना असल्याचा पुरावा नसल्यास तसे स्पष्ट सांगावे.</p><p><strong>पूर्वरंग:</strong> "+safe(pre,"अभंगातील मुख्य प्रश्न किंवा प्रतिमेपासून पूर्वरंग सुरू करावा.")+"</p><p><strong>निरूपण व दृष्टांत:</strong> "+safe(nirupan,"प्रत्येक मुद्दा मूळ चरणाशी जोडून निरूपण करावे.")+" "+safe(example,"दृष्टांत वापरताना तो आधुनिक, काल्पनिक किंवा परंपरागत आहे हे स्पष्ट करावे.")+"</p><p><strong>उत्तररंग:</strong> "+safe(ending,"अभंगाचा मुख्य संदेश एका वाक्यात सांगून मूळ शेवटचा चरण पुन्हा म्हणावा.")+"</p>"]
+  ];
+  const htmlAdd=additions.map(([title,content])=>'<section class="abhangExtra"><h2>'+title+'</h2>'+content+'</section>').join("");
+  body.insertAdjacentHTML("beforeend",htmlAdd);
+  studies[key]=root.innerHTML;
+ }
+};
+})();
