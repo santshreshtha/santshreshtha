@@ -809,7 +809,7 @@ async function addLaterAbhangs(){
    approvedStudies[String(p.number)]=makeArchiveStudy(p);bindArchiveCard(card);added++;
   });
   archiveStatus.textContent="अभंग ८९१ ते ९९० मधील "+marDigits(added)+" नवीन कार्डे जोडली. एकूण संग्रह: "+marDigits(archiveGrid.querySelectorAll(".approvedCard").length)+" अभंग. प्रत्येक नव्या कार्डात मूळ पाठ व १७ विभागांचा अभ्यास आराखडा आहे; स्वतंत्र सखोल भावार्थाची पडताळणी बाकी आहे.";
- }catch(error){archiveStatus.textContent="८९१ ते ९४० अभंग सध्या जोडता आले नाहीत: "+error.message+" कृपया पान पुन्हा उघडा.";}
+ }catch(error){archiveStatus.textContent="८९१ ते ९९० अभंग सध्या जोडता आले नाहीत: "+error.message+" कृपया पान पुन्हा उघडा.";}
 }
 
 document.querySelectorAll(".approvedCard").forEach(card=>{
