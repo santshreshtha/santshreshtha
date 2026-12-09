@@ -63,5 +63,5 @@ if(typeof window.makeAbhang241340Study==="function"){
 }
 window.__abhangLocal391440=(window.__abhangLocal391440||[]).concat(data);
 Object.assign(window.__abhangExtra391440,window.__abhangExtra491540);
-if(document.readyState==="loading"){document.write('<script src="assets/abhang-541-590-local.js"><\/script>');}else{const s=document.createElement("script");s.src="assets/abhang-541-590-local.js";document.head.appendChild(s);}
+if(!window.__santshreshthaDisableAbhangAutoChain){if(document.readyState==="loading"){document.write('<script src="assets/abhang-541-590-local.js"><\/script>');}else{const s=document.createElement("script");s.src="assets/abhang-541-590-local.js";document.head.appendChild(s);}}
 })();
