@@ -919,6 +919,34 @@ if(!saved){
 window.location.assign("abhang-detail.html");
 });
 });
+
+/* Final archive completion: wait until the sequential local batch chain (391–1500) is loaded. */
+function renderAllLocalAbhangCards(){
+ if(window.__santshreshthaArchive1500Rendered) return;
+ const localItems=window.__abhangLocal391440||[];
+ if(!localItems.length) return;
+ Object.assign(approvedStudies,window.__abhangExtra391440||{});
+ localItems.forEach(item=>{
+  const n=Number(item.number);
+  if(!Number.isFinite(n)||n<391||n>1500) return;
+  if(archiveGrid.querySelector('.approvedCard[data-abhang="'+n+'"]')) return;
+  const card=document.createElement("a");
+  card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(n);
+  const no=document.createElement("span"); no.className="cardNo"; no.textContent="अभंग क्रमांक "+marDigits(n);
+  const title=document.createElement("strong"); title.textContent=item.title||((item.lines||[])[0]||"तुकाराम गाथा अभंग");
+  const theme=document.createElement("span"); theme.className="cardSub"; theme.textContent=(item.theme||"तुकाराम गाथा")+(item.source?" • स्थानिक मजकूर":"");
+  const open=document.createElement("span"); open.className="cardOpen"; open.textContent="अभ्यास उघडा →";
+  card.append(no,title,theme,open);
+  bindArchiveCard(card);
+  archiveGrid.append(card);
+ });
+ const count=archiveGrid.querySelectorAll(".approvedCard[data-abhang]").length;
+ if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते १५०० • स्थानिक संग्रहातून उपलब्ध.";
+ window.__santshreshthaArchive1500Rendered=true;
+}
+window.addEventListener("santshreshthaAbhangsReady",renderAllLocalAbhangCards);
+if(window.__santshreshthaAllAbhangsReady) renderAllLocalAbhangCards();
+
 })();
 </script>
 </body></html>
