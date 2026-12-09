@@ -71,6 +71,6 @@ if(typeof window.makeAbhang241340Study==="function"){
 /* Load the next locally stored Tukaram Gatha volume before archive rendering. */
 if(!window.__santshreshtha441490Loaded){
  window.__santshreshtha441490Loaded=true;
- document.write('<script src="assets/abhang-441-490-local.js"><\\/script>');
+ document.write('<script src="assets/abhang-441-490-local.js"><' + '/script>');
 }
 })();
