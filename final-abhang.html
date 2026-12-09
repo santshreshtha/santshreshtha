@@ -758,6 +758,7 @@ Object.assign(approvedStudies, window.__abhangExtra191240 || {});
 const archiveGrid=document.querySelector(".approvedGrid");
 const archiveStatus=document.getElementById("archiveLoadStatus");
 Object.assign(approvedStudies, window.__abhangExtra10411090 || {});
+const marDigits=n=>String(n).replace(/[0-9]/g,d=>"०१२३४५६७८९"[+d]);
 (window.__abhangCards10411090 || []).forEach(item=>{
  const card=document.createElement("a");
  card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(item.number);
@@ -768,7 +769,6 @@ Object.assign(approvedStudies, window.__abhangExtra10411090 || {});
  card.append(no,title,theme,open); archiveGrid.append(card);
 });
 if(archiveStatus) archiveStatus.textContent="स्थानिक संग्रह: अभंग १ ते २४० आणि १०४१ ते १०९०. उर्वरित क्रमांकांसाठी प्रमाणित स्थानिक पाठ उपलब्ध होईपर्यंत बाह्य स्रोतावरून कोणतेही लोडिंग केले जाणार नाही.";
-const marDigits=n=>String(n).replace(/[0-9]/g,d=>"०१२३४५६७८९"[+d]);
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function parseArchiveVolume(raw){
  const holder=document.createElement("div");holder.innerHTML=raw;
