@@ -18,36 +18,36 @@ async function openArchive(page) {
   return { runtimeErrors, dataRequests };
 }
 
-test('2,100 archive cards and the built-in audit are complete', async ({ page }) => {
+test('2,150 archive cards and the built-in audit are complete', async ({ page }) => {
   const { runtimeErrors, dataRequests } = await openArchive(page);
   const cards = page.locator('.approvedCard[data-abhang]');
-  await expect(cards).toHaveCount(2100, { timeout: 120000 });
+  await expect(cards).toHaveCount(2150, { timeout: 120000 });
 
   const ids = await cards.evaluateAll(nodes => nodes.map(node => Number(node.dataset.abhang)));
-  expect(ids).toEqual(Array.from({ length: 2100 }, (_, index) => index + 1));
+  expect(ids).toEqual(Array.from({ length: 2150 }, (_, index) => index + 1));
 
   const audit = await page.evaluate(() => window.__santshreshtha1950Audit);
   expect(audit, 'the archive audit object should be present').toBeTruthy();
-  expect(audit.studyRecords).toBe(2100);
+  expect(audit.studyRecords).toBe(2150);
   expect(audit.missingStudyNumbers).toEqual([]);
   expect(audit.duplicateStudyNumbers).toEqual([]);
-  expect(audit.localSourceRecords).toBe(1860);
+  expect(audit.localSourceRecords).toBe(1910);
   expect(audit.missingLocalNumbers).toEqual([]);
   expect(audit.duplicateLocalNumbers).toEqual([]);
-  expect(audit.cards).toBe(2100);
+  expect(audit.cards).toBe(2150);
   expect(audit.missingCardNumbers).toEqual([]);
   expect(audit.duplicateCardNumbers).toEqual([]);
-  expect(audit.sectionIssues.filter(issue => issue.number >= 1701 && issue.number <= 2100)).toEqual([]);
+  expect(audit.sectionIssues.filter(issue => issue.number >= 1701 && issue.number <= 2150)).toEqual([]);
   expect(audit.duplicateVerseGroups).toEqual([]);
   expect(audit.photoIssues).toEqual([]);
   expect(audit.externalLinkRecords).toEqual([]);
-  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 2100)).toEqual([]);
+  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 2150)).toEqual([]);
   expect(audit.loaderError).toBeFalsy();
   expect(runtimeErrors).toEqual([]);
   expect(dataRequests).toEqual([]);
 });
 
-for (const number of [2, 241, 1572, 1651, 1667, 1673, 1685, 1700, 1701, 1711, 1721, 1739, 1750, 1751, 1763, 1777, 1780, 1790, 1800, 1901, 1923, 1945, 1951, 1965, 1985, 2000, 2001, 2017, 2025, 2036, 2040, 2050, 2051, 2067, 2089, 2100]) {
+for (const number of [2, 241, 1572, 1651, 1667, 1673, 1685, 1700, 1701, 1711, 1721, 1739, 1750, 1751, 1763, 1777, 1780, 1790, 1800, 1901, 1923, 1945, 1951, 1965, 1985, 2000, 2001, 2017, 2025, 2036, 2040, 2050, 2051, 2067, 2089, 2100, 2101, 2125, 2150]) {
   test(`abhang ${number} opens with 22 numbered study sections and no photos`, async ({ page }) => {
     await openArchive(page);
     await page.locator(`.approvedCard[data-abhang="${number}"]`).click();
