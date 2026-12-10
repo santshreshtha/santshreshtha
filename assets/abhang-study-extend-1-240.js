@@ -60,4 +60,32 @@ window.extendAbhangStudiesTo22=function(studies, maxNumber){
   studies[key]=root.innerHTML;
  }
 };
+window.applyAbhangCustomSections=function(studies){
+ const custom=window.__santshreshthaAbhangCustom18to22||{};
+ Object.keys(custom).forEach(function(key){
+  const entries=custom[key];
+  if(!Array.isArray(entries)||entries.length!==5||typeof studies[key]!=="string") return;
+  const root=document.createElement("div");
+  root.innerHTML=studies[key];
+  const body=root.querySelector(".abhangBody");
+  if(!body) return;
+  body.querySelectorAll(".abhangExtra").forEach(function(section){
+   const heading=section.querySelector("h2");
+   if(heading&&/^(?:१८|१९|२०|२१|२२)\./.test((heading.textContent||"").trim())) section.remove();
+  });
+  entries.forEach(function(entry){
+   if(!Array.isArray(entry)||entry.length<2) return;
+   const section=document.createElement("section");
+   section.className="abhangExtra";
+   const heading=document.createElement("h2");
+   heading.textContent=String(entry[0]||"");
+   const paragraph=document.createElement("p");
+   paragraph.textContent=String(entry[1]||"");
+   section.append(heading,paragraph);
+   body.append(section);
+  });
+  studies[key]=root.innerHTML;
+ });
+};
+
 })();
