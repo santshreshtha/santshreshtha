@@ -871,10 +871,10 @@ function runSantshreshtha1950Audit(){
   ...(window.__abhangLocal391440||[])
  ];
  const localNumbers=localItems.map(item=>Number(item.number)).filter(Number.isFinite);
- const missingLocalNumbers=[];for(let n=241;n<=1950;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
+ const missingLocalNumbers=[];for(let n=241;n<=2000;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
  const duplicateLocalNumbers=[...new Set(localNumbers.filter((n,i)=>localNumbers.indexOf(n)!==i))];
  const cardNumbers=[...document.querySelectorAll(".approvedCard[data-abhang]")].map(x=>Number(x.dataset.abhang)).filter(Number.isFinite);
- const cardMissing=[];for(let n=1;n<=1950;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
+ const cardMissing=[];for(let n=1;n<=2000;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
  const duplicateCards=[...new Set(cardNumbers.filter((n,i)=>cardNumbers.indexOf(n)!==i))];
  const sectionIssues=[], duplicateVerseMap=new Map(), photoIssues=[], externalLinks=[], latinLetterIssues=[];
  const toLatin=s=>String(s||"").replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
@@ -896,7 +896,7 @@ function runSantshreshtha1950Audit(){
  if(archiveStatus){
   const problems=missing.length+duplicateKeys.length+missingLocalNumbers.length+duplicateLocalNumbers.length+cardMissing.length+duplicateCards.length+sectionIssues.length+duplicateVerses.length+photoIssues.length+externalLinks.length+latinLetterIssues.length+(result.loaderError?1:0);
   archiveStatus.textContent=problems===0
-   ?"ऑडिट पूर्ण: १९५० नोंदी • १९५० कार्डे • प्रत्येक अभंगाचे २२ क्रमवार विभाग • डुप्लिकेट/फोटो/बाह्य दुवे/इंग्रजी अक्षरे आढळली नाहीत."
+   ?"ऑडिट पूर्ण: २००० नोंदी • २००० कार्डे • प्रत्येक अभंगाचे २२ क्रमवार विभाग • डुप्लिकेट/फोटो/बाह्य दुवे/इंग्रजी अक्षरे आढळली नाहीत."
    :"ऑडिटमध्ये तपासणी आवश्यक: "+problems+" प्रकारच्या नोंदी. तांत्रिक तपशील तपासणी अहवालात उपलब्ध.";
  }
 }
