@@ -72,6 +72,16 @@ window.extendAbhangStudiesTo22=function(studies, maxNumber){
 };
 window.applyAbhangCustomSections=function(studies){
  const custom=window.__santshreshthaAbhangCustom18to22||{};
+ /* A consistent second layer of study guidance makes sections 18–22 useful
+    for self-study and kirtan preparation, while each first paragraph remains
+    individualized to the particular Abhang. */
+ const sectionExpansion={
+  "१८":"या भावक्रमाचा अभ्यास करताना प्रत्येक चरणातील प्रतिमा, भाव आणि शेवटचा निष्कर्ष यांची साखळी स्पष्ट करावी. ध्रुवपदाची पुनरावृत्ती असल्यास प्रत्येक वेळी त्याचा अर्थ नव्या चरणाशी जोडावा. त्यामुळे अभंग स्वतंत्र ओळींचा समूह न राहता एकसंध विचाररचना म्हणून समजतो.",
+  "१९":"शब्दार्थ ठरवताना जुन्या मराठीतील रूप, बोली, व्याकरण आणि शेजारील शब्दांचा संदर्भ लक्षात घ्यावा. उपमा किंवा रूपकाचा अर्थ शब्दशः घेऊ नये. पाठभेद अथवा संदिग्ध वाचन असल्यास पर्यायी रूप नोंदवून प्रमाणित आवृत्तीशी पडताळणी करावी; अंदाजाला अंतिम अर्थ मानू नये.",
+  "२०":"परंपरेतील तात्त्विक संदर्भ सांगताना मूळ चरणातील आधार स्पष्ट दाखवावा. वारकरी संकल्पना, पुराणातील उल्लेख आणि नंतरच्या टीकाकारांचे विवेचन हे वेगवेगळे संदर्भस्तर आहेत. अभंगात स्पष्ट नसलेली आख्यायिका किंवा तत्त्वविचार तुकाराम महाराजांचे थेट विधान म्हणून मांडू नये.",
+  "२१":"व्यवहारातील उपयोग सांगताना संदेशाचे ठोस कृतीत रूपांतर करावे—वाणीतील नम्रता, नात्यांतील परस्पर आदर, कामातील प्रामाणिकपणा आणि अडचणीत विवेक. मात्र मूळ अभंगाचा अर्थ बदलून आजच्या संदर्भात अतिरेकी आदेश तयार करू नयेत; प्रसंगानुसार समतोल राखावा.",
+  "२२":"कीर्तन किंवा अभ्यासवर्गात प्रथम शुद्ध पाठ, नंतर प्रसंग व शब्दार्थ, मग चरणनिहाय निरूपण, तात्त्विक सूत्र, दृष्टांत आणि जीवनोपयोग असा क्रम ठेवावा. दृष्टांत हा विचार स्पष्ट करणारा असावा; ऐतिहासिक घटना किंवा संतचरित्र म्हणून सांगण्यापूर्वी स्रोत तपासावा. शेवटी अभंगाचा शेवटचा चरण पुन्हा म्हणत मुख्य बोध संक्षेपात सांगावा."
+ };
  Object.keys(custom).forEach(function(key){
   const entries=custom[key];
   if(!Array.isArray(entries)||entries.length!==5||typeof studies[key]!=="string") return;
@@ -92,6 +102,13 @@ window.applyAbhangCustomSections=function(studies){
    const paragraph=document.createElement("p");
    paragraph.textContent=String(entry[1]||"");
    section.append(heading,paragraph);
+   const expansion=sectionExpansion[String(entry[0]||"").trim().slice(0,2)];
+   if(expansion){
+    const detail=document.createElement("p");
+    detail.className="studyExpansion";
+    detail.textContent=expansion;
+    section.append(detail);
+   }
    body.append(section);
   });
   studies[key]=root.innerHTML;
