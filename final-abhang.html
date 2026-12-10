@@ -683,11 +683,11 @@ body{min-height:100vh}
 <script src="assets/abhang-1501-1550-local.js"></script>
 <script src="assets/abhang-1551-1600-local.js"></script>
 <script src="assets/abhang-1601-1650-local.js"></script>
-<script src="assets/abhang-1651-1700-study.js"></script>
 <script src="assets/abhang-1651-1700-local.js"></script>
 <script>window.__santshreshthaAllAbhangsReady=true;</script>
 <script src="assets/abhang-study-extend-1-240.js?v=20261210-27"></script>
 <script src="assets/abhang-1-5-custom-study.js"></script>
+<script src="assets/abhang-1651-1700-study.js"></script>
 <script src="assets/abhang-6-10-custom-study.js"></script>
 <script src="assets/abhang-11-20-custom-study.js"></script>
 <script src="assets/abhang-21-30-custom-study.js"></script>
@@ -824,6 +824,7 @@ function renderAllLocalAbhangCards(){
  const localItems=window.__abhangLocal391440||[];
  if(!localItems.length) return;
  Object.assign(approvedStudies,window.__abhangExtra391440||{});
+ if(typeof window.applyAbhangCustomSections==="function") window.applyAbhangCustomSections(approvedStudies);
  if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,1650);
  localItems.forEach(item=>{
   const n=Number(item.number);
