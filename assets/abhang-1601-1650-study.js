@@ -11,24 +11,7 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 window.makeAbhang241340Study=function(p){
  const base=original(p), note=notes[String(p.number)];
  if(!note || typeof base!=="string") return base;
- const template=document.createElement("template");
- template.innerHTML=base;
- const body=template.content.querySelector(".abhangBody");
- if(!body) return base;
- const existing=[...body.querySelectorAll(".abhangExtra")];
- while(existing.length>17) existing.pop().remove();
- const sections=note.map((bodyText,i)=>{
-   const section=document.createElement("section");
-   section.className="abhangExtra";
-   const h=document.createElement("h2"); h.textContent=headings[i]; section.append(h);
-   const p=document.createElement("p"); p.textContent=bodyText; section.append(p);
-   const p2=document.createElement("p");
-   const strong=document.createElement("strong"); strong.textContent="अभ्याससूचना:";
-   p2.append(strong,document.createTextNode(" मूळ चरणांचा क्रम जतन करून अर्थ सांगावा. स्रोतामधील संदिग्ध वाचनाचा निर्णय अंदाजाने न घेता पडताळणीनंतरच करावा."));
-   section.append(p2);
-   return section;
- });
- sections.forEach(section=>body.append(section));
- return template.innerHTML;
+ const sections=note.map((body,i)=>'<section class="abhangExtra"><h2>'+headings[i]+'</h2><p>'+esc(body)+'</p><p><strong>अभ्याससूचना:</strong> मूळ चरणांचा क्रम जतन करून अर्थ सांगावा. स्रोतामधील संदिग्ध वाचनाचा निर्णय अंदाजाने न घेता पडताळणीनंतरच करावा.</p></section>').join("");
+ return base.replace("</div></details>",sections+"</div></details>");
 };
 })();
