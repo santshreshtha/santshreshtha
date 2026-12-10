@@ -68,5 +68,6 @@ data.forEach(p=>{
  window.__abhangExtra391440[String(p.number)]=html;
 });
 window.__santshreshtha17501700Ready=true;
+window.__santshreshthaAllAbhangsReady=true;
 window.dispatchEvent(new Event("santshreshthaAbhangsReady"));
 })();
