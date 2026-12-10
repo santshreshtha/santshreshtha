@@ -693,6 +693,7 @@ body{min-height:100vh}
 <script src="assets/abhang-2001-2050-local.js"></script>
 <script src="assets/abhang-2051-2100-local.js"></script>
 <script src="assets/abhang-2101-2150-local.js"></script>
+<script src="assets/abhang-2151-2200-local.js"></script>
 
 <script>window.__santshreshthaAllAbhangsReady=true;</script>
 <script src="assets/abhang-study-extend-1-240.js?v=20261210-27"></script>
@@ -707,6 +708,7 @@ body{min-height:100vh}
 <script src="assets/abhang-2001-2050-study.js"></script>
 <script src="assets/abhang-2051-2100-study.js"></script>
 <script src="assets/abhang-2101-2150-study.js"></script>
+<script src="assets/abhang-2151-2200-study.js"></script>
 
 <script src="assets/abhang-6-10-custom-study.js"></script>
 <script src="assets/abhang-11-20-custom-study.js"></script>
@@ -838,7 +840,7 @@ window.location.assign("abhang-detail.html");
 });
 });
 
-/* Final archive completion: wait until the sequential local batch chain (391–2150) is loaded. */
+/* Final archive completion: wait until the sequential local batch chain (391–2200) is loaded. */
 function renderAllLocalAbhangCards(){
  if(window.__santshreshthaArchive1950Rendered) return;
  const localItems=window.__abhangLocal391440||[];
@@ -848,7 +850,7 @@ function renderAllLocalAbhangCards(){
  if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,1650);
  localItems.forEach(item=>{
   const n=Number(item.number);
-  if(!Number.isFinite(n)||n<391||n>2150) return;
+  if(!Number.isFinite(n)||n<391||n>2200) return;
   if(archiveGrid.querySelector('.approvedCard[data-abhang="'+n+'"]')) return;
   const card=document.createElement("a");
   card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(n);
@@ -866,9 +868,9 @@ function renderAllLocalAbhangCards(){
 }
 function runSantshreshtha1950Audit(){
  if(!window.__santshreshthaArchive1950Rendered) return;
- const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=2150&&typeof v==="string");
+ const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=2200&&typeof v==="string");
  const keys=entries.map(([k])=>Number(k));
- const missing=[];for(let n=1;n<=2150;n++)if(!keys.includes(n))missing.push(n);
+ const missing=[];for(let n=1;n<=2200;n++)if(!keys.includes(n))missing.push(n);
  const duplicateKeys=[...new Set(keys.filter((n,i)=>keys.indexOf(n)!==i))];
  const localItems=[
   ...(window.__abhangLocal241290||[]),
