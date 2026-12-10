@@ -12,7 +12,7 @@ async function openArchive(page) {
   });
   await page.goto('/final-abhang.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(
-    () => window.__santshreshthaArchive1650Rendered === true,
+    () => window.__santshreshthaArchive1700Rendered === true,
     { timeout: 120000 }
   );
   return { runtimeErrors, dataRequests };
@@ -21,20 +21,20 @@ async function openArchive(page) {
 test('1,650 archive cards and the built-in audit are complete', async ({ page }) => {
   const { runtimeErrors, dataRequests } = await openArchive(page);
   const cards = page.locator('.approvedCard[data-abhang]');
-  await expect(cards).toHaveCount(1650, { timeout: 120000 });
+  await expect(cards).toHaveCount(1700, { timeout: 120000 });
 
   const ids = await cards.evaluateAll(nodes => nodes.map(node => Number(node.dataset.abhang)));
-  expect(ids).toEqual(Array.from({ length: 1650 }, (_, index) => index + 1));
+  expect(ids).toEqual(Array.from({ length: 1700 }, (_, index) => index + 1));
 
-  const audit = await page.evaluate(() => window.__santshreshtha1650Audit);
+  const audit = await page.evaluate(() => window.__santshreshtha1700Audit);
   expect(audit, 'the archive audit object should be present').toBeTruthy();
-  expect(audit.studyRecords).toBe(1650);
+  expect(audit.studyRecords).toBe(1700);
   expect(audit.missingStudyNumbers).toEqual([]);
   expect(audit.duplicateStudyNumbers).toEqual([]);
-  expect(audit.localSourceRecords).toBe(1410);
+  expect(audit.localSourceRecords).toBe(1460);
   expect(audit.missingLocalNumbers).toEqual([]);
   expect(audit.duplicateLocalNumbers).toEqual([]);
-  expect(audit.cards).toBe(1650);
+  expect(audit.cards).toBe(1700);
   expect(audit.missingCardNumbers).toEqual([]);
   expect(audit.duplicateCardNumbers).toEqual([]);
   expect(audit.sectionIssues).toEqual([]);
@@ -47,7 +47,7 @@ test('1,650 archive cards and the built-in audit are complete', async ({ page })
   expect(dataRequests).toEqual([]);
 });
 
-for (const number of [2, 241, 966, 1243, 1572, 1601, 1650]) {
+for (const number of [2, 241, 966, 1243, 1572, 1601, 1650, 1651, 1655, 1667, 1673, 1685, 1700]) {
   test(`abhang ${number} opens with 22 numbered study sections and no photos`, async ({ page }) => {
     await openArchive(page);
     await page.locator(`.approvedCard[data-abhang="${number}"]`).click();
