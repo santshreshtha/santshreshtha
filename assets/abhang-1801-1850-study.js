@@ -22,4 +22,12 @@ records.forEach(p=>{
  ];
 });
 window.__santshreshthaAbhangCustom18to22=custom;
+/* The base 17-section renderer is loaded before this file. Rebuild each
+   batch record with the approved Master #2 renderer; the archive then appends
+   the five custom sections above to complete the 22-part structure. */
+const extra=window.__abhangExtra391440||{};
+if(typeof window.makeAbhang241340Study==="function"){
+ records.forEach(p=>{extra[String(p.number)]=window.makeAbhang241340Study(p);});
+}
+window.__abhangExtra391440=extra;
 })();
