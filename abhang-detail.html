@@ -323,51 +323,6 @@ body{margin:0;background:radial-gradient(ellipse at 8% 12%,#e3eadc 0,transparent
 }
 
 
-/* Responsive editorial photo placement for Abhang study pages */
-.detailHost .abhangBody .abhangExtra{display:flow-root}
-.detailHost .abhangBody figure.abhangPhoto{
-  float:right!important;
-  width:38%!important;
-  max-width:340px!important;
-  margin:5px 0 18px 22px!important;
-  padding:7px!important;
-  border:1px solid #e4dac4!important;
-  border-radius:13px!important;
-  background:#fffdf8!important;
-  box-shadow:0 6px 18px #263f3210!important;
-}
-.detailHost .abhangBody figure.abhangPhoto img{
-  display:block!important;
-  width:100%!important;
-  height:auto!important;
-  max-height:290px!important;
-  object-fit:contain!important;
-  border-radius:9px!important;
-}
-.detailHost .abhangBody figure.abhangPhoto figcaption{
-  padding:7px 4px 2px!important;
-  font-size:11px!important;
-  line-height:1.55!important;
-  overflow-wrap:anywhere!important;
-}
-.detailHost .abhangBody .abhangExtra:after{content:"";display:block;clear:both}
-@media(max-width:700px){
-  .detailHost .abhangBody figure.abhangPhoto{
-    float:none!important;
-    width:min(78%,340px)!important;
-    max-width:340px!important;
-    margin:15px auto 18px!important;
-    padding:7px!important;
-    clear:both!important;
-  }
-  .detailHost .abhangBody figure.abhangPhoto img{
-    width:100%!important;
-    max-height:310px!important;
-    object-fit:contain!important;
-  }
-  .detailHost .abhangBody figure.abhangPhoto figcaption{font-size:11px!important}
-}
-
 /* FINAL MASTER TYPOGRAPHY + COLOUR RHYTHM — aligned with the approved Santshreshtha reading system.
    Desktop: main title 42px, sub-title 38px, section title 35px, body 34px,
    original verse 36px, supporting labels/references 25–26px.
@@ -430,7 +385,6 @@ body{background:
  #detailHost .step p{font-size:30px!important;line-height:1.8!important}
  #detailHost .abhangBody .verse{font-size:32px!important;line-height:1.9!important}
  #detailHost .step b{font-size:24px!important;line-height:1.5!important}
- #detailHost .abhangBody figure.abhangPhoto figcaption,
  #detailHost .subtle,.bottom small{font-size:22px!important}
 }
 
@@ -700,6 +654,18 @@ if(body){
     const keep=new Set(children.slice(0,3));
     children.slice(3,firstStudy).forEach(el=>el.remove());
   }
+   /* No photographs in the approved Abhang master design or any final Abhang study. */
+   body.querySelectorAll("figure.abhangPhoto,.abhangGallery,.galleryGrid,img,picture,source").forEach(el=>el.remove());
+   body.querySelectorAll("*").forEach(el=>{
+     [...el.attributes].forEach(attr=>{
+       if(attr.name==="style" && /background-image\\s*:/i.test(attr.value)) el.style.removeProperty("background-image");
+     });
+     if(el.children.length===0 && /(?:छायाचित्र स्रोत|फोटोचे श्रेय|फोटो स्रोत|Wikimedia Commons|photo credit|image source)/i.test(el.textContent||"")) el.remove();
+   });
+   body.querySelectorAll(".abhangExtra").forEach(section=>{
+     const meaningful=[...section.children].some(el=>el.matches("h2,h3,p,ol,ul,div") && (el.textContent||"").trim());
+     if(!meaningful) section.remove();
+   });
   /* Apply mobile stacking directly to the injected study markup as a reliable fallback. */
   const mobileStudy = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
   body.querySelectorAll(".steps").forEach(group=>{
@@ -721,14 +687,6 @@ if(body){
     el.textContent="या अभंगाच्या या ओळीचा स्वतंत्र अर्थ आणि संदर्भ प्रमाणित पाठाशी पडताळून पूर्ण केला जात आहे.";
   });
 }
-/* Place each photo beside the related explanation on wide screens; stack neatly on phones. */
-body.querySelectorAll("figure.abhangPhoto").forEach(fig=>{
-  const section=fig.previousElementSibling;
-  if(section && section.classList.contains("abhangExtra")){
-    const heading=section.querySelector("h2");
-    if(heading) heading.after(fig); else section.prepend(fig);
-  }
-});
 host.replaceChildren(card);
 const title=card.querySelector("summary strong")?.textContent||"अभंगाचा अभ्यास";
 document.title=title+" | संतश्रेष्ठ";
