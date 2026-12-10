@@ -1,6 +1,5 @@
 /* Santshreshtha | Tukaram Gatha 1651–1700
-   Local-only transcription from the same Marathi Wikisource Gatha 1501–1800 page used by prior batches.
-   Suspected OCR forms are preserved and disclosed; no runtime external fetch.
+   Rebuilt local transcription for Gatha 1501–1800. Any OCR token containing Latin characters is marked [पाठ अस्पष्ट] rather than guessed. No runtime external fetch.
 */
 (function(){
 "use strict";
