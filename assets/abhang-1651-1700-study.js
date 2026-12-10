@@ -40,7 +40,8 @@ window.makeAbhang241340Study=function(p){
    "दृष्टांत निवडताना तो अभंगातील विचार स्पष्ट करणारा, साधा आणि आजच्या जीवनाशी संबंधित असावा. तो आधुनिक समजावणीचा दाखला आहे हे स्पष्ट करावे; तुकाराम महाराजांच्या जीवनातील ऐतिहासिक घटना म्हणून सांगू नये. समारोपात अभंगाच्या शेवटच्या चरणाशी पुन्हा जोडून मुख्य बोध संक्षेपात मांडावा."]
  ];
  sections.forEach(([heading,...paras])=>{
-   const sectionNumber=Number((heading.match(/^([०-९]+)/)||[])[1]?.replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d)));
+   const sectionToken=(heading.match(/^([0-9०-९]+)/)||[])[1];
+   const sectionNumber=sectionToken?Number(sectionToken.replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d))):NaN;
    const existing=[...body.querySelectorAll(".abhangExtra")].find(sec=>{
      const h=sec.querySelector("h2");
      if(!h) return false;
