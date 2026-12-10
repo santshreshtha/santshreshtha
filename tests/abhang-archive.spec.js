@@ -18,7 +18,7 @@ async function openArchive(page) {
   return { runtimeErrors, dataRequests };
 }
 
-test('1,800 archive cards and the built-in audit are complete', async ({ page }) => {
+test('1,950 archive cards and the built-in audit are complete', async ({ page }) => {
   const { runtimeErrors, dataRequests } = await openArchive(page);
   const cards = page.locator('.approvedCard[data-abhang]');
   await expect(cards).toHaveCount(1950, { timeout: 120000 });
@@ -31,10 +31,10 @@ test('1,800 archive cards and the built-in audit are complete', async ({ page })
   expect(audit.studyRecords).toBe(1950);
   expect(audit.missingStudyNumbers).toEqual([]);
   expect(audit.duplicateStudyNumbers).toEqual([]);
-  expect(audit.localSourceRecords).toBe(1610);
+  expect(audit.localSourceRecords).toBe(1710);
   expect(audit.missingLocalNumbers).toEqual([]);
   expect(audit.duplicateLocalNumbers).toEqual([]);
-  expect(audit.cards).toBe(1800);
+  expect(audit.cards).toBe(1950);
   expect(audit.missingCardNumbers).toEqual([]);
   expect(audit.duplicateCardNumbers).toEqual([]);
   expect(audit.sectionIssues.filter(issue => issue.number >= 1701 && issue.number <= 1950)).toEqual([]);
