@@ -115,10 +115,10 @@ window.applyAbhangCustomSections=function(studies){
  });
 };
 
-/* For Abhangs 1–50, move the source/reference section to the final position.
+/* For Abhangs 1–240, move section 16 to the final position and section 22 into position 16.
    The former section 22 becomes section 16; the former section 16 becomes 22. */
 window.swapAbhangSections16And22=function(studies,maxNumber){
- const max=Math.min(Number(maxNumber)||50,50);
+ const max=Math.min(Number(maxNumber)||240,240);
  for(let n=1;n<=max;n++){
   const key=String(n),html=studies&&studies[key];
   if(typeof html!=="string"||!html) continue;
