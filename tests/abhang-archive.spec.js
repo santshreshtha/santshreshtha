@@ -18,7 +18,7 @@ async function openArchive(page) {
   return { runtimeErrors, dataRequests };
 }
 
-test('2,300 archive cards and the built-in audit are complete', async ({ page }) => {
+test('2,350 archive cards and the built-in audit are complete', async ({ page }) => {
   const { runtimeErrors, dataRequests } = await openArchive(page);
   const cards = page.locator('.approvedCard[data-abhang]');
   await expect(cards).toHaveCount(2350, { timeout: 120000 });
@@ -47,7 +47,7 @@ test('2,300 archive cards and the built-in audit are complete', async ({ page })
   expect(dataRequests).toEqual([]);
 });
 
-for (const number of [2, 241, 1572, 1651, 1667, 1673, 1685, 1700, 1701, 1711, 1721, 1739, 1750, 1751, 1763, 1777, 1780, 1790, 1800, 1901, 1923, 1945, 1951, 1965, 1985, 2000, 2001, 2017, 2025, 2036, 2040, 2050, 2051, 2067, 2089, 2100, 2101, 2102, 2110, 2117, 2120, 2130, 2143, 2151, 2164, 2170, 2181, 2350]) {
+for (const number of [2, 241, 1572, 1651, 1667, 1673, 1685, 1700, 1701, 1711, 1721, 1739, 1750, 1751, 1763, 1777, 1780, 1790, 1800, 1901, 1923, 1945, 1951, 1965, 1985, 2000, 2001, 2017, 2025, 2036, 2040, 2050, 2051, 2067, 2089, 2100, 2101, 2102, 2110, 2117, 2120, 2130, 2143, 2151, 2164, 2170, 2181, 2301, 2314, 2323, 2330, 2345, 2350]) {
   test(`abhang ${number} opens with 22 numbered study sections and no photos`, async ({ page }) => {
     await openArchive(page);
     await page.locator(`.approvedCard[data-abhang="${number}"]`).click();
