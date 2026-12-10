@@ -47,7 +47,7 @@ test('2,150 archive cards and the built-in audit are complete', async ({ page })
   expect(dataRequests).toEqual([]);
 });
 
-for (const number of [2, 241, 1572, 1651, 1667, 1673, 1685, 1700, 1701, 1711, 1721, 1739, 1750, 1751, 1763, 1777, 1780, 1790, 1800, 1901, 1923, 1945, 1951, 1965, 1985, 2000, 2001, 2017, 2025, 2036, 2040, 2050, 2051, 2101, 2117, 2130, 2150, 2067, 2089, 2150, 2101, 2125, 2150]) {
+for (const number of [2, 241, 1572, 1651, 1667, 1673, 1685, 1700, 1701, 1711, 1721, 1739, 1750, 1751, 1763, 1777, 1780, 1790, 1800, 1901, 1923, 1945, 1951, 1965, 1985, 2000, 2001, 2017, 2025, 2036, 2040, 2050, 2051, 2067, 2089, 2100, 2101, 2102, 2110, 2117, 2120, 2130, 2143, 2150]) {
   test(`abhang ${number} opens with 22 numbered study sections and no photos`, async ({ page }) => {
     await openArchive(page);
     await page.locator(`.approvedCard[data-abhang="${number}"]`).click();
