@@ -1,0 +1,58 @@
+const { test, expect } = require('@playwright/test');
+
+async function openArchive(page) {
+  const runtimeErrors = [];
+  page.on('pageerror', error => runtimeErrors.push(error.message));
+  const dataRequests = [];
+  page.on('request', request => {
+    if (['fetch', 'xhr'].includes(request.resourceType()) &&
+        !request.url().startsWith('http://127.0.0.1:4173/')) {
+      dataRequests.push(request.url());
+    }
+  });
+  await page.goto('/final-abhang.html', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(
+    () => window.__santshreshthaArchive1500Rendered === true,
+    { timeout: 120000 }
+  );
+  return { runtimeErrors, dataRequests };
+}
+
+test('1,500 archive cards and the built-in audit are complete', async ({ page }) => {
+  const { runtimeErrors, dataRequests } = await openArchive(page);
+  const cards = page.locator('.approvedCard[data-abhang]');
+  await expect(cards).toHaveCount(1500, { timeout: 120000 });
+
+  const ids = await cards.evaluateAll(nodes => nodes.map(node => Number(node.dataset.abhang)));
+  expect(ids).toEqual(Array.from({ length: 1500 }, (_, index) => index + 1));
+
+  const audit = await page.evaluate(() => window.__santshreshtha1500Audit);
+  expect(audit, 'the archive audit object should be present').toBeTruthy();
+  expect(audit.studyRecords).toBe(1500);
+  expect(audit.missingStudyNumbers).toEqual([]);
+  expect(audit.duplicateStudyNumbers).toEqual([]);
+  expect(audit.localSourceRecords).toBe(1260);
+  expect(audit.missingLocalNumbers).toEqual([]);
+  expect(audit.duplicateLocalNumbers).toEqual([]);
+  expect(audit.cards).toBe(1500);
+  expect(audit.missingCardNumbers).toEqual([]);
+  expect(audit.duplicateCardNumbers).toEqual([]);
+  expect(audit.sectionIssues).toEqual([]);
+  expect(audit.duplicateVerseGroups).toEqual([]);
+  expect(audit.photoIssues).toEqual([]);
+  expect(audit.externalLinkRecords).toEqual([]);
+  expect(audit.loaderError).toBeFalsy();
+  expect(runtimeErrors).toEqual([]);
+  expect(dataRequests).toEqual([]);
+});
+
+for (const number of [2, 241, 1500]) {
+  test(`abhang ${number} opens with 22 numbered study sections and no photos`, async ({ page }) => {
+    await openArchive(page);
+    await page.locator(`.approvedCard[data-abhang="${number}"]`).click();
+    await expect(page).toHaveURL(/abhang-detail\.html$/);
+    await expect(page.locator('#detailHost .abhangItem')).toBeVisible();
+    await expect(page.locator('#detailHost .abhangBody .abhangExtra h2')).toHaveCount(22);
+    await expect(page.locator('#detailHost .abhangBody img, #detailHost .abhangBody figure, #detailHost .abhangBody picture')).toHaveCount(0);
+  });
+}
