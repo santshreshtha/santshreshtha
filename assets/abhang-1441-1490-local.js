@@ -13,4 +13,5 @@ Object.assign(window.__abhangExtra391440,window.__abhangExtra14411490);
 
 if(!window.__santshreshthaDisableAbhangAutoChain){/* पुढील स्थानिक तुकडा: १४९१–१५०० */
 (function(){var s=document.createElement("script");s.src="assets/abhang-1491-1500-local.js";document.head.appendChild(s);})();
-})();}
+}
+})();
