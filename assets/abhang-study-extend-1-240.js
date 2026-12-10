@@ -115,4 +115,28 @@ window.applyAbhangCustomSections=function(studies){
  });
 };
 
+/* For Abhangs 1–50, move the source/reference section to the final position.
+   The former section 22 becomes section 16; the former section 16 becomes 22. */
+window.swapAbhangSections16And22=function(studies,maxNumber){
+ const max=Math.min(Number(maxNumber)||50,50);
+ for(let n=1;n<=max;n++){
+  const key=String(n),html=studies&&studies[key];
+  if(typeof html!=="string"||!html) continue;
+  const root=document.createElement("div");
+  root.innerHTML=html;
+  const body=root.querySelector(".abhangBody");
+  if(!body) continue;
+  const sections=[...body.querySelectorAll(".abhangExtra")];
+  const s16=sections.find(s=>{const h=s.querySelector("h2");return h&&/^१६\\s*[.।]/.test((h.textContent||"").trim());});
+  const s22=sections.find(s=>{const h=s.querySelector("h2");return h&&/^२२\\s*[.।]/.test((h.textContent||"").trim());});
+  if(!s16||!s22) continue;
+  s16.querySelector("h2").textContent=(s16.querySelector("h2").textContent||"").replace(/^१६/,"२२");
+  s22.querySelector("h2").textContent=(s22.querySelector("h2").textContent||"").replace(/^२२/,"१६");
+  s16.remove();
+  s22.remove();
+  body.append(s22,s16);
+  studies[key]=root.innerHTML;
+ }
+};
+
 })();
