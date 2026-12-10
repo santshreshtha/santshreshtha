@@ -838,7 +838,7 @@ window.location.assign("abhang-detail.html");
 });
 });
 
-/* Final archive completion: wait until the sequential local batch chain (391–2100) is loaded. */
+/* Final archive completion: wait until the sequential local batch chain (391–2150) is loaded. */
 function renderAllLocalAbhangCards(){
  if(window.__santshreshthaArchive1950Rendered) return;
  const localItems=window.__abhangLocal391440||[];
@@ -902,7 +902,7 @@ function runSantshreshtha1950Audit(){
  if(archiveStatus){
   const problems=missing.length+duplicateKeys.length+missingLocalNumbers.length+duplicateLocalNumbers.length+cardMissing.length+duplicateCards.length+sectionIssues.length+duplicateVerses.length+photoIssues.length+externalLinks.length+latinLetterIssues.length+(result.loaderError?1:0);
   archiveStatus.textContent=problems===0
-   ?"ऑडिट पूर्ण: २१०० नोंदी • २१०० कार्डे • प्रत्येक अभंगाचे २२ क्रमवार विभाग • डुप्लिकेट/फोटो/बाह्य दुवे/इंग्रजी अक्षरे आढळली नाहीत."
+   ?"ऑडिट पूर्ण: २१५० नोंदी • २१५० कार्डे • प्रत्येक अभंगाचे २२ क्रमवार विभाग • डुप्लिकेट/फोटो/बाह्य दुवे/इंग्रजी अक्षरे आढळली नाहीत."
    :"ऑडिटमध्ये तपासणी आवश्यक: "+problems+" प्रकारच्या नोंदी. तांत्रिक तपशील तपासणी अहवालात उपलब्ध.";
  }
 }
