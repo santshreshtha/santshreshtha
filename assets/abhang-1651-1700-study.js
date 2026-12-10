@@ -40,10 +40,19 @@ window.makeAbhang241340Study=function(p){
    "दृष्टांत निवडताना तो अभंगातील विचार स्पष्ट करणारा, साधा आणि आजच्या जीवनाशी संबंधित असावा. तो आधुनिक समजावणीचा दाखला आहे हे स्पष्ट करावे; तुकाराम महाराजांच्या जीवनातील ऐतिहासिक घटना म्हणून सांगू नये. समारोपात अभंगाच्या शेवटच्या चरणाशी पुन्हा जोडून मुख्य बोध संक्षेपात मांडावा."]
  ];
  sections.forEach(([heading,...paras])=>{
-   const sec=document.createElement("section");sec.className="abhangExtra";
+   const sectionNumber=Number((heading.match(/^([०-९]+)/)||[])[1]?.replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d)));
+   const existing=[...body.querySelectorAll(".abhangExtra")].find(sec=>{
+     const h=sec.querySelector("h2");
+     if(!h) return false;
+     const raw=(h.textContent.match(/^([०-९]+)/)||[])[1];
+     return raw && Number(raw.replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d)))===sectionNumber;
+   });
+   const sec=existing||document.createElement("section");
+   sec.className="abhangExtra";
+   sec.replaceChildren();
    const h=document.createElement("h2");h.textContent=heading;sec.append(h);
    paras.forEach(t=>{const el=document.createElement("p");el.textContent=t;sec.append(el);});
-   body.append(sec);
+   if(!existing) body.append(sec);
  });
  const note=document.createElement("p");note.className="subtle";
  note.textContent="संपादकीय नोंद: अभंग १६५१–१७०० चा मूळ पाठ मराठी विकिस्रोताच्या गाथा १५०१–१८०० प्रतिलिपीशी जोडलेला आहे. काही ठिकाणी OCR-वाचन संशयित आहे. अंतिम पाठशुद्धीसाठी उपलब्ध मुद्रित गाथेशी स्वतंत्र तुलना आवश्यक आहे.";
