@@ -655,11 +655,13 @@ if(body){
      [...el.attributes].forEach(attr=>{
        if(attr.name==="style" && /background-image\s*:/i.test(attr.value)) el.style.removeProperty("background-image");
      });
-     if(el.children.length===0 && /(?:छायाचित्र स्रोत|फोटोचे श्रेय|फोटो स्रोत|Wikimedia Commons|photo credit|image source)/i.test(el.textContent||"")) el.remove();
+   });
+   body.querySelectorAll("p").forEach(p=>{
+     if(/(?:छायाचित्र स्रोत|फोटोचे श्रेय|फोटो स्रोत|Wikimedia Commons|photo credit|image source)/i.test(p.textContent||"")) p.remove();
    });
    body.querySelectorAll(".abhangExtra").forEach(section=>{
-     const meaningful=[...section.children].some(el=>el.matches("h2,h3,p,ol,ul,div") && (el.textContent||"").trim());
-     if(!meaningful) section.remove();
+     const hasStudyText=[...section.children].filter(el=>!el.matches("h2,h3")).some(el=>(el.textContent||"").trim());
+     if(!hasStudyText) section.remove();
    });
   /* Apply mobile stacking directly to the injected study markup as a reliable fallback. */
   const mobileStudy = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
