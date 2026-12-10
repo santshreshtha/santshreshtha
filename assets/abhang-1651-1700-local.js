@@ -57,7 +57,7 @@ const poems=[
 [1700,["चला पंढरीसी जाऊं । रखुमादेवीवरा पाहूं ॥१॥","डोळे निवतील कान । मना तेथें समाधान ॥ध्रु.॥","संतां महंतां होतील भेटी । आनंदें नाचों वाळवंटीं ॥२॥","तें तीर्थांचे माहेर । सर्वसुखाचें भांडार ॥३॥","जन्म नाहीं रे आणीक । तुका ह्मणे माझी भाक ॥४॥"],"पंढरीवारी, संतभेट आणि विठ्ठलदर्शनाचा आनंद"]
 ];
 const source="मराठी विकिस्रोत — तुकाराम गाथा, गाथा १५०१ ते १८००";
-const sourceUrl="https://mr.wikisource.org/wiki/तुकाराम_गाथा/गाथा_१५०१_ते_१८००";
+const sourceUrl="https://mr.wikisource.org/wiki/%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE/%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A5%A7%E0%A5%AB%E0%A5%A6%E0%A5%A7_%E0%A4%A4%E0%A5%87_%E0%A5%A7%E0%A5%AE%E0%A5%A6%E0%A5%A6";
 const data=poems.map(([number,lines,theme])=>({number,lines,title:lines[0],theme:"तुकाराम गाथा • "+theme,source,sourceUrl}));
 window.__abhangLocal391440=(window.__abhangLocal391440||[]).concat(data);
 window.__abhangExtra391440=window.__abhangExtra391440||{};
