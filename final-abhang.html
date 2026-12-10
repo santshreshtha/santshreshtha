@@ -693,6 +693,13 @@ Object.assign(approvedStudies, window.__abhangExtra191240 || {});
 if(typeof window.extendAbhangStudiesTo22==="function") window.extendAbhangStudiesTo22(approvedStudies,240);
 if(typeof window.applyAbhangCustomSections==="function") window.applyAbhangCustomSections(approvedStudies);
 if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,50);
+ /* Permanently remove embedded photographs and photo credits from locally approved study markup. */
+ Object.keys(approvedStudies).forEach(id=>{
+   approvedStudies[id]=String(approvedStudies[id])
+     .replace(/<figure\\b[^>]*class=(["'])[^"']*(?:abhangPhoto|abhangGallery)[^"']*\\1[\\s\\S]*?<\\/figure>/gi,"")
+     .replace(/<img\\b[^>]*>/gi,"")
+     .replace(/<p\\b[^>]*>[\\s\\S]*?(?:छायाचित्र स्रोत|फोटोचे श्रेय|फोटो स्रोत|Wikimedia Commons|photo credit|image source)[\\s\\S]*?<\\/p>/gi,"");
+ });
 const archiveGrid=document.querySelector(".approvedGrid");
 
 const archiveStatus=document.getElementById("archiveLoadStatus");
