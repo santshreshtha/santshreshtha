@@ -28,9 +28,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: abhang-browser-audit-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   browser-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out repository
