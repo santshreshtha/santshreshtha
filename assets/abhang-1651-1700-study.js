@@ -44,7 +44,7 @@ window.makeAbhang241340Study=function(p){
    const existing=[...body.querySelectorAll(".abhangExtra")].find(sec=>{
      const h=sec.querySelector("h2");
      if(!h) return false;
-     const raw=(h.textContent.match(/^([०-९]+)/)||[])[1];
+     const raw=(h.textContent.match(/^([0-9०-९]+)/)||[])[1];
      return raw && Number(raw.replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d)))===sectionNumber;
    });
    const sec=existing||document.createElement("section");
