@@ -3,7 +3,7 @@
 - संग्रह: संतश्रेष्ठ — अंतिम अभंग संग्रह
 - क्रमांक: १६५१ ते १७०० (५० अभंग)
 - संदर्भ: मराठी विकिस्रोत, तुकाराम गाथा / गाथा १५०१ ते १८००
-- स्रोत URL: https://mr.wikisource.org/wiki/तुकाराम_गाथा/गाथा_१५०१_ते_१८०０
+- स्रोत URL: https://mr.wikisource.org/wiki/%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE/%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A5%A7%E0%A5%AB%E0%A5%A6%E0%A5%A7_%E0%A4%A4%E0%A5%87_%E0%A5%A7%E0%A5%AE%E0%A5%A6%E0%A5%A6
 - डेटा: assets/abhang-1651-1700-local.js
 - अभ्यास: assets/abhang-1651-1700-study.js
 - विद्यमान Master Design: अभंग तपशील पानावरील २२ विभागांची रचना कायम.
