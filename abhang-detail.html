@@ -323,7 +323,9 @@ body{margin:0;background:radial-gradient(ellipse at 8% 12%,#e3eadc 0,transparent
 }
 
 
-/* FINAL MASTER TYPOGRAPHY + COLOUR RHYTHM — aligned with the approved Santshreshtha reading system.
+/* FINAL MASTER DESIGN — canonical content reference: Abhang 2, “सुंदर तें ध्यान उभे विटेवरी”.
+   The previous master-content reference is retired; this current Abhang #2 is the approved reference
+   for the 22-part study structure, typography, colour rhythm and responsive reading layout.
    Desktop: main title 42px, sub-title 38px, section title 35px, body 34px,
    original verse 36px, supporting labels/references 25–26px.
    Mobile has a proportionate scale while keeping each text class consistent throughout. */
@@ -639,8 +641,8 @@ const template=document.createElement("template");template.innerHTML=html.trim()
 const card=template.content.querySelector(".abhangItem");
 if(!card){host.innerHTML='<div class="empty">अभंगाची माहिती वाचता आली नाही. कृपया संग्रहातून पुन्हा निवडा.</div>';return;}
 card.open=true;
-/* Keep one authoritative study structure: original verse + numbered nine-part study.
-   Remove earlier legacy summaries that duplicated the newer sections. */
+/* Keep one authoritative master study structure: original verse + numbered 22-part study.
+   Abhang #2 (“सुंदर तें ध्यान उभे विटेवरी”) is the canonical reference; remove earlier legacy summaries. */
 const body=card.querySelector(".abhangBody");
 if(body){
   const children=[...body.children];
