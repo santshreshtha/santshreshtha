@@ -690,6 +690,7 @@ body{min-height:100vh}
 <script src="assets/abhang-1851-1900-local.js"></script>
 <script src="assets/abhang-1901-1950-local.js"></script>
 <script src="assets/abhang-1951-2000-local.js"></script>
+<script src="assets/abhang-2001-2050-local.js"></script>
 
 <script>window.__santshreshthaAllAbhangsReady=true;</script>
 <script src="assets/abhang-study-extend-1-240.js?v=20261210-27"></script>
@@ -701,6 +702,7 @@ body{min-height:100vh}
 <script src="assets/abhang-1851-1900-study.js"></script>
 <script src="assets/abhang-1901-1950-study.js"></script>
 <script src="assets/abhang-1951-2000-study.js"></script>
+<script src="assets/abhang-2001-2050-study.js"></script>
 
 <script src="assets/abhang-6-10-custom-study.js"></script>
 <script src="assets/abhang-11-20-custom-study.js"></script>
@@ -842,7 +844,7 @@ function renderAllLocalAbhangCards(){
  if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,1650);
  localItems.forEach(item=>{
   const n=Number(item.number);
-  if(!Number.isFinite(n)||n<391||n>2000) return;
+  if(!Number.isFinite(n)||n<391||n>2050) return;
   if(archiveGrid.querySelector('.approvedCard[data-abhang="'+n+'"]')) return;
   const card=document.createElement("a");
   card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(n);
@@ -855,14 +857,14 @@ function renderAllLocalAbhangCards(){
   archiveGrid.append(card);
  });
  const count=archiveGrid.querySelectorAll(".approvedCard[data-abhang]").length;
- if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते २००० • स्थानिक संग्रहातून उपलब्ध.";
+ if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते २०५० • स्थानिक संग्रहातून उपलब्ध.";
  window.__santshreshthaArchive1950Rendered=true;
 }
 function runSantshreshtha1950Audit(){
  if(!window.__santshreshthaArchive1950Rendered) return;
  const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=2000&&typeof v==="string");
  const keys=entries.map(([k])=>Number(k));
- const missing=[];for(let n=1;n<=2000;n++)if(!keys.includes(n))missing.push(n);
+ const missing=[];for(let n=1;n<=2050;n++)if(!keys.includes(n))missing.push(n);
  const duplicateKeys=[...new Set(keys.filter((n,i)=>keys.indexOf(n)!==i))];
  const localItems=[
   ...(window.__abhangLocal241290||[]),
@@ -871,10 +873,10 @@ function runSantshreshtha1950Audit(){
   ...(window.__abhangLocal391440||[])
  ];
  const localNumbers=localItems.map(item=>Number(item.number)).filter(Number.isFinite);
- const missingLocalNumbers=[];for(let n=241;n<=2000;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
+ const missingLocalNumbers=[];for(let n=241;n<=2050;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
  const duplicateLocalNumbers=[...new Set(localNumbers.filter((n,i)=>localNumbers.indexOf(n)!==i))];
  const cardNumbers=[...document.querySelectorAll(".approvedCard[data-abhang]")].map(x=>Number(x.dataset.abhang)).filter(Number.isFinite);
- const cardMissing=[];for(let n=1;n<=2000;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
+ const cardMissing=[];for(let n=1;n<=2050;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
  const duplicateCards=[...new Set(cardNumbers.filter((n,i)=>cardNumbers.indexOf(n)!==i))];
  const sectionIssues=[], duplicateVerseMap=new Map(), photoIssues=[], externalLinks=[], latinLetterIssues=[];
  const toLatin=s=>String(s||"").replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
@@ -896,7 +898,7 @@ function runSantshreshtha1950Audit(){
  if(archiveStatus){
   const problems=missing.length+duplicateKeys.length+missingLocalNumbers.length+duplicateLocalNumbers.length+cardMissing.length+duplicateCards.length+sectionIssues.length+duplicateVerses.length+photoIssues.length+externalLinks.length+latinLetterIssues.length+(result.loaderError?1:0);
   archiveStatus.textContent=problems===0
-   ?"ऑडिट पूर्ण: २००० नोंदी • २००० कार्डे • प्रत्येक अभंगाचे २२ क्रमवार विभाग • डुप्लिकेट/फोटो/बाह्य दुवे/इंग्रजी अक्षरे आढळली नाहीत."
+   ?"ऑडिट पूर्ण: २०५० नोंदी • २०५० कार्डे • प्रत्येक अभंगाचे २२ क्रमवार विभाग • डुप्लिकेट/फोटो/बाह्य दुवे/इंग्रजी अक्षरे आढळली नाहीत."
    :"ऑडिटमध्ये तपासणी आवश्यक: "+problems+" प्रकारच्या नोंदी. तांत्रिक तपशील तपासणी अहवालात उपलब्ध.";
  }
 }
