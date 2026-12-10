@@ -882,7 +882,7 @@ function renderAllLocalAbhangCards(){
 }
 function runSantshreshtha2550Audit(){
  if(!window.__santshreshthaArchive2550Rendered) return;
- const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=2500&&typeof v==="string");
+ const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=2550&&typeof v==="string");
  const keys=entries.map(([k])=>Number(k));
  const missing=[];for(let n=1;n<=2550;n++)if(!keys.includes(n))missing.push(n);
  const duplicateKeys=[...new Set(keys.filter((n,i)=>keys.indexOf(n)!==i))];
