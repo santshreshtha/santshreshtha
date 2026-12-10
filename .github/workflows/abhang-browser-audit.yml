@@ -1,0 +1,48 @@
+name: Abhang archive browser audit
+
+on:
+  push:
+    branches:
+      - audit/static-abhang-1500
+    paths:
+      - "final-abhang.html"
+      - "abhang-detail.html"
+      - "assets/abhang-*-static.js"
+      - "assets/*study*.js"
+      - "tests/**"
+      - "playwright.config.js"
+      - ".github/workflows/abhang-browser-audit.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "final-abhang.html"
+      - "abhang-detail.html"
+      - "assets/abhang-*-static.js"
+      - "assets/*study*.js"
+      - "tests/**"
+      - "playwright.config.js"
+      - ".github/workflows/abhang-browser-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run archive browser tests
+        run: npx playwright test
