@@ -12,7 +12,7 @@ async function openArchive(page) {
   });
   await page.goto('/final-abhang.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(
-    () => window.__santshreshthaArchive2000Rendered === true,
+    () => window.__santshreshthaArchive1950Rendered === true,
     { timeout: 120000 }
   );
   return { runtimeErrors, dataRequests };
@@ -26,7 +26,7 @@ test('2,000 archive cards and the built-in audit are complete', async ({ page })
   const ids = await cards.evaluateAll(nodes => nodes.map(node => Number(node.dataset.abhang)));
   expect(ids).toEqual(Array.from({ length: 2000 }, (_, index) => index + 1));
 
-  const audit = await page.evaluate(() => window.__santshreshtha2000Audit);
+  const audit = await page.evaluate(() => window.__santshreshtha1950Audit);
   expect(audit, 'the archive audit object should be present').toBeTruthy();
   expect(audit.studyRecords).toBe(2000);
   expect(audit.missingStudyNumbers).toEqual([]);
