@@ -119,6 +119,14 @@ window.applyAbhangCustomSections=function(studies){
    The former section 22 becomes section 16; the former section 16 becomes 22. */
 window.swapAbhangSections16And22=function(studies,maxNumber){
  const max=Math.min(Number(maxNumber)||240,240);
+ const headingNumber=(section)=>{
+  const h=section.querySelector("h2");
+  if(!h) return "";
+  const t=(h.textContent||"").trim();
+  if(t.startsWith("१६.")||t.startsWith("१६ ")||t.startsWith("१६।")) return "16";
+  if(t.startsWith("२२.")||t.startsWith("२२ ")||t.startsWith("२२।")) return "22";
+  return "";
+ };
  for(let n=1;n<=max;n++){
   const key=String(n),html=studies&&studies[key];
   if(typeof html!=="string"||!html) continue;
@@ -127,11 +135,12 @@ window.swapAbhangSections16And22=function(studies,maxNumber){
   const body=root.querySelector(".abhangBody");
   if(!body) continue;
   const sections=[...body.querySelectorAll(".abhangExtra")];
-  const s16=sections.find(s=>{const h=s.querySelector("h2");return h&&/^१६\\s*[.।]/.test((h.textContent||"").trim());});
-  const s22=sections.find(s=>{const h=s.querySelector("h2");return h&&/^२२\\s*[.।]/.test((h.textContent||"").trim());});
+  const s16=sections.find(s=>headingNumber(s)==="16");
+  const s22=sections.find(s=>headingNumber(s)==="22");
   if(!s16||!s22) continue;
-  s16.querySelector("h2").textContent=(s16.querySelector("h2").textContent||"").replace(/^१६/,"२२");
-  s22.querySelector("h2").textContent=(s22.querySelector("h2").textContent||"").replace(/^२२/,"१६");
+  const h16=s16.querySelector("h2"),h22=s22.querySelector("h2");
+  h16.textContent=h16.textContent.replace(/^१६/,"२२");
+  h22.textContent=h22.textContent.replace(/^२२/,"१६");
   s16.remove();
   s22.remove();
   body.append(s22,s16);
