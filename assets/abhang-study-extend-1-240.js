@@ -26,6 +26,16 @@ window.extendAbhangStudiesTo22=function(studies, maxNumber){
   root.innerHTML=html;
   const body=root.querySelector(".abhangBody");
   if(!body) continue;
+  /* Keep section 17 inside the study body. Older entries placed it after the
+     closing .abhangBody tag, which made the generated 18–22 sections appear
+     before section 17 on the detail page. Move the existing section; do not
+     recreate or overwrite its original study text. */
+  [...root.querySelectorAll(".abhangExtra")].forEach(section=>{
+   const heading=section.querySelector("h2");
+   if(heading && /^१७\s*[.।]/.test(clean(heading.textContent||"")) && !body.contains(section)){
+    body.appendChild(section);
+   }
+  });
   const existing=[...body.querySelectorAll(".abhangExtra h2")].length;
   if(existing>=22) continue;
   const verse=clean(body.querySelector(".verse")?.innerText||body.querySelector(".verse")?.textContent||"");
