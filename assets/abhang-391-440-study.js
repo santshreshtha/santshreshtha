@@ -59,7 +59,7 @@ window.makeAbhang241340Study=function(p){
  const html=base(p);
  const note=notes[String(p.number)];
  if(!note) return html;
- const section='<section class="abhangExtra"><h2>२३. या अभंगाचे स्वतंत्र विश्लेषण</h2><p>'+note[0]+'</p><p><strong>अर्थलावताना काळजी:</strong> '+note[1]+'</p><p><strong>अभ्यास व कीर्तनासाठी दिशा:</strong> '+note[2]+'</p></section>';
+ const section='<div class="abhangEditorialNote"><h3>अभंगविशिष्ट संपादकीय नोंद</h3><p>'+note[0]+'</p><p><strong>अर्थलावताना काळजी:</strong> '+note[1]+'</p><p><strong>अभ्यास व कीर्तनासाठी दिशा:</strong> '+note[2]+'</p></div>';
  return html.replace('</div></details>',section+'</div></details>');
 };
 })();
