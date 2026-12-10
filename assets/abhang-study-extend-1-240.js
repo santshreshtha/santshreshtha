@@ -118,7 +118,9 @@ window.applyAbhangCustomSections=function(studies){
 /* For Abhangs 1–240, move section 16 to the final position and section 22 into position 16.
    The former section 22 becomes section 16; the former section 16 becomes 22. */
 window.swapAbhangSections16And22=function(studies,maxNumber){
- const max=Math.min(Number(maxNumber)||240,240);
+ if(window.__santshreshthaSections16And22Swapped) return;
+ const max=Math.min(Number(maxNumber)||1500,1500);
+ const toLatin=s=>String(s||"").replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
  for(let n=1;n<=max;n++){
   const key=String(n),html=studies&&studies[key];
   if(typeof html!=="string"||!html) continue;
@@ -127,27 +129,27 @@ window.swapAbhangSections16And22=function(studies,maxNumber){
   const body=root.querySelector(".abhangBody");
   if(!body) continue;
   const sections=[...body.querySelectorAll(".abhangExtra")];
-  const getTitle=section=>(section.querySelector("h2")?.textContent||"").trim();
-  /* Match the exact intended section titles. Do not mistake section 3, "कीर्तनासाठी पूर्वरंगाची मांडणी", for section 22. */
-  const reference=sections.find(section=>getTitle(section).includes("संदर्भ आणि पाठभेदाची नोंद"));
-  const kirtan=sections.find(section=>getTitle(section).includes("कीर्तन व अभ्यासवर्गासाठी मांडणी"));
-  if(!reference||!kirtan) continue;
-  const rh=reference.querySelector("h2"),kh=kirtan.querySelector("h2");
-  rh.textContent=rh.textContent.replace(/^(?:१६|२२)\s*[.।]?\s*/,"२२. ");
-  kh.textContent=kh.textContent.replace(/^(?:१६|२२)\s*[.।]?\s*/,"१६. ");
-  /* Put the former section 22 exactly where the former section 16 stood. */
-  reference.remove();
-  kirtan.remove();
-  const before=sections.find(section=>section!==reference && section!==kirtan && getTitle(section).startsWith("१७."));
-  if(before) body.insertBefore(kirtan,before);
-  else {
-   const ordered=[...body.querySelectorAll(".abhangExtra")];
-   const sixteenth=ordered[15];
-   if(sixteenth) body.insertBefore(kirtan,sixteenth); else body.append(kirtan);
-  }
-  body.append(reference);
+  const numberOf=section=>{
+   const heading=section.querySelector("h2");
+   const match=(heading?.textContent||"").trim().match(/^([०-९0-9]+)[.)।]/);
+   return match?Number(toLatin(match[1])):null;
+  };
+  const section16=sections.find(section=>numberOf(section)===16);
+  const section22=sections.find(section=>numberOf(section)===22);
+  if(!section16||!section22) continue;
+  const h16=section16.querySelector("h2"),h22=section22.querySelector("h2");
+  h16.textContent=h16.textContent.replace(/^[०-९0-9]+[.)।]?\s*/,"२२. ");
+  h22.textContent=h22.textContent.replace(/^[०-९0-9]+[.)।]?\s*/,"१६. ");
+  const originalIndex=sections.indexOf(section16);
+  section16.remove();
+  section22.remove();
+  const remaining=[...body.querySelectorAll(".abhangExtra")];
+  const target=remaining[Math.min(originalIndex,remaining.length)]||null;
+  if(target) body.insertBefore(section22,target); else body.append(section22);
+  body.append(section16);
   studies[key]=root.innerHTML;
  }
+ window.__santshreshthaSections16And22Swapped=true;
 };
 
 })();
