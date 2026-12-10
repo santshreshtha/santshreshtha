@@ -345,7 +345,6 @@ body{margin:0;background:radial-gradient(ellipse at 8% 12%,#e3eadc 0,transparent
 #detailHost .step p{font-size:34px!important;line-height:1.85!important}
 #detailHost .abhangBody .verse{font-size:36px!important;line-height:2!important}
 #detailHost .step b{font-size:26px!important;line-height:1.5!important;padding:5px 11px!important}
-#detailHost .abhangBody figure.abhangPhoto figcaption,
 #detailHost .subtle,
 .bottom small{font-size:25px!important;line-height:1.55!important}
 
@@ -409,7 +408,6 @@ body{background:
 #detailHost .step p{font-size:38px!important;line-height:1.85!important}
 #detailHost .abhangBody .verse{font-size:40px!important;line-height:2!important}
 #detailHost .step b{font-size:30px!important;line-height:1.5!important;padding:5px 11px!important}
-#detailHost .abhangBody figure.abhangPhoto figcaption,
 #detailHost .subtle,
 .bottom small{font-size:29px!important;line-height:1.55!important}
 
@@ -477,7 +475,6 @@ body{background:
  #detailHost .step p{font-size:34px!important;line-height:1.8!important}
  #detailHost .abhangBody .verse{font-size:36px!important;line-height:1.9!important}
  #detailHost .step b{font-size:28px!important;line-height:1.5!important}
- #detailHost .abhangBody figure.abhangPhoto figcaption,
  #detailHost .subtle,.bottom small{font-size:26px!important}
  .detailHost .abhangBody h3,.detailHost .abhangExtra h2{padding:13px 14px!important}
 }
@@ -607,7 +604,6 @@ body{background:
  background:linear-gradient(140deg,#edf3e8 0%,#f7f1e4 55%,#f3eadd 100%)!important;
  border:1px solid #dfe5d5!important;border-radius:15px!important;
 }
-#detailHost .abhangBody figure.abhangPhoto figcaption,
 #detailHost .subtle{font-family:"Mukta",sans-serif!important;font-size:29px!important;line-height:1.55!important}
 @media(max-width:700px){
  #detailHost .abhangBody h3,
@@ -623,7 +619,6 @@ body{background:
  #detailHost .step p{font-size:34px!important;line-height:1.8!important}
  #detailHost .abhangBody .verse{font-size:36px!important;line-height:1.9!important}
  #detailHost .step b{font-size:28px!important;line-height:1.5!important}
- #detailHost .abhangBody figure.abhangPhoto figcaption,
  #detailHost .subtle{font-size:26px!important}
 }
 
@@ -658,7 +653,7 @@ if(body){
    body.querySelectorAll("figure.abhangPhoto,.abhangGallery,.galleryGrid,img,picture,source").forEach(el=>el.remove());
    body.querySelectorAll("*").forEach(el=>{
      [...el.attributes].forEach(attr=>{
-       if(attr.name==="style" && /background-image\\s*:/i.test(attr.value)) el.style.removeProperty("background-image");
+       if(attr.name==="style" && /background-image\s*:/i.test(attr.value)) el.style.removeProperty("background-image");
      });
      if(el.children.length===0 && /(?:छायाचित्र स्रोत|फोटोचे श्रेय|फोटो स्रोत|Wikimedia Commons|photo credit|image source)/i.test(el.textContent||"")) el.remove();
    });
