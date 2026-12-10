@@ -119,14 +119,6 @@ window.applyAbhangCustomSections=function(studies){
    The former section 22 becomes section 16; the former section 16 becomes 22. */
 window.swapAbhangSections16And22=function(studies,maxNumber){
  const max=Math.min(Number(maxNumber)||240,240);
- const headingNumber=(section)=>{
-  const h=section.querySelector("h2");
-  if(!h) return "";
-  const t=(h.textContent||"").trim();
-  if(t.startsWith("१६.")||t.startsWith("१६ ")||t.startsWith("१६।")) return "16";
-  if(t.startsWith("२२.")||t.startsWith("२२ ")||t.startsWith("२२।")) return "22";
-  return "";
- };
  for(let n=1;n<=max;n++){
   const key=String(n),html=studies&&studies[key];
   if(typeof html!=="string"||!html) continue;
@@ -135,15 +127,22 @@ window.swapAbhangSections16And22=function(studies,maxNumber){
   const body=root.querySelector(".abhangBody");
   if(!body) continue;
   const sections=[...body.querySelectorAll(".abhangExtra")];
-  const s16=sections.find(s=>headingNumber(s)==="16");
-  const s22=sections.find(s=>headingNumber(s)==="22");
-  if(!s16||!s22) continue;
-  const h16=s16.querySelector("h2"),h22=s22.querySelector("h2");
-  h16.textContent=h16.textContent.replace(/^१६/,"२२");
-  h22.textContent=h22.textContent.replace(/^२२/,"१६");
-  s16.remove();
-  s22.remove();
-  body.append(s22,s16);
+  const heading=section=>section.querySelector("h2");
+  const title=section=>(heading(section)?.textContent||"").trim();
+  const references=sections.find(section=>title(section).includes("संदर्भ")&&title(section).includes("पाठभेद"));
+  const kirtan=sections.find(section=>title(section).includes("कीर्तन")&&(title(section).includes("मांडणी")||title(section).includes("विस्तारित")));
+  if(!references||!kirtan) continue;
+  sections.forEach(section=>{
+   const h=heading(section); if(!h) return;
+   if(title(section).includes("आजच्या जीवनातील उपयोग")) h.textContent=h.textContent.replace(/^(?:२२|१६|२१)/,"२१");
+  });
+  const kh=heading(kirtan),rh=heading(references);
+  kh.textContent=kh.textContent.replace(/^(?:२२|१६|२१)/,"१६");
+  rh.textContent=rh.textContent.replace(/^(?:२२|१६|२१)/,"२२");
+  kirtan.remove(); references.remove();
+  const next=sections.find(section=>{const t=title(section);return t.startsWith("१७.")||t.startsWith("१७ ");});
+  if(next) body.insertBefore(kirtan,next); else body.append(kirtan);
+  body.append(references);
   studies[key]=root.innerHTML;
  }
 };
