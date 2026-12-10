@@ -127,22 +127,25 @@ window.swapAbhangSections16And22=function(studies,maxNumber){
   const body=root.querySelector(".abhangBody");
   if(!body) continue;
   const sections=[...body.querySelectorAll(".abhangExtra")];
-  const heading=section=>section.querySelector("h2");
-  const title=section=>(heading(section)?.textContent||"").trim();
-  const references=sections.find(section=>title(section).includes("संदर्भ")&&title(section).includes("पाठभेद"));
-  const kirtan=sections.find(section=>title(section).includes("कीर्तन")&&(title(section).includes("मांडणी")||title(section).includes("विस्तारित")));
-  if(!references||!kirtan) continue;
-  sections.forEach(section=>{
-   const h=heading(section); if(!h) return;
-   if(title(section).includes("आजच्या जीवनातील उपयोग")) h.textContent=h.textContent.replace(/^(?:२२|१६|२१)/,"२१");
-  });
-  const kh=heading(kirtan),rh=heading(references);
-  kh.textContent=kh.textContent.replace(/^(?:२२|१६|२१)/,"१६");
-  rh.textContent=rh.textContent.replace(/^(?:२२|१६|२१)/,"२२");
-  kirtan.remove(); references.remove();
-  const next=sections.find(section=>{const t=title(section);return t.startsWith("१७.")||t.startsWith("१७ ");});
-  if(next) body.insertBefore(kirtan,next); else body.append(kirtan);
-  body.append(references);
+  const getTitle=section=>(section.querySelector("h2")?.textContent||"").trim();
+  /* Match the exact intended section titles. Do not mistake section 3, "कीर्तनासाठी पूर्वरंगाची मांडणी", for section 22. */
+  const reference=sections.find(section=>getTitle(section).includes("संदर्भ आणि पाठभेदाची नोंद"));
+  const kirtan=sections.find(section=>getTitle(section).includes("कीर्तन व अभ्यासवर्गासाठी मांडणी"));
+  if(!reference||!kirtan) continue;
+  const rh=reference.querySelector("h2"),kh=kirtan.querySelector("h2");
+  rh.textContent=rh.textContent.replace(/^(?:१६|२२)\s*[.।]?\s*/,"२२. ");
+  kh.textContent=kh.textContent.replace(/^(?:१६|२२)\s*[.।]?\s*/,"१६. ");
+  /* Put the former section 22 exactly where the former section 16 stood. */
+  reference.remove();
+  kirtan.remove();
+  const before=sections.find(section=>section!==reference && section!==kirtan && getTitle(section).startsWith("१७."));
+  if(before) body.insertBefore(kirtan,before);
+  else {
+   const ordered=[...body.querySelectorAll(".abhangExtra")];
+   const sixteenth=ordered[15];
+   if(sixteenth) body.insertBefore(kirtan,sixteenth); else body.append(kirtan);
+  }
+  body.append(reference);
   studies[key]=root.innerHTML;
  }
 };
