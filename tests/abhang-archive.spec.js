@@ -50,7 +50,7 @@ for (const number of [2, 241, 1500]) {
   test(`abhang ${number} opens with 22 numbered study sections and no photos`, async ({ page }) => {
     await openArchive(page);
     await page.locator(`.approvedCard[data-abhang="${number}"]`).click();
-    await expect(page).toHaveURL(/abhang-detail\\.html$/);
+    await expect(page).toHaveURL(/abhang-detail\.html$/);
     await expect(page.locator('#detailHost .abhangItem')).toBeVisible();
     await expect(page.locator('#detailHost .abhangBody .abhangExtra h2')).toHaveCount(22);
     await expect(page.locator('#detailHost .abhangBody img, #detailHost .abhangBody figure, #detailHost .abhangBody picture')).toHaveCount(0);
