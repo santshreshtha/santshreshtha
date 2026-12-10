@@ -18,7 +18,7 @@ async function openArchive(page) {
   return { runtimeErrors, dataRequests };
 }
 
-test('2,750 archive cards and the built-in audit are complete', async ({ page }) => {
+test('2,800 archive cards and the built-in audit are complete', async ({ page }) => {
   const { runtimeErrors, dataRequests } = await openArchive(page);
   const cards = page.locator('.approvedCard[data-abhang]');
   await expect(cards).toHaveCount(2800, { timeout: 120000 });
