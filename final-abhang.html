@@ -900,8 +900,40 @@ function renderAllLocalAbhangCards(){
  if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते १५०० • स्थानिक संग्रहातून उपलब्ध.";
  window.__santshreshthaArchive1500Rendered=true;
 }
-window.addEventListener("santshreshthaAbhangsReady",renderAllLocalAbhangCards);
-if(window.__santshreshthaAllAbhangsReady) renderAllLocalAbhangCards();
+function runSantshreshtha1500Audit(){
+ if(!window.__santshreshthaArchive1500Rendered) return;
+ const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\\d+$/.test(k)&&Number(k)>=1&&Number(k)<=1500&&typeof v==="string");
+ const keys=entries.map(([k])=>Number(k));
+ const missing=[];for(let n=1;n<=1500;n++)if(!keys.includes(n))missing.push(n);
+ const duplicateKeys=[...new Set(keys.filter((n,i)=>keys.indexOf(n)!==i))];
+ const cardNumbers=[...document.querySelectorAll(".approvedCard[data-abhang]")].map(x=>Number(x.dataset.abhang)).filter(Number.isFinite);
+ const cardMissing=[];for(let n=1;n<=1500;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
+ const duplicateCards=[...new Set(cardNumbers.filter((n,i)=>cardNumbers.indexOf(n)!==i))];
+ const sectionIssues=[], duplicateVerseMap=new Map(), photoIssues=[], externalLinks=[];
+ const toLatin=s=>String(s||"").replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
+ for(const [key,html] of entries){
+  const n=Number(key),root=document.createElement("div");root.innerHTML=html;
+  const headings=[...root.querySelectorAll(".abhangExtra h2")];
+  const serials=headings.map(h=>{const m=(h.textContent||"").trim().match(/^([०-९0-9]+)[.)।]/);return m?Number(toLatin(m[1])):null;});
+  if(headings.length!==22||serials.some((v,i)=>v!==i+1))sectionIssues.push({number:n,count:headings.length,serials});
+  if(root.querySelectorAll(".abhangBody img,.abhangBody figure").length)photoIssues.push(n);
+  if(/href\\s*=\\s*["']https?:/i.test(html))externalLinks.push(n);
+  const verse=root.querySelector(".verse");
+  const normalized=(verse?(verse.textContent||""):"").normalize("NFC").toLowerCase().replace(/[\\s।॥,;:!?'"“”‘’()\\[\\]{}—–-]+/g,"");
+  if(normalized){const prior=duplicateVerseMap.get(normalized)||[];prior.push(n);duplicateVerseMap.set(normalized,prior);}
+ }
+ const duplicateVerses=[...duplicateVerseMap.values()].filter(a=>a.length>1);
+ const result={studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,loaderError:window.__santshreshthaArchiveLoadError||null};
+ window.__santshreshtha1500Audit=result;
+ if(archiveStatus){
+  const problems=missing.length+duplicateKeys.length+cardMissing.length+duplicateCards.length+sectionIssues.length+duplicateVerses.length+photoIssues.length+externalLinks.length+(result.loaderError?1:0);
+  archiveStatus.textContent=problems===0
+   ?"ऑडिट पूर्ण: १५०० नोंदी • १५०० कार्डे • प्रत्येक अभंगाचे २२ क्रमवार विभाग • डुप्लिकेट/फोटो/बाह्य दुवे आढळले नाहीत."
+   :"ऑडिटमध्ये तपासणी आवश्यक: "+problems+" प्रकारच्या नोंदी. तपशीलासाठी तांत्रिक ऑडिट उपलब्ध.";
+ }
+}
+window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();runSantshreshtha1500Audit();});
+if(window.__santshreshthaAllAbhangsReady){renderAllLocalAbhangCards();runSantshreshtha1500Audit();}
 
 })();
 </script>
