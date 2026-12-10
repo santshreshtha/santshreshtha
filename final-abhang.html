@@ -692,7 +692,7 @@ Object.assign(approvedStudies, window.__abhangExtra181190 || {});
 Object.assign(approvedStudies, window.__abhangExtra191240 || {});
 if(typeof window.extendAbhangStudiesTo22==="function") window.extendAbhangStudiesTo22(approvedStudies,240);
 if(typeof window.applyAbhangCustomSections==="function") window.applyAbhangCustomSections(approvedStudies);
-if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,240);
+/* Section 16/22 exchange is applied once after every local batch is loaded. */
  /* Permanently remove embedded photographs and photo credits from locally approved study markup. */
  Object.keys(approvedStudies).forEach(id=>{
    approvedStudies[id]=String(approvedStudies[id])
@@ -811,6 +811,7 @@ function renderAllLocalAbhangCards(){
  const localItems=window.__abhangLocal391440||[];
  if(!localItems.length) return;
  Object.assign(approvedStudies,window.__abhangExtra391440||{});
+ if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,1500);
  localItems.forEach(item=>{
   const n=Number(item.number);
   if(!Number.isFinite(n)||n<391||n>1500) return;
