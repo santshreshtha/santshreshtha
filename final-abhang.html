@@ -880,7 +880,7 @@ window.location.assign("abhang-detail.html");
 
 /* Final archive completion: wait until the sequential local batch chain (391–3250) is loaded. */
 function renderAllLocalAbhangCards(){
- if(window.__santshreshthaArchive3250Rendered) return;
+ if(window.__santshreshthaArchive3350Rendered) return;
  const localItems=window.__abhangLocal391440||[];
  if(!localItems.length) return;
  Object.assign(approvedStudies,window.__abhangExtra391440||{});
@@ -888,7 +888,7 @@ function renderAllLocalAbhangCards(){
  if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,1650);
  localItems.forEach(item=>{
   const n=Number(item.number);
-  if(!Number.isFinite(n)||n<391||n>3250) return;
+  if(!Number.isFinite(n)||n<391||n>3350) return;
   if(archiveGrid.querySelector('.approvedCard[data-abhang="'+n+'"]')) return;
   const card=document.createElement("a");
   card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(n);
@@ -901,14 +901,14 @@ function renderAllLocalAbhangCards(){
   archiveGrid.append(card);
  });
  const count=archiveGrid.querySelectorAll(".approvedCard[data-abhang]").length;
- if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते ३२५० • स्थानिक संग्रहातून उपलब्ध.";
- window.__santshreshthaArchive3250Rendered=true;
+ if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते ३३५० • स्थानिक संग्रहातून उपलब्ध.";
+ window.__santshreshthaArchive3350Rendered=true;
 }
 function runSantshreshtha3250Audit(){
- if(!window.__santshreshthaArchive3250Rendered) return;
- const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=3250&&typeof v==="string");
+ if(!window.__santshreshthaArchive3350Rendered) return;
+ const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=3350&&typeof v==="string");
  const keys=entries.map(([k])=>Number(k));
- const missing=[];for(let n=1;n<=3250;n++)if(!keys.includes(n))missing.push(n);
+ const missing=[];for(let n=1;n<=3350;n++)if(!keys.includes(n))missing.push(n);
  const duplicateKeys=[...new Set(keys.filter((n,i)=>keys.indexOf(n)!==i))];
  const localItems=[
   ...(window.__abhangLocal241290||[]),
