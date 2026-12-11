@@ -1164,4 +1164,28 @@ if(varkariSearchInput&&varkariGallery&&varkariSearchStatus){
  if(badge&&top&&badge.parentElement!==top) top.appendChild(badge);
 })();
 </script>
+
+<style>
+/* Refined vertical rhythm: close the hero-to-thought gap and lift saint portraits */
+@media(max-width:700px){
+ #daily-thought.soft{padding:14px 0 17px!important}
+ #daily-thought .head{margin:0 4px 5px!important}
+ #daily-thought .head .eyebrow{margin-bottom:2px!important}
+ #daily-thought .dailyThoughtHeadingRow{min-height:42px!important}
+ #daily-thought .dailyThoughtLayout{margin-top:0!important;align-items:center!important}
+ #daily-thought .dailyThoughtLayout>.dailySaintLeft,
+ #daily-thought .dailyThoughtLayout>.dailyVitthalRight{
+   height:214px!important;
+   transform:translateY(-15px)!important;
+   object-position:center center!important;
+ }
+ #daily-thought .dailyThoughtLayout>.dailyThoughtCard{align-self:center!important}
+ #daily-thought .photoNote{margin-top:7px!important;padding:6px 9px!important}
+}
+@media(max-width:380px){
+ #daily-thought.soft{padding-top:12px!important;padding-bottom:14px!important}
+ #daily-thought .dailyThoughtLayout>.dailySaintLeft,
+ #daily-thought .dailyThoughtLayout>.dailyVitthalRight{height:190px!important;transform:translateY(-12px)!important}
+}
+</style>
 </body></html>
