@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="mr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#32130d"><link rel="preload" as="image" href="assets/pandharpur-hero-premium.webp" fetchpriority="high">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#32130d">
 <meta name="description" content="संतश्रेष्ठ — वारकरी परंपरेचा डिजिटल परिवार आणि संत परंपरेचा डिजिटल प्रवास. संत ज्ञानेश्वर, नामदेव, एकनाथ, तुकाराम, जनाबाई, चोखामेळा यांचे चरित्र, संत साहित्य, वारकरी परंपरा, अभंग, कीर्तन आणि ग्रंथ अभ्यास."><meta property="og:type" content="website"><meta property="og:title" content="संतश्रेष्ठ | वारकरी परंपरेचा डिजिटल परिवार"><meta property="og:description" content="वारकरी परंपरेचा डिजिटल परिवार — महाराष्ट्राच्या संतपरंपरेचा, संतसाहित्याचा आणि विठ्ठलभक्तीच्या विचारांचा ज्ञानप्रवास."><meta property="og:url" content="https://santshreshtha.github.io/santshreshtha/"><link rel="canonical" href="https://santshreshtha.github.io/santshreshtha/"><meta property="og:image" content="https://santshreshtha.github.io/santshreshtha/assets/logo.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://santshreshtha.github.io/santshreshtha/assets/logo.webp">
 <title>संतश्रेष्ठ | वारकरी परंपरेचा डिजिटल परिवार</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Yatra+One&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
@@ -20,8 +20,6 @@ nav a{display:inline-flex;flex-direction:column;align-items:center;justify-conte
  nav.open{display:flex}nav a{display:block;text-align:left;padding:10px 12px;border-bottom:1px solid #f0e2cb;font-size:15px}
  nav a:before{display:inline-block;margin-right:12px;font-size:17px}
  .portrait{width:100%;height:auto;max-height:none;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:19px}
- .hero h1{font-size:clamp(30px,6.5vw,48px);margin:5px 0 8px;line-height:1.2}
- .hero h2{font-size:clamp(16px,3.2vw,22px);line-height:1.35;margin-bottom:8px}
  .hero p{font-size:clamp(12px,2.2vw,15px);line-height:1.55;margin:7px 0}.actions{justify-content:flex-start;gap:7px;margin-top:12px}
  .btn{font-size:12px;padding:9px 11px;gap:5px}
  #daily-thought{padding:42px 0 48px}
@@ -770,8 +768,7 @@ header{
 }
 @media(max-width:380px){
 }/* Final mobile refinement: keep the hero balanced on common phone widths. */
-@media(max-width:760px){
-}
+
 @media(max-width:390px){
 }
 @media(max-width:900px) and (min-width:701px){
@@ -784,21 +781,17 @@ header{
 
 
 /* Santshreshtha: final responsive hero refinement */
-@media (max-width:760px){
-}
+
 
 
 /* Santshreshtha: larger Vitthal and a more ornate Wari blessing plaque */
-@media (max-width:760px){
-}
+
 @media (max-width:390px){
 }
-@media (max-width:760px){
-}
+
 @media (max-width:390px){
 }
-@media (max-width:760px){
-}
+
 @media (max-width:390px){
 }
 
@@ -909,42 +902,7 @@ header{
 }
 
 .homeCategories{padding:48px 0 58px;background:linear-gradient(180deg,#fff8e9,#f3e1bd);border-top:1px solid #ead3a6;border-bottom:1px solid #dfc18a}.homeCategoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.homeCategoryGrid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:125px;padding:17px 10px;text-align:center;border:1px solid #e4c58d;border-radius:16px;background:linear-gradient(145deg,#fffdf7,#fff0d5);box-shadow:0 7px 18px #6a37101a;transition:.2s}.homeCategoryGrid a:hover{transform:translateY(-3px);border-color:#d99a4d}.homeCategoryGrid a span{font-size:25px}.homeCategoryGrid a b{color:#542719;font-size:17px}.homeCategoryGrid a small{color:#84664e;font-size:12px}@media(max-width:760px){.homeCategories{padding:38px 0 44px}.homeCategoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.homeCategoryGrid a{min-height:108px;padding:13px 8px}.homeCategoryGrid a b{font-size:15px}.homeCategoryGrid a small{font-size:11px}}
-/* SANTSHRESHTHA — CLEAN HERO REPLACEMENT */
-#home.santshreshtha-hero{
-  position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;
-  min-height:clamp(520px,54vw,700px);padding:clamp(54px,7vw,92px) 0;
-  color:#fff5df;background:#260d08 url("assets/pandharpur-hero-premium.webp") center 48%/cover no-repeat;
-  border-bottom:3px solid #d8aa5c;
-}
-#home.santshreshtha-hero::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,rgba(27,7,5,.88) 0%,rgba(35,9,6,.76) 38%,rgba(35,9,6,.35) 72%,rgba(25,6,5,.18) 100%);
-}
-#home.santshreshtha-hero .santshreshtha-hero__inner{position:relative;z-index:1;width:min(1180px,92%);margin-inline:auto}
-#home.santshreshtha-hero .santshreshtha-hero__content{width:min(680px,66%);padding:clamp(22px,3vw,38px);border:1px solid rgba(239,202,129,.42);border-radius:24px;background:linear-gradient(135deg,rgba(40,10,7,.78),rgba(40,10,7,.48));box-shadow:0 18px 55px rgba(10,3,2,.28);backdrop-filter:blur(3px)}
-#home.santshreshtha-hero .santshreshtha-hero__eyebrow{color:#f3d18a;font-size:clamp(13px,1.4vw,17px);font-weight:700;letter-spacing:1.2px}
-#home.santshreshtha-hero h1{margin:10px 0 4px;font-family:"Tiro Devanagari Marathi","Hind Vadodara",serif;font-size:clamp(52px,7vw,88px);line-height:1.2;font-weight:800;white-space:nowrap;color:#ffdc83;text-shadow:0 4px 20px rgba(0,0,0,.65)}
-#home.santshreshtha-hero h2{margin:8px 0 14px;color:#fff0d2;font-size:clamp(21px,2.5vw,32px);line-height:1.4}
-#home.santshreshtha-hero p{max-width:610px;margin:0;color:#f9ead3;font-size:clamp(16px,1.55vw,19px);line-height:1.8}
-#home.santshreshtha-hero .santshreshtha-hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:23px}
-#home.santshreshtha-hero .santshreshtha-hero__button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 19px;border-radius:999px;font-size:15px;font-weight:800;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
-#home.santshreshtha-hero .santshreshtha-hero__button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.28)}
-#home.santshreshtha-hero .santshreshtha-hero__button--gold{color:#43170c;background:linear-gradient(135deg,#ffe9ad,#d99a3e);border:1px solid #ffdf9c}
-#home.santshreshtha-hero .santshreshtha-hero__button--outline{color:#fff3dc;background:rgba(255,255,255,.08);border:1px solid rgba(255,230,184,.8)}
-#home.santshreshtha-hero .santshreshtha-hero__mantra{margin-top:20px;color:#f6d38a;font-family:"Tiro Devanagari Marathi",serif;font-size:clamp(21px,2.4vw,29px);font-weight:800;letter-spacing:.5px}
-@media(max-width:760px){
-  #home.santshreshtha-hero{min-height:650px;padding:38px 0;background-position:62% center}
-  #home.santshreshtha-hero::before{background:linear-gradient(180deg,rgba(26,7,5,.48) 0%,rgba(28,7,5,.70) 42%,rgba(25,6,5,.90) 100%)}
-  #home.santshreshtha-hero .santshreshtha-hero__inner{width:calc(100% - 28px)}
-  #home.santshreshtha-hero .santshreshtha-hero__content{width:100%;padding:22px 17px;text-align:center;border-radius:18px;background:rgba(39,9,6,.72)}
-  #home.santshreshtha-hero .santshreshtha-hero__eyebrow{font-size:12px;letter-spacing:.5px}
-  #home.santshreshtha-hero h1{font-size:clamp(43px,11vw,62px)}
-  #home.santshreshtha-hero h2{font-size:clamp(19px,5vw,24px)}
-  #home.santshreshtha-hero p{font-size:15px;line-height:1.7}
-  #home.santshreshtha-hero .santshreshtha-hero__actions{justify-content:center;gap:9px}
-  #home.santshreshtha-hero .santshreshtha-hero__button{width:100%;min-height:46px;font-size:14px}
-  #home.santshreshtha-hero .santshreshtha-hero__mantra{font-size:23px}
-}
+
 </style>
 
 <style>
@@ -954,21 +912,7 @@ header .nav>nav a:first-child>span:not(.navIcon){font-size:calc(1em + 5px)!impor
 </head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="index.html"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन"><a class="active" href="index.html"><span class="navIcon" aria-hidden="true">⌂</span><span>मुख्यपृष्ठ</span></a><a href="granth-sampada.html"><span class="navIcon" aria-hidden="true">📚</span><span>ग्रंथसंपदा</span></a><a href="sant-charitra.html"><span class="navIcon" aria-hidden="true">🙏</span><span>संतचरित्र</span></a><a href="warkari-parivar.html"><span class="navIcon" aria-hidden="true">🚩</span><span>वारकरी परंपरा व मानकरी</span></a><a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♫</span><span>अभंग व भावार्थ</span></a><a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">🛕</span><span>धार्मिक स्थळे</span></a><a href="videos.html"><span class="navIcon" aria-hidden="true">▶</span><span>व्हिडिओ</span></a><a href="events.html"><span class="navIcon" aria-hidden="true">▦</span><span>कार्यक्रम</span></a></nav></div></header>
-<main><section id="home" class="santshreshtha-hero" aria-label="संतश्रेष्ठ मुख्य परिचय">
-  <div class="wrap santshreshtha-hero__inner">
-    <div class="santshreshtha-hero__content">
-      <div class="santshreshtha-hero__eyebrow">॥ संतविचारांची अखंड परंपरा ॥</div>
-      <h1>संतश्रेष्ठ</h1>
-      <h2>संत परंपरेचा डिजिटल प्रवास</h2>
-      <p>भगवद्गीता, रामायण, महाभारत, तुकाराम गाथा, ज्ञानेश्वरी आणि भारतीय संत साहित्याचा सोपा व प्रेरणादायी अभ्यास.</p>
-      <div class="santshreshtha-hero__actions">
-        <a class="santshreshtha-hero__button santshreshtha-hero__button--gold" href="https://youtube.com/channel/UC7BSP0qO0ZomJJvxZOkndTQ" target="_blank" rel="noopener">▶ आमचे YouTube चॅनेल</a>
-        <a class="santshreshtha-hero__button santshreshtha-hero__button--outline" href="granth-sampada.html">▣ संत साहित्य वाचा</a>
-      </div>
-      <div class="santshreshtha-hero__mantra">॥ राम कृष्ण हरी ॥</div>
-    </div>
-  </div>
-</section>
+<main><div id="home" aria-hidden="true"></div>
 <section id="daily-thought" class="soft"><img class="dailySaintLeft" src="assets/tukaram-real.webp" alt="संत तुकाराम महाराज"><img class="dailyVitthalRight" src="assets/vitthal-real.webp" alt="पांडुरंग"><div class="wrap"><div class="head"><div class="eyebrow">दररोज एक नवा विचार • मनन आणि आचरण</div><h2>आजचा संतविचार</h2><p>संतवाङ्मयातील मूल्यांवर आधारित एक छोटा विचार — वाचा, मनन करा आणि जीवनात उतरवण्याचा प्रयत्न करा.</p></div><div class="dailyThoughtCard"><div class="dailyThoughtTop"><span>🪔 आजचे चिंतन</span><span id="dailyThoughtDate"></span></div><blockquote id="dailyThoughtText">जे दुःखी आहेत त्यांना आपले मानून आधार देणे, हीच खरी भक्ती आहे.</blockquote><p id="dailyThoughtMeaning">भक्ती केवळ पूजेत नसते; ती आपल्या वागण्यातून, करुणेतून आणि सेवेतून प्रकट होते.</p><div class="dailyThoughtFooter">॥ राम कृष्ण हरी ॥</div></div><p class="photoNote">टीप: येथे दिलेले दैनिक चिंतन संतविचारांवर आधारित संपादकीय मांडणी आहे; ते संतांचे शब्दशः उद्धरण नाही.</p></div></section>
 
 <section id="warkari-family" class="warkariFamily" aria-labelledby="warkariFamilyTitle">
