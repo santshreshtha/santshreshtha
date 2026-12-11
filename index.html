@@ -1095,4 +1095,45 @@ if(varkariSearchInput&&varkariGallery&&varkariSearchStatus){
  #daily-thought .dailyThoughtLayout>.dailyThoughtCard{padding:11px 7px!important}
 }
 </style>
+
+<style>
+/* DATE BADGE VISIBILITY OVERRIDE */
+#daily-thought .head{position:relative!important}
+#daily-thought .dailyThoughtHeadingRow{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;padding-right:0!important;min-height:44px!important}
+#daily-thought .dailyDateBadge{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;
+ width:auto!important;min-width:132px!important;max-width:42%!important;
+ height:auto!important;min-height:34px!important;overflow:visible!important;
+ align-items:center!important;justify-content:center!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+ color:#71301e!important;-webkit-text-fill-color:#71301e!important;
+ font-family:inherit!important;font-size:12px!important;font-weight:800!important;
+ line-height:1.35!important;text-align:center!important;padding:5px 7px!important;
+ background:#fff3d9!important;border:1px solid #c99a50!important;border-radius:10px!important;
+ z-index:8!important;clip:auto!important;letter-spacing:normal!important;
+}
+#daily-thought .dailyThoughtHeadingRow h2{margin:0!important;padding-right:0!important}
+@media(max-width:700px){
+ #daily-thought .dailyThoughtHeadingRow{justify-content:flex-start!important;padding-right:145px!important;min-height:52px!important}
+ #daily-thought .dailyThoughtHeadingRow h2{font-size:clamp(20px,5.2vw,27px)!important;white-space:nowrap!important}
+ #daily-thought .dailyDateBadge{min-width:126px!important;max-width:142px!important;font-size:11px!important;right:0!important}
+}
+@media(max-width:380px){
+ #daily-thought .dailyThoughtHeadingRow{padding-right:124px!important}
+ #daily-thought .dailyThoughtHeadingRow h2{font-size:19px!important}
+ #daily-thought .dailyDateBadge{min-width:116px!important;max-width:120px!important;font-size:10px!important;padding:4px 5px!important}
+}
+</style>
+<script>
+(function(){
+ const el=document.getElementById('dailyThoughtDate');
+ if(!el)return;
+ const weekdays=['रविवार','सोमवार','मंगळवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+ const months=['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'];
+ const marathiDigits=value=>String(value).replace(/[0-9]/g,d=>'०१२३४५६७८९'[Number(d)]);
+ const now=new Date();
+ el.textContent=weekdays[now.getDay()]+' • '+marathiDigits(now.getDate())+' '+months[now.getMonth()]+' '+marathiDigits(now.getFullYear());
+})();
+</script>
 </body></html>
