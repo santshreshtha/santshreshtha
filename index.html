@@ -1085,6 +1085,130 @@ header .nav>nav a:first-child>span:not(.navIcon){font-size:calc(1em + 5px)!impor
   #contact .contactBox{padding:19px 16px!important;border-radius:16px!important}
 }
 </style>
+
+<style>
+/* DEVOTIONAL VISUAL POLISH — below hero only; preserve the uploaded hero image and its layout. */
+/* A warmer temple-inspired palette: sindoor, antique gold, tulsi green and sacred ivory. */
+:root{
+ --wine:#64251d;--wine2:#81351f;--gold:#c18a3c;--cream:#fff7e8;
+ --paper:#fffdf6;--ink:#35251d;--muted:#665448;--line:#e5cfaa;
+}
+/* Daily reflection: gentle sunrise warmth and a clear devotional focal point. */
+#daily-thought.soft{
+ background-color:#f8e8ca!important;
+ background-image:radial-gradient(ellipse at 50% 0%,#fff9e9 0%,#f8e8ca 58%,#f1d9ad 100%)!important;
+ border-bottom:1px solid #d6ad68!important;
+}
+#daily-thought .head .eyebrow{color:#a35d25!important;letter-spacing:.04em}
+#daily-thought .head h2{color:#6b281d!important;text-shadow:0 1px #fff4dc}
+#daily-thought .dailyThoughtCard{
+ background:linear-gradient(145deg,#fffdf6 0%,#fff4df 58%,#f8e7c8 100%)!important;
+ border:1px solid #c99b55!important;
+ box-shadow:0 0 0 4px #e5c17b55,0 16px 34px #70401d20,inset 0 1px #fff!important;
+}
+#daily-thought .dailyThoughtCard blockquote{color:#64251d!important}
+#daily-thought .dailyThoughtFooter{color:#a15b25!important}
+#daily-thought .photoNote{background:#fff9ec!important;border-color:#e4c995!important;color:#765c43!important}
+/* Search: tulsi-leaf green with a subtle sacred-garden feel, visually distinct from Santvichar. */
+.searchBand{
+ background:linear-gradient(125deg,#dce9dc 0%,#edf2e5 46%,#d7e5d8 100%)!important;
+ background-image:radial-gradient(ellipse at 10% 20%,#ffffffa8 0%,transparent 42%),radial-gradient(ellipse at 92% 80%,#a9c5a433 0%,transparent 40%)!important;
+ border-top:1px solid #c4d5c1!important;border-bottom:1px solid #c4d5c1!important;
+}
+.searchPanel{background:linear-gradient(145deg,#fffef8,#f4f5e9)!important;border:1px solid #c6d6c0!important;box-shadow:0 12px 28px #25452c18,inset 0 1px #fff!important}
+.searchPanel .eyebrow{color:#55764e!important}
+.searchPanel h2{color:#31543a!important}
+.searchPanel p{color:#53634f!important}
+.searchArea input{border:1px solid #c2d3bd!important;background:#fffefa!important;color:#302b24!important}
+.searchButton{background:linear-gradient(135deg,#587d50,#31583d)!important;border:1px solid #426947!important;color:#fff9e9!important;box-shadow:0 4px 10px #31583d26!important}
+.searchResults a{color:#365c40!important;border-color:#d4e1cf!important;background:#fffefa!important}
+/* Main directory: temple parchment with saffron accents and individually clearer cards. */
+.homeCategories{
+ background:linear-gradient(180deg,#fff9ec 0%,#f8edda 52%,#f3e2c5 100%)!important;
+ border-top:1px solid #e8d2a9!important;border-bottom:1px solid #d8b77e!important;
+}
+.homeCategories .head .eyebrow{color:#a45f27!important}
+.homeCategories .head h2{color:#64251d!important;text-shadow:0 1px #fff7e8}
+.homeCategories .head p{color:#6b5848!important}
+.homeCategoryGrid a{
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(150deg,#fffefa 0%,#fff7e8 68%,#f9ecd5 100%)!important;
+ border:1px solid #e2c796!important;border-top:3px solid #c18a3c!important;
+ box-shadow:0 8px 20px #67401a15,inset 0 1px #fff!important;
+}
+.homeCategoryGrid a:nth-child(3n+2){border-top-color:#6c8a62!important}
+.homeCategoryGrid a:nth-child(3n){border-top-color:#a94f36!important}
+.homeCategoryGrid a span{
+ display:grid!important;place-items:center!important;width:48px!important;height:48px!important;
+ border-radius:50%!important;background:linear-gradient(145deg,#fff2d2,#f0d49b)!important;
+ border:1px solid #e1c17f!important;box-shadow:0 3px 9px #79501d18!important;
+}
+.homeCategoryGrid a:nth-child(3n+2) span{background:linear-gradient(145deg,#f0f5e9,#dce8d4)!important;border-color:#c7d7bd!important}
+.homeCategoryGrid a:nth-child(3n) span{background:linear-gradient(145deg,#fff0e6,#f3d5c4)!important;border-color:#e4c0a9!important}
+.homeCategoryGrid a b{color:#59281e!important;font-size:17px!important}
+.homeCategoryGrid a small{color:#78604b!important}
+.homeCategoryGrid a:hover{transform:translateY(-4px)!important;border-color:#c18a3c!important;box-shadow:0 13px 25px #67401a20!important}
+/* Devotional quote: deep temple-maroon, antique-gold frame, warm lettering. */
+.quote{
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(115deg,#2b100d 0%,#64271b 48%,#35140f 100%)!important;
+ border-top:3px solid #c79a52!important;border-bottom:3px solid #c79a52!important;
+}
+.quote:before,.quote:after{content:"✥";position:absolute;color:#e4bd7650;font-size:86px;line-height:1;pointer-events:none}
+.quote:before{left:5%;top:12%}.quote:after{right:5%;bottom:8%}
+.quote blockquote{color:#fff4dc!important;text-shadow:0 2px 12px #16080566}
+.quote p{color:#efc982!important;font-weight:700;letter-spacing:.08em}
+/* About: peaceful tulsi/temple courtyard palette. */
+#about.soft{
+ background:linear-gradient(135deg,#e8eee3 0%,#f5f3e7 52%,#e5ecdf 100%)!important;
+ border-top:1px solid #d2dfca!important;border-bottom:1px solid #d2dfca!important;
+}
+#about .eyebrow{color:#648052!important}
+#about h2{color:#3e5b40!important}
+#about p{color:#4f5b4c!important}
+#about .aboutPhoto{border:4px solid #fff9eb!important;box-shadow:0 12px 28px #344b3526!important}
+/* Contact: welcoming saffron/rose-gold, like a warm invitation to the Warkari family. */
+#contact.soft{
+ background:linear-gradient(135deg,#f5e7d8 0%,#fff7eb 50%,#f1dfcd 100%)!important;
+ border-top:1px solid #e7d0b8!important;
+}
+#contact .head .eyebrow{color:#a35d3d!important}
+#contact .head h2{color:#64251d!important}
+#contact .head p{color:#6b574a!important}
+#contact .contactBox{
+ background:linear-gradient(145deg,#fffefa 0%,#fff5e9 100%)!important;
+ border:1px solid #e5cdb5!important;border-top:3px solid #c18a3c!important;
+ box-shadow:0 10px 25px #5b352018,inset 0 1px #fff!important;
+}
+#contact .contactBox h3{color:#64251d!important}
+#contact .contactBox p{color:#655348!important}
+#contact .feedbackForm label{color:#70412d!important;font-weight:700!important}
+#contact .feedbackForm textarea{background:#fffefa!important;border:1px solid #dfc7af!important;color:#35251d!important;border-radius:12px!important}
+#contact .feedbackForm textarea:focus{border-color:#b77b48!important;box-shadow:0 0 0 3px #c9956330!important;outline:none!important}
+#contact .feedbackStatus{color:#796657!important}
+#contact .btn.gold{background:linear-gradient(135deg,#f0d18f,#c58a43)!important;color:#482919!important;border:1px solid #c28b45!important;box-shadow:0 4px 12px #86501c20!important}
+#contact .btn.outline{border-color:#c99563!important;color:#70402b!important}
+/* Footer: traditional dark maroon with an antique-gold divider. */
+footer{background:linear-gradient(110deg,#210b09,#542319 52%,#260d0a)!important;border-top:3px solid #bd8b49!important;color:#fff0d4!important}
+footer strong{color:#f4d28f!important}
+footer p{color:#e5c49a!important}
+footer small{color:#cdb18a!important}
+@media(max-width:700px){
+ .homeCategoryGrid a{min-height:116px!important;padding:13px 8px!important;gap:7px!important}
+ .homeCategoryGrid a span{width:43px!important;height:43px!important;font-size:23px!important}
+ .homeCategoryGrid a b{font-size:15px!important;line-height:1.45!important}
+ .homeCategoryGrid a small{font-size:11px!important;line-height:1.45!important}
+ .quote{padding:38px 0!important}
+ .quote:before,.quote:after{font-size:48px!important}
+ #about.soft,#contact.soft{padding:42px 0!important}
+ #about .two{gap:22px!important}
+ #about h2{font-size:29px!important;line-height:1.4!important}
+ #about p,#contact .contactBox p{font-size:15px!important;line-height:1.85!important}
+ #contact .contactGrid{gap:14px!important}
+ #contact .contactBox{padding:19px 16px!important;border-radius:17px!important}
+}
+@media(prefers-reduced-motion:reduce){.homeCategoryGrid a{transition:none!important}}
+</style>
 </head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="index.html"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन"><a class="active" href="index.html"><span class="navIcon" aria-hidden="true">⌂</span><span>मुख्यपृष्ठ</span></a><a href="granth-sampada.html"><span class="navIcon" aria-hidden="true">📚</span><span>ग्रंथसंपदा</span></a><a href="sant-charitra.html"><span class="navIcon" aria-hidden="true">🙏</span><span>संतचरित्र</span></a><a href="warkari-parivar.html"><span class="navIcon" aria-hidden="true">🚩</span><span>वारकरी परंपरा व मानकरी</span></a><a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♫</span><span>अभंग व भावार्थ</span></a><a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">🛕</span><span>धार्मिक स्थळे</span></a><a href="videos.html"><span class="navIcon" aria-hidden="true">▶</span><span>व्हिडिओ</span></a><a href="events.html"><span class="navIcon" aria-hidden="true">▦</span><span>कार्यक्रम</span></a></nav></div></header>
