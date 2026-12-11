@@ -1291,9 +1291,9 @@ if(varkariSearchInput&&varkariGallery&&varkariSearchStatus){
    const tithiName=tithi.name_hi||tithi.name||'';
    const dateLabel=marathiDigits(dateObj.getDate())+' '+new Intl.DateTimeFormat('mr-IN',{month:'long',timeZone:'Asia/Kolkata'}).format(dateObj);
    badge.replaceChildren();
-   addLine(badge,'panchang-line-main',weekday+' • '+dateLabel+' '+marathiDigits(dateObj.getFullYear()));
-   addLine(badge,'panchang-line-sub',month+' • '+paksha+' '+tithiName);
-   addLine(badge,'panchang-line-date','शके '+marathiDigits(d.shaka_samvat));
+   addLine(badge,'panchang-line-main',weekday+' • '+dateLabel);
+   addLine(badge,'panchang-line-sub',month+' • '+paksha);
+   addLine(badge,'panchang-line-date',tithiName+' • शके '+marathiDigits(d.shaka_samvat));
  };
  showFallback();
  loadPanchang().catch(()=>{addLine(badge,'panchang-credit','पंचांग माहिती सध्या उपलब्ध नाही');});
@@ -1301,34 +1301,34 @@ if(varkariSearchInput&&varkariGallery&&varkariSearchStatus){
 </script>
 
 <style>
-/* Final balanced Panchang badge: readable Marathi text in a compact card */
+/* Final compact three-line Panchang badge: balanced beside the thought label */
 #daily-thought .dailyThoughtTop .dailyDateBadge{
- flex-basis:60%!important;max-width:60%!important;
- padding:7px 8px!important;gap:3px!important;
+ flex-basis:60%!important;max-width:60%!important;min-width:0!important;
+ padding:6px 8px!important;gap:2px!important;
 }
 #daily-thought .dailyDateBadge .panchang-line-main{
- font-size:12px!important;line-height:1.35!important;font-weight:800!important;
+ font-size:11px!important;line-height:1.3!important;font-weight:800!important;
 }
 #daily-thought .dailyDateBadge .panchang-line-sub{
- font-size:11px!important;line-height:1.35!important;font-weight:700!important;
+ font-size:10px!important;line-height:1.3!important;font-weight:700!important;
 }
 #daily-thought .dailyDateBadge .panchang-line-date{
- font-size:10px!important;line-height:1.3!important;
+ font-size:10px!important;line-height:1.3!important;font-weight:700!important;
 }
 @media(max-width:700px){
  #daily-thought .dailyThoughtTop .dailyDateBadge{
   flex-basis:60%!important;max-width:60%!important;padding:6px 7px!important;
  }
- #daily-thought .dailyDateBadge .panchang-line-main{font-size:12px!important}
- #daily-thought .dailyDateBadge .panchang-line-sub{font-size:11px!important}
+ #daily-thought .dailyDateBadge .panchang-line-main{font-size:11px!important}
+ #daily-thought .dailyDateBadge .panchang-line-sub{font-size:10px!important}
  #daily-thought .dailyDateBadge .panchang-line-date{font-size:10px!important}
 }
 @media(max-width:380px){
  #daily-thought .dailyThoughtTop .dailyDateBadge{
   flex-basis:59%!important;max-width:59%!important;padding:5px 6px!important;
  }
- #daily-thought .dailyDateBadge .panchang-line-main{font-size:11px!important}
- #daily-thought .dailyDateBadge .panchang-line-sub{font-size:10px!important}
+ #daily-thought .dailyDateBadge .panchang-line-main{font-size:10px!important}
+ #daily-thought .dailyDateBadge .panchang-line-sub{font-size:9px!important}
  #daily-thought .dailyDateBadge .panchang-line-date{font-size:9px!important}
 }
 </style>
