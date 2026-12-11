@@ -1699,4 +1699,37 @@ footer small{color:#cdb18a!important}
 @media(prefers-reduced-motion:reduce){.homeCategoryGrid a{transition:none!important}}
 </style>
 
+
+<style>
+/* Final mobile and contact-card polish: keep all existing sections and artwork intact. */
+@media(min-width:701px){
+  #about .aboutPhoto{
+    max-width:280px!important;
+    height:280px!important;
+  }
+}
+@media(max-width:700px){
+  #about .aboutPhoto{
+    display:block!important;
+    width:100%!important;
+    max-width:230px!important;
+    height:230px!important;
+    margin:0 auto!important;
+    object-fit:contain!important;
+  }
+}
+#contact .contactGrid{
+  align-items:start!important;
+}
+#contact .contactBox{
+  height:auto!important;
+  min-height:0!important;
+  align-self:start!important;
+}
+@media(max-width:700px){
+  #contact .contactGrid{gap:14px!important}
+  #contact .contactBox{padding:20px!important}
+}
+</style>
+
 </body></html>
