@@ -1235,4 +1235,70 @@ if(varkariSearchInput&&varkariGallery&&varkariSearchStatus){
  #daily-thought .dailyThoughtTop .dailyDateBadge{font-size:8px!important;padding:4px!important}
 }
 </style>
+
+<style>
+/* LIVE MARATHI PANCHANG: compact badge inside the daily-thought card */
+#daily-thought .dailyThoughtTop{align-items:flex-start!important}
+#daily-thought .dailyThoughtTop .dailyDateBadge{
+ display:flex!important;flex-direction:column!important;align-items:flex-end!important;
+ gap:2px!important;max-width:66%!important;min-width:0!important;
+ padding:6px 8px!important;white-space:normal!important;text-align:right!important;
+ line-height:1.25!important;font-size:10px!important;
+}
+#daily-thought .dailyDateBadge .panchang-line-main{font-weight:800!important;font-size:10px!important}
+#daily-thought .dailyDateBadge .panchang-line-sub{font-weight:700!important;font-size:9px!important}
+#daily-thought .dailyDateBadge .panchang-line-date{font-size:9px!important;opacity:.9}
+#daily-thought .dailyDateBadge .panchang-credit{font-size:8px!important;font-weight:600!important}
+#daily-thought .dailyDateBadge .panchang-credit a{color:inherit!important;text-decoration:underline!important}
+@media(max-width:380px){
+ #daily-thought .dailyThoughtTop .dailyDateBadge{max-width:68%!important;padding:5px 6px!important}
+ #daily-thought .dailyDateBadge .panchang-line-main{font-size:9px!important}
+ #daily-thought .dailyDateBadge .panchang-line-sub,
+ #daily-thought .dailyDateBadge .panchang-line-date{font-size:8px!important}
+}
+</style>
+<script>
+/* LIVE MARATHI PANCHANG BADGE — Pune, sunrise-based daily Panchang */
+(function(){
+ const badge=document.getElementById('dailyThoughtDate');
+ if(!badge)return;
+ const weekdays=['रविवार','सोमवार','मंगळवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+ const marathiDigits=value=>String(value).replace(/[0-9]/g,d=>'०१२३४५६७८९'[Number(d)]);
+ const getISTDate=()=>{
+   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+   const v={};parts.forEach(p=>{if(p.type!=='literal')v[p.type]=p.value});
+   return v.year+'-'+v.month+'-'+v.day;
+ };
+ const addLine=(parent,className,text)=>{
+   const el=document.createElement('span');el.className=className;el.textContent=text;parent.appendChild(el);return el;
+ };
+ const showFallback=()=>{
+   const now=new Date();
+   badge.textContent=weekdays[now.getDay()]+' • '+marathiDigits(now.getDate())+' '+marathiDigits(now.getFullYear());
+ };
+ const loadPanchang=async()=>{
+   const date=getISTDate();
+   const response=await fetch('https://astrodeekssha.in/api/panchang?date='+encodeURIComponent(date)+'&city=pune',{cache:'no-store'});
+   if(!response.ok)throw new Error('Panchang service unavailable');
+   const json=await response.json();
+   const d=json&&json.data;
+   if(!d||!d.tithi||!d.tithi.length||!d.hindu_month)throw new Error('Incomplete Panchang data');
+   const dateObj=new Date(date+'T12:00:00+05:30');
+   const weekday=weekdays[dateObj.getDay()];
+   const tithi=d.tithi[0];
+   const paksha=tithi.paksha==='Shukla'?'शुक्ल पक्ष':(tithi.paksha==='Krishna'?'कृष्ण पक्ष':tithi.paksha);
+   const month=d.hindu_month.amanta_hi||d.hindu_month.purnimanta_hi||d.hindu_month.amanta||'';
+   const tithiName=tithi.name_hi||tithi.name||'';
+   const dateLabel=marathiDigits(dateObj.getDate())+' '+new Intl.DateTimeFormat('mr-IN',{month:'long',timeZone:'Asia/Kolkata'}).format(dateObj);
+   badge.replaceChildren();
+   addLine(badge,'panchang-line-main',weekday+' • '+paksha+' '+tithiName);
+   addLine(badge,'panchang-line-sub',month+' • शके '+marathiDigits(d.shaka_samvat));
+   addLine(badge,'panchang-line-date',dateLabel+' • '+marathiDigits(dateObj.getFullYear()));
+   const credit=addLine(badge,'panchang-credit','पंचांग स्रोत: Astro Deekssha');
+   const link=document.createElement('a');link.href='https://astrodeekssha.in/panchang-api';link.target='_blank';link.rel='noopener noreferrer';link.textContent='स्रोत';credit.textContent='पंचांग स्रोत: ';credit.appendChild(link);
+ };
+ showFallback();
+ loadPanchang().catch(()=>{addLine(badge,'panchang-credit','पंचांग माहिती सध्या उपलब्ध नाही');});
+})();
+</script>
 </body></html>
