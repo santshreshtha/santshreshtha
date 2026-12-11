@@ -1301,35 +1301,35 @@ if(varkariSearchInput&&varkariGallery&&varkariSearchStatus){
 </script>
 
 <style>
-/* Final compact three-line Panchang badge: balanced beside the thought label */
+/* Final readable three-line Panchang badge with balanced mobile sizing */
 #daily-thought .dailyThoughtTop .dailyDateBadge{
- flex-basis:60%!important;max-width:60%!important;min-width:0!important;
- padding:6px 8px!important;gap:2px!important;
+ flex-basis:62%!important;max-width:62%!important;min-width:0!important;
+ padding:6px 8px!important;gap:3px!important;
 }
 #daily-thought .dailyDateBadge .panchang-line-main{
- font-size:11px!important;line-height:1.3!important;font-weight:800!important;
+ font-size:12px!important;line-height:1.35!important;font-weight:800!important;
 }
 #daily-thought .dailyDateBadge .panchang-line-sub{
- font-size:10px!important;line-height:1.3!important;font-weight:700!important;
+ font-size:11px!important;line-height:1.35!important;font-weight:700!important;
 }
 #daily-thought .dailyDateBadge .panchang-line-date{
- font-size:10px!important;line-height:1.3!important;font-weight:700!important;
+ font-size:11px!important;line-height:1.35!important;font-weight:700!important;
 }
 @media(max-width:700px){
  #daily-thought .dailyThoughtTop .dailyDateBadge{
-  flex-basis:60%!important;max-width:60%!important;padding:6px 7px!important;
+  flex-basis:62%!important;max-width:62%!important;padding:6px 7px!important;
+ }
+ #daily-thought .dailyDateBadge .panchang-line-main{font-size:12px!important}
+ #daily-thought .dailyDateBadge .panchang-line-sub{font-size:11px!important}
+ #daily-thought .dailyDateBadge .panchang-line-date{font-size:11px!important}
+}
+@media(max-width:380px){
+ #daily-thought .dailyThoughtTop .dailyDateBadge{
+  flex-basis:61%!important;max-width:61%!important;padding:5px 6px!important;
  }
  #daily-thought .dailyDateBadge .panchang-line-main{font-size:11px!important}
  #daily-thought .dailyDateBadge .panchang-line-sub{font-size:10px!important}
  #daily-thought .dailyDateBadge .panchang-line-date{font-size:10px!important}
-}
-@media(max-width:380px){
- #daily-thought .dailyThoughtTop .dailyDateBadge{
-  flex-basis:59%!important;max-width:59%!important;padding:5px 6px!important;
- }
- #daily-thought .dailyDateBadge .panchang-line-main{font-size:10px!important}
- #daily-thought .dailyDateBadge .panchang-line-sub{font-size:9px!important}
- #daily-thought .dailyDateBadge .panchang-line-date{font-size:9px!important}
 }
 </style>
 </body></html>
