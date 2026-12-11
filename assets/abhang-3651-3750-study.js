@@ -24,7 +24,7 @@ records.forEach(p=>{
 });
 window.__santshreshthaAbhangCustom18to22=custom;
 const extra=window.__abhangExtra391440||{};
-if(typeof window.makeAbhang241340Study==="function") records.forEach(p=>{extra[String(p.number)]=window.makeAbhang241340Study(p);});
+if(typeof window.makeAbhang241340Study==="function") records.forEach(p=>{extra[String(p.number)]=window.makeAbhang241340Study(p).replace("मूळ पाठ: विकिस्रोत — गाथा १ ते ३०० (अभंग २४१–३००) आणि गाथा ३०१ ते ६०० (अभंग ३०१–३४०).","पाठसंदर्भ: मराठी विकिस्रोत — तुकाराम गाथा, गाथा ३६०१ ते ३९००; तुलना-संदर्भ: वेबदुनिया मराठी, तुकाराम गाथा अभंग ३५०१ ते ४०००. वाचकांसाठी संपूर्ण अभंगपाठ या संकेतस्थळाच्या स्थानिक फाइलमधून उपलब्ध आहे.");});
 window.__abhangExtra391440=extra;
 window.__santshreshtha36513750StudyReady=true;
 window.dispatchEvent(new Event("santshreshthaAbhangsReady"));
