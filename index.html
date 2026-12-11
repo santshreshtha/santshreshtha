@@ -961,6 +961,130 @@ header .nav>nav a:first-child>span:not(.navIcon){font-size:calc(1em + 5px)!impor
 }
 </style>
 
+
+<style>
+/* SANTSHRESHTHA HOMEPAGE COLOR SYSTEM — below the hero only. Hero artwork and layout remain untouched. */
+:root{
+  --wine:#54251b;
+  --wine2:#713522;
+  --gold:#bd8740;
+  --cream:#fff8eb;
+  --paper:#fffdf7;
+  --ink:#30231c;
+  --muted:#66564a;
+  --line:#e5d2b3;
+}
+/* Daily Santvichar: preserve its existing background and card treatment. */
+#daily-thought .head .eyebrow{color:#9a672f}
+#daily-thought .head h2{color:#682b20}
+#daily-thought .dailyThoughtCard blockquote{color:#57271e}
+#daily-thought .dailyThoughtCard>p{color:#59483c}
+#daily-thought .dailyThoughtFooter{color:#98602d}
+/* Search: a separate, calm sage section so it reads as a new destination. */
+.searchBand{
+  background:linear-gradient(135deg,#e6eee5 0%,#f1f3e8 48%,#e4ebe2 100%)!important;
+  background-image:radial-gradient(circle at 8% 18%,#ffffffa8 0 2px,transparent 3px),radial-gradient(circle at 92% 82%,#b7cbb733 0 2px,transparent 3px)!important;
+  border-top:1px solid #d4e0d1!important;
+  border-bottom:1px solid #d4e0d1!important;
+  padding:30px 0 34px!important;
+}
+.searchPanel{
+  background:linear-gradient(145deg,#fffdf7 0%,#f8f5e9 100%)!important;
+  border:1px solid #d5dfce!important;
+  box-shadow:0 12px 28px #344b3514, inset 0 1px #ffffff!important;
+}
+.searchPanel .eyebrow{color:#58734f!important}
+.searchPanel h2{color:#3d5944!important}
+.searchPanel p{color:#5e6658!important}
+.searchArea input{border-color:#cbd7c5!important;background:#fffefa!important;color:#302b24!important}
+.searchArea input:focus{border-color:#688b65!important;box-shadow:0 0 0 3px #8eaf8733!important}
+.searchButton{background:linear-gradient(135deg,#52744f,#34583e)!important;color:#fffdf3!important;border:1px solid #426443!important}
+.searchResults{color:#586553!important}
+.searchResults a{background:#fffefa!important;border-color:#dce5d6!important;color:#3f5d43!important}
+.searchResults a:hover{border-color:#86a27b!important;background:#f6faef!important}
+/* Knowledge categories: warm parchment, with clearer text hierarchy. */
+.homeCategories{
+  background:linear-gradient(180deg,#fff9ec 0%,#f8edda 100%)!important;
+  border-top:1px solid #ead8b8!important;
+  border-bottom:1px solid #e2c99f!important;
+}
+.homeCategories .head .eyebrow{color:#a36a32!important}
+.homeCategories .head h2{color:#54251b!important}
+.homeCategories .head p{color:#6d5b4b!important}
+.homeCategoryGrid a{
+  background:linear-gradient(145deg,#fffefa 0%,#fff5e4 100%)!important;
+  border-color:#e6d2ad!important;
+  box-shadow:0 7px 18px #67401a12, inset 0 1px #ffffff!important;
+}
+.homeCategoryGrid a:hover{border-color:#c99651!important;box-shadow:0 10px 22px #67401a1c!important}
+.homeCategoryGrid a span{filter:saturate(.88)}
+.homeCategoryGrid a b{color:#593024!important}
+.homeCategoryGrid a small{color:#786451!important}
+/* Inspirational quote: retain the devotional wine identity and sharpen contrast. */
+.quote{
+  background:linear-gradient(110deg,#2b100d 0%,#542319 52%,#35140f 100%)!important;
+  border-top:3px solid #c18a43!important;
+  border-bottom:3px solid #c18a43!important;
+}
+.quote blockquote{color:#fff5df!important;text-shadow:0 2px 12px #16080555}
+.quote p{color:#efc982!important}
+/* About: quiet sage tint to distinguish it from the parchment sections. */
+#about.soft{
+  background:linear-gradient(135deg,#edf1e7 0%,#f7f4e8 55%,#e8eee4 100%)!important;
+  border-top:1px solid #d9e1d1!important;
+}
+#about .eyebrow{color:#58734f!important}
+#about h2{color:#3d5944!important}
+#about p{color:#4f5b4d!important}
+#about .aboutPhoto{border-color:#c6d3bc!important;box-shadow:0 14px 30px #344b351c!important}
+/* Contact: light warm rose/ivory, with accessible form and card contrast. */
+#contact.soft{
+  background:linear-gradient(135deg,#f7eee5 0%,#fff8ed 55%,#f4e8dc 100%)!important;
+  border-top:1px solid #ead9c8!important;
+}
+#contact .head .eyebrow{color:#a26343!important}
+#contact .head h2{color:#54251b!important}
+#contact .head p{color:#6b584d!important}
+#contact .contactBox{
+  background:linear-gradient(145deg,#fffefa,#fff7ed)!important;
+  border-color:#e7d4c1!important;
+  box-shadow:0 10px 25px #5b352015!important;
+}
+#contact .contactBox h3{color:#54251b!important}
+#contact .contactBox p{color:#655449!important}
+#contact .feedbackForm label{color:#5c3829!important;font-weight:700}
+#contact .feedbackForm textarea{
+  width:100%;max-width:100%;border:1px solid #dfcbb8!important;border-radius:12px!important;
+  background:#fffefa!important;color:#30231c!important;padding:12px 14px!important;
+  font:16px "Hind Vadodara",sans-serif!important;line-height:1.7!important;
+}
+#contact .feedbackForm textarea:focus{outline:none;border-color:#b77b48!important;box-shadow:0 0 0 3px #c9956330!important}
+#contact .feedbackStatus{color:#796657!important}
+#contact .btn.gold{background:linear-gradient(135deg,#e9c27b,#c58a43)!important;color:#3b2116!important}
+#contact .btn.outline{border-color:#c99563!important;color:#70402b!important}
+/* Comfortable rhythm and readable type on narrow screens. */
+.homeCategories .head h2,#contact .head h2{line-height:1.35}
+@media(max-width:700px){
+  .searchBand{padding:20px 0 24px!important}
+  .searchPanel{gap:14px!important;border-radius:18px!important;padding:18px 15px!important}
+  .searchPanel h2{font-size:24px!important;line-height:1.4!important}
+  .searchPanel p{font-size:14px!important;line-height:1.75!important}
+  .searchArea input{font-size:15px!important;padding:13px 14px!important}
+  .homeCategories{padding:34px 0 40px!important}
+  .homeCategories .head{margin-bottom:24px!important}
+  .homeCategories .head h2{font-size:28px!important}
+  .homeCategories .head p{font-size:14px!important;line-height:1.75!important}
+  .homeCategoryGrid a{border-radius:15px!important}
+  .quote{padding:38px 0!important}
+  #about.soft,#contact.soft{padding:42px 0!important}
+  #about .two{gap:22px!important}
+  #about .aboutPhoto{max-width:260px!important;height:260px!important;display:block;margin:0 auto!important}
+  #about h2{font-size:29px!important;line-height:1.4!important}
+  #about p,#contact .contactBox p{font-size:15px!important;line-height:1.8!important}
+  #contact .contactGrid{gap:13px!important}
+  #contact .contactBox{padding:19px 16px!important;border-radius:16px!important}
+}
+</style>
 </head><body>
 <div class="top"><div class="wrap"><span>॥ श्री विठ्ठलाय नमः ॥</span><span>भक्ती • ज्ञान • सेवा • वारकरी परंपरा</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="index.html"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ अधिकृत लोगो"><span class="brandName">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><button class="toggle" aria-label="मेनू" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav aria-label="मुख्य नेव्हिगेशन"><a class="active" href="index.html"><span class="navIcon" aria-hidden="true">⌂</span><span>मुख्यपृष्ठ</span></a><a href="granth-sampada.html"><span class="navIcon" aria-hidden="true">📚</span><span>ग्रंथसंपदा</span></a><a href="sant-charitra.html"><span class="navIcon" aria-hidden="true">🙏</span><span>संतचरित्र</span></a><a href="warkari-parivar.html"><span class="navIcon" aria-hidden="true">🚩</span><span>वारकरी परंपरा व मानकरी</span></a><a href="abhang-sangrah.html"><span class="navIcon" aria-hidden="true">♫</span><span>अभंग व भावार्थ</span></a><a href="sant-tirthakshetre.html"><span class="navIcon" aria-hidden="true">🛕</span><span>धार्मिक स्थळे</span></a><a href="videos.html"><span class="navIcon" aria-hidden="true">▶</span><span>व्हिडिओ</span></a><a href="events.html"><span class="navIcon" aria-hidden="true">▦</span><span>कार्यक्रम</span></a></nav></div></header>
