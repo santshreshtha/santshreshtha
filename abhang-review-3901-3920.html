@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>तुकाराम गाथा — अभंग पुनर्तपासणी पूर्वदृश्य</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f2eb;color:#29251f;font-family:system-ui,"Noto Sans Devanagari",sans-serif;line-height:1.8}
+header{background:#4b3024;color:#fff;padding:28px 18px;text-align:center}header h1{margin:0;font-size:clamp(24px,4vw,36px)}header p{margin:8px auto 0;max-width:850px}
+.notice{max-width:1050px;margin:18px auto;padding:14px 18px;border:1px solid #b98943;background:#fff8e8;border-radius:12px;color:#5d431e}
+main{max-width:1050px;margin:18px auto;padding:0 14px 40px}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+input{font:inherit;padding:10px 12px;border:1px solid #c9c1b5;border-radius:9px;min-width:220px;flex:1}
+.count{color:#62594e;font-size:14px}.card{background:#fff;border:1px solid #e3ddd3;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #3322110a}
+.card h2{margin:0 0 8px;color:#6a3d24;font-size:22px}.theme{color:#78654e;font-size:14px;margin-bottom:10px}.poem{white-space:pre-line;font-size:18px;line-height:2.05;border-top:1px solid #eee6db;border-bottom:1px solid #eee6db;padding:12px 0;margin:12px 0}
+.note{font-size:14px;color:#62594e}.tag{display:inline-block;background:#eee7dc;padding:3px 9px;border-radius:30px;font-size:12px}
+@media(min-width:700px){.card{padding:22px 26px}.poem{font-size:20px}}
+</style>
+</head>
+<body>
+<header><h1>तुकाराम गाथा — अभंग पुनर्तपासणी</h1><p>अभंग ३९०१ ते ३९२० • वाचनासाठी तात्पुरते पूर्वदृश्य</p></header>
+<div class="notice"><strong>महत्त्वाची सूचना:</strong> ही स्रोत-पडताळणीची मसुदा प्रत आहे; अधिकृत/अंतिम गाथा म्हणून समजू नये. मुद्रित गाथेशी अंतिम शब्दशः पडताळणी आणि २२ अभ्यासविभाग पूर्ण होईपर्यंत हा मजकूर मंजूर संग्रहात समाविष्ट केलेला नाही. मूळ वेबसाइटचे Master Design व मुखपृष्ठ यात बदल केलेला नाही.</div>
+<main>
+<div class="tools"><input id="filter" type="search" placeholder="अभंग क्रमांक किंवा शब्द शोधा…"><span class="count" id="count">मजकूर लोड होत आहे…</span></div>
+<div id="items" aria-live="polite"></div>
+</main>
+<script src="assets/abhang-3901-3910-review.js"></script>
+<script src="assets/abhang-3911-3920-review.js"></script>
+<script>
+(function(){
+ const all=[...(window.__abhangReview39013910||[]),...(window.__abhangReview39113920||[])].sort((a,b)=>a.number-b.number);
+ const host=document.getElementById('items'),filter=document.getElementById('filter'),count=document.getElementById('count');
+ function render(){
+  const q=filter.value.trim().toLocaleLowerCase();
+  const rows=all.filter(x=>String(x.number).includes(q)||x.text.toLocaleLowerCase().includes(q)||String(x.theme||'').toLocaleLowerCase().includes(q));
+  count.textContent=rows.length+' / '+all.length+' अभंग दाखवत आहे';
+  host.replaceChildren();
+  if(!rows.length){host.textContent='या शोधासाठी अभंग सापडला नाही.';return;}
+  rows.forEach(x=>{
+   const card=document.createElement('article');card.className='card';
+   const h=document.createElement('h2');h.textContent='अभंग क्रमांक '+x.number;
+   const theme=document.createElement('div');theme.className='theme';theme.textContent=x.theme||'विषय नोंद प्रलंबित';
+   const poem=document.createElement('div');poem.className='poem';poem.textContent=x.text;
+   const tag=document.createElement('span');tag.className='tag';tag.textContent='पुनर्तपासणी मसुदा';
+   const note=document.createElement('p');note.className='note';note.textContent=x.reviewNote||'मुद्रित गाथेशी अंतिम ताळमेळ बाकी.';
+   card.append(h,theme,poem,tag,note);host.append(card);
+  });
+ }
+ filter.addEventListener('input',render);
+ if(!all.length){count.textContent='मसुदा फाइल्स लोड झाल्या नाहीत. GitHub वर फाइल्स तपासा.';}else{render();}
+})();
+</script>
+</body></html>
