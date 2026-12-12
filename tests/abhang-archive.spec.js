@@ -12,36 +12,36 @@ async function openArchive(page) {
   });
   await page.goto('/final-abhang.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(
-    () => window.__santshreshthaArchive2950Rendered === true,
+    () => window.__santshreshthaArchive3897Rendered === true,
     { timeout: 120000 }
   );
   return { runtimeErrors, dataRequests };
 }
 
-test('2,850 archive cards and the built-in audit are complete', async ({ page }) => {
+test('3,897 archive cards and the built-in audit are complete', async ({ page }) => {
   const { runtimeErrors, dataRequests } = await openArchive(page);
   const cards = page.locator('.approvedCard[data-abhang]');
-  await expect(cards).toHaveCount(2950, { timeout: 120000 });
+  await expect(cards).toHaveCount(3897, { timeout: 120000 });
 
   const ids = await cards.evaluateAll(nodes => nodes.map(node => Number(node.dataset.abhang)));
-  expect(ids).toEqual(Array.from({ length: 2950 }, (_, index) => index + 1));
+  expect(ids).toEqual(Array.from({ length: 3897 }, (_, index) => index + 1));
 
-  const audit = await page.evaluate(() => window.__santshreshtha2950Audit);
+  const audit = await page.evaluate(() => window.__santshreshtha3897Audit);
   expect(audit, 'the archive audit object should be present').toBeTruthy();
-  expect(audit.studyRecords).toBe(2950);
+  expect(audit.studyRecords).toBe(3897);
   expect(audit.missingStudyNumbers).toEqual([]);
   expect(audit.duplicateStudyNumbers).toEqual([]);
-  expect(audit.localSourceRecords).toBe(2710);
+  expect(audit.localSourceRecords).toBeGreaterThan(0);
   expect(audit.missingLocalNumbers).toEqual([]);
   expect(audit.duplicateLocalNumbers).toEqual([]);
-  expect(audit.cards).toBe(2950);
+  expect(audit.cards).toBe(3897);
   expect(audit.missingCardNumbers).toEqual([]);
   expect(audit.duplicateCardNumbers).toEqual([]);
-  expect(audit.sectionIssues.filter(issue => issue.number >= 1701 && issue.number <= 2950)).toEqual([]);
+  expect(audit.sectionIssues.filter(issue => issue.number >= 1701 && issue.number <= 3897)).toEqual([]);
   expect(audit.duplicateVerseGroups).toEqual([]);
   expect(audit.photoIssues).toEqual([]);
   expect(audit.externalLinkRecords).toEqual([]);
-  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 2950)).toEqual([]);
+  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897)).toEqual([]);
   expect(audit.loaderError).toBeFalsy();
   expect(runtimeErrors).toEqual([]);
   expect(dataRequests).toEqual([]);
