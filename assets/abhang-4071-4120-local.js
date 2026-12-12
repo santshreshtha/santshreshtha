@@ -9,7 +9,7 @@ const items=raw.map(([number,theme,text])=>({
  number, lines:text.split(/\n+/).filter(Boolean),
  title:text.split(/\n+/).filter(Boolean)[0]||("अभंग "+number),
  theme, source:"TransLiteral • तुकाराम गाथा अभंग संग्रह ४००१–४२००",
- sourceUrl:"https://www.transliteral.org/pages/z71130222721/view",
+ sourceUrl:number<=4100?"https://www.transliteral.org/pages/z71130222721/view":"https://www.transliteral.org/pages/z71130222941/view",
  sourceNote:"ऑनलाइन पाठावरून लिप्यंतरित; मुद्रित चिकित्सक आवृत्तीशी शब्दरूप-पडताळणी आवश्यक."
 }));
 if(items.length!==50) throw new Error("Expected 50 records");
