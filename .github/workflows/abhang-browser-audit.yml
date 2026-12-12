@@ -9,6 +9,7 @@ on:
       - "final-abhang.html"
       - "abhang-detail.html"
       - "assets/abhang-*-static.js"
+      - "assets/abhang-archive-recovery.js"
       - "assets/*study*.js"
       - "tests/**"
       - "playwright.config.js"
