@@ -1,5 +1,6 @@
 /* Santshreshtha — resilient local archive recovery and card navigation.
-   Reuses the already-loaded local batch assets and the existing Master Design. */
+   Keeps the approved Master Design; sorts cards by Gatha number and uses
+   capture-phase delegation so dynamically inserted cards always open. */
 (function(){
 "use strict";
 const grid=document.querySelector(".approvedGrid");
@@ -33,7 +34,7 @@ function itemLines(item){
 function studyFor(n,item){
  let html=studies[String(n)];
  if(typeof html==="string"&&html.trim()) return html;
- const lines=itemLines(item);
+ const lines=itemLines(item||{});
  if(typeof window.makeAbhang241340Study==="function"&&lines.length){
   try{return window.makeAbhang241340Study({number:n,lines,title:item.title||lines[0]});}catch(e){}
  }
@@ -53,27 +54,36 @@ byNumber.forEach((item,n)=>{
  card.append(no,title,theme,open);
  grid.append(card);
 });
+/* Batch files are not guaranteed to execute in numeric order. Reorder the
+   finished cards by their actual Gatha number without changing their design. */
+[...grid.querySelectorAll(".approvedCard[data-abhang]")]
+ .sort((a,b)=>Number(a.dataset.abhang)-Number(b.dataset.abhang))
+ .forEach(card=>grid.appendChild(card));
 if(!grid.__santshreshthaDelegatedOpen){
  grid.__santshreshthaDelegatedOpen=true;
  grid.addEventListener("click",function(event){
-  const card=event.target.closest(".approvedCard[data-abhang]");
+  const target=event.target instanceof Element?event.target:event.target?.parentElement;
+  const card=target?.closest(".approvedCard[data-abhang]");
   if(!card||!grid.contains(card)) return;
   const n=Number(card.dataset.abhang);
-  if(!Number.isInteger(n)||n<241) return;
+  if(!Number.isInteger(n)||n<241||n>4583) return;
   event.preventDefault();
+  event.stopImmediatePropagation();
   const item=byNumber.get(n);
-  const html=studyFor(n,item||{number:n,title:card.querySelector("strong")?.textContent});
+  const html=studyFor(n,item);
   if(!html){alert("या अभंगाचा अभ्यास उपलब्ध नाही.");return;}
-  /* window.name is a same-tab hand-off fallback when browser storage is restricted. */
   try{window.name=html;}catch(e){}
   try{sessionStorage.setItem("santshreshthaSelectedAbhang",html);}catch(e){}
   try{localStorage.setItem("santshreshthaSelectedAbhang",html);}catch(e){}
   try{sessionStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(e){}
   try{localStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(e){}
   window.location.assign("abhang-detail.html");
- });
+ },true);
 }
 const count=grid.querySelectorAll(".approvedCard[data-abhang]").length;
-window.__santshreshthaArchiveRecovery={localRecords:byNumber.size,cards:count,first:byNumber.size?Math.min(...byNumber.keys()):null,last:byNumber.size?Math.max(...byNumber.keys()):null};
-if(status) status.textContent="स्थानिक अभंग कार्डे: "+mar(count)+" • उपलब्ध स्थानिक नोंदी: "+mar(byNumber.size)+" • अभंग उघडण्यासाठी कार्ड निवडा.";
+const nums=[...grid.querySelectorAll(".approvedCard[data-abhang]")].map(card=>Number(card.dataset.abhang)).filter(Number.isInteger);
+const unique=new Set(nums);
+const gaps=[];for(let n=241;n<=4583;n++)if(byNumber.has(n)&&!unique.has(n))gaps.push(n);
+window.__santshreshthaArchiveRecovery={localRecords:byNumber.size,cards:count,first:nums.length?Math.min(...nums):null,last:nums.length?Math.max(...nums):null,sorted:nums.every((n,i)=>i===0||nums[i-1]<=n)};
+if(status) status.textContent="स्थानिक अभंग कार्डे: "+mar(count)+" • उपलब्ध स्थानिक नोंदी: "+mar(byNumber.size)+" • क्रमांकानुसार मांडणी; अभंग उघडण्यासाठी कार्ड निवडा.";
 })();
