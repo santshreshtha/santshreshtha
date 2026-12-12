@@ -3,6 +3,7 @@ name: Abhang archive browser audit
 on:
   push:
     branches:
+      - main
       - audit/static-abhang-1500
     paths:
       - "final-abhang.html"
