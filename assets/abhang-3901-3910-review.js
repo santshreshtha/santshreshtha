@@ -24,7 +24,9 @@ const poemsData=raw.map(([number,text])=>{
   3907:"ऐतिहासिक सामाजिक संदर्भ",3908:"विठ्ठलदर्शनाची उत्कंठा",3909:"शरणागती आणि आत्मसमर्पण",
   3910:"आचार, श्रद्धा आणि आत्मपरीक्षण"
  };
- return {number,lines,title:lines[0].replace(/॥[०-९0-9]+॥/g,"").trim(),theme:"तुकाराम गाथा • "+themes[number],source:"TransLiteral • ३९०१–४००० संग्रह • पुनर्तपासणी आवश्यक"};
+ return {number,lines,title:lines[0].replace(/॥[०-९0-9]+॥/g,"").trim(),theme:"तुकाराम गाथा • "+themes[number],source:"TransLiteral • ३९०१–४००० संग्रह",
+  crossCheck:"Webdunia • ३५०१–४००० संग्रह",
+  reviewNote:number===3910?"'वत्तूऩिन' या शब्दाचे मुद्रित गाथेशी पुनर्वाचन आवश्यक.":(number===3906||number===3907?"ऐतिहासिक सामाजिक संदर्भ; भावार्थात चिकित्सक संदर्भस्पष्टीकरण आवश्यक.":"दोन ऑनलाइन स्रोतांशी प्राथमिक तुलना केली; मुद्रित आवृत्तीशी अंतिम ताळमेळ बाकी.")};
 });
 window.__abhangReview39013910=poemsData;
 window.__santshreshthaAbhangReview39013910Ready=true;
