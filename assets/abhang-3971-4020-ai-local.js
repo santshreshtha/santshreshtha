@@ -12,8 +12,8 @@ const items=rows.map(([number,theme,poem])=>({
  lines:poem.split("\n"),
  title:poem.split("\n")[0],
  theme:"तुकाराम गाथा • "+theme,
- source:"TransLiteral — तुकाराम गाथा, अभंग संग्रह ३९०१ ते ४००० / ४००१ ते ४१००",
- sourceUrl:"https://www.transliteral.org/pages/z71130222505/view",
+ source:number<=4000?"TransLiteral — तुकाराम गाथा, अभंग संग्रह ३९०१ ते ४०००":"TransLiteral — तुकाराम गाथा, अभंग संग्रह ४००१ ते ४१००",
+ sourceUrl:number<=4000?"https://www.transliteral.org/pages/z71130222505/view":"https://www.transliteral.org/pages/z71130222721/view",
  attribution:"संत तुकाराम महाराजांची गाथा — ऑनलाइन स्रोत-पाठ",
  reviewNote:"डिजिटल स्रोताशी जुळवलेला पाठ; मुद्रित चिकित्सक आवृत्तीशी अंतिम पाठभेद पडताळणी बाकी."
 }));
