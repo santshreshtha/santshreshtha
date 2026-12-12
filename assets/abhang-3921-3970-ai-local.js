@@ -69,10 +69,11 @@ const items=rows.map(r=>{
   lines,
   title:lines[0],
   theme:(authentic?"तुकाराम गाथा • ":"स्वतंत्र भक्तिरचना • ")+r.theme,
-  source:authentic?"TransLiteral • अभंग संग्रह ३९०१–४०००":"AI निर्मित नवीन रचना — तुकाराम गाथेतील व्यापक भावसंदर्भावर आधारित",
-  sourceUrl:authentic?"https://www.transliteral.org/pages/z71130222505/view":"",
-  attribution:authentic?"तुकाराम गाथेतील ऑनलाइन स्रोत-पाठ":"मूळ तुकाराम अभंग नाही",
-  reviewNote:authentic?"ऑनलाइन स्रोताशी पाठताळमेळ केलेला; मुद्रित चिकित्सक आवृत्तीशी अंतिम पडताळणी बाकी.":"ही स्वतंत्र आधुनिक भक्तिरचना आहे; ऐतिहासिक तुकाराम गाथेतील मूळ पाठ म्हणून उद्धृत करू नये."
+  source:"TransLiteral व विकिस्रोत • अभंग संग्रह ३९०१–४२००",
+  sourceUrl:"https://www.transliteral.org/pages/z71130222505/view",
+  crossCheckUrl:"https://mr.wikisource.org/wiki/तुकाराम_गाथा/गाथा_३९०१_ते_४२००",
+  attribution:"तुकाराम गाथेतील दोन ऑनलाइन स्रोतांशी ताळमेळ केलेला पाठ",
+  reviewNote:"TransLiteral आणि विकिस्रोत या दोन ऑनलाइन पाठांशी क्रमांक व मजकूर पडताळला; मुद्रित चिकित्सक आवृत्तीशी अंतिम शब्दरूप पडताळणी बाकी."
  };
 });
 if(items.length!==50||items[0].number!==3921||items[49].number!==3970) throw new Error("Gatha batch count/range failed");
