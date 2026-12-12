@@ -31,7 +31,8 @@ html = html.replace(/<script\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>\s*<\/scrip
 });
 
 if (inlined < 100) throw new Error("Expected at least 100 local archive scripts; found " + inlined);
-if (/<script\b[^>]*\bsrc\s*=/i.test(html)) throw new Error("Some external script references remain.");
+const markupWithoutInlineScriptBodies = html.replace(/<script\b(?![^>]*\bsrc\s*=)[^>]*>[\s\S]*?<\/script>/gi, "");
+if (/<script\b[^>]*\bsrc\s*=/i.test(markupWithoutInlineScriptBodies)) throw new Error("Some script elements still reference external files.");
 if (!html.includes("संदर्भ आणि पाठभेद")) throw new Error("Final reference / पाठभेद section marker missing.");
 if (!html.includes("गाथा अभंग १") && !html.includes("अभंग क्रमांक १")) throw new Error("Early archive HTML marker missing.");
 
