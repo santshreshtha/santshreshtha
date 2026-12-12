@@ -1051,6 +1051,19 @@ function renderAllLocalAbhangCards(){
  if(archiveStatus) archiveStatus.textContent="उपलब्ध कार्डे: "+marDigits(count)+" • ४५५१–४५८३ चे ३३ अभंग स्थानिक संग्रहात जोडले आहेत; ऑनलाइन प्रतिलेखनातील पाठभेद/अस्पष्ट अक्षरांची मुद्रित आवृत्तीशी अंतिम पडताळणी आवश्यक आहे.";
  window.__santshreshthaArchive3897Rendered=true;
 }
+function collectRawLocalAbhangItems(){
+ const seenObjects=new Set(), items=[];
+ Object.keys(window).filter(k=>k.indexOf("__abhangLocal")===0).forEach(k=>{
+  const batch=window[k]; if(!Array.isArray(batch)) return;
+  batch.forEach(item=>{
+   if(!item||typeof item!=="object"||seenObjects.has(item)) return;
+   seenObjects.add(item);
+   const n=Number(item.number);
+   if(Number.isFinite(n)&&n>=1) items.push(item);
+  });
+ });
+ return items;
+}
 function runSantshreshtha3897Audit(){
  if(!window.__santshreshthaArchive3897Rendered) return;
  const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=4583&&typeof v==="string");
@@ -1058,9 +1071,12 @@ function runSantshreshtha3897Audit(){
  const missing=[];for(let n=1;n<=4583;n++)if(!keys.includes(n))missing.push(n);
  const duplicateKeys=[...new Set(keys.filter((n,i)=>keys.indexOf(n)!==i))];
  const localItems=collectAllLocalAbhangItems();
+ const rawLocalItems=collectRawLocalAbhangItems();
  const localNumbers=localItems.map(item=>Number(item.number)).filter(Number.isFinite);
+ const rawLocalNumbers=rawLocalItems.map(item=>Number(item.number)).filter(Number.isFinite);
  const missingLocalNumbers=[];for(let n=241;n<=4583;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
- const duplicateLocalNumbers=[...new Set(localNumbers.filter((n,i)=>localNumbers.indexOf(n)!==i))];
+ const duplicateLocalNumbers=[...new Set(rawLocalNumbers.filter((n,i)=>rawLocalNumbers.indexOf(n)!==i))].sort((a,b)=>a-b);
+ const duplicateSourceRecords=duplicateLocalNumbers.map(n=>({number:n,records:rawLocalItems.filter(item=>Number(item.number)===n).map(item=>({title:item.title||((item.lines||[])[0]||""),source:item.source||""}))}));
  const cardNumbers=[...document.querySelectorAll(".approvedCard[data-abhang]")].map(x=>Number(x.dataset.abhang)).filter(Number.isFinite);
  const cardMissing=[];for(let n=1;n<=4583;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
  const duplicateCards=[...new Set(cardNumbers.filter((n,i)=>cardNumbers.indexOf(n)!==i))];
@@ -1084,7 +1100,7 @@ function runSantshreshtha3897Audit(){
   if(normalized){const prior=duplicateVerseMap.get(normalized)||[];prior.push(n);duplicateVerseMap.set(normalized,prior);}
  }
  const duplicateVerses=[...duplicateVerseMap.values()].filter(a=>a.length>1);
- const result={currentLoadedArchiveLimit:4583,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,duplicateCardCleanup:window.__santshreshthaDuplicateCardCleanup||null,sectionIssues,shortSections,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
+ const result={currentLoadedArchiveLimit:4583,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,rawDistinctLocalRecords:rawLocalItems.length,missingLocalNumbers,duplicateLocalNumbers,duplicateSourceRecords,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,duplicateCardCleanup:window.__santshreshthaDuplicateCardCleanup||null,sectionIssues,shortSections,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
  window.__santshreshtha3897Audit=result;
  if(archiveStatus) archiveStatus.textContent="ऑडिट: संदर्भ/पाठभेद विभाग शेवटी; २२ विभागांचा क्रम व कमी मजकूर असलेले विभाग तपासले जात आहेत. ४५५१–४५८३ साठी ऑनलाइन पाठाचा मुद्रित आवृत्तीशी ताळमेळ प्रलंबित आहे.";
 }
