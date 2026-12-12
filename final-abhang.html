@@ -977,16 +977,16 @@ function collectAllLocalAbhangItems(){
 }
 function normalizeAbhangStudySections(html){
  if(typeof html!=="string") return html;
- const sections=[...html.matchAll(/<section\\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\\s\\S]*?<\\/section>/gi)].map(m=>m[0]);
+ const sections=[...html.matchAll(/<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<\/section>/gi)].map(m=>m[0]);
  if(sections.length!==22) return html;
- const isReference=section=>/<h2[^>]*>\\s*१६\\s*[.।)]?\\s*[^<]*(संदर्भ|पाठभेद)/i.test(section);
+ const isReference=section=>/<h2[^>]*>\s*१६\s*[.।)]?\s*[^<]*(संदर्भ|पाठभेद)/i.test(section);
  const reference=sections.find(isReference);
  if(!reference) return html;
  const ordered=sections.filter(x=>x!==reference).concat(reference);
  let index=0;
- let out=html.replace(/<section\\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\\s\\S]*?<\\/section>/gi,()=>ordered[index++]);
+ let out=html.replace(/<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<\/section>/gi,()=>ordered[index++]);
  let serial=0;
- out=out.replace(/(<section\\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\\s\\S]*?<h2[^>]*>)\\s*[०-९0-9]+\\s*[.।)]?\\s*/gi,(all,prefix)=>prefix+marDigits(++serial)+". ");
+ out=out.replace(/(<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<h2[^>]*>)\s*[०-९0-9]+\s*[.।)]?\s*/gi,(all,prefix)=>prefix+marDigits(++serial)+". ");
  return out;
 }
 function mergeAllLocalStudyBatches(){
@@ -994,7 +994,7 @@ function mergeAllLocalStudyBatches(){
   const batch=window[k]; if(batch&&typeof batch==="object"&&!Array.isArray(batch)) Object.assign(approvedStudies,batch);
  });
  Object.keys(approvedStudies).forEach(k=>{
-  if(/^\\d+$/.test(k)) approvedStudies[k]=normalizeAbhangStudySections(approvedStudies[k]);
+  if(/^\d+$/.test(k)) approvedStudies[k]=normalizeAbhangStudySections(approvedStudies[k]);
  });
 }
 function renderAllLocalAbhangCards(){
@@ -1005,7 +1005,7 @@ function renderAllLocalAbhangCards(){
  if(typeof window.applyAbhangCustomSections==="function") window.applyAbhangCustomSections(approvedStudies);
  /* Re-normalize after legacy custom-section hooks so section 22 remains the source-note section. */
  Object.keys(approvedStudies).forEach(k=>{
-  if(/^\\d+$/.test(k)) approvedStudies[k]=normalizeAbhangStudySections(approvedStudies[k]);
+  if(/^\d+$/.test(k)) approvedStudies[k]=normalizeAbhangStudySections(approvedStudies[k]);
  });
  localItems.forEach(item=>{
   const n=Number(item.number);
@@ -1050,7 +1050,7 @@ function runSantshreshtha3897Audit(){
   if(headings.length!==22||serials.some((v,i)=>v!==i+1))sectionIssues.push({number:n,count:headings.length,serials});
   headings.forEach((h,i)=>{
    const section=h.closest(".abhangExtra");
-   const words=(section?section.textContent:"").trim().split(/\\s+/).filter(Boolean).length;
+   const words=(section?section.textContent:"").trim().split(/\s+/).filter(Boolean).length;
    if(words<45) shortSections.push({number:n,section:i+1,heading:(h.textContent||"").trim(),words});
   });
   if(root.querySelectorAll(".abhangBody img,.abhangBody figure").length)photoIssues.push(n);
