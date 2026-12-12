@@ -11,6 +11,10 @@ const custom=window.__santshreshthaAbhangCustom18to22||{};
 const extra=window.__abhangExtra39213970||{};
 records.forEach(p=>{
  const n=Number(p.number), t=p.theme.replace("नवीन भक्तिरचना • ","");
+ if(p.attribution==="तुकाराम गाथेतील ऑनलाइन स्रोत-पाठ"){
+  extra[String(n)]=window.makeAbhang241340Study(p);
+  continue;
+ }
  const first=p.lines[0], second=p.lines[1], third=p.lines[2], fourth=p.lines[3];
  const flow="पहिल्या चरणात “"+first+"” या ओळीतून "+t+" या विषयाची सुरुवात होते. ध्रुवपद “"+second+"” या भावनेला केंद्रस्थानी ठेवते. पुढील चरणांत विचार कृती, विवेक आणि भक्तीशी जोडला जातो; शेवटची ओळ या रचनेचा व्यावहारिक निष्कर्ष स्पष्ट करते. ही आधुनिक स्वतंत्र रचना असल्याने तिचा अभ्यास भावार्थाच्या दृष्टीने करावा.";
  const words="“"+first+"” आणि “"+second+"” या ओळीतील प्रतिमा संपूर्ण रचनेचा भावबंध तयार करतात. “"+third+"” या चरणात विचार कृतीकडे वळतो, तर “"+fourth+"” या ओळीत समारोपाचा संदेश आहे. येथे वापरलेली भाषा आधुनिक, सुबोध मराठी आहे; जुन्या गाथेतील प्रमाणित पाठ किंवा ऐतिहासिक शब्दरूप असल्याचा दावा नाही.";
