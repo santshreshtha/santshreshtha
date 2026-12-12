@@ -1006,9 +1006,9 @@ function runSantshreshtha3897Audit(){
   if(normalized){const prior=duplicateVerseMap.get(normalized)||[];prior.push(n);duplicateVerseMap.set(normalized,prior);}
  }
  const duplicateVerses=[...duplicateVerseMap.values()].filter(a=>a.length>1);
- const result={currentLoadedArchiveLimit:3970,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
+ const result={currentLoadedArchiveLimit:4020,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
  window.__santshreshtha3897Audit=result;
- if(archiveStatus) archiveStatus.textContent="ऑडिट सूचना: १ ते ३९२० आणि ३९२१ ते ४०२० मधील विद्यमान संग्रह आणि ३९२१ ते ३९७० मधील AI-सहाय्यित नवीन रचना वेगवेगळ्या स्वरूपात दाखवल्या आहेत.";
+ if(archiveStatus) archiveStatus.textContent="ऑडिट सूचना: १ ते ३९२० आणि ३९२१ ते ४०२० मधील विद्यमान संग्रह आणि ३९२१ ते ४०२० मधील AI-सहाय्यित नवीन रचना वेगवेगळ्या स्वरूपात दाखवल्या आहेत.";
 }
 window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();runSantshreshtha3897Audit();});
 if(window.__santshreshthaAllAbhangsReady){renderAllLocalAbhangCards();runSantshreshtha3897Audit();}
