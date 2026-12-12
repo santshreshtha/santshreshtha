@@ -971,9 +971,26 @@ function collectAllLocalAbhangItems(){
  });
  return [...byNumber.values()].sort((a,b)=>Number(a.number)-Number(b.number));
 }
+function normalizeAbhangStudySections(html){
+ if(typeof html!=="string") return html;
+ const sections=[...html.matchAll(/<section\\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\\s\\S]*?<\\/section>/gi)].map(m=>m[0]);
+ if(sections.length!==22) return html;
+ const isReference=section=>/<h2[^>]*>\\s*१६\\s*[.।)]?\\s*[^<]*(संदर्भ|पाठभेद)/i.test(section);
+ const reference=sections.find(isReference);
+ if(!reference) return html;
+ const ordered=sections.filter(x=>x!==reference).concat(reference);
+ let index=0;
+ let out=html.replace(/<section\\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\\s\\S]*?<\\/section>/gi,()=>ordered[index++]);
+ let serial=0;
+ out=out.replace(/(<section\\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\\s\\S]*?<h2[^>]*>)\\s*[०-९0-9]+\\s*[.।)]?\\s*/gi,(all,prefix)=>prefix+marDigits(++serial)+". ");
+ return out;
+}
 function mergeAllLocalStudyBatches(){
  Object.keys(window).filter(k=>k.indexOf("__abhangExtra")===0).forEach(k=>{
   const batch=window[k]; if(batch&&typeof batch==="object"&&!Array.isArray(batch)) Object.assign(approvedStudies,batch);
+ });
+ Object.keys(approvedStudies).forEach(k=>{
+  if(/^\\d+$/.test(k)) approvedStudies[k]=normalizeAbhangStudySections(approvedStudies[k]);
  });
 }
 function renderAllLocalAbhangCards(){
@@ -1016,13 +1033,18 @@ function runSantshreshtha3897Audit(){
  const cardNumbers=[...document.querySelectorAll(".approvedCard[data-abhang]")].map(x=>Number(x.dataset.abhang)).filter(Number.isFinite);
  const cardMissing=[];for(let n=1;n<=4583;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
  const duplicateCards=[...new Set(cardNumbers.filter((n,i)=>cardNumbers.indexOf(n)!==i))];
- const sectionIssues=[], duplicateVerseMap=new Map(), photoIssues=[], externalLinks=[], latinLetterIssues=[];
+ const sectionIssues=[], shortSections=[], duplicateVerseMap=new Map(), photoIssues=[], externalLinks=[], latinLetterIssues=[];
  const toLatin=s=>String(s||"").replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
  for(const [key,html] of entries){
   const n=Number(key),root=document.createElement("div");root.innerHTML=html;
   const headings=[...root.querySelectorAll(".abhangExtra h2")];
   const serials=headings.map(h=>{const m=(h.textContent||"").trim().match(/^([०-९0-9]+)[.)।]/);return m?Number(toLatin(m[1])):null;});
   if(headings.length!==22||serials.some((v,i)=>v!==i+1))sectionIssues.push({number:n,count:headings.length,serials});
+  headings.forEach((h,i)=>{
+   const section=h.closest(".abhangExtra");
+   const words=(section?section.textContent:"").trim().split(/\\s+/).filter(Boolean).length;
+   if(words<45) shortSections.push({number:n,section:i+1,heading:(h.textContent||"").trim(),words});
+  });
   if(root.querySelectorAll(".abhangBody img,.abhangBody figure").length)photoIssues.push(n);
   if(/href\s*=\s*["']https?:/i.test(html))externalLinks.push(n);
   const verse=root.querySelector(".verse");
@@ -1031,9 +1053,9 @@ function runSantshreshtha3897Audit(){
   if(normalized){const prior=duplicateVerseMap.get(normalized)||[];prior.push(n);duplicateVerseMap.set(normalized,prior);}
  }
  const duplicateVerses=[...duplicateVerseMap.values()].filter(a=>a.length>1);
- const result={currentLoadedArchiveLimit:4583,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
+ const result={currentLoadedArchiveLimit:4583,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,shortSections,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
  window.__santshreshtha3897Audit=result;
- if(archiveStatus) archiveStatus.textContent="ऑडिट सूचना: १ ते ४५८३ मधील नोंदी क्रमांक, दुबार नोंदी आणि २२ अभ्यासविभागांसाठी तपासल्या जात आहेत. ४५५१–४५८३ साठी ऑनलाइन पाठाचा मुद्रित आवृत्तीशी ताळमेळ प्रलंबित आहे.";
+ if(archiveStatus) archiveStatus.textContent="ऑडिट: संदर्भ/पाठभेद विभाग शेवटी; २२ विभागांचा क्रम व कमी मजकूर असलेले विभाग तपासले जात आहेत. ४५५१–४५८३ साठी ऑनलाइन पाठाचा मुद्रित आवृत्तीशी ताळमेळ प्रलंबित आहे.";
 }
 window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();runSantshreshtha3897Audit();});
 if(window.__santshreshthaAllAbhangsReady){renderAllLocalAbhangCards();runSantshreshtha3897Audit();}
