@@ -977,18 +977,23 @@ function collectAllLocalAbhangItems(){
  return [...byNumber.values()].sort((a,b)=>Number(a.number)-Number(b.number));
 }
 function normalizeAbhangStudySections(html){
- if(typeof html!=="string") return html;
- const sections=[...html.matchAll(/<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<\/section>/gi)].map(m=>m[0]);
- if(sections.length!==22) return html;
- const isReference=section=>/<h2[^>]*>\s*१६\s*[.।)]?\s*[^<]*(संदर्भ|पाठभेद)/i.test(section);
- const reference=sections.find(isReference);
- if(!reference) return html;
- const ordered=sections.filter(x=>x!==reference).concat(reference);
- let index=0;
- let out=html.replace(/<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<\/section>/gi,()=>ordered[index++]);
- let serial=0;
- out=out.replace(/(<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<h2[^>]*>)\s*[०-९0-9]+\s*[.।)]?\s*/gi,(all,prefix)=>prefix+marDigits(++serial)+". ");
- return out;
+  if(typeof html!=="string") return html;
+  const pattern=/<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<\/section>/gi;
+  const sections=[...html.matchAll(pattern)].map(m=>m[0]);
+  if(sections.length<2) return html;
+  const isReference=section=>{
+   const match=section.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
+   const heading=match?match[1].replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/\s+/g," ").trim():"";
+   return heading.includes("संदर्भ")&&heading.includes("पाठभेद");
+  };
+  const references=sections.filter(isReference);
+  if(!references.length) return html;
+  const ordered=sections.filter(section=>!isReference(section)).concat(references);
+  let index=0;
+  let out=html.replace(pattern,()=>ordered[index++]);
+  let serial=0;
+  out=out.replace(/(<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<h2[^>]*>)\s*[०-९0-9]+\s*[.।)]?\s*/gi,(all,prefix)=>prefix+marDigits(++serial)+". ");
+  return out;
 }
 function mergeAllLocalStudyBatches(){
  Object.keys(window).filter(k=>k.indexOf("__abhangExtra")===0).forEach(k=>{
