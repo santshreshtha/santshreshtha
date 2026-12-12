@@ -10,10 +10,10 @@ let inlined = 0;
 const seen = new Set();
 
 html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (tag, attributes) => {
-  const srcMatch = attributes.match(/(?:^|\s)src\s*=\s*(["'])([^"']+)\1/i);
+  const srcMatch = attributes.match(/(?:^|\s)src\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
   if (!srcMatch) return tag;
 
-  const src = srcMatch[2];
+  const src = srcMatch[1] || srcMatch[2] || srcMatch[3];
   const clean = src.split("?")[0].split("#")[0];
   if (/^(?:[a-z]+:)?\/\//i.test(clean) || clean.startsWith("/")) {
     throw new Error("External or root-relative script is not allowed: " + src);
@@ -30,7 +30,7 @@ html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (tag, attribut
   const source = fs.readFileSync(file, "utf8");
   new vm.Script(source, { filename: clean });
 
-  const attributesWithoutSrc = attributes.replace(/\s+src\s*=\s*(["'])[^"']+\1/i, "");
+  const attributesWithoutSrc = attributes.replace(/\s+src\s*=\s*(?:"[^"]+"|'[^']+'|[^\s>]+)/i, "");
   const marker = " data-inline-source=" + JSON.stringify(src);
   seen.add(clean);
   inlined++;
