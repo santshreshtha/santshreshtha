@@ -991,7 +991,15 @@ function normalizeAbhangStudySections(html){
 }
 function mergeAllLocalStudyBatches(){
  Object.keys(window).filter(k=>k.indexOf("__abhangExtra")===0).forEach(k=>{
-  const batch=window[k]; if(batch&&typeof batch==="object"&&!Array.isArray(batch)) Object.assign(approvedStudies,batch);
+  const batch=window[k];
+  if(batch&&typeof batch==="object"&&!Array.isArray(batch)){
+   Object.keys(batch).forEach(id=>{
+    const incoming=String(batch[id]||"");
+    const existing=String(approvedStudies[id]||"");
+    /* Keep the fullest available study note when legacy batches share a Gatha number. */
+    if(!existing||incoming.length>existing.length) approvedStudies[id]=incoming;
+   });
+  }
  });
  Object.keys(approvedStudies).forEach(k=>{
   if(/^\d+$/.test(k)) approvedStudies[k]=normalizeAbhangStudySections(approvedStudies[k]);
@@ -1024,6 +1032,21 @@ function renderAllLocalAbhangCards(){
   bindArchiveCard(card);
   archiveGrid.append(card);
  });
+ /* Final DOM-level safeguard: one visible card per Gatha number, even if an older
+    batch or a previously rendered block inserted the same number more than once. */
+ const seenCardNumbers=new Set(), duplicateCardNumbersRemoved=[];
+ archiveGrid.querySelectorAll(".approvedCard[data-abhang]").forEach(card=>{
+  const n=String(card.dataset.abhang||"").trim();
+  if(!n) return;
+  if(seenCardNumbers.has(n)){
+   duplicateCardNumbersRemoved.push(Number(n));
+   card.remove();
+  }else seenCardNumbers.add(n);
+ });
+ window.__santshreshthaDuplicateCardCleanup={
+  removedCount:duplicateCardNumbersRemoved.length,
+  duplicateNumbers:[...new Set(duplicateCardNumbersRemoved)].sort((a,b)=>a-b)
+ };
  const count=archiveGrid.querySelectorAll(".approvedCard[data-abhang]").length;
  if(archiveStatus) archiveStatus.textContent="उपलब्ध कार्डे: "+marDigits(count)+" • ४५५१–४५८३ चे ३३ अभंग स्थानिक संग्रहात जोडले आहेत; ऑनलाइन प्रतिलेखनातील पाठभेद/अस्पष्ट अक्षरांची मुद्रित आवृत्तीशी अंतिम पडताळणी आवश्यक आहे.";
  window.__santshreshthaArchive3897Rendered=true;
@@ -1061,7 +1084,7 @@ function runSantshreshtha3897Audit(){
   if(normalized){const prior=duplicateVerseMap.get(normalized)||[];prior.push(n);duplicateVerseMap.set(normalized,prior);}
  }
  const duplicateVerses=[...duplicateVerseMap.values()].filter(a=>a.length>1);
- const result={currentLoadedArchiveLimit:4583,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,shortSections,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
+ const result={currentLoadedArchiveLimit:4583,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,duplicateCardCleanup:window.__santshreshthaDuplicateCardCleanup||null,sectionIssues,shortSections,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
  window.__santshreshtha3897Audit=result;
  if(archiveStatus) archiveStatus.textContent="ऑडिट: संदर्भ/पाठभेद विभाग शेवटी; २२ विभागांचा क्रम व कमी मजकूर असलेले विभाग तपासले जात आहेत. ४५५१–४५८३ साठी ऑनलाइन पाठाचा मुद्रित आवृत्तीशी ताळमेळ प्रलंबित आहे.";
 }
