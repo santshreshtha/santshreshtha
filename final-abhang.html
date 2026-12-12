@@ -999,7 +999,7 @@ function runSantshreshtha3897Audit(){
  const missingLocalNumbers=[];for(let n=241;n<=4470;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
  const duplicateLocalNumbers=[...new Set(localNumbers.filter((n,i)=>localNumbers.indexOf(n)!==i))];
  const cardNumbers=[...document.querySelectorAll(".approvedCard[data-abhang]")].map(x=>Number(x.dataset.abhang)).filter(Number.isFinite);
- const cardMissing=[];for(let n=1;n<=4450;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
+ const cardMissing=[];for(let n=1;n<=4470;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
  const duplicateCards=[...new Set(cardNumbers.filter((n,i)=>cardNumbers.indexOf(n)!==i))];
  const sectionIssues=[], duplicateVerseMap=new Map(), photoIssues=[], externalLinks=[], latinLetterIssues=[];
  const toLatin=s=>String(s||"").replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
