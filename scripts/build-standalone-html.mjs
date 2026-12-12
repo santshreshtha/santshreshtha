@@ -9,13 +9,13 @@ const original = html;
 let inlined = 0;
 const seen = new Set();
 
-html = html.replace(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi, (tag, attributes) => {
-  const srcMatch = attributes.match(/\\bsrc\\s*=\\s*(["'])([^"']+)\\1/i);
+html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (tag, attributes) => {
+  const srcMatch = attributes.match(/\bsrc\s*=\s*(["'])([^"']+)\1/i);
   if (!srcMatch) return tag;
 
   const src = srcMatch[2];
   const clean = src.split("?")[0].split("#")[0];
-  if (/^(?:[a-z]+:)?\\/\\//i.test(clean) || clean.startsWith("/")) {
+  if (/^(?:[a-z]+:)?\/\//i.test(clean) || clean.startsWith("/")) {
     throw new Error("External or root-relative script is not allowed: " + src);
   }
 
@@ -30,16 +30,16 @@ html = html.replace(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi, (tag, att
   const source = fs.readFileSync(file, "utf8");
   new vm.Script(source, { filename: clean });
 
-  const attributesWithoutSrc = attributes.replace(/\\s+src\\s*=\\s*(["'])[^"']+\\1/i, "");
+  const attributesWithoutSrc = attributes.replace(/\s+src\s*=\s*(["'])[^"']+\1/i, "");
   const marker = " data-inline-source=" + JSON.stringify(src);
   seen.add(clean);
   inlined++;
-  return "<script" + attributesWithoutSrc + marker + ">\\n" +
-    source.replace(/<\\/script/gi, "<\\\\/script") + "\\n</script>";
+  return "<script" + attributesWithoutSrc + marker + ">\n" +
+    source.replace(/<\/script/gi, "<\\/script") + "\n</script>";
 });
 
 if (inlined < 100) throw new Error("Expected at least 100 local archive scripts; found " + inlined);
-if (/<script\\b[^>]*\\bsrc\\s*=/i.test(html)) throw new Error("Script src references remain after inlining.");
+if (/<script\b[^>]*\bsrc\s*=/i.test(html)) throw new Error("Script src references remain after inlining.");
 if (!html.includes("संदर्भ आणि पाठभेद")) throw new Error("Final reference / पाठभेद section marker missing.");
 if (!html.includes("गाथा अभंग १") && !html.includes("अभंग क्रमांक १")) throw new Error("Early archive HTML marker missing.");
 
