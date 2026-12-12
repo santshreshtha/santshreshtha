@@ -47,6 +47,17 @@ test('3,897 archive cards and the built-in audit are complete', async ({ page })
   expect(dataRequests).toEqual([]);
 });
 
+test('final Abhang study typography stays readable at desktop and mobile widths', async ({ page }) => {
+  await openArchive(page);
+  await page.locator('.approvedCard[data-abhang="2"]').click();
+  const bodyText = page.locator('#detailHost .abhangBody p').first();
+  await expect(bodyText).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect.poll(() => bodyText.evaluate(el => getComputedStyle(el).fontSize)).toBe('20px');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => bodyText.evaluate(el => getComputedStyle(el).fontSize)).toBe('18px');
+});
+
 for (const number of [2, 241, 1572, 1651, 1667, 1673, 1685, 1700, 1701, 1711, 1721, 1739, 1750, 1751, 1763, 1777, 1780, 1790, 1800, 1901, 1923, 1945, 1951, 1965, 1985, 2000, 2001, 2017, 2025, 2036, 2040, 2050, 2051, 2067, 2089, 2100, 2101, 2102, 2110, 2117, 2120, 2130, 2143, 2151, 2164, 2170, 2181, 2301, 2314, 2323, 2330, 2345, 2350, 2451, 2500, 2551, 2601, 2651, 2662, 2673, 2689, 2701, 2713, 2725, 2740, 2751, 2763, 2775, 2790, 2801, 2810, 2825, 2831, 2840, 2851, 2860, 2875, 2888, 2901, 2917, 2935, 2950]) {
   test(`abhang ${number} opens with 22 numbered study sections and no photos`, async ({ page }) => {
     await openArchive(page);
