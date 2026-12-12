@@ -797,8 +797,8 @@ body{min-height:100vh}
 <script src="assets/abhang-3751-3797-study.js"></script>
 <script src="assets/abhang-3798-3897-study.js?v=20261212-3897"></script>
 <script src="assets/abhang-3898-3920-study.js"></script>
-<script src="assets/abhang-3921-3970-ai-local.js"></script>
-<script src="assets/abhang-3921-3970-ai-study.js"></script>
+<script src="assets/abhang-3921-3970-ai-local.js?v=20261212-gatha1"></script>
+<script src="assets/abhang-3921-3970-ai-study.js?v=20261212-gatha1"></script>
 <script src="assets/abhang-3971-4020-ai-local.js"></script>
 <script src="assets/abhang-4021-4070-local.js"></script>
 <script src="assets/abhang-4071-4120-local.js"></script>
@@ -928,31 +928,34 @@ function bindArchiveCard(card){
 }
 function addLaterAbhangs(){ /* Offline mode: no external fetch is permitted. */ }
 
-document.querySelectorAll(".approvedCard").forEach(card=>{
-card.addEventListener("click",function(event){
-const id=this.dataset.abhang;
-/* The recovery script owns navigation for all locally stored cards 241–4583. */
-if(Number(id)>=241) return;
-event.preventDefault();
-const study=approvedStudies[id];
-if(!study){
-  alert("या अभंगाची माहिती सापडली नाही. कृपया पुन्हा प्रयत्न करा.");
+/* Merge every preloaded local study map before the first card interaction. */
+mergeAllLocalStudyBatches();
+archiveGrid.addEventListener("click",function(event){
+ const card=event.target.closest(".approvedCard[data-abhang]");
+ if(!card||!archiveGrid.contains(card)) return;
+ const id=String(card.dataset.abhang||"");
+ const number=Number(id);
+ /* Abhangs 241+ are opened by the local archive recovery handler. */
+ if(!Number.isInteger(number)||number>=241) return;
+ event.preventDefault();
+ mergeAllLocalStudyBatches();
+ const study=approvedStudies[id];
+ if(!study){
+  alert("या अभंगाचा अभ्यासमजकूर सध्या उपलब्ध नाही. कृपया संग्रहातील नोंद तपासा.");
   return;
-}
-let saved=false;try{window.name=study;saved=true;}catch(error){}
-/* sessionStorage is the primary hand-off; localStorage is a compatibility fallback. */
-try{sessionStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(error){}
-try{localStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(error){}
-try{sessionStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(error){}
-try{localStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(error){}
-if(!saved){
-  alert("या ब्राउझरमध्ये तात्पुरती साठवणूक बंद आहे. कृपया साइटची साठवणूक परवानगी सुरू करून पुन्हा प्रयत्न करा.");
+ }
+ let saved=false;
+ try{window.name=study;saved=true;}catch(error){}
+ try{sessionStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(error){}
+ try{localStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(error){}
+ try{sessionStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(error){}
+ try{localStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(error){}
+ if(!saved){
+  alert("या ब्राउझरमध्ये तात्पुरती साठवणूक उपलब्ध नाही. कृपया पुन्हा प्रयत्न करा.");
   return;
-}
-window.location.assign("abhang-detail.html");
+ }
+ window.location.assign("abhang-detail.html");
 });
-});
-
 /* Collect every local batch safely. Historical files expose aliases or append later
    ranges to __abhangLocal391440; deduplicate by Gatha number and retain the fullest text. */
 function collectAllLocalAbhangItems(){
