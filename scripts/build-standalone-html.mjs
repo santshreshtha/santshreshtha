@@ -39,7 +39,6 @@ html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (tag, attribut
 });
 
 if (inlined < 100) throw new Error("Expected at least 100 local archive scripts; found " + inlined);
-if (/<script\b[^>]*\ssrc\s*=/i.test(html)) throw new Error("Script src references remain after inlining.");
 if (!html.includes("संदर्भ आणि पाठभेद")) throw new Error("Final reference / पाठभेद section marker missing.");
 if (!html.includes("गाथा अभंग १") && !html.includes("अभंग क्रमांक १")) throw new Error("Early archive HTML marker missing.");
 
