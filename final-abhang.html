@@ -1092,7 +1092,8 @@ function runSantshreshtha3897Audit(){
   const n=Number(key),root=document.createElement("div");root.innerHTML=html;
   const headings=[...root.querySelectorAll(".abhangExtra h2")];
   const serials=headings.map(h=>{const m=(h.textContent||"").trim().match(/^([०-९0-9]+)[.)।]/);return m?Number(toLatin(m[1])):null;});
-  if(headings.length!==22||serials.some((v,i)=>v!==i+1))sectionIssues.push({number:n,count:headings.length,serials});
+  const referenceIndexes=headings.map((heading,i)=>({heading:(heading.textContent||"").trim(),index:i})).filter(x=>x.heading.includes("संदर्भ")&&x.heading.includes("पाठभेद")).map(x=>x.index);
+  if(headings.length!==22||serials.some((v,i)=>v!==i+1)||referenceIndexes.length!==1||referenceIndexes[0]!==headings.length-1)sectionIssues.push({number:n,count:headings.length,serials,referenceSections:referenceIndexes.map(i=>i+1)});
   headings.forEach((h,i)=>{
    const section=h.closest(".abhangExtra");
    const words=(section?section.textContent:"").trim().split(/\s+/).filter(Boolean).length;
@@ -1108,7 +1109,7 @@ function runSantshreshtha3897Audit(){
  const duplicateVerses=[...duplicateVerseMap.values()].filter(a=>a.length>1);
  const result={currentLoadedArchiveLimit:4583,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,rawDistinctLocalRecords:rawLocalItems.length,missingLocalNumbers,duplicateLocalNumbers,duplicateSourceRecords,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,duplicateCardCleanup:window.__santshreshthaDuplicateCardCleanup||null,sectionIssues,shortSections,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
  window.__santshreshtha3897Audit=result;
- if(archiveStatus) archiveStatus.textContent="ऑडिट: संदर्भ/पाठभेद विभाग शेवटी; २२ विभागांचा क्रम व कमी मजकूर असलेले विभाग तपासले जात आहेत. ४५५१–४५८३ साठी ऑनलाइन पाठाचा मुद्रित आवृत्तीशी ताळमेळ प्रलंबित आहे.";
+ if(archiveStatus) archiveStatus.textContent="ऑडिट: संदर्भ आणि पाठभेदाची नोंद शेवटच्या विभागात; सर्व अभंगांचा २२ विभागांचा क्रम तपासला जात आहे. ४५५१–४५८३ साठी ऑनलाइन पाठाचा मुद्रित आवृत्तीशी ताळमेळ प्रलंबित आहे.";
 }
 window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();runSantshreshtha3897Audit();});
 /* All batch assets load before this inline script; always merge and audit the full local archive. */
