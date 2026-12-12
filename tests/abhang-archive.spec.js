@@ -27,16 +27,21 @@ test('4,583 archive cards and the built-in audit are complete', async ({ page })
   expect(ids).toEqual(Array.from({ length: 4583 }, (_, index) => index + 1));
 
   const audit = await page.evaluate(() => window.__santshreshtha3897Audit);
-  expect(audit, 'the archive audit object should be present').toBeTruthy();
+  const recovery = await page.evaluate(() => window.__santshreshthaArchiveRecoveryAudit);
+  expect(audit, 'the study audit object should be present').toBeTruthy();
+  expect(recovery, 'the final card recovery audit should be present').toBeTruthy();
   expect(audit.studyRecords).toBe(4583);
   expect(audit.missingStudyNumbers).toEqual([]);
   expect(audit.duplicateStudyNumbers).toEqual([]);
   expect(audit.localSourceRecords).toBeGreaterThan(0);
   expect(audit.missingLocalNumbers).toEqual([]);
   expect(audit.duplicateLocalNumbers).toEqual([]);
-  expect(audit.cards).toBe(4583);
-  expect(audit.missingCardNumbers).toEqual([]);
-  expect(audit.duplicateCardNumbers).toEqual([]);
+  expect(recovery.cards).toBe(4583);
+  expect(recovery.first).toBe(1);
+  expect(recovery.last).toBe(4583);
+  expect(recovery.sorted).toBe(true);
+  expect(recovery.missingCardNumbers).toEqual([]);
+  expect(recovery.localMissingNumbers).toEqual([]);
   expect(audit.sectionIssues).toEqual([]);
   expect(audit.duplicateVerseGroups).toEqual([]);
   expect(audit.photoIssues).toEqual([]);
