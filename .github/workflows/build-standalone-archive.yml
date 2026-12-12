@@ -1,6 +1,9 @@
 name: Build standalone Tukaram Gatha HTML
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - work/standalone-html-archive-20261212-r2
