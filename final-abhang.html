@@ -759,6 +759,7 @@ body{min-height:100vh}
 <script src="assets/abhang-3898-3920-local.js"></script>
 <!-- पुढील क्रमांकांचे प्रमाणित अभंग उपलब्ध झाल्यावरच स्थानिक बॅच जोडाव्यात. -->
 
+<script src="assets/abhang-archive-recovery.js?v=20261212-fix1"></script>
 <script>window.__santshreshthaAllAbhangsReady=true;</script>
 <script src="assets/abhang-study-extend-1-240.js?v=20261210-27"></script>
 <script src="assets/abhang-1-5-custom-study.js"></script>
@@ -925,7 +926,7 @@ function bindArchiveCard(card){
  card.addEventListener("click",function(event){
   event.preventDefault();const id=this.dataset.abhang;const study=approvedStudies[id];
   if(!study){alert("या अभंगाची माहिती सध्या उपलब्ध नाही.");return;}
-  let saved=false;try{sessionStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(e){}
+  let saved=false;try{window.name=study;saved=true;}catch(e){}try{sessionStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(e){}
   try{localStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(e){}
   try{sessionStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(e){}
   try{localStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(e){}
@@ -944,7 +945,7 @@ if(!study){
   alert("या अभंगाची माहिती सापडली नाही. कृपया पुन्हा प्रयत्न करा.");
   return;
 }
-let saved=false;
+let saved=false;try{window.name=study;saved=true;}catch(error){}
 /* sessionStorage is the primary hand-off; localStorage is a compatibility fallback. */
 try{sessionStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(error){}
 try{localStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(error){}
