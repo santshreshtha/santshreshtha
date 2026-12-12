@@ -724,6 +724,7 @@ body{min-height:100vh}
 <script src="assets/abhang-3898-3997-local.js?v=20261212"></script>
 <script src="assets/abhang-3998-4097-local.js?v=20261212"></script>
 <script src="assets/abhang-4098-4197-local.js?v=20261212"></script>
+<script src="assets/abhang-4198-4297-local.js?v=20261212"></script>
 <script src="assets/abhang-2351-2450-local.js"></script>
 
 <script>window.__santshreshthaAllAbhangsReady=true;</script>
@@ -766,6 +767,7 @@ body{min-height:100vh}
 <script src="assets/abhang-3898-3997-study.js?v=20261212"></script>
 <script src="assets/abhang-3998-4097-study.js?v=20261212"></script>
 <script src="assets/abhang-4098-4197-study.js?v=20261212"></script>
+<script src="assets/abhang-4198-4297-study.js?v=20261212"></script>
 <script src="assets/abhang-2351-2450-study.js"></script>
 
 <script src="assets/abhang-6-10-custom-study.js"></script>
@@ -898,9 +900,9 @@ window.location.assign("abhang-detail.html");
 });
 });
 
-/* Final archive completion: wait until the sequential local batch chain (391–3797) is loaded. */
+/* Final archive completion: wait until the sequential local batch chain (391–4297) is loaded. */
 function renderAllLocalAbhangCards(){
- if(window.__santshreshthaArchive3797Rendered) return;
+ if(window.__santshreshthaArchive4297Rendered) return;
  const localItems=window.__abhangLocal391440||[];
  if(!localItems.length) return;
  Object.assign(approvedStudies,window.__abhangExtra391440||{});
@@ -908,7 +910,7 @@ function renderAllLocalAbhangCards(){
  if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,1650);
  localItems.forEach(item=>{
   const n=Number(item.number);
-  if(!Number.isFinite(n)||n<391||n>3797) return;
+  if(!Number.isFinite(n)||n<391||n>4297) return;
   if(archiveGrid.querySelector('.approvedCard[data-abhang="'+n+'"]')) return;
   const card=document.createElement("a");
   card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(n);
@@ -921,14 +923,14 @@ function renderAllLocalAbhangCards(){
   archiveGrid.append(card);
  });
  const count=archiveGrid.querySelectorAll(".approvedCard[data-abhang]").length;
- if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते ३७९७ • स्थानिक संग्रहातून उपलब्ध.";
- window.__santshreshthaArchive3797Rendered=true;
+ if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते ४२९७ • स्थानिक संग्रहातून उपलब्ध.";
+ window.__santshreshthaArchive4297Rendered=true;
 }
-function runSantshreshtha3797Audit(){
- if(!window.__santshreshthaArchive3797Rendered) return;
- const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=3797&&typeof v==="string");
+function runSantshreshtha4297Audit(){
+ if(!window.__santshreshthaArchive4297Rendered) return;
+ const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=4297&&typeof v==="string");
  const keys=entries.map(([k])=>Number(k));
- const missing=[];for(let n=1;n<=3797;n++)if(!keys.includes(n))missing.push(n);
+ const missing=[];for(let n=1;n<=4297;n++)if(!keys.includes(n))missing.push(n);
  const duplicateKeys=[...new Set(keys.filter((n,i)=>keys.indexOf(n)!==i))];
  const localItems=[
   ...(window.__abhangLocal241290||[]),
@@ -937,10 +939,10 @@ function runSantshreshtha3797Audit(){
   ...(window.__abhangLocal391440||[])
  ];
  const localNumbers=localItems.map(item=>Number(item.number)).filter(Number.isFinite);
- const missingLocalNumbers=[];for(let n=241;n<=3797;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
+ const missingLocalNumbers=[];for(let n=241;n<=4297;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
  const duplicateLocalNumbers=[...new Set(localNumbers.filter((n,i)=>localNumbers.indexOf(n)!==i))];
  const cardNumbers=[...document.querySelectorAll(".approvedCard[data-abhang]")].map(x=>Number(x.dataset.abhang)).filter(Number.isFinite);
- const cardMissing=[];for(let n=1;n<=3797;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
+ const cardMissing=[];for(let n=1;n<=4297;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
  const duplicateCards=[...new Set(cardNumbers.filter((n,i)=>cardNumbers.indexOf(n)!==i))];
  const sectionIssues=[], duplicateVerseMap=new Map(), photoIssues=[], externalLinks=[], latinLetterIssues=[];
  const toLatin=s=>String(s||"").replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
@@ -958,16 +960,16 @@ function runSantshreshtha3797Audit(){
  }
  const duplicateVerses=[...duplicateVerseMap.values()].filter(a=>a.length>1);
  const result={studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loaderError:window.__santshreshthaArchiveLoadError||null};
- window.__santshreshtha3797Audit=result;
+ window.__santshreshtha4297Audit=result;
  if(archiveStatus){
   const problems=missing.length+duplicateKeys.length+missingLocalNumbers.length+duplicateLocalNumbers.length+cardMissing.length+duplicateCards.length+sectionIssues.length+duplicateVerses.length+photoIssues.length+externalLinks.length+latinLetterIssues.length+(result.loaderError?1:0);
   archiveStatus.textContent=problems===0
-   ?"ऑडिट पूर्ण: ३७५० नोंदी • ३७५० कार्डे • प्रत्येक अभंगाचे २२ क्रमवार विभाग • डुप्लिकेट/फोटो/बाह्य दुवे/इंग्रजी अक्षरे आढळली नाहीत."
+   ?"ऑडिट पूर्ण: १ ते ४२९७ क्रमांकांतील नोंदी व कार्डे • प्रत्येक अभंगाचे २२ क्रमवार विभाग • डुप्लिकेट/फोटो/बाह्य दुवे/इंग्रजी अक्षरे आढळली नाहीत."
    :"ऑडिटमध्ये तपासणी आवश्यक: "+problems+" प्रकारच्या नोंदी. तांत्रिक तपशील तपासणी अहवालात उपलब्ध.";
  }
 }
-window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();runSantshreshtha3797Audit();});
-if(window.__santshreshthaAllAbhangsReady){renderAllLocalAbhangCards();runSantshreshtha3797Audit();}
+window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();runSantshreshtha4297Audit();});
+if(window.__santshreshthaAllAbhangsReady){renderAllLocalAbhangCards();runSantshreshtha4297Audit();}
 
 })();
 </script>
