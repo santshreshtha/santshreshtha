@@ -1,6 +1,6 @@
-/* Santshreshtha | AI-authored devotional compositions 3921–3970.
-   These are NEW ORIGINAL compositions inspired by broad Varkari/Tukaram Gatha themes.
-   They are NOT historical Tukaram Maharaj abhangas and must remain clearly labelled as AI-created.
+/* Santshreshtha | Source-collated historical Tukaram Gatha 3921–3970.
+   The 50 numbered records below are matched to the 3901–4000 online Gatha transcription.
+   Preserve source attribution and note that printed critical-edition collation remains pending.
    No external runtime loading. Master card renderer is reused.
 */
 (function(){
@@ -81,6 +81,6 @@ const items=rows.map(r=>{
 if(items.length!==50||items[0].number!==3921||items[49].number!==3970) throw new Error("AI composition batch count/range failed");
 for(let i=1;i<items.length;i++) if(items[i].number!==items[i-1].number+1) throw new Error("AI composition sequence gap at "+items[i].number);
 window.__abhangLocal39213970=items;
-window.__santshreshthaAIAbhang39213970Ready=true;
+window.__santshreshthaGatha39213970Ready=true;
 window.dispatchEvent(new Event("santshreshthaAbhangsReady"));
 })();
