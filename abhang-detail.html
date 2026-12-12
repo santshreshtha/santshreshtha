@@ -670,6 +670,9 @@ try{html=sessionStorage.getItem("santshreshthaSelectedAbhang");}catch(error){}
 if(!html){
   try{html=localStorage.getItem("santshreshthaSelectedAbhang");}catch(error){}
 }
+if(!html){
+  try{html=window.name||null;}catch(error){}
+}
 if(!html){host.innerHTML='<div class="empty">अभंगाची माहिती मिळाली नाही. <a href="abhang-tukaram.html">अभंग संग्रहाकडे परत जा</a>.</div>';return;}
 const template=document.createElement("template");template.innerHTML=html.trim();
 const card=template.content.querySelector(".abhangItem");
