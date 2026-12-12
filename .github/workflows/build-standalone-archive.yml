@@ -1,0 +1,41 @@
+name: Build standalone Tukaram Gatha HTML
+
+on:
+  push:
+    branches:
+      - work/standalone-html-archive-20261212
+    paths:
+      - ".github/workflows/build-standalone-archive.yml"
+      - "scripts/build-standalone-html.mjs"
+      - "assets/**"
+      - "final-abhang.html"
+
+permissions:
+  contents: write
+
+jobs:
+  inline-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: work/standalone-html-archive-20261212
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Inline every local archive script into final-abhang.html
+        run: node scripts/build-standalone-html.mjs
+      - name: Commit standalone HTML
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add final-abhang.html
+          if git diff --cached --quiet; then
+            echo "No standalone HTML changes."
+          else
+            git commit -m "Store full Tukaram Gatha archive inside standalone HTML"
+            git push origin HEAD:work/standalone-html-archive-20261212
+          fi
