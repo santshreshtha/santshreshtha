@@ -40,6 +40,61 @@
   <div class="liveOfflineMessage"><span class="liveOfflineIcon" aria-hidden="true">▶</span><div><strong>संतश्रेष्ठ LIVE पाहण्यासाठी सज्ज व्हा</strong><small>कार्यक्रम सुरू झाल्यावर खालील बटण दाबा. YouTube वरील सध्याचे थेट प्रक्षेपण किंवा पुढील नियोजित कार्यक्रम उघडेल.</small></div></div>
   <div class="liveActions"><a class="videoAction primary" href="https://www.youtube.com/channel/UC7BSP0qO0ZomJJvxZOkndTQ/live" target="_blank" rel="noopener noreferrer">संतश्रेष्ठ LIVE पाहा ↗</a><a class="videoAction" href="https://www.youtube.com/channel/UC7BSP0qO0ZomJJvxZOkndTQ?sub_confirmation=1" target="_blank" rel="noopener noreferrer">चॅनेल Subscribe करा ↗</a></div>
 </section>
+<script>
+(function(){
+  const panel = document.querySelector('.livePanel');
+  if (!panel) return;
+  const workerUrl = 'https://santshreshtha-live-check.rajsurywanshi9.workers.dev/';
+  const offlineMarkup = panel.querySelector('.liveOfflineMessage').outerHTML;
+  const actionsMarkup = panel.querySelector('.liveActions').outerHTML;
+
+  function showOffline(){
+    panel.querySelector('.liveOfflineMessage').outerHTML = offlineMarkup;
+    panel.querySelector('.liveActions').outerHTML = actionsMarkup;
+  }
+
+  async function checkLive(){
+    try {
+      const response = await fetch(workerUrl, { method: 'GET', cache: 'no-store' });
+      if (!response.ok) throw new Error('Worker request failed');
+      const data = await response.json();
+      const message = panel.querySelector('.liveOfflineMessage');
+      const actions = panel.querySelector('.liveActions');
+      if (!message || !actions) return;
+
+      if (data.live && data.videoId) {
+        const safeTitle = String(data.title || 'संतश्रेष्ठ थेट प्रक्षेपण')
+          .replace(/[&<>"']/g, function(ch){
+            return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+          });
+        message.innerHTML =
+          '<div style="width:100%">' +
+          '<strong><span class="liveNotice" style="background:#b42318;color:#fff;border-color:#b42318">● LIVE सुरू आहे</span></strong>' +
+          '<p style="margin:10px 0 12px;color:#542417;font-weight:700">' + safeTitle + '</p>' +
+          '<div class="videoPlaylistFrame"><iframe src="https://www.youtube-nocookie.com/embed/' +
+          encodeURIComponent(data.videoId) +
+          '?autoplay=0&rel=0" title="संतश्रेष्ठ LIVE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>' +
+          '</div>';
+        actions.innerHTML =
+          '<a class="videoAction primary" href="https://www.youtube.com/watch?v=' +
+          encodeURIComponent(data.videoId) +
+          '" target="_blank" rel="noopener noreferrer">YouTube वर LIVE पाहा ↗</a>' +
+          '<a class="videoAction" href="https://www.youtube.com/channel/UC7BSP0qO0ZomJJvxZOkndTQ/live" target="_blank" rel="noopener noreferrer">YouTube वर उघडा ↗</a>';
+      } else {
+        showOffline();
+      }
+    } catch (error) {
+      const message = panel.querySelector('.liveOfflineMessage');
+      if (message) {
+        message.innerHTML = '<span class="liveOfflineIcon" aria-hidden="true">ℹ</span><div><strong>LIVE स्थिती सध्या तपासता येत नाही</strong><small>कृपया थोड्या वेळाने पुन्हा प्रयत्न करा किंवा YouTube वरील संतश्रेष्ठ वाहिनी उघडा.</small></div>';
+      }
+    }
+  }
+
+  checkLive();
+  window.setInterval(checkLive, 60000);
+})();
+</script>
 <div class="infoPanel">
   <div class="channelIntro"><span class="channelMark">▶</span><div><h2>संतश्रेष्ठ YouTube वाहिनी</h2><p>कीर्तन, संतविचार, अभंग, अध्यात्म आणि प्रेरणादायी व्हिडिओ — संपूर्ण व्हिडिओ संग्रह येथे पाहा.</p></div></div>
   <div class="videoPlaylistFrame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU7BSP0qO0ZomJJvxZOkndTQ&amp;rel=0" title="संतश्रेष्ठ YouTube वरील सर्व अपलोड व्हिडिओंची प्लेलिस्ट" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
