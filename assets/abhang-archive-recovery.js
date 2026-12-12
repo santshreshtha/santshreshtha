@@ -20,7 +20,8 @@ Object.keys(window).filter(k=>k.indexOf("__abhangLocal")===0).forEach(k=>{
   allNumbers.push(n);
   const old=byNumber.get(n);
   const score=x=>(Array.isArray(x.lines)?x.lines.join("").length:0)+String(x.poem||"").length+String(x.title||"").length;
-  if(!old||score(item)>score(old)) byNumber.set(n,item);
+  const rank=x=>isPlaceholder(x)?0:(isAI(x)?1:2);
+  if(!old||rank(item)>rank(old)||(rank(item)===rank(old)&&score(item)>score(old))) byNumber.set(n,item);
  });
 });
 Object.keys(window).filter(k=>k.indexOf("__abhangExtra")===0).forEach(k=>{
@@ -35,7 +36,12 @@ function itemLines(item){
 }
 function isAI(item){
  return /AI-authored|AI निर्मित|AI-सहाय्यित|नवीन भक्तिरचना|स्वतंत्र भक्तिरचना/i.test(
-  [item.source,item.theme,item.title].join(" ")
+  [item.source,item.theme,item.title,item.attribution,item.reviewNote].join(" ")
+ );
+}
+function isPlaceholder(item){
+ return /तात्पुरता अभंग मजकूर|तात्पुरती नोंद|मूळ अभंगाचा प्रमाणित पाठ.*प्रलंबित|मूळ अभंगाचा पाठ.*प्रलंबित/i.test(
+  [item.title,item.source,item.theme,...itemLines(item)].join(" ")
  );
 }
 function studyFor(n,item){
@@ -49,18 +55,26 @@ function studyFor(n,item){
  return '<details open class="abhangItem" id="gatha-abhang-'+n+'"><summary><strong>'+esc(item.title||lines[0])+'</strong></summary><div class="abhangBody"><h3>मूळ अभंग</h3><div class="verse">'+lines.map(esc).join("<br><br>")+'</div><p>या अभंगाचा सविस्तर अभ्यास तयार होत आहे.</p></div></details>';
 }
 byNumber.forEach((item,n)=>{
- if(grid.querySelector('.approvedCard[data-abhang="'+n+'"]')) return;
- const card=document.createElement("a");
- card.className="approvedCard";
- card.href="#";
- card.dataset.abhang=String(n);
- const no=document.createElement("span"); no.className="cardNo"; no.textContent="अभंग क्रमांक "+mar(n);
- const title=document.createElement("strong"); title.textContent=item.title||itemLines(item)[0]||"तुकाराम गाथा अभंग";
- const theme=document.createElement("span"); theme.className="cardSub";
- theme.textContent=isAI(item)?"AI-निर्मित स्वतंत्र रचना — तुकाराम महाराजांचा ऐतिहासिक अभंग नाही":(item.theme||"तुकाराम गाथा • स्थानिक संग्रह");
- const open=document.createElement("span"); open.className="cardOpen"; open.textContent="अभ्यास उघडा →";
- card.append(no,title,theme,open);
- grid.append(card);
+ let card=grid.querySelector('.approvedCard[data-abhang="'+n+'"]');
+ if(!card){
+  card=document.createElement("a");
+  card.className="approvedCard";
+  card.href="#";
+  card.dataset.abhang=String(n);
+  const no=document.createElement("span"); no.className="cardNo"; no.textContent="अभंग क्रमांक "+mar(n);
+  const title=document.createElement("strong");
+  const theme=document.createElement("span"); theme.className="cardSub";
+  const open=document.createElement("span"); open.className="cardOpen"; open.textContent="अभ्यास उघडा →";
+  card.append(no,title,theme,open);
+  grid.append(card);
+ }
+ card.dataset.recordType=isPlaceholder(item)?"placeholder":(isAI(item)?"independent":"source-review");
+ const title=card.querySelector("strong");
+ const theme=card.querySelector(".cardSub");
+ if(title) title.textContent=item.title||itemLines(item)[0]||"तुकाराम गाथा अभंग";
+ if(theme) theme.textContent=isPlaceholder(item)
+  ?"तात्पुरती नोंद — मूळ पाठ पडताळलेला नाही"
+  :(isAI(item)?"स्वतंत्र भक्तिरचना — तुकाराम महाराजांचा ऐतिहासिक अभंग नाही":(item.theme||"तुकाराम गाथा • स्थानिक संग्रह"));
 });
 function normalizeGrid(){
  const seen=new Set();
@@ -76,13 +90,16 @@ function normalizeGrid(){
  if(ordered.some((card,i)=>card!==current[i])) ordered.forEach(card=>grid.appendChild(card));
  const nums=ordered.map(card=>Number(card.dataset.abhang));
  const missing=[];for(let n=1;n<=4583;n++)if(!seen.has(n))missing.push(n);
- const duplicateLocal=[...new Set(allNumbers.filter((n,i)=>allNumbers.indexOf(n)!==i))];
+ const localCounts=new Map();
+ allNumbers.forEach(n=>localCounts.set(n,(localCounts.get(n)||0)+1));
+ const duplicateLocal=[...localCounts].filter(([,count])=>count>1).map(([n])=>n);
+ const duplicateLocalExtraRecords=[...localCounts.values()].reduce((sum,count)=>sum+Math.max(0,count-1),0);
  const aiNumbers=[...byNumber].filter(([,item])=>isAI(item)).map(([n])=>n);
- const placeholderNumbers=[...byNumber].filter(([,item])=>/तात्पुरता अभंग मजकूर|मूळ अभंगाचा प्रमाणित पाठ तपासणी व दुरुस्तीसाठी प्रलंबित/.test([item.title,item.source,...itemLines(item)].join(" "))).map(([n])=>n);
+ const placeholderNumbers=[...byNumber].filter(([,item])=>isPlaceholder(item)).map(([n])=>n);
  const audit={
   localRecords:byNumber.size,cards:nums.length,first:nums.length?nums[0]:null,last:nums.length?nums[nums.length-1]:null,
   sorted:nums.every((n,i)=>i===0||nums[i-1]<=n),missingCardNumbers:missing,
-  duplicateLocalNumbers:duplicateLocal,aiAuthoredNumbers:aiNumbers,placeholderNumbers,
+  duplicateLocalNumbers:duplicateLocal,duplicateLocalExtraRecords,aiAuthoredNumbers:aiNumbers,placeholderNumbers,
   localMissingNumbers:(()=>{const out=[];for(let n=241;n<=4583;n++)if(!byNumber.has(n))out.push(n);return out;})()
  };
  window.__santshreshthaArchiveRecoveryAudit=audit;
@@ -90,10 +107,10 @@ function normalizeGrid(){
  if(status){
   const warnings=[];
   if(missing.length)warnings.push("गहाळ कार्डे "+mar(missing.length));
-  if(duplicateLocal.length)warnings.push("दुबार स्थानिक नोंदी "+mar(duplicateLocal.length));
-  if(aiNumbers.length)warnings.push("AI-निर्मित स्वतंत्र रचना "+mar(aiNumbers.length)+" (मूळ तुकाराम अभंग नाहीत)");
-  if(placeholderNumbers.length)warnings.push("तात्पुरत्या नोंदी "+mar(placeholderNumbers.length));
-  status.textContent="दिसणारी कार्डे: "+mar(nums.length)+" • स्थानिक नोंदी: "+mar(byNumber.size)+" • क्रमांकानुसार मांडणी तपासली."+(warnings.length?" लक्ष द्या: "+warnings.join(" • "):"");
+  if(duplicateLocal.length)warnings.push("दुबार क्रमांक "+mar(duplicateLocal.length)+" (अतिरिक्त नोंदी "+mar(duplicateLocalExtraRecords)+" एकाच कार्डात एकत्रित)");
+  if(aiNumbers.length)warnings.push("स्वतंत्र भक्तिरचना "+mar(aiNumbers.length)+" — तुकाराम गाथेचे मूळ अभंग नाहीत; स्पष्ट वेगळी खूण");
+  if(placeholderNumbers.length)warnings.push("तात्पुरत्या/अपडताळलेल्या नोंदी "+mar(placeholderNumbers.length)+"");
+  status.textContent="दिसणारी कार्डे: "+mar(nums.length)+" • निवडलेल्या स्थानिक नोंदी: "+mar(byNumber.size)+" • क्रमांकानुसार मांडणी तपासली."+(warnings.length?" लक्ष द्या: "+warnings.join(" • "):"");
  }
 }
 normalizeGrid();
