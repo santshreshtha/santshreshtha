@@ -18,26 +18,26 @@ async function openArchive(page) {
   return { runtimeErrors, dataRequests };
 }
 
-test('3,897 archive cards and the built-in audit are complete', async ({ page }) => {
+test('4,583 archive cards and the built-in audit are complete', async ({ page }) => {
   const { runtimeErrors, dataRequests } = await openArchive(page);
   const cards = page.locator('.approvedCard[data-abhang]');
-  await expect(cards).toHaveCount(3897, { timeout: 120000 });
+  await expect(cards).toHaveCount(4583, { timeout: 120000 });
 
   const ids = await cards.evaluateAll(nodes => nodes.map(node => Number(node.dataset.abhang)));
-  expect(ids).toEqual(Array.from({ length: 3897 }, (_, index) => index + 1));
+  expect(ids).toEqual(Array.from({ length: 4583 }, (_, index) => index + 1));
 
   const audit = await page.evaluate(() => window.__santshreshtha3897Audit);
   expect(audit, 'the archive audit object should be present').toBeTruthy();
-  expect(audit.studyRecords).toBe(3897);
+  expect(audit.studyRecords).toBe(4583);
   expect(audit.missingStudyNumbers).toEqual([]);
   expect(audit.duplicateStudyNumbers).toEqual([]);
   expect(audit.localSourceRecords).toBeGreaterThan(0);
   expect(audit.missingLocalNumbers).toEqual([]);
   expect(audit.duplicateLocalNumbers).toEqual([]);
-  expect(audit.cards).toBe(3897);
+  expect(audit.cards).toBe(4583);
   expect(audit.missingCardNumbers).toEqual([]);
   expect(audit.duplicateCardNumbers).toEqual([]);
-  expect(audit.sectionIssues.filter(issue => issue.number >= 1701 && issue.number <= 3897)).toEqual([]);
+  expect(audit.sectionIssues).toEqual([]);
   expect(audit.duplicateVerseGroups).toEqual([]);
   expect(audit.photoIssues).toEqual([]);
   expect(audit.externalLinkRecords).toEqual([]);
@@ -67,5 +67,15 @@ for (const number of [2, 241, 1572, 1651, 1667, 1673, 1685, 1700, 1701, 1711, 17
     await expect(page.locator('#detailHost .abhangBody .abhangExtra h2')).toHaveCount(22);
     await expect(page.locator('#detailHost .verse')).not.toContainText(/[A-Za-z]/);
     await expect(page.locator('#detailHost .abhangBody img, #detailHost .abhangBody figure, #detailHost .abhangBody picture')).toHaveCount(0);
+  });
+}
+
+for (const number of [2151, 2200, 3921, 3971, 4021, 4551, 4583]) {
+  test(`archive recovery opens abhang ${number} from its local record`, async ({ page }) => {
+    await openArchive(page);
+    await page.locator(`.approvedCard[data-abhang="${number}"]`).click();
+    await expect(page).toHaveURL(/abhang-detail\\.html$/);
+    await expect(page.locator('#detailHost .abhangItem')).toBeVisible();
+    await expect(page.locator('#detailHost .verse')).toBeVisible();
   });
 }
