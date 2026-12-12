@@ -1,6 +1,6 @@
 /* Santshreshtha | Tukaram Gatha local batch 4301–4350.
    Source: TransLiteral Gatha collection 4301–4400.
-   Selected 44 entries; six entries withheld for content review.
+   Selected 43 entries; seven entries withheld for content review.
    Check OCR variants against printed critical edition.
 */
 (function(){
