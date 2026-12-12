@@ -6,7 +6,7 @@ on:
       - main
   push:
     branches:
-      - work/standalone-html-archive-20261212-r2
+      - main
     paths:
       - ".github/workflows/build-standalone-archive.yml"
       - "scripts/build-standalone-html.mjs"
@@ -23,7 +23,7 @@ jobs:
       - name: Check out branch
         uses: actions/checkout@v4
         with:
-          ref: work/standalone-html-archive-20261212-r2
+          ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -40,5 +40,5 @@ jobs:
             echo "No standalone HTML changes."
           else
             git commit -m "Store full Tukaram Gatha archive inside standalone HTML"
-            git push origin HEAD:work/standalone-html-archive-20261212-r2
+            git push origin HEAD:main
           fi
