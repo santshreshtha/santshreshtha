@@ -10,15 +10,17 @@ const opening=[
 {number:3900,lines:["मोलाचें आयुष्य वेचुनियां जाय । पूर्वपुण्यें होय लाभ याचा ॥१॥","अनंतजन्मींचे शेवट पाहतां । नर देह हातां आला तुझ्या ॥ध्रु.॥","कराल ते जोडी येईंल कार्यासी । ध्यावें विठ्ठलासी सुखालागीं ॥२॥","सांचलिया धन होईंल ठेवणें । तैसा नारायण जोडी करा ॥३॥","करा हरिभक्ती परलोकीं ये कामा । सोडवील यमापासोनियां ॥४॥","तुका म्हणे करा आयुष्याचें मोल । नका वेचूं बोल नामेंविण ॥५॥"],theme:"मानवी जन्माचे मोल व नामस्मरण",reviewNote:"'पूर्वपुण्यें' व 'सांचलिया' या शब्दांचे संदर्भानुसार अर्थ स्पष्ट करावेत."}
 ];
 const drafts=[...(window.__abhangReview39013910||[]),...(window.__abhangReview39113920||[])];
-const items=[...opening,...drafts.map(p=>({
- number:Number(p.number),
- lines:String(p.text||"").split(/\n+/).filter(Boolean),
- title:String(p.text||"").split(/\n+/)[0]||("अभंग "+p.number),
- theme:p.theme||"तुकाराम गाथा • भक्ती व जीवनचिंतन",
- source:p.source||"ऑनलाइन पाठ-तुलना मसुदा",
- crossCheck:p.crossCheck||"Webdunia / उपलब्ध गाथा-प्रत",
- reviewNote:p.reviewNote||"मुद्रित गाथेशी अंतिम पाठताळमेळ बाकी."
-}))].sort((a,b)=>a.number-b.number);
+const items=[...opening,...drafts.map(p=>{
+ const lines=Array.isArray(p.lines)?p.lines.filter(Boolean):String(p.text||p.verse||"").split(/\n+/).filter(Boolean);
+ const title=String(p.title||lines[0]||("अभंग "+p.number)).replace(/॥[०-९0-9]+॥/g,"").trim();
+ return {
+  number:Number(p.number),lines,title,
+  theme:p.theme||"तुकाराम गाथा • भक्ती व जीवनचिंतन",
+  source:p.source||"TransLiteral • ३९०१–४००० संग्रह",
+  crossCheck:p.crossCheck||"विकिस्रोत • गाथा ३९०१–४२००",
+  reviewNote:p.reviewNote||"मुद्रित गाथेशी अंतिम पाठताळमेळ बाकी."
+ };
+})].sort((a,b)=>a.number-b.number);
 if(items.length!==23||items[0].number!==3898||items[items.length-1].number!==3920) throw new Error("Gatha batch 3898–3920 sequence validation failed");
 for(let i=1;i<items.length;i++) if(items[i].number!==items[i-1].number+1) throw new Error("Gatha sequence gap at "+items[i].number);
 window.__abhangLocal391440=[...(window.__abhangLocal391440||[]),...items];
