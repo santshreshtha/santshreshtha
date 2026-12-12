@@ -44,12 +44,31 @@ function isPlaceholder(item){
   [item.title,item.source,item.theme,...itemLines(item)].join(" ")
  );
 }
+function normalizeStudySections(html){
+ if(typeof html!=="string") return html;
+ const pattern=/<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<\/section>/gi;
+ const sections=[...html.matchAll(pattern)].map(m=>m[0]);
+ if(sections.length<2) return html;
+ const isReference=section=>{
+  const match=section.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
+  const heading=match?match[1].replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/\s+/g," ").trim():"";
+  return heading.includes("संदर्भ")&&heading.includes("पाठभेद");
+ };
+ const references=sections.filter(isReference);
+ if(!references.length) return html;
+ const ordered=sections.filter(section=>!isReference(section)).concat(references);
+ let index=0;
+ let out=html.replace(pattern,()=>ordered[index++]);
+ let serial=0;
+ out=out.replace(/(<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<h2[^>]*>)\s*[०-९0-9]+\s*[.।)]?\s*/gi,(all,prefix)=>prefix+mar(++serial)+". ");
+ return out;
+}
 function studyFor(n,item){
  let html=studies[String(n)];
- if(typeof html==="string"&&html.trim()) return html;
+ if(typeof html==="string"&&html.trim()) return normalizeStudySections(html);
  const lines=itemLines(item||{});
  if(typeof window.makeAbhang241340Study==="function"&&lines.length){
-  try{return window.makeAbhang241340Study({number:n,lines,title:item.title||lines[0]});}catch(e){}
+  try{return normalizeStudySections(window.makeAbhang241340Study({number:n,lines,title:item.title||lines[0]}));}catch(e){}
  }
  if(!lines.length) return "";
  return '<details open class="abhangItem" id="gatha-abhang-'+n+'"><summary><strong>'+esc(item.title||lines[0])+'</strong></summary><div class="abhangBody"><h3>मूळ अभंग</h3><div class="verse">'+lines.map(esc).join("<br><br>")+'</div><p>या अभंगाचा सविस्तर अभ्यास तयार होत आहे.</p></div></details>';
