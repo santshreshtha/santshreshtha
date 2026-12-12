@@ -75,8 +75,8 @@ const items=rows.map(r=>{
   reviewNote:authentic?"ऑनलाइन स्रोताशी पाठताळमेळ केलेला; मुद्रित चिकित्सक आवृत्तीशी अंतिम पडताळणी बाकी.":"ही स्वतंत्र आधुनिक भक्तिरचना आहे; ऐतिहासिक तुकाराम गाथेतील मूळ पाठ म्हणून उद्धृत करू नये."
  };
 });
-if(items.length!==50||items[0].number!==3921||items[49].number!==3970) throw new Error("AI composition batch count/range failed");
-for(let i=1;i<items.length;i++) if(items[i].number!==items[i-1].number+1) throw new Error("AI composition sequence gap at "+items[i].number);
+if(items.length!==50||items[0].number!==3921||items[49].number!==3970) throw new Error("Gatha batch count/range failed");
+for(let i=1;i<items.length;i++) if(items[i].number!==items[i-1].number+1) throw new Error("Gatha sequence gap at "+items[i].number);
 window.__abhangLocal39213970=items;
 window.__santshreshthaGatha39213970Ready=true;
 window.dispatchEvent(new Event("santshreshthaAbhangsReady"));
