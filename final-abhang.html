@@ -798,6 +798,8 @@ body{min-height:100vh}
 <script src="assets/abhang-3898-3920-study.js"></script>
 <script src="assets/abhang-3921-3970-ai-local.js"></script>
 <script src="assets/abhang-3921-3970-ai-study.js"></script>
+<script src="assets/abhang-3971-4020-ai-local.js"></script>
+<script src="assets/abhang-3971-4020-ai-study.js"></script>
 
 <script src="assets/abhang-6-10-custom-study.js"></script>
 <script src="assets/abhang-11-20-custom-study.js"></script>
@@ -957,7 +959,7 @@ function renderAllLocalAbhangCards(){
  if(typeof window.applyAbhangCustomSections==="function") window.applyAbhangCustomSections(approvedStudies);
  localItems.forEach(item=>{
   const n=Number(item.number);
-  if(!Number.isFinite(n)||n<241||n>3970) return;
+  if(!Number.isFinite(n)||n<241||n>4020) return;
   if(!approvedStudies[String(n)]&&typeof window.makeAbhang241340Study==="function"){
    approvedStudies[String(n)]=window.makeAbhang241340Study(item);
   }
@@ -973,21 +975,21 @@ function renderAllLocalAbhangCards(){
   archiveGrid.append(card);
  });
  const count=archiveGrid.querySelectorAll(".approvedCard[data-abhang]").length;
- if(archiveStatus) archiveStatus.textContent="उपलब्ध कार्डे: "+marDigits(count)+" • ३९२१–३९७० या क्रमांकांतील रचना AI-सहाय्यित नवीन भक्तिरचना म्हणून स्वतंत्रपणे दर्शविल्या आहेत.";
+ if(archiveStatus) archiveStatus.textContent="उपलब्ध कार्डे: "+marDigits(count)+" • ३९२१–४०२० या क्रमांकांतील रचना AI-सहाय्यित नवीन भक्तिरचना म्हणून स्वतंत्रपणे दर्शविल्या आहेत.";
  window.__santshreshthaArchive3897Rendered=true;
 }
 function runSantshreshtha3897Audit(){
  if(!window.__santshreshthaArchive3897Rendered) return;
- const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=3970&&typeof v==="string");
+ const entries=Object.entries(approvedStudies).filter(([k,v])=>/^\d+$/.test(k)&&Number(k)>=1&&Number(k)<=4020&&typeof v==="string");
  const keys=entries.map(([k])=>Number(k));
- const missing=[];for(let n=1;n<=3970;n++)if(!keys.includes(n))missing.push(n);
+ const missing=[];for(let n=1;n<=4020;n++)if(!keys.includes(n))missing.push(n);
  const duplicateKeys=[...new Set(keys.filter((n,i)=>keys.indexOf(n)!==i))];
  const localItems=collectAllLocalAbhangItems();
  const localNumbers=localItems.map(item=>Number(item.number)).filter(Number.isFinite);
- const missingLocalNumbers=[];for(let n=241;n<=3970;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
+ const missingLocalNumbers=[];for(let n=241;n<=4020;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
  const duplicateLocalNumbers=[...new Set(localNumbers.filter((n,i)=>localNumbers.indexOf(n)!==i))];
  const cardNumbers=[...document.querySelectorAll(".approvedCard[data-abhang]")].map(x=>Number(x.dataset.abhang)).filter(Number.isFinite);
- const cardMissing=[];for(let n=1;n<=3920;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
+ const cardMissing=[];for(let n=1;n<=4020;n++)if(!cardNumbers.includes(n))cardMissing.push(n);
  const duplicateCards=[...new Set(cardNumbers.filter((n,i)=>cardNumbers.indexOf(n)!==i))];
  const sectionIssues=[], duplicateVerseMap=new Map(), photoIssues=[], externalLinks=[], latinLetterIssues=[];
  const toLatin=s=>String(s||"").replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
@@ -1006,7 +1008,7 @@ function runSantshreshtha3897Audit(){
  const duplicateVerses=[...duplicateVerseMap.values()].filter(a=>a.length>1);
  const result={currentLoadedArchiveLimit:3970,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
  window.__santshreshtha3897Audit=result;
- if(archiveStatus) archiveStatus.textContent="ऑडिट सूचना: १ ते ३९२० मधील विद्यमान संग्रह आणि ३९२१ ते ३९७० मधील AI-सहाय्यित नवीन रचना वेगवेगळ्या स्वरूपात दाखवल्या आहेत.";
+ if(archiveStatus) archiveStatus.textContent="ऑडिट सूचना: १ ते ३९२० आणि ३९२१ ते ४०२० मधील विद्यमान संग्रह आणि ३९२१ ते ३९७० मधील AI-सहाय्यित नवीन रचना वेगवेगळ्या स्वरूपात दाखवल्या आहेत.";
 }
 window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();runSantshreshtha3897Audit();});
 if(window.__santshreshthaAllAbhangsReady){renderAllLocalAbhangCards();runSantshreshtha3897Audit();}
