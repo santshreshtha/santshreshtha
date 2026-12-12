@@ -6,7 +6,13 @@ const custom={"4451":[["१८. अभंगाचा विचारप्र�
 if(typeof window.makeAbhang241340Study!=='function') throw new Error('Master study renderer unavailable');
 window.__abhangLocal44514470=items;
 window.__abhangExtra44514470=window.__abhangExtra44514470||{};
-items.forEach(p=>{window.__abhangExtra44514470[String(p.number)]=window.makeAbhang241340Study({number:p.number,lines:p.lines});});
+items.forEach(p=>{
+ const base=window.makeAbhang241340Study({number:p.number,lines:p.lines});
+ const sections=(custom[String(p.number)]||[]).map(row=>'<section class="abhangExtra"><h2>'+row[0]+'</h2><p>'+row[1]+'</p></section>').join('');
+ const complete=base.replace(/<\/div><\/details>$/,sections+'</div></details>');
+ if(complete===base) throw new Error('Could not append sections for '+p.number);
+ window.__abhangExtra44514470[String(p.number)]=complete;
+});
 window.__santshreshthaAbhangCustom18to22=Object.assign(window.__santshreshthaAbhangCustom18to22||{},custom);
 window.__santshreshthaAbhang44514470Ready=true;
 })();
