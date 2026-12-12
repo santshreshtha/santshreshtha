@@ -889,16 +889,38 @@ window.location.assign("abhang-detail.html");
 });
 });
 
-/* Final archive audit: render only locally verified batches currently loaded on this page. */
+/* Collect every local batch safely. Historical files expose aliases or append later
+   ranges to __abhangLocal391440; deduplicate by Gatha number and retain the fullest text. */
+function collectAllLocalAbhangItems(){
+ const byNumber=new Map();
+ Object.keys(window).filter(k=>k.indexOf("__abhangLocal")===0).forEach(k=>{
+  const batch=window[k]; if(!Array.isArray(batch)) return;
+  batch.forEach(item=>{
+   const n=Number(item&&item.number); if(!Number.isFinite(n)||n<1) return;
+   const prior=byNumber.get(n);
+   const score=x=>(Array.isArray(x.lines)?x.lines.join("").length:0)+String(x.title||"").length;
+   if(!prior||score(item)>score(prior)) byNumber.set(n,item);
+  });
+ });
+ return [...byNumber.values()].sort((a,b)=>Number(a.number)-Number(b.number));
+}
+function mergeAllLocalStudyBatches(){
+ Object.keys(window).filter(k=>k.indexOf("__abhangExtra")===0).forEach(k=>{
+  const batch=window[k]; if(batch&&typeof batch==="object"&&!Array.isArray(batch)) Object.assign(approvedStudies,batch);
+ });
+}
 function renderAllLocalAbhangCards(){
  if(window.__santshreshthaArchive3897Rendered) return;
- const localItems=[...(window.__abhangLocal391440||[])];
+ const localItems=collectAllLocalAbhangItems();
  if(!localItems.length) return;
- Object.assign(approvedStudies,window.__abhangExtra391440||{});
+ mergeAllLocalStudyBatches();
  if(typeof window.applyAbhangCustomSections==="function") window.applyAbhangCustomSections(approvedStudies);
  localItems.forEach(item=>{
   const n=Number(item.number);
-  if(!Number.isFinite(n)||n<391||n>3897) return;
+  if(!Number.isFinite(n)||n<241||n>3897) return;
+  if(!approvedStudies[String(n)]&&typeof window.makeAbhang241340Study==="function"){
+   approvedStudies[String(n)]=window.makeAbhang241340Study(item);
+  }
   if(archiveGrid.querySelector('.approvedCard[data-abhang="'+n+'"]')) return;
   const card=document.createElement("a");
   card.className="approvedCard"; card.href="#"; card.dataset.abhang=String(n);
@@ -920,12 +942,7 @@ function runSantshreshtha3897Audit(){
  const keys=entries.map(([k])=>Number(k));
  const missing=[];for(let n=1;n<=3897;n++)if(!keys.includes(n))missing.push(n);
  const duplicateKeys=[...new Set(keys.filter((n,i)=>keys.indexOf(n)!==i))];
- const localItems=[
-  ...(window.__abhangLocal241290||[]),
-  ...(window.__abhangLocal291340||[]),
-  ...(window.__abhangLocal341390||[]),
-  ...(window.__abhangLocal391440||[])
- ];
+ const localItems=collectAllLocalAbhangItems();
  const localNumbers=localItems.map(item=>Number(item.number)).filter(Number.isFinite);
  const missingLocalNumbers=[];for(let n=241;n<=3897;n++)if(!localNumbers.includes(n))missingLocalNumbers.push(n);
  const duplicateLocalNumbers=[...new Set(localNumbers.filter((n,i)=>localNumbers.indexOf(n)!==i))];
@@ -947,7 +964,7 @@ function runSantshreshtha3897Audit(){
   if(normalized){const prior=duplicateVerseMap.get(normalized)||[];prior.push(n);duplicateVerseMap.set(normalized,prior);}
  }
  const duplicateVerses=[...duplicateVerseMap.values()].filter(a=>a.length>1);
- const result={currentVerifiedArchiveLimit:3897,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loaderError:window.__santshreshthaArchiveLoadError||null};
+ const result={currentVerifiedArchiveLimit:3897,studyRecords:entries.length,missingStudyNumbers:missing,duplicateStudyNumbers:duplicateKeys,localSourceRecords:localNumbers.length,missingLocalNumbers,duplicateLocalNumbers,cards:cardNumbers.length,missingCardNumbers:cardMissing,duplicateCardNumbers:duplicateCards,sectionIssues,duplicateVerseGroups:duplicateVerses,photoIssues,externalLinkRecords:externalLinks,latinLetterIssues,loadedLocalBatchGlobals:Object.keys(window).filter(k=>k.indexOf('__abhangLocal')===0&&Array.isArray(window[k])),loaderError:window.__santshreshthaArchiveLoadError||null};
  window.__santshreshtha3897Audit=result;
  if(archiveStatus) archiveStatus.textContent="ऑडिट सूचना: या पृष्ठावर उपलब्ध स्थानिक संग्रह १ ते ३८९७ पर्यंत आहे. ३८९८ नंतरचे प्रमाणित अभंग या पृष्ठावर सध्या जोडलेले नाहीत; तात्पुरता मजकूर प्रकाशित केलेला नाही.";
 }
