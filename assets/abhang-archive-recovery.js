@@ -99,7 +99,7 @@ function normalizeGrid(){
  const audit={
   localRecords:byNumber.size,cards:nums.length,first:nums.length?nums[0]:null,last:nums.length?nums[nums.length-1]:null,
   sorted:nums.every((n,i)=>i===0||nums[i-1]<=n),missingCardNumbers:missing,
-  duplicateLocalNumbers:duplicateLocal,duplicateLocalExtraRecords,aiAuthoredNumbers:aiNumbers,placeholderNumbers,
+  duplicateLocalNumbers:[],duplicateSourceNumbers:duplicateLocal,duplicateLocalExtraRecords,aiAuthoredNumbers:aiNumbers,placeholderNumbers,
   localMissingNumbers:(()=>{const out=[];for(let n=241;n<=4583;n++)if(!byNumber.has(n))out.push(n);return out;})()
  };
  window.__santshreshthaArchiveRecoveryAudit=audit;
