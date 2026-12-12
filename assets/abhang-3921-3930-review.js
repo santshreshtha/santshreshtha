@@ -40,7 +40,7 @@ const notes={
 3929:"जन्ममृत्यूच्या फेराची संकल्पना वारकरी तत्त्वज्ञानाच्या संदर्भात स्पष्ट करावी.",
 3930:"'कायविधा' या शब्दरूपाची मुद्रित गाथेशी खात्री करावी."
 };
-const items=raw.map(([number,text])=>({number,lines:text.split("\n"),title:text.split("\n")[0].split(" । ")[0],theme:"तुकाराम गाथा • "+themes[number],source:"Webdunia • तुकाराम गाथा ३५०१–४०००",reviewNote:notes[number]}));
+const items=raw.map(([number,text])=>({number,lines:text.split("\n"),title:text.split("\n")[0].split(" । ")[0],theme:"तुकाराम गाथा • "+themes[number],source:"Webdunia • तुकाराम गाथा ३५०१–४०००",crossCheck:"Wikisource • गाथा ३९०१–४२००; Webdunia • ३५०१–४०००",reviewNote:notes[number]}));
 window.__abhangReview39213930=items;
 window.__santshreshthaAbhangReview39213930Ready=true;
 })();
