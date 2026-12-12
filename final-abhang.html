@@ -909,11 +909,12 @@ window.location.assign("abhang-detail.html");
 /* Final archive completion: local batches through 4583. */
 function renderAllLocalAbhangCards(){
  if(window.__santshreshthaArchive4583Rendered) return;
- const localItems=[...(window.__abhangLocal391440||[]),...(window.__abhangLocal42984397||[]),...(window.__abhangLocal43984583||[])];
+ const localItems=[...(window.__abhangLocal391440||[]),...(window.__abhangLocal42984397||[]),...(window.__abhangLocal43984497||[]),...(window.__abhangLocal44984583||[])];
  if(!localItems.length) return;
  Object.assign(approvedStudies,window.__abhangExtra391440||{});
   Object.assign(approvedStudies,window.__abhangExtra42984397||{});
-  Object.assign(approvedStudies,window.__abhangExtra43984583||{});
+  Object.assign(approvedStudies,window.__abhangExtra43984497||{});
+  Object.assign(approvedStudies,window.__abhangExtra44984583||{});
  if(typeof window.applyAbhangCustomSections==="function") window.applyAbhangCustomSections(approvedStudies);
  if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,1650);
  localItems.forEach(item=>{
@@ -931,7 +932,7 @@ function renderAllLocalAbhangCards(){
   archiveGrid.append(card);
  });
  const count=archiveGrid.querySelectorAll(".approvedCard[data-abhang]").length;
- if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते ४४९७ • स्थानिक संग्रहातून उपलब्ध (तात्पुरत्या नोंदींसह).";
+ if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते ४५८३ • स्थानिक संग्रहातून उपलब्ध (तात्पुरत्या नोंदींसह).";
  window.__santshreshthaArchive4583Rendered=true;
 }
 function runSantshreshtha4583Audit(){
