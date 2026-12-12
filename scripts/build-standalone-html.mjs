@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 
-const root = process.cwd();
+// Rebuild after the workflow was enabled on the default branch.\nconst root = process.cwd();
 const htmlPath = path.join(root, "final-abhang.html");
 let html = fs.readFileSync(htmlPath, "utf8");
 const original = html;
