@@ -32,7 +32,7 @@ test('full 4,583-record study audit and visible archive recovery are consistent'
 
   // All study records remain locally available for audit, even when unverified
   // or AI-authored records are deliberately withheld from the historical archive.
-  expect(audit.studyRecords).toBe(4583);
+  expect(audit.studyRecords, JSON.stringify({ missingStudyNumbers: audit.missingStudyNumbers, duplicateStudyNumbers: audit.duplicateStudyNumbers, localSourceRecords: audit.localSourceRecords, missingLocalNumbers: audit.missingLocalNumbers, duplicateLocalNumbers: audit.duplicateLocalNumbers, loaderError: audit.loaderError })).toBe(4583);
   expect(audit.missingStudyNumbers).toEqual([]);
   expect(audit.duplicateStudyNumbers).toEqual([]);
   expect(audit.localSourceRecords).toBeGreaterThan(0);
