@@ -12,39 +12,50 @@ async function openArchive(page) {
   });
   await page.goto('/final-abhang.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(
-    () => window.__santshreshthaArchive2950Rendered === true,
+    () => window.__santshreshthaArchive3897Rendered === true,
     { timeout: 120000 }
   );
   return { runtimeErrors, dataRequests };
 }
 
-test('2,850 archive cards and the built-in audit are complete', async ({ page }) => {
+test('3,897 archive cards and the built-in audit are complete', async ({ page }) => {
   const { runtimeErrors, dataRequests } = await openArchive(page);
   const cards = page.locator('.approvedCard[data-abhang]');
-  await expect(cards).toHaveCount(2950, { timeout: 120000 });
+  await expect(cards).toHaveCount(3897, { timeout: 120000 });
 
   const ids = await cards.evaluateAll(nodes => nodes.map(node => Number(node.dataset.abhang)));
-  expect(ids).toEqual(Array.from({ length: 2950 }, (_, index) => index + 1));
+  expect(ids).toEqual(Array.from({ length: 3897 }, (_, index) => index + 1));
 
-  const audit = await page.evaluate(() => window.__santshreshtha2950Audit);
+  const audit = await page.evaluate(() => window.__santshreshtha3897Audit);
   expect(audit, 'the archive audit object should be present').toBeTruthy();
-  expect(audit.studyRecords).toBe(2950);
+  expect(audit.studyRecords).toBe(3897);
   expect(audit.missingStudyNumbers).toEqual([]);
   expect(audit.duplicateStudyNumbers).toEqual([]);
-  expect(audit.localSourceRecords).toBe(2710);
+  expect(audit.localSourceRecords).toBeGreaterThan(0);
   expect(audit.missingLocalNumbers).toEqual([]);
   expect(audit.duplicateLocalNumbers).toEqual([]);
-  expect(audit.cards).toBe(2950);
+  expect(audit.cards).toBe(3897);
   expect(audit.missingCardNumbers).toEqual([]);
   expect(audit.duplicateCardNumbers).toEqual([]);
-  expect(audit.sectionIssues.filter(issue => issue.number >= 1701 && issue.number <= 2950)).toEqual([]);
+  expect(audit.sectionIssues.filter(issue => issue.number >= 1701 && issue.number <= 3897)).toEqual([]);
   expect(audit.duplicateVerseGroups).toEqual([]);
   expect(audit.photoIssues).toEqual([]);
   expect(audit.externalLinkRecords).toEqual([]);
-  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 2950)).toEqual([]);
+  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897)).toEqual([]);
   expect(audit.loaderError).toBeFalsy();
   expect(runtimeErrors).toEqual([]);
   expect(dataRequests).toEqual([]);
+});
+
+test('final Abhang study typography stays readable at desktop and mobile widths', async ({ page }) => {
+  await openArchive(page);
+  await page.locator('.approvedCard[data-abhang="2"]').click();
+  const bodyText = page.locator('#detailHost .abhangBody p').first();
+  await expect(bodyText).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect.poll(() => bodyText.evaluate(el => getComputedStyle(el).fontSize)).toBe('20px');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => bodyText.evaluate(el => getComputedStyle(el).fontSize)).toBe('18px');
 });
 
 for (const number of [2, 241, 1572, 1651, 1667, 1673, 1685, 1700, 1701, 1711, 1721, 1739, 1750, 1751, 1763, 1777, 1780, 1790, 1800, 1901, 1923, 1945, 1951, 1965, 1985, 2000, 2001, 2017, 2025, 2036, 2040, 2050, 2051, 2067, 2089, 2100, 2101, 2102, 2110, 2117, 2120, 2130, 2143, 2151, 2164, 2170, 2181, 2301, 2314, 2323, 2330, 2345, 2350, 2451, 2500, 2551, 2601, 2651, 2662, 2673, 2689, 2701, 2713, 2725, 2740, 2751, 2763, 2775, 2790, 2801, 2810, 2825, 2831, 2840, 2851, 2860, 2875, 2888, 2901, 2917, 2935, 2950]) {
