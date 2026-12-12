@@ -74,6 +74,12 @@ function studyFor(n,item){
  return '<details open class="abhangItem" id="gatha-abhang-'+n+'"><summary><strong>'+esc(item.title||lines[0])+'</strong></summary><div class="abhangBody"><h3>मूळ अभंग</h3><div class="verse">'+lines.map(esc).join("<br><br>")+'</div><p>या अभंगाचा सविस्तर अभ्यास तयार होत आहे.</p></div></details>';
 }
 byNumber.forEach((item,n)=>{
+ /* Never present placeholder records or independently AI-authored compositions as historical Tukaram Gatha. Keep them in the audit map so missing/unverified serials remain visible in the status report. */
+ if(isPlaceholder(item)||isAI(item)){
+  const unverifiedCard=grid.querySelector('.approvedCard[data-abhang="'+n+'"]');
+  if(unverifiedCard) unverifiedCard.remove();
+  return;
+ }
  let card=grid.querySelector('.approvedCard[data-abhang="'+n+'"]');
  if(!card){
   card=document.createElement("a");
@@ -115,8 +121,9 @@ function normalizeGrid(){
  const duplicateLocalExtraRecords=[...localCounts.values()].reduce((sum,count)=>sum+Math.max(0,count-1),0);
  const aiNumbers=[...byNumber].filter(([,item])=>isAI(item)).map(([n])=>n);
  const placeholderNumbers=[...byNumber].filter(([,item])=>isPlaceholder(item)).map(([n])=>n);
+ const hiddenUnverified=[...byNumber].filter(([,item])=>isPlaceholder(item)||isAI(item)).map(([n])=>n).sort((a,b)=>a-b);
  const audit={
-  localRecords:byNumber.size,cards:nums.length,first:nums.length?nums[0]:null,last:nums.length?nums[nums.length-1]:null,
+  localRecords:byNumber.size,hiddenUnverifiedNumbers:hiddenUnverified,cards:nums.length,first:nums.length?nums[0]:null,last:nums.length?nums[nums.length-1]:null,
   sorted:nums.every((n,i)=>i===0||nums[i-1]<=n),missingCardNumbers:missing,
   duplicateLocalNumbers:[],duplicateSourceNumbers:duplicateLocal,duplicateLocalExtraRecords,aiAuthoredNumbers:aiNumbers,placeholderNumbers,
   localMissingNumbers:(()=>{const out=[];for(let n=241;n<=4583;n++)if(!byNumber.has(n))out.push(n);return out;})()
