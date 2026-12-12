@@ -10,7 +10,7 @@ let inlined = 0;
 const seen = new Set();
 
 html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (tag, attributes) => {
-  const srcMatch = attributes.match(/\bsrc\s*=\s*(["'])([^"']+)\1/i);
+  const srcMatch = attributes.match(/(?:^|\s)src\s*=\s*(["'])([^"']+)\1/i);
   if (!srcMatch) return tag;
 
   const src = srcMatch[2];
@@ -39,7 +39,7 @@ html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (tag, attribut
 });
 
 if (inlined < 100) throw new Error("Expected at least 100 local archive scripts; found " + inlined);
-if (/<script\b[^>]*\bsrc\s*=/i.test(html)) throw new Error("Script src references remain after inlining.");
+if (/<script\\b[^>]*\\ssrc\\s*=/i.test(html)) throw new Error("Script src references remain after inlining.");
 if (!html.includes("संदर्भ आणि पाठभेद")) throw new Error("Final reference / पाठभेद section marker missing.");
 if (!html.includes("गाथा अभंग १") && !html.includes("अभंग क्रमांक १")) throw new Error("Early archive HTML marker missing.");
 
