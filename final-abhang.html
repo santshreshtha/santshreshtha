@@ -924,23 +924,16 @@ function parseArchiveVolume(raw){
 function makeArchiveStudy(p){return window.makeAbhang241340Study(p);}
 
 function bindArchiveCard(card){
- card.addEventListener("click",function(event){
-  event.preventDefault();const id=this.dataset.abhang;const study=approvedStudies[id];
-  if(!study){alert("या अभंगाची माहिती सध्या उपलब्ध नाही.");return;}
-  let saved=false;try{window.name=study;saved=true;}catch(e){}try{sessionStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(e){}
-  try{localStorage.setItem("santshreshthaSelectedAbhang",study);saved=true;}catch(e){}
-  try{sessionStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(e){}
-  try{localStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(e){}
-  if(!saved){alert("ब्राउझरची साठवणूक परवानगी उपलब्ध नाही.");return;}
-  window.location.assign("abhang-detail.html");
- });
+ /* Abhangs 241–4583 use the single delegated handler in abhang-archive-recovery.js. */
 }
 function addLaterAbhangs(){ /* Offline mode: no external fetch is permitted. */ }
 
 document.querySelectorAll(".approvedCard").forEach(card=>{
 card.addEventListener("click",function(event){
-event.preventDefault();
 const id=this.dataset.abhang;
+/* The recovery script owns navigation for all locally stored cards 241–4583. */
+if(Number(id)>=241) return;
+event.preventDefault();
 const study=approvedStudies[id];
 if(!study){
   alert("या अभंगाची माहिती सापडली नाही. कृपया पुन्हा प्रयत्न करा.");
@@ -1066,7 +1059,9 @@ function runSantshreshtha3897Audit(){
  if(archiveStatus) archiveStatus.textContent="ऑडिट: संदर्भ/पाठभेद विभाग शेवटी; २२ विभागांचा क्रम व कमी मजकूर असलेले विभाग तपासले जात आहेत. ४५५१–४५८३ साठी ऑनलाइन पाठाचा मुद्रित आवृत्तीशी ताळमेळ प्रलंबित आहे.";
 }
 window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();runSantshreshtha3897Audit();});
-if(window.__santshreshthaAllAbhangsReady){renderAllLocalAbhangCards();runSantshreshtha3897Audit();}
+/* All batch assets load before this inline script; always merge and audit the full local archive. */
+renderAllLocalAbhangCards();
+runSantshreshtha3897Audit();
 
 })();
 </script>
