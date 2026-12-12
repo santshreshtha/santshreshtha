@@ -725,10 +725,10 @@ body{min-height:100vh}
 <script src="assets/abhang-3998-4097-local.js?v=20261212"></script>
 <script src="assets/abhang-4098-4197-local.js?v=20261212"></script>
 <script src="assets/abhang-4198-4297-local.js?v=20261212"></script>
-<script src="assets/abhang-4298-4397-local.js?v=20261212-temp1"></script>
-<script src="assets/abhang-4398-4497-local.js?v=20261212-temp1"></script>
-<script src="assets/abhang-4498-4583-local.js?v=20261212-temp1"></script>
-<script src="assets/abhang-2351-2450-local.js"></script>
+
+
+
+<script src="assets/abhang-2351-2400-local.js"></script>
 
 <script>window.__santshreshthaAllAbhangsReady=true;</script>
 <script src="assets/abhang-study-extend-1-240.js?v=20261210-27"></script>
@@ -743,10 +743,13 @@ body{min-height:100vh}
 <script src="assets/abhang-2001-2050-study.js"></script>
 <script src="assets/abhang-2051-2100-study.js"></script>
 <script src="assets/abhang-2101-2150-study.js"></script>
-<script src="assets/abhang-2151-2250-study.js"></script>
+<script src="assets/abhang-2151-2200-study.js"></script>
+<script src="assets/abhang-2201-2250-study.js"></script>
 <script src="assets/abhang-2201-2250-study.js"></script>
 <script src="assets/abhang-2251-2300-study.js"></script>
-<script src="assets/abhang-2301-2450-study.js"></script>
+<script src="assets/abhang-2301-2350-study.js"></script>
+<script src="assets/abhang-2351-2400-study.js"></script>
+<script src="assets/abhang-2401-2450-study.js"></script>
 <script src="assets/abhang-2401-2450-study.js"></script>
 <script src="assets/abhang-2451-2500-study.js"></script>
 <script src="assets/abhang-2501-2550-study.js"></script>
@@ -771,10 +774,10 @@ body{min-height:100vh}
 <script src="assets/abhang-3998-4097-study.js?v=20261212"></script>
 <script src="assets/abhang-4098-4197-study.js?v=20261212"></script>
 <script src="assets/abhang-4198-4297-study.js?v=20261212"></script>
-<script src="assets/abhang-4298-4397-study.js?v=20261212-temp1"></script>
-<script src="assets/abhang-4398-4497-study.js?v=20261212-temp1"></script>
-<script src="assets/abhang-4498-4583-study.js?v=20261212-temp1"></script>
-<script src="assets/abhang-2351-2450-study.js"></script>
+
+
+
+
 
 <script src="assets/abhang-6-10-custom-study.js"></script>
 <script src="assets/abhang-11-20-custom-study.js"></script>
@@ -909,12 +912,12 @@ window.location.assign("abhang-detail.html");
 /* Final archive completion: local batches through 4583. */
 function renderAllLocalAbhangCards(){
  if(window.__santshreshthaArchive4583Rendered) return;
- const localItems=[...(window.__abhangLocal391440||[]),...(window.__abhangLocal42984397||[]),...(window.__abhangLocal43984497||[]),...(window.__abhangLocal44984583||[])];
+ const localItems=[...(window.__abhangLocal391440||[])];
  if(!localItems.length) return;
  Object.assign(approvedStudies,window.__abhangExtra391440||{});
-  Object.assign(approvedStudies,window.__abhangExtra42984397||{});
-  Object.assign(approvedStudies,window.__abhangExtra43984497||{});
-  Object.assign(approvedStudies,window.__abhangExtra44984583||{});
+
+
+
  if(typeof window.applyAbhangCustomSections==="function") window.applyAbhangCustomSections(approvedStudies);
  if(typeof window.swapAbhangSections16And22==="function") window.swapAbhangSections16And22(approvedStudies,1650);
  localItems.forEach(item=>{
@@ -932,7 +935,7 @@ function renderAllLocalAbhangCards(){
   archiveGrid.append(card);
  });
  const count=archiveGrid.querySelectorAll(".approvedCard[data-abhang]").length;
- if(archiveStatus) archiveStatus.textContent="फायनल झालेले अभंग: "+marDigits(count)+" • क्रमांक १ ते ४५८३ • स्थानिक संग्रहातून उपलब्ध (तात्पुरत्या नोंदींसह).";
+ if(archiveStatus) archiveStatus.textContent="स्थानिक संग्रहातील उपलब्ध अभंग: "+marDigits(count)+" • अप्रमाणित तात्पुरत्या नोंदी वगळल्या आहेत • उर्वरित स्रोत-पडताळणी सुरू आहे.";
  window.__santshreshthaArchive4583Rendered=true;
 }
 function runSantshreshtha4583Audit(){
