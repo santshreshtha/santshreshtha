@@ -74,7 +74,7 @@ for (const number of [2151, 2200, 3921, 3971, 4021, 4551, 4583]) {
   test(`archive recovery opens abhang ${number} from its local record`, async ({ page }) => {
     await openArchive(page);
     await page.locator(`.approvedCard[data-abhang="${number}"]`).click();
-    await expect(page).toHaveURL(/abhang-detail\\.html$/);
+    await expect(page).toHaveURL(/abhang-detail\.html$/);
     await expect(page.locator('#detailHost .abhangItem')).toBeVisible();
     await expect(page.locator('#detailHost .verse')).toBeVisible();
   });
