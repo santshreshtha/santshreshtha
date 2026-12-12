@@ -11,10 +11,19 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const byNumber=new Map();
 const studies={};
 const allNumbers=[];
+/* Static bundles also keep a compatibility aggregate (__abhangLocal391440)
+   containing the very same record objects as their individual batch arrays.
+   Count each object once; retain distinct objects with the same serial so
+   genuine duplicate-source records are still reported. */
+const seenRecordObjects=new WeakSet();
 Object.keys(window).filter(k=>k.indexOf("__abhangLocal")===0).forEach(k=>{
  const batch=window[k];
  if(!Array.isArray(batch)) return;
  batch.forEach(item=>{
+  if(item&&typeof item==="object"){
+   if(seenRecordObjects.has(item)) return;
+   seenRecordObjects.add(item);
+  }
   const n=Number(item&&item.number);
   if(!Number.isInteger(n)||n<241||n>4583) return;
   allNumbers.push(n);
@@ -125,7 +134,7 @@ function normalizeGrid(){
  const audit={
   localRecords:byNumber.size,hiddenUnverifiedNumbers:hiddenUnverified,cards:nums.length,first:nums.length?nums[0]:null,last:nums.length?nums[nums.length-1]:null,
   sorted:nums.every((n,i)=>i===0||nums[i-1]<=n),missingCardNumbers:missing,
-  duplicateLocalNumbers:[],duplicateSourceNumbers:duplicateLocal,duplicateLocalExtraRecords,aiAuthoredNumbers:aiNumbers,placeholderNumbers,
+  duplicateLocalNumbers:duplicateLocal,duplicateSourceNumbers:[],duplicateLocalExtraRecords,aiAuthoredNumbers:aiNumbers,placeholderNumbers,
   localMissingNumbers:(()=>{const out=[];for(let n=241;n<=4583;n++)if(!byNumber.has(n))out.push(n);return out;})()
  };
  window.__santshreshthaArchiveRecoveryAudit=audit;
