@@ -1001,6 +1001,10 @@ function renderAllLocalAbhangCards(){
  if(!localItems.length) return;
  mergeAllLocalStudyBatches();
  if(typeof window.applyAbhangCustomSections==="function") window.applyAbhangCustomSections(approvedStudies);
+ /* Re-normalize after legacy custom-section hooks so section 22 remains the source-note section. */
+ Object.keys(approvedStudies).forEach(k=>{
+  if(/^\\d+$/.test(k)) approvedStudies[k]=normalizeAbhangStudySections(approvedStudies[k]);
+ });
  localItems.forEach(item=>{
   const n=Number(item.number);
   if(!Number.isFinite(n)||n<241||n>4583) return;
