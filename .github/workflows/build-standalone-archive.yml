@@ -14,31 +14,24 @@ on:
       - "final-abhang.html"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   inline-archive:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out branch
+      - name: Check out the triggering commit
         uses: actions/checkout@v4
-        with:
-          ref: main
-          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Inline every local archive script into final-abhang.html
+      - name: Inline and validate every local archive script
         run: node scripts/build-standalone-html.mjs
-      - name: Commit standalone HTML
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add final-abhang.html
-          if git diff --cached --quiet; then
-            echo "No standalone HTML changes."
-          else
-            git commit -m "Store full Tukaram Gatha archive inside standalone HTML"
-            git push origin HEAD:main
-          fi
+      - name: Upload standalone HTML build
+        uses: actions/upload-artifact@v4
+        with:
+          name: tukaram-gatha-standalone-html
+          path: final-abhang.html
+          if-no-files-found: error
+          retention-days: 7
