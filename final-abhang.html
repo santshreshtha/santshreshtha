@@ -905,7 +905,7 @@ window.location.assign("abhang-detail.html");
 /* Final archive completion: local batches through 4397. */
 function renderAllLocalAbhangCards(){
  if(window.__santshreshthaArchive4397Rendered) return;
- const localItems=[...(window.__abhangLocal391440||[]),...(window.__abhangLocal42984397||[]),...(window.__abhangLocal42984397||[])];
+ const localItems=[...(window.__abhangLocal391440||[]),...(window.__abhangLocal42984397||[])];
  if(!localItems.length) return;
  Object.assign(approvedStudies,window.__abhangExtra391440||{});
   Object.assign(approvedStudies,window.__abhangExtra42984397||{});
@@ -972,7 +972,7 @@ function runSantshreshtha4397Audit(){
  }
 }
 window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();runSantshreshtha4397Audit();});
-if(window.__santshreshthaAllAbhangsReady){renderAllLocalAbhangCards();runSantshreshtha4297Audit();}
+if(window.__santshreshthaAllAbhangsReady){renderAllLocalAbhangCards();runSantshreshtha4397Audit();}
 
 })();
 </script>
