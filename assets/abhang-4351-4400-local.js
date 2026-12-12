@@ -18,6 +18,24 @@ items.forEach(p=>{const first=p.lines[0]||"",last=p.lines[p.lines.length-1]||"";
 ["२१. दैनंदिन जीवनातील आचरण आणि चिंतन","या अभंगातील विचार वाणी, कृती, कुटुंबव्यवहार आणि समाजातील वर्तनात कसा उतरवता येईल याचा विचार करावा. दिवसाच्या शेवटी स्वतःला विचारावे: आज या अभंगातील कोणता विचार कृतीत आणला? भक्ती आणि व्यवहार यांचा समतोल राखणे हा अभ्यासाचा व्यावहारिक भाग आहे."],
 ["२२. कीर्तन, प्रवचन आणि अभ्यासवर्गासाठी निरूपण","निरूपणाची सुरुवात “"+p.theme+"” या विषयाशी संबंधित प्रश्नाने करावी. त्यानंतर अभंगाचा पाठ म्हणावा, कठीण शब्दांचे संदर्भासह अर्थ सांगावेत, प्रत्येक चरणाचा भाव पुढील चरणाशी जोडावा आणि शेवटी मूळ संदेश स्पष्ट निष्कर्षात मांडावा. पाठभेद असल्यास ते नोंदवावेत."]
 ];});
+// Build complete 22-section study HTML from the site's 17-section master renderer
+// and append this batch's five Abhang-specific sections (18–22).
+const escapeHtml=value=>String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const completeStudies={};
+items.forEach(p=>{
+  if(typeof window.makeAbhang241340Study!=="function") throw new Error("Master study renderer is not loaded");
+  const base=window.makeAbhang241340Study(p);
+  const extras=(custom[String(p.number)]||[]).map(([heading,body],index)=>
+    '<section class="abhangExtra"><h2>'+(index+18)+'. '+escapeHtml(heading)+'</h2><p>'+escapeHtml(body)+'</p></section>'
+  ).join("");
+  const marker="</div></details>";
+  if(!base.includes(marker)) throw new Error("Master study markup is incomplete for "+p.number);
+  const full=base.replace(marker,extras+marker);
+  const count=(full.match(/class="abhangExtra"/g)||[]).length;
+  if(count!==22) throw new Error("Expected 22 study sections for "+p.number+", got "+count);
+  completeStudies[String(p.number)]=full;
+});
+window.__abhangExtra43514400=completeStudies;
 window.__santshreshthaAbhangCustom18to22=custom;
 window.__santshreshthaAbhang43514400Ready=true;
 window.dispatchEvent(new Event("santshreshthaAbhangsReady"));
