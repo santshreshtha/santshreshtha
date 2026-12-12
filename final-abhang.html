@@ -910,7 +910,7 @@ function mergeAllLocalStudyBatches(){
  });
 }
 function renderAllLocalAbhangCards(){
- if(window.__santshreshthaArchive3897Rendered) return;
+ /* Re-run on each batch-ready event; existing cards are deduplicated by Gatha number. */
  const localItems=collectAllLocalAbhangItems();
  if(!localItems.length) return;
  mergeAllLocalStudyBatches();
