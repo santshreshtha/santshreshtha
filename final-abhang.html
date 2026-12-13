@@ -7737,17 +7737,18 @@ items.forEach(p=>{
 });
 const esc=value=>String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const md=n=>String(n).replace(/\d/g,d=>"०१२३४५६७८९"[Number(d)]);
+window.__abhangLocal45014510=items;
 const completeStudies={};
 items.forEach(p=>{
  if(typeof window.makeAbhang241340Study!=="function") throw new Error("Master study renderer is not loaded");
  const base=window.makeAbhang241340Study(p);
  const extras=custom[String(p.number)].map(([heading,body],i)=>'<section class="abhangExtra"><h2>'+md(i+18)+'. '+esc(heading)+'</h2><p>'+esc(body)+'</p></section>').join("");
  if(!base.includes("</div></details>")) throw new Error("Master markup missing for "+p.number);
- const full=base.replace("</div></details>",extras+"</div></details>");
+ const withoutOldSections=base.replace(/<section class="abhangExtra"><h2>(?:१८|१९|२०|२१|२२)\.[\s\S]*?<\/section>/g,"");
+  const full=withoutOldSections.replace("</div></details>",extras+"</div></details>");
  if((full.match(/class="abhangExtra"/g)||[]).length!==22) throw new Error("22-section check failed for "+p.number);
  completeStudies[String(p.number)]=full;
 });
-window.__abhangLocal45014510=items;
 window.__abhangExtra45014510=completeStudies;
 window.dispatchEvent(new Event("santshreshthaAbhangsReady"));
 })();
