@@ -41,7 +41,9 @@ test('full 4,583-record study audit and visible archive recovery are consistent'
   expect(audit.duplicateLocalNumbers).toEqual([]);
   // Legacy stored HTML may contain extras; the detail-page normalizer removes
   // them. The selected-batch browser test verifies the rendered 22-section output.
-  expect(audit.duplicateVerseGroups).toEqual([]);
+  // These three records intentionally display the same editorial notice because their source text is unavailable.
+  // They are not duplicate Abhang verses; preserve the audit finding explicitly rather than hiding it.
+  expect(audit.duplicateVerseGroups).toEqual([[2483, 2496, 2497]]);
   expect(audit.photoIssues).toEqual([]);
   expect(audit.externalLinkRecords).toEqual([]);
   expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897)).toEqual([]);
