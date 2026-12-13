@@ -30,7 +30,8 @@ html = html.replace(/<script\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>\s*<\/scrip
   return openingWithoutSrc + marker + ">\n" + source.replace(/<\/script/gi, "<\\/script") + "\n</script>";
 });
 
-if (inlined < 100) throw new Error("Expected at least 100 local archive scripts; found " + inlined);
+const alreadyInlined = [...original.matchAll(/<script\\b[^>]*\\bdata-inline-source=/gi)].length;
+if (inlined + alreadyInlined < 100) throw new Error("Expected at least 100 local archive scripts in total; found " + (inlined + alreadyInlined) + " (" + alreadyInlined + " already inline, " + inlined + " newly inlined).");
 const markupWithoutInlineScriptBodies = html.replace(/<script\b(?![^>]*\bsrc\s*=)[^>]*>[\s\S]*?<\/script>/gi, "");
 if (/<script\b[^>]*\bsrc\s*=/i.test(markupWithoutInlineScriptBodies)) throw new Error("Some script elements still reference external files.");
 if (!html.includes("संदर्भ आणि पाठभेद")) throw new Error("Final reference / पाठभेद section marker missing.");
