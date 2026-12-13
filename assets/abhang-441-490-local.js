@@ -90,3 +90,26 @@ if(!window.__santshreshtha491540Loaded){
  document.write('<script src="assets/abhang-491-540-local.js"><' + '/script>');
 }
 })();
+
+/* Runtime OCR correction overlay for the later local Gatha batch 2101–2150.
+   This asset is loaded before that batch; patch its in-memory records on the
+   existing archive-ready event, before the final archive recovery listener. */
+(function(){
+"use strict";
+const corrections={
+ 2131:["आतां होइप माझे बुद्धीचा जनिता","आतां होई माझे बुद्धीचा जनिता"],
+ 2135:["आतां माझें हातीं देइप हित","आतां माझें हातीं देई हित"],
+ 2137:["तुका म्हणे पाळी तोंडळिचया घांसें","तुका म्हणे पाळी तोंडीचिया घांसें"],
+ 2141:["जन्मांतरें मज तैसीं देइप देवा","जन्मांतरें मज तैसीं देई देवा"],
+ 2149:["आतां घेइप माझें","आतां घेई माझें"]
+};
+window.addEventListener("santshreshthaAbhangsReady",function(){
+ const records=window.__abhangLocal391440||[];
+ records.forEach(function(p){
+  const pair=corrections[Number(p.number)];
+  if(!pair||!Array.isArray(p.lines))return;
+  p.lines=p.lines.map(function(line){return String(line).split(pair[0]).join(pair[1]);});
+  p.title=p.lines[0]||p.title;
+ });
+});
+})();
