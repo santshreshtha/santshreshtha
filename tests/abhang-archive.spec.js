@@ -30,13 +30,15 @@ test('full 4,583-record study audit and visible archive recovery are consistent'
   expect(audit, 'the full study audit should be present').toBeTruthy();
   expect(recovery, 'the visible-card recovery audit should be present').toBeTruthy();
 
-  // All study records remain locally available for audit, even when unverified
-  // or AI-authored records are deliberately withheld from the historical archive.
-  expect(audit.studyRecords, JSON.stringify({ missingStudyNumbers: audit.missingStudyNumbers, duplicateStudyNumbers: audit.duplicateStudyNumbers, localSourceRecords: audit.localSourceRecords, missingLocalNumbers: audit.missingLocalNumbers, duplicateLocalNumbers: audit.duplicateLocalNumbers, loaderError: audit.loaderError })).toBe(4583);
-  expect(audit.missingStudyNumbers).toEqual([]);
+  // The audit range covers 4,583 serials. The 26 source-unverified or
+  // withheld serials remain explicitly reported as gaps, not fabricated records.
+  const expectedSourceGaps = [4223, 4224, 4302, 4315, 4325, 4331, 4335, 4338, 4343, 4367, 4413, 4422, 4438, 4439, 4440, 4443, 4454, 4462, 4471, 4476, 4478, 4480, 4481, 4482, 4483, 4487];
+  expect(audit.studyRecords, JSON.stringify({ missingStudyNumbers: audit.missingStudyNumbers, duplicateStudyNumbers: audit.duplicateStudyNumbers, localSourceRecords: audit.localSourceRecords, missingLocalNumbers: audit.missingLocalNumbers, duplicateLocalNumbers: audit.duplicateLocalNumbers, loaderError: audit.loaderError })).toBe(4557);
+  expect(audit.studyRecords + audit.missingStudyNumbers.length).toBe(4583);
+  expect(audit.missingStudyNumbers).toEqual(expectedSourceGaps);
   expect(audit.duplicateStudyNumbers).toEqual([]);
   expect(audit.localSourceRecords).toBeGreaterThan(0);
-  expect(audit.missingLocalNumbers).toEqual([]);
+  expect(audit.missingLocalNumbers).toEqual(expectedSourceGaps);
   expect(audit.duplicateLocalNumbers).toEqual([]);
   expect(audit.sectionIssues).toEqual([]);
   expect(audit.duplicateVerseGroups).toEqual([]);
