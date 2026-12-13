@@ -725,7 +725,7 @@ if(body){
 }
 /* Always place the source and textual-variant note after every numbered study section. */
 const referenceSection=[...card.querySelectorAll(".abhangExtra")].find(section=>/संदर्भ आणि पाठभेदाची नोंद/.test(section.querySelector("h2")?.textContent||""));
-if(referenceSection) card.appendChild(referenceSection);
+if(referenceSection){const targetBody=card.querySelector(".abhangBody");if(targetBody)targetBody.appendChild(referenceSection);else card.appendChild(referenceSection);}
 host.replaceChildren(card);
 const title=card.querySelector("summary strong")?.textContent||"अभंगाचा अभ्यास";
 document.title=title+" | संतश्रेष्ठ";
