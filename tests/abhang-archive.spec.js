@@ -46,17 +46,20 @@ test('full 4,583-record study audit and visible archive recovery are consistent'
   expect(audit.duplicateVerseGroups).toEqual([[2483, 2496, 2497]]);
   expect(audit.photoIssues).toEqual([]);
   expect(audit.externalLinkRecords).toEqual([]);
-  // Report the exact Latin-bearing verse text before asserting the reviewed issue list.
-  const latinVerseDiagnostics = await page.evaluate(() => {
-    const entries = window.__santshreshtha3897Audit;
-    return entries.latinLetterIssues.map(number => {
-      const html = window.__santshreshthaApprovedStudies?.[String(number)] || '';
-      const root = document.createElement('div');
-      root.innerHTML = html;
-      const verse = root.querySelector('.verse')?.textContent || '';
-      return { number, verse, latinMatches: [...verse.matchAll(/[A-Za-z]+/g)].map(match => match[0]) };
-    });
-  });
+  // Open each flagged record and capture the actual rendered verse and Latin tokens.
+  const latinVerseDiagnostics = [];
+  for (const number of audit.latinLetterIssues) {
+    await page.locator('.approvedCard[data-abhang="'+number+'"]').click();
+    await expect(page).toHaveURL(/abhang-detail\\.html$/);
+    const verse = await page.locator('#detailHost .verse').textContent() || '';
+    latinVerseDiagnostics.push({ number, verse, latinMatches: [...verse.matchAll(/[A-Za-z]+/g)].map(match => match[0]) });
+    await page.goBack({ waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForFunction(() => window.__santshreshthaArchive3897Rendered === true, { timeout: 120000 });
+    await page.waitForFunction(() => {
+      const recovery = window.__santshreshthaArchiveRecoveryAudit;
+      return recovery && document.querySelectorAll('.approvedCard[data-abhang]').length === recovery.cards;
+    }, { timeout: 30000 });
+  }
   expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897), JSON.stringify(latinVerseDiagnostics, null, 2)).toEqual([3482, 3573, 3579, 3625, 3630]);
   expect(audit.loaderError).toBeFalsy();
 
