@@ -715,7 +715,7 @@ if(body){
    approved.forEach((section,index)=>{
      const heading=section.querySelector("h2");
      if(heading){
-       const label=heading.textContent.replace(/^\\s*[०-९0-9]+\\s*[.।)]?\\s*/,"");
+       const label=heading.textContent.replace(/^\s*[०-९0-9]+\s*[.।)]?\s*/,"");
        heading.textContent=(index+1).toLocaleString("mr-IN")+". "+label;
      }
    });
