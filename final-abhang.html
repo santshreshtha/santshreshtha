@@ -8845,9 +8845,16 @@ window.__abhangLocal44514470=items;
 window.__abhangExtra44514470=window.__abhangExtra44514470||{};
 items.forEach(p=>{
  const base=window.makeAbhang241340Study({number:p.number,lines:p.lines});
- const sections=(custom[String(p.number)]||[]).map(row=>'<section class="abhangExtra"><h2>'+row[0]+'</h2><p>'+row[1]+'</p></section>').join('');
- const complete=base.replace(/<\/div><\/details>$/,sections+'</div></details>');
- if(complete===base) throw new Error('Could not append sections for '+p.number);
+ const sectionPattern=/<section\b(?=[^>]*class=["'][^"']*\babhangExtra\b[^"']*["'])[^>]*>[\s\S]*?<\/section>/gi;
+ const baseSections=[...base.matchAll(sectionPattern)].map(match=>match[0]);
+ if(baseSections.length!==22) throw new Error('Expected 22 Master Design sections before customization for '+p.number+'; found '+baseSections.length);
+ // Replace five generic deep-study sections with five abhang-specific sections.
+ let sectionIndex=0;
+ const withoutGenericTail=base.replace(sectionPattern,()=>sectionIndex<17?baseSections[sectionIndex++]:'');
+ const customSections=(custom[String(p.number)]||[]).map(row=>'<section class="abhangExtra"><h2>'+row[0]+'</h2><p>'+row[1]+'</p></section>').join('');
+ if((custom[String(p.number)]||[]).length!==5) throw new Error('Expected exactly five custom sections for '+p.number);
+ const complete=withoutGenericTail.replace(/<\/div><\/details>$/,customSections+'</div></details>');
+ if(complete===withoutGenericTail) throw new Error('Could not replace generic sections for '+p.number);
  window.__abhangExtra44514470[String(p.number)]=complete;
 });
 window.__santshreshthaAbhangCustom18to22=Object.assign(window.__santshreshthaAbhangCustom18to22||{},custom);
@@ -8862,7 +8869,21 @@ const custom={"4472":[["१८. अभंगाचा विचारप्र�
 if(typeof window.makeAbhang241340Study!=='function') throw new Error('Master study renderer unavailable');
 window.__abhangLocal44714490=items;
 window.__abhangExtra44714490=window.__abhangExtra44714490||{};
-items.forEach(p=>{const base=window.makeAbhang241340Study({number:p.number,lines:p.lines});const sections=(custom[String(p.number)]||[]).map(row=>'<section class="abhangExtra"><h2>'+row[0]+'</h2><p>'+row[1]+'</p></section>').join('');const complete=base.replace(/<\/div><\/details>$/,sections+'</div></details>');if(complete===base)throw new Error('Could not append 22-part study '+p.number);window.__abhangExtra44714490[String(p.number)]=complete;});
+items.forEach(p=>{
+ const base=window.makeAbhang241340Study({number:p.number,lines:p.lines});
+ const sectionPattern=/<section\b(?=[^>]*class=["'][^"']*\babhangExtra\b[^"']*["'])[^>]*>[\s\S]*?<\/section>/gi;
+ const baseSections=[...base.matchAll(sectionPattern)].map(match=>match[0]);
+ if(baseSections.length!==22) throw new Error('Expected 22 Master Design sections before customization for '+p.number+'; found '+baseSections.length);
+ // Replace the shared renderer's five generic deep-study sections with this batch's
+ // five abhang-specific sections. This keeps the approved total at exactly 22.
+ let sectionIndex=0;
+ const withoutGenericTail=base.replace(sectionPattern,()=>sectionIndex<17?baseSections[sectionIndex++]:'');
+ const customSections=(custom[String(p.number)]||[]).map(row=>'<section class="abhangExtra"><h2>'+row[0]+'</h2><p>'+row[1]+'</p></section>').join('');
+ if((custom[String(p.number)]||[]).length!==5) throw new Error('Expected exactly five custom sections for '+p.number);
+ const complete=withoutGenericTail.replace(/<\/div><\/details>$/,customSections+'</div></details>');
+ if(complete===withoutGenericTail) throw new Error('Could not replace generic sections for '+p.number);
+ window.__abhangExtra44714490[String(p.number)]=complete;
+});
 window.__santshreshthaAbhangCustom18to22=Object.assign(window.__santshreshthaAbhangCustom18to22||{},custom);
 window.__santshreshthaAbhang44714490Ready=true;
 window.dispatchEvent(new Event('santshreshthaAbhangsReady'));
@@ -10954,17 +10975,18 @@ function normalizeStudySections(html){
  if(typeof html!=="string") return html;
  const pattern=/<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<\/section>/gi;
  const sections=[...html.matchAll(pattern)].map(m=>m[0]);
- if(sections.length<2) return html;
+ if(!sections.length) return html;
  const isReference=section=>{
   const match=section.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
   const heading=match?match[1].replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/\s+/g," ").trim():"";
   return heading.includes("संदर्भ")&&heading.includes("पाठभेद");
  };
  const references=sections.filter(isReference);
- if(!references.length) return html;
- const ordered=sections.filter(section=>!isReference(section)).concat(references);
+ const ordinary=sections.filter(section=>!isReference(section));
+ const approved=ordinary.slice(0,references.length?21:22);
+ if(references.length) approved.push(references[0]);
  let index=0;
- let out=html.replace(pattern,()=>ordered[index++]);
+ let out=html.replace(pattern,()=>approved[index++]||"");
  let serial=0;
  out=out.replace(/(<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<h2[^>]*>)\s*[०-९0-9]+\s*[.।)]?\s*/gi,(all,prefix)=>prefix+mar(++serial)+". ");
  return out;
