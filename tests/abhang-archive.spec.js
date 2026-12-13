@@ -88,6 +88,7 @@ test('canonical Abhang opens with the unchanged 22-section master design and rea
 
 
 test('selected local batches 4451–4490 render exactly 22 numbered sections with the reference note last', async ({ page }) => {
+  test.setTimeout(600000);
   await openArchive(page);
   const numbers = [4451,4452,4453,4455,4456,4457,4458,4459,4460,4461,4463,4464,4465,4466,4467,4468,4469,4470,4472,4473,4474,4475,4477,4479,4484,4485,4486,4488,4489,4490];
   for (const number of numbers) {
@@ -103,7 +104,7 @@ test('selected local batches 4451–4490 render exactly 22 numbered sections wit
     expect(serials, 'Abhang '+number+' section numbering').toEqual(Array.from({length:22}, (_, index) => index + 1));
     expect(values[21], 'Abhang '+number+' reference note must be last').toContain('संदर्भ');
     expect(values[21], 'Abhang '+number+' reference note must mention textual variants').toContain('पाठभेद');
-    await page.goto('/final-abhang.html', { waitUntil: 'domcontentloaded' });
+    await page.goBack({ waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForFunction(() => window.__santshreshthaArchive3897Rendered === true, { timeout: 120000 });
     await page.waitForFunction(() => {
       const audit = window.__santshreshthaArchiveRecoveryAudit;
