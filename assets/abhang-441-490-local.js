@@ -124,11 +124,17 @@ window.addEventListener("santshreshthaAbhangsReady",function(){
   const records=window.__abhangLocal391440;
   if(!Array.isArray(records)) return;
   const latest=new Map();
+  let rangeRecordCount=0;
   records.forEach(function(item){
    const n=Number(item&&item.number);
-   if(Number.isInteger(n)&&n>=2101&&n<=2150) latest.set(n,item);
+   if(Number.isInteger(n)&&n>=2101&&n<=2150){
+    rangeRecordCount++;
+    latest.set(n,item);
+   }
   });
-  if(latest.size!==50) return;
+  /* The legacy 2051–2100 inline bundle also sets the ready flag; wait until
+     the dedicated 2101–2150 payload has arrived as the second 50 records. */
+  if(rangeRecordCount<100||latest.size!==50) return;
   const cleaned=records.filter(function(item){
    const n=Number(item&&item.number);
    return !(Number.isInteger(n)&&n>=2101&&n<=2150);
