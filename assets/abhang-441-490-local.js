@@ -113,3 +113,35 @@ window.addEventListener("santshreshthaAbhangsReady",function(){
  });
 });
 })();
+
+/* Deduplicate the overlapping 2101–2150 payloads in the legacy standalone page.
+   Keep the last record for each serial: the dedicated 2101–2150 batch loads after
+   the accidental copy embedded in the 2051–2100 asset. */
+(function(){
+ "use strict";
+ function deduplicate2101to2150(){
+  if(!window.__santshreshtha21012150Ready) return;
+  const records=window.__abhangLocal391440;
+  if(!Array.isArray(records)) return;
+  const latest=new Map();
+  records.forEach(function(item){
+   const n=Number(item&&item.number);
+   if(Number.isInteger(n)&&n>=2101&&n<=2150) latest.set(n,item);
+  });
+  if(latest.size!==50) return;
+  const cleaned=records.filter(function(item){
+   const n=Number(item&&item.number);
+   return !(Number.isInteger(n)&&n>=2101&&n<=2150);
+  });
+  [...latest.entries()].sort(function(a,b){return a[0]-b[0];})
+   .forEach(function(entry){cleaned.push(entry[1]);});
+  window.__abhangLocal391440=cleaned;
+  window.__santshreshthaDuplicate21012150Fix={
+   removed:records.length-cleaned.length,
+   retained:latest.size,
+   serials:[...latest.keys()].sort(function(a,b){return a-b;})
+  };
+  window.removeEventListener("santshreshthaAbhangsReady",deduplicate2101to2150);
+ }
+ window.addEventListener("santshreshthaAbhangsReady",deduplicate2101to2150);
+})();
