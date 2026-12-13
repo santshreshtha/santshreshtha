@@ -84,7 +84,8 @@ items.forEach(p=>{
  const base=window.makeAbhang241340Study(p), d=notes[p.number];
  if(!base||!d||d.length!==5) throw new Error("Missing master study or notes for "+p.number);
  const extras=d.map((v,i)=>'<section class="abhangExtra"><h2>'+md(i+18)+'. '+esc(headings[i])+'</h2><p>'+esc(v)+'</p></section>').join("");
- const full=base.replace("</div></details>",extras+"</div></details>");
+ const withoutOldSections=base.replace(/<section class="abhangExtra"><h2>(?:१८|१९|२०|२१|२२)\.[\s\S]*?<\/section>/g,"");
+  const full=withoutOldSections.replace("</div></details>",extras+"</div></details>");
  if((full.match(/class="abhangExtra"/g)||[]).length!==22) throw new Error("22-section count failed: "+p.number);
  result[String(p.number)]=full;
 });
