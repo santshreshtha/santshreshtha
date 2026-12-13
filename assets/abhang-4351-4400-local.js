@@ -30,7 +30,8 @@ items.forEach(p=>{
   ).join("");
   const marker="</div></details>";
   if(!base.includes(marker)) throw new Error("Master study markup is incomplete for "+p.number);
-  const full=base.replace(marker,extras+marker);
+  const withoutOldSections=base.replace(/<section class="abhangExtra"><h2>(?:१८|१९|२०|२१|२२)\.[\s\S]*?<\/section>/g,"");
+  const full=withoutOldSections.replace(marker,extras+marker);
   const count=(full.match(/class="abhangExtra"/g)||[]).length;
   if(count!==22) throw new Error("Expected 22 study sections for "+p.number+", got "+count);
   completeStudies[String(p.number)]=full;
