@@ -65,9 +65,14 @@ function normalizeStudySections(html){
  };
  const references=sections.filter(isReference);
  if(!references.length) return html;
- const ordered=sections.filter(section=>!isReference(section)).concat(references);
+ /* Approved Master Design: 21 numbered study sections followed by one
+    final source/textual-variant note. Remove five appended numbered extras
+    when a generated record contains 26 numbered sections plus that note. */
+ const numbered=sections.filter(section=>!isReference(section));
+ const keptNumbered=numbered.length>21?numbered.slice(0,21):numbered;
+ const ordered=keptNumbered.concat(references.slice(0,1));
  let index=0;
- let out=html.replace(pattern,()=>ordered[index++]);
+ let out=html.replace(pattern,()=>ordered[index++]||"");
  let serial=0;
  out=out.replace(/(<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<h2[^>]*>)\s*[०-९0-9]+\s*[.।)]?\s*/gi,(all,prefix)=>prefix+mar(++serial)+". ");
  return out;
