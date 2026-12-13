@@ -55,12 +55,12 @@ function isPlaceholder(item){
 }
 function normalizeStudySections(html){
  if(typeof html!=="string") return html;
- const pattern=/<section\\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\\s\\S]*?<\\/section>/gi;
+ const pattern=/<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<\/section>/gi;
  const sections=[...html.matchAll(pattern)].map(m=>m[0]);
  if(!sections.length) return html;
  const isReference=section=>{
-  const match=section.match(/<h2[^>]*>([\\s\\S]*?)<\\/h2>/i);
-  const heading=match?match[1].replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/\\s+/g," ").trim():"";
+  const match=section.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i);
+  const heading=match?match[1].replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/\s+/g," ").trim():"";
   return heading.includes("संदर्भ")&&heading.includes("पाठभेद");
  };
  const references=sections.filter(isReference);
@@ -70,7 +70,7 @@ function normalizeStudySections(html){
  let index=0;
  let out=html.replace(pattern,()=>approved[index++]||"");
  let serial=0;
- out=out.replace(/(<section\\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\\s\\S]*?<h2[^>]*>)\\s*[०-९0-9]+\\s*[.।)]?\\s*/gi,(all,prefix)=>prefix+mar(++serial)+". ");
+ out=out.replace(/(<section\b[^>]*class=["'][^"']*abhangExtra[^"']*["'][^>]*>[\s\S]*?<h2[^>]*>)\s*[०-९0-9]+\s*[.।)]?\s*/gi,(all,prefix)=>prefix+mar(++serial)+". ");
  return out;
 }
 function studyFor(n,item){
