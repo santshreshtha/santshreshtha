@@ -97,7 +97,7 @@ test('selected local batches 4451–4490 render exactly 22 numbered sections wit
   const numbers = [4451,4452,4453,4455,4456,4457,4458,4459,4460,4461,4463,4464,4465,4466,4467,4468,4469,4470,4472,4473,4474,4475,4477,4479,4484,4485,4486,4488,4489,4490];
   for (const number of numbers) {
     await page.locator('.approvedCard[data-abhang="'+number+'"]').click();
-    await expect(page).toHaveURL(/abhang-detail\\.html$/);
+    await expect(page).toHaveURL(/abhang-detail\.html$/);
     const headings = page.locator('#detailHost .abhangBody .abhangExtra h2');
     await expect(headings).toHaveCount(22);
     const values = await headings.allTextContents();
