@@ -7,7 +7,27 @@ const htmlPath = path.join(root, "final-abhang.html");
 let html = fs.readFileSync(htmlPath, "utf8");
 const original = html;
 let inlined = 0;
+let refreshedInlineSources = 0;
 const seen = new Set();
+
+/* Refresh already-inlined archive scripts from their local asset files.
+   data-inline-source marks the authoritative local asset for each embedded block. */
+html = html.replace(/<script\\b([^>]*\\bdata-inline-source\\s*=\\s*(["'])([^"']+)\\2[^>]*)>[\\s\\S]*?<\\/script>/gi, (tag, attrs, quote, src) => {
+  const clean = src.split("?")[0].split("#")[0];
+  if (/^(?:[a-z]+:)?\\/\\//i.test(clean) || clean.startsWith("/")) {
+    throw new Error("External or root-relative inline source is not allowed: " + src);
+  }
+  const normalized = path.normalize(clean);
+  if (normalized.startsWith("..") || !normalized.startsWith("assets" + path.sep)) {
+    throw new Error("Unexpected inline source path: " + src);
+  }
+  const file = path.join(root, normalized);
+  if (!fs.existsSync(file)) throw new Error("Missing local inline source asset: " + src);
+  const source = fs.readFileSync(file, "utf8");
+  new vm.Script(source, { filename: clean });
+  refreshedInlineSources++;
+  return "<script" + attrs + ">\\n" + source.replace(/<\\/script/gi, "<\\\\/script") + "\\n</script>";
+});
 
 html = html.replace(/<script\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>\s*<\/script>/gi, (tag, quote, src) => {
   const clean = src.split("?")[0].split("#")[0];
@@ -38,4 +58,4 @@ if (!html.includes("संदर्भ आणि पाठभेद")) throw new
 if (!html.includes("गाथा अभंग १") && !html.includes("अभंग क्रमांक १")) throw new Error("Early archive HTML marker missing.");
 
 fs.writeFileSync(htmlPath, html, "utf8");
-console.log(JSON.stringify({ inlinedScripts: inlined, uniqueLocalAssets: seen.size, beforeBytes: Buffer.byteLength(original), afterBytes: Buffer.byteLength(html) }));
+console.log(JSON.stringify({ refreshedInlineSources, inlinedScripts: inlined, uniqueLocalAssets: seen.size, beforeBytes: Buffer.byteLength(original), afterBytes: Buffer.byteLength(html) }));
