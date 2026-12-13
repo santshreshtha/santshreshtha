@@ -50,7 +50,7 @@ test('full 4,583-record study audit and visible archive recovery are consistent'
   const latinVerseDiagnostics = [];
   for (const number of audit.latinLetterIssues) {
     await page.locator('.approvedCard[data-abhang="'+number+'"]').click();
-    await expect(page).toHaveURL(/abhang-detail\\.html$/);
+    await expect(page).toHaveURL(/abhang-detail\.html$/);
     const verse = await page.locator('#detailHost .verse').textContent() || '';
     latinVerseDiagnostics.push({ number, verse, latinMatches: [...verse.matchAll(/[A-Za-z]+/g)].map(match => match[0]) });
     await page.goBack({ waitUntil: 'domcontentloaded', timeout: 30000 });
