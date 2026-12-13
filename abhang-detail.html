@@ -698,10 +698,7 @@ if(body){
    body.querySelectorAll("p").forEach(p=>{
      if(/(?:छायाचित्र स्रोत|फोटोचे श्रेय|फोटो स्रोत|Wikimedia Commons|photo credit|image source)/i.test(p.textContent||"")) p.remove();
    });
-   body.querySelectorAll(".abhangExtra").forEach(section=>{
-     const hasStudyText=[...section.children].filter(el=>!el.matches("h2,h3")).some(el=>(el.textContent||"").trim());
-     if(!hasStudyText) section.remove();
-   });
+   // Preserve all approved section headings, including sections with currently empty text.
    // Keep only the approved 22 sections; discard every additional section.
    const allStudySections=[...body.querySelectorAll(".abhangExtra")];
    const isReference=section=>{
