@@ -79,7 +79,7 @@ test('canonical Abhang opens with the unchanged 22-section master design and rea
   const bodyText = page.locator('#detailHost .abhangBody p').first();
   await expect(bodyText).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 900 });
-  await expect.poll(() => bodyText.evaluate(el => getComputedStyle(el).fontSize)).toBe('20px');
+  await expect.poll(() => bodyText.evaluate(el => getComputedStyle(el).fontSize)).toBe('44px');
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect.poll(() => bodyText.evaluate(el => getComputedStyle(el).fontSize)).toBe('18px');
+  await expect.poll(() => bodyText.evaluate(el => getComputedStyle(el).fontSize)).toBe('34px');
 });
