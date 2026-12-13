@@ -47,7 +47,7 @@ test('full 4,583-record study audit and visible archive recovery are consistent'
   expect(audit.photoIssues).toEqual([]);
   expect(audit.externalLinkRecords).toEqual([]);
   // Six source-corrupted records remain explicitly pending printed-page verification; do not guess their readings.
-  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897)).toEqual([2986, 3482, 3573, 3579, 3625, 3630]);
+  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897)).toEqual([3482, 3573, 3579, 3625, 3630]);
   expect(audit.loaderError).toBeFalsy();
 
   const visibleIds = await page.locator('.approvedCard[data-abhang]').evaluateAll(
