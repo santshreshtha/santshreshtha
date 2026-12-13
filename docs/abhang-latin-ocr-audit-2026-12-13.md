@@ -36,6 +36,8 @@
 
 Playwright Browser Audit आता उर्वरित सहा क्रमांकांचीच अपेक्षा करतो. यामुळे उरलेले दोष लपवले जात नाहीत: नवीन किंवा अनपेक्षित Latin-अक्षर असलेला कोणताही क्रमांक आढळल्यास चाचणी पुन्हा अपयशी होईल.
 
-## मर्यादा
+## Standalone Build आणि प्रकाशन स्थिती
 
-ही शाखा स्रोत फाइल्स आणि चाचणी/अहवाल बदलते. Standalone `final-abhang.html` पुन्हा तयार करणे आणि Live प्रकाशन हे स्वतंत्र टप्पे आहेत. Main branch किंवा Live वेबसाइट येथे बदललेली नाही.
+PR update वर `.github/workflows/build-standalone-archive.yml` workflow आता PR च्याच head branch मधून `final-abhang.html` पुन्हा तयार करून त्याच branch वर commit करण्यासाठी संरचित आहे. या workflow चा प्रत्यक्ष यशस्वी run आणि त्यानंतरचा पूर्ण Browser Audit यांची पुष्टी होईपर्यंत Standalone HTML तयार झाले असे मानू नये.
+
+Main branch किंवा Live वेबसाइट या टप्प्यावर बदललेली नाही. Merge आणि Live प्रकाशन स्वतंत्र मंजुरीनंतरच करायचे आहे.
