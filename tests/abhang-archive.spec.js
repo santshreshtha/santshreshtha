@@ -46,8 +46,18 @@ test('full 4,583-record study audit and visible archive recovery are consistent'
   expect(audit.duplicateVerseGroups).toEqual([[2483, 2496, 2497]]);
   expect(audit.photoIssues).toEqual([]);
   expect(audit.externalLinkRecords).toEqual([]);
-  // Six source-corrupted records remain explicitly pending printed-page verification; do not guess their readings.
-  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897)).toEqual([3482, 3573, 3579, 3625, 3630]);
+  // Report the exact Latin-bearing verse text before asserting the reviewed issue list.
+  const latinVerseDiagnostics = await page.evaluate(() => {
+    const entries = window.__santshreshtha3897Audit;
+    return entries.latinLetterIssues.map(number => {
+      const html = window.__santshreshthaApprovedStudies?.[String(number)] || '';
+      const root = document.createElement('div');
+      root.innerHTML = html;
+      const verse = root.querySelector('.verse')?.textContent || '';
+      return { number, verse, latinMatches: [...verse.matchAll(/[A-Za-z]+/g)].map(match => match[0]) };
+    });
+  });
+  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897), JSON.stringify(latinVerseDiagnostics, null, 2)).toEqual([3482, 3573, 3579, 3625, 3630]);
   expect(audit.loaderError).toBeFalsy();
 
   const visibleIds = await page.locator('.approvedCard[data-abhang]').evaluateAll(
