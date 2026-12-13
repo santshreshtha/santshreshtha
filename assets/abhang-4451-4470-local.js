@@ -8,9 +8,16 @@ window.__abhangLocal44514470=items;
 window.__abhangExtra44514470=window.__abhangExtra44514470||{};
 items.forEach(p=>{
  const base=window.makeAbhang241340Study({number:p.number,lines:p.lines});
- const sections=(custom[String(p.number)]||[]).map(row=>'<section class="abhangExtra"><h2>'+row[0]+'</h2><p>'+row[1]+'</p></section>').join('');
- const complete=base.replace(/<\/div><\/details>$/,sections+'</div></details>');
- if(complete===base) throw new Error('Could not append sections for '+p.number);
+ const sectionPattern=/<section\b(?=[^>]*class=["'][^"']*\babhangExtra\b[^"']*["'])[^>]*>[\s\S]*?<\/section>/gi;
+ const baseSections=[...base.matchAll(sectionPattern)].map(match=>match[0]);
+ if(baseSections.length!==22) throw new Error('Expected 22 Master Design sections before customization for '+p.number+'; found '+baseSections.length);
+ // Replace five generic deep-study sections with five abhang-specific sections.
+ let sectionIndex=0;
+ const withoutGenericTail=base.replace(sectionPattern,()=>sectionIndex<17?baseSections[sectionIndex++]:'');
+ const customSections=(custom[String(p.number)]||[]).map(row=>'<section class="abhangExtra"><h2>'+row[0]+'</h2><p>'+row[1]+'</p></section>').join('');
+ if((custom[String(p.number)]||[]).length!==5) throw new Error('Expected exactly five custom sections for '+p.number);
+ const complete=withoutGenericTail.replace(/<\/div><\/details>$/,customSections+'</div></details>');
+ if(complete===withoutGenericTail) throw new Error('Could not replace generic sections for '+p.number);
  window.__abhangExtra44514470[String(p.number)]=complete;
 });
 window.__santshreshthaAbhangCustom18to22=Object.assign(window.__santshreshthaAbhangCustom18to22||{},custom);

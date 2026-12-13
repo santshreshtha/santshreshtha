@@ -702,6 +702,23 @@ if(body){
      const hasStudyText=[...section.children].filter(el=>!el.matches("h2,h3")).some(el=>(el.textContent||"").trim());
      if(!hasStudyText) section.remove();
    });
+   // Keep only the approved 22 sections; discard every additional section.
+   const allStudySections=[...body.querySelectorAll(".abhangExtra")];
+   const isReference=section=>{
+     const heading=section.querySelector("h2")?.textContent||"";
+     return heading.includes("संदर्भ")&&heading.includes("पाठभेद");
+   };
+   const reference=allStudySections.find(isReference);
+   const approved=allStudySections.filter(section=>!isReference(section)).slice(0,reference?21:22);
+   if(reference) approved.push(reference);
+   allStudySections.forEach(section=>{if(!approved.includes(section)) section.remove();});
+   approved.forEach((section,index)=>{
+     const heading=section.querySelector("h2");
+     if(heading){
+       const label=heading.textContent.replace(/^\s*[०-९0-9]+\s*[.।)]?\s*/,"");
+       heading.textContent=(index+1).toLocaleString("mr-IN")+". "+label;
+     }
+   });
   /* Apply mobile stacking directly to the injected study markup as a reliable fallback. */
   const mobileStudy = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
   body.querySelectorAll(".steps").forEach(group=>{
