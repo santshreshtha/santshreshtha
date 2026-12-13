@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - audit/static-abhang-1500
+      - audit/final-abhang-quality-review-2026-12-12
     paths:
       - "final-abhang.html"
       - "abhang-detail.html"
