@@ -35,7 +35,8 @@ items.forEach(p=>{
  ];
  const extras=bodies.map((body,i)=>'<section class="abhangExtra"><h2>'+md(i+18)+'. '+esc(extraTitles[i])+'</h2><p>'+esc(body).replace(/\n\n/g,"</p><p>")+'</p></section>').join("");
  if(!base.includes("</div></details>")) throw new Error("Master markup missing for "+p.number);
- const full=base.replace("</div></details>",extras+"</div></details>");
+ const withoutOldSections=base.replace(/<section class="abhangExtra"><h2>(?:१८|१९|२०|२१|२२)\.[\s\S]*?<\/section>/g,"");
+  const full=withoutOldSections.replace("</div></details>",extras+"</div></details>");
  if((full.match(/class="abhangExtra"/g)||[]).length!==22) throw new Error("22-section check failed for "+p.number);
  completeStudies[String(p.number)]=full;
 });
