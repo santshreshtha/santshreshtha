@@ -12,6 +12,23 @@ const seen = new Set();
 
 /* Refresh already-inlined archive scripts from their local asset files.
    data-inline-source marks the authoritative local asset for each embedded block. */
+html = html.replace(/<script\b([^>]*\bdata-inline-source\s*=\s*(["'])([^"']+)\2[^>]*)>[\s\S]*?<\/script>/gi, (tag, attrs, quote, src) => {
+  const clean = src.split("?")[0].split("#")[0];
+  if (/^(?:[a-z]+:)?\/\//i.test(clean) || clean.startsWith("/")) {
+    throw new Error("External or root-relative inline source is not allowed: " + src);
+  }
+  const normalized = path.normalize(clean);
+  if (normalized.startsWith("..") || !normalized.startsWith("assets" + path.sep)) {
+    throw new Error("Unexpected inline source path: " + src);
+  }
+  const file = path.join(root, normalized);
+  if (!fs.existsSync(file)) throw new Error("Missing local inline source asset: " + src);
+  const source = fs.readFileSync(file, "utf8");
+  new vm.Script(source, { filename: clean });
+  refreshedInlineSources++;
+  return "<script" + attrs + ">\n" + source.replace(/<\/script/gi, "<\\/script") + "\n</script>";
+});
+
 html = html.replace(/<script\\b([^>]*\\bdata-inline-source\\s*=\\s*(["'])([^"']+)\\2[^>]*)>[\\s\\S]*?<\\/script>/gi, (tag, attrs, quote, src) => {
   const clean = src.split("?")[0].split("#")[0];
   if (/^(?:[a-z]+:)?\\/\\//i.test(clean) || clean.startsWith("/")) {
