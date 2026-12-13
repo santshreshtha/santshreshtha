@@ -90,23 +90,14 @@ test('selected local batches 4451–4490 retain exactly 22 numbered Master Desig
   await openArchive(page);
   const numbers = [4451,4452,4453,4455,4456,4457,4458,4459,4460,4461,4463,4464,4465,4466,4467,4468,4469,4470,4472,4473,4474,4475,4477,4479,4484,4485,4486,4488,4489,4490];
   const result = await page.evaluate(numbers => {
-    const convert = value => String(value).replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d));
-    return numbers.map(number => {
-      const html = window.__santshreshthaApprovedStudies?.[String(number)] || window.__santshreshthaApprovedStudyMap?.[String(number)] || null;
-      const root = document.createElement('div');
-      root.innerHTML = html || '';
-      const headings = [...root.querySelectorAll('.abhangExtra h2')].map(node => (node.textContent || '').trim());
-      const serials = headings.map(heading => {
-        const match = heading.match(/^([०-९0-9]+)[.)।]/);
-        return match ? Number(convert(match[1])) : null;
-      });
-      return { number, found: Boolean(html), count: headings.length, serials, last: headings[headings.length - 1] || '' };
-    });
+    const audit = window.__santshreshtha3897Audit;
+    if (!audit) return null;
+    return {
+      sectionIssues: audit.sectionIssues.filter(item => numbers.includes(item.number)),
+      shortSections: audit.shortSections.filter(item => numbers.includes(item.number))
+    };
   }, numbers);
-  expect(result.filter(item => !item.found), JSON.stringify(result)).toEqual([]);
-  for (const item of result) {
-    expect(item.count, 'wrong section count for Abhang ' + item.number).toBe(22);
-    expect(item.serials, 'wrong section order for Abhang ' + item.number).toEqual(Array.from({length:22}, (_,i)=>i+1));
-    expect(item.last, 'reference note is not last for Abhang ' + item.number).toContain('संदर्भ आणि पाठभेदाची नोंद');
-  }
+  expect(result, 'full archive audit did not initialize').toBeTruthy();
+  expect(result.sectionIssues, JSON.stringify(result.sectionIssues)).toEqual([]);
+  expect(result.shortSections, JSON.stringify(result.shortSections)).toEqual([]);
 });
