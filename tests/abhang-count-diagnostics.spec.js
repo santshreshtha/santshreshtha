@@ -49,3 +49,48 @@ test('print exact archive count diagnostics without changing archive content', a
   expect(report.duplicateStudyNumbers).toEqual([]);
   expect(report.cardDuplicates).toEqual([]);
 });
+
+test('trace duplicate card insertions before DOM cleanup', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__archiveDuplicateInsertions = [];
+    const inspect = (parent, node, method) => {
+      if (!parent || !parent.classList || !parent.classList.contains('approvedGrid') || !node) return;
+      const candidates = node.nodeType === 11 ? [...node.childNodes] : [node];
+      for (const candidate of candidates) {
+        if (candidate.nodeType !== 1 || !candidate.classList.contains('approvedCard')) continue;
+        const number = String(candidate.dataset.abhang || '');
+        if (!number) continue;
+        if (parent.querySelector('.approvedCard[data-abhang="' + number + '"]')) {
+          window.__archiveDuplicateInsertions.push({
+            number,
+            method,
+            stack: new Error('duplicate archive card insertion').stack
+          });
+        }
+      }
+    };
+    const append = Element.prototype.append;
+    Element.prototype.append = function (...nodes) {
+      nodes.forEach(node => inspect(this, node, 'append'));
+      return append.apply(this, nodes);
+    };
+    const appendChild = Element.prototype.appendChild;
+    Element.prototype.appendChild = function (node) {
+      inspect(this, node, 'appendChild');
+      return appendChild.call(this, node);
+    };
+  });
+
+  await page.goto('/final-abhang.html', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.__santshreshthaArchive3897Rendered === true, { timeout: 120000 });
+  await page.waitForFunction(() => window.__santshreshtha3897Audit, { timeout: 30000 });
+
+  const trace = await page.evaluate(() => ({
+    duplicateInsertions: window.__archiveDuplicateInsertions || [],
+    cleanup: window.__santshreshthaDuplicateCardCleanup || null,
+    finalCardCount: document.querySelectorAll('.approvedCard[data-abhang]').length,
+    auditDuplicates: window.__santshreshtha3897Audit.duplicateCardNumbers
+  }));
+  console.log('ARCHIVE_DUPLICATE_INSERTION_TRACE=' + JSON.stringify(trace));
+  expect(trace.auditDuplicates).toEqual([]);
+});
