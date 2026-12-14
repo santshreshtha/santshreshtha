@@ -60,7 +60,7 @@ test('full 4,583-record study audit and visible archive recovery are consistent'
       return recovery && document.querySelectorAll('.approvedCard[data-abhang]').length === recovery.cards;
     }, { timeout: 30000 });
   }
-  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897), JSON.stringify(latinVerseDiagnostics, null, 2)).toEqual([3482, 3573, 3579, 3625, 3630]);
+  expect(audit.latinLetterIssues.filter(number => number >= 1751 && number <= 3897), JSON.stringify(latinVerseDiagnostics, null, 2)).toEqual([3573]);
   expect(audit.loaderError).toBeFalsy();
 
   const visibleIds = await page.locator('.approvedCard[data-abhang]').evaluateAll(
