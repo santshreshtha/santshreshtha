@@ -76,6 +76,33 @@ main{width:min(1040px,calc(100% - 40px));margin:28px auto 54px}
  .abhangExtra{padding:4px 13px 18px;margin-top:22px}
 }
 
+
+/* हरिपाठ: प्रत्येक अभ्यास विभागासाठी वेगळी, सौम्य रंगछटा */
+.abhangExtra h2{
+  font-size:24px;
+  font-weight:700;
+  line-height:1.55;
+  padding:15px 18px;
+  margin:30px 0 17px;
+  border:1px solid transparent;
+  border-left-width:5px;
+  border-radius:11px;
+  box-shadow:0 3px 10px rgba(66,45,20,.045);
+}
+.abhangExtra h2:nth-of-type(2){background:#edf4e9;border-color:#d6e5d0;border-left-color:#64865a;color:#31563b}
+.abhangExtra h2:nth-of-type(3){background:#f8eee0;border-color:#ecd9bd;border-left-color:#b77b37;color:#70451f}
+.abhangExtra h2:nth-of-type(4){background:#eaf1f7;border-color:#d4e1ee;border-left-color:#6686a8;color:#345572}
+.abhangExtra h2:nth-of-type(5){background:#f4edf7;border-color:#e4d6ec;border-left-color:#9874a9;color:#60466e}
+.abhangExtra h2:nth-of-type(6){background:#f8eeee;border-color:#edd8d8;border-left-color:#b97878;color:#713f42}
+.abhangExtra h2:nth-of-type(7){background:#edf4f2;border-color:#d5e6e1;border-left-color:#5e9384;color:#315f54}
+.abhangExtra h2:nth-of-type(8){background:#f6f0e5;border-color:#e9ddc6;border-left-color:#b18d4f;color:#6a522b}
+.abhangExtra h2:nth-of-type(9){background:#eef0e8;border-color:#dfe3d2;border-left-color:#818c5b;color:#4d5935}
+@media(max-width:600px){
+ .abhangExtra h2{font-size:20px;line-height:1.6;padding:12px 13px;margin:25px 0 13px}
+}
+@media(min-width:601px){
+ .abhangExtra h2{font-size:34px;line-height:1.55;padding:17px 22px}
+}
 </style></head><body>
 <header><div class="nav"><a class="brand" href="index.html"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ लोगो"><span class="brandName">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><a class="back" href="abhang-dnyaneshwar.html">← सर्व हरिपाठ अभंग</a></div></header>
 <section class="hero"><div class="eyebrow">॥ श्री ज्ञानेश्वर माऊली ॥</div><h1>हरिपाठ अभंग</h1><p>मूळ अभंग आणि त्याचा मुख्य आशय</p></section>
@@ -93,7 +120,7 @@ else{
  root.innerHTML='<div class="detailHead"><div class="abhangCover"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग '+id+'</small></div><div><div class="number">अभंग क्रमांक '+id+'</div><h2 class="title">'+title+'</h2><div class="theme">'+theme+'</div></div></div><div class="abhangBody">'+body+'</div>';
  document.title=title+' | हरिपाठ | संतश्रेष्ठ';
 }
-</script><script src="assets/haripath-1-10-study.js?v=20261215-13"></script><script src="assets/haripath-11-28-study.js?v=20261215-13"></script><script>
+</script><script src="assets/haripath-1-10-study.js?v=20261215-14"></script><script src="assets/haripath-11-28-study.js?v=20261215-14"></script><script>
 /* Final display cleanup: hide retired Q&A and source-note blocks from older cached study scripts. */
 document.querySelectorAll("#detail .abhangExtra h2").forEach(function(h){
   if(/अभ्यास, प्रश्नोत्तरे व चिंतन/.test(h.textContent)){
