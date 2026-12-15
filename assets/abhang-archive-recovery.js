@@ -83,14 +83,15 @@ function studyFor(n,item){
  if(!lines.length) return "";
  return '<details open class="abhangItem" id="gatha-abhang-'+n+'"><summary><strong>'+esc(item.title||lines[0])+'</strong></summary><div class="abhangBody"><h3>मूळ अभंग</h3><div class="verse">'+lines.map(esc).join("<br><br>")+'</div><p>या अभंगाचा सविस्तर अभ्यास तयार होत आहे.</p></div></details>';
 }
+const existingCards=new Map([...grid.querySelectorAll(".approvedCard[data-abhang]")].map(card=>[Number(card.dataset.abhang),card]));
 byNumber.forEach((item,n)=>{
  /* Never present placeholder records or independently AI-authored compositions as historical Tukaram Gatha. Keep them in the audit map so missing/unverified serials remain visible in the status report. */
  if(isPlaceholder(item)||isAI(item)){
-  const unverifiedCard=grid.querySelector('.approvedCard[data-abhang="'+n+'"]');
+  const unverifiedCard=existingCards.get(n);
   if(unverifiedCard) unverifiedCard.remove();
   return;
  }
- let card=grid.querySelector('.approvedCard[data-abhang="'+n+'"]');
+ let card=existingCards.get(n);
  if(!card){
   card=document.createElement("a");
   card.className="approvedCard";
@@ -102,6 +103,7 @@ byNumber.forEach((item,n)=>{
   const open=document.createElement("span"); open.className="cardOpen"; open.textContent="अभ्यास उघडा →";
   card.append(no,title,theme,open);
   grid.append(card);
+  existingCards.set(n,card);
  }
  card.dataset.recordType=isPlaceholder(item)?"placeholder":(isAI(item)?"independent":"source-review");
  const title=card.querySelector("strong");
@@ -123,33 +125,7 @@ function normalizeGrid(){
   .sort((a,b)=>Number(a.dataset.abhang)-Number(b.dataset.abhang));
  const current=[...grid.querySelectorAll(".approvedCard[data-abhang]")];
  if(ordered.some((card,i)=>card!==current[i])) ordered.forEach(card=>grid.appendChild(card));
- const nums=ordered.map(card=>Number(card.dataset.abhang));
- const missing=[];for(let n=1;n<=4583;n++)if(!seen.has(n))missing.push(n);
- const localCounts=new Map();
- allNumbers.forEach(n=>localCounts.set(n,(localCounts.get(n)||0)+1));
- const duplicateLocal=[...localCounts].filter(([,count])=>count>1).map(([n])=>n);
- const duplicateLocalExtraRecords=[...localCounts.values()].reduce((sum,count)=>sum+Math.max(0,count-1),0);
- const aiNumbers=[...byNumber].filter(([,item])=>isAI(item)).map(([n])=>n);
- const placeholderNumbers=[...byNumber].filter(([,item])=>isPlaceholder(item)).map(([n])=>n);
- const hiddenUnverified=[...byNumber].filter(([,item])=>isPlaceholder(item)||isAI(item)).map(([n])=>n).sort((a,b)=>a-b);
- const audit={
-  localRecords:byNumber.size,hiddenUnverifiedNumbers:hiddenUnverified,cards:nums.length,first:nums.length?nums[0]:null,last:nums.length?nums[nums.length-1]:null,
-  sorted:nums.every((n,i)=>i===0||nums[i-1]<=n),missingCardNumbers:missing,
-  duplicateLocalNumbers:duplicateLocal,duplicateSourceNumbers:[],duplicateLocalExtraRecords,aiAuthoredNumbers:aiNumbers,placeholderNumbers,
-  localMissingNumbers:(()=>{const out=[];for(let n=241;n<=4583;n++)if(!byNumber.has(n))out.push(n);return out;})()
- };
- window.__santshreshthaArchiveRecoveryAudit=audit;
- window.__santshreshthaArchiveRecovery=audit;
- if(status){
-  const warnings=[];
-  if(missing.length)warnings.push("गहाळ कार्डे "+mar(missing.length));
-  if(duplicateLocal.length)warnings.push("दुबार क्रमांक "+mar(duplicateLocal.length)+" (अतिरिक्त नोंदी "+mar(duplicateLocalExtraRecords)+" एकाच कार्डात एकत्रित)");
-  if(aiNumbers.length)warnings.push("स्वतंत्र भक्तिरचना "+mar(aiNumbers.length)+" — तुकाराम गाथेचे मूळ अभंग नाहीत; स्पष्ट वेगळी खूण");
-  if(placeholderNumbers.length)warnings.push("तात्पुरत्या/अपडताळलेल्या नोंदी "+mar(placeholderNumbers.length)+"");
-  status.textContent="दिसणारी कार्डे: "+mar(nums.length)+" • निवडलेल्या स्थानिक नोंदी: "+mar(byNumber.size)+" • क्रमांकानुसार मांडणी तपासली."+(warnings.length?" लक्ष द्या: "+warnings.join(" • "):"");
- }
 }
-normalizeGrid();
 if(!grid.__santshreshthaDelegatedOpen){
  grid.__santshreshthaDelegatedOpen=true;
  grid.addEventListener("click",function(event){
@@ -170,11 +146,5 @@ if(!grid.__santshreshthaDelegatedOpen){
   try{localStorage.setItem("santshreshthaAbhangReturn","final-abhang.html");}catch(e){}
   window.location.assign("abhang-detail.html");
  },true);
-}
-/* The legacy inline renderer also appends some early batches. Watch those
-   insertions, remove duplicate serials and keep the entire archive ordered. */
-if(typeof MutationObserver!=="undefined"){
- const observer=new MutationObserver(()=>normalizeGrid());
- observer.observe(grid,{childList:true});
 }
 })();

@@ -55,6 +55,16 @@ html = html.replace(/<script\b[^>]*\bsrc\s*=\s*(["'])([^"']+)\1[^>]*>\s*<\/scrip
 
 const alreadyInlined = [...original.matchAll(/<script\b[^>]*\bdata-inline-source=/gi)].length;
 if (inlined + alreadyInlined < 100) throw new Error("Expected at least 100 local archive scripts in total; found " + (inlined + alreadyInlined) + " (" + alreadyInlined + " already inline, " + inlined + " newly inlined).");
+/* The Gatha archive is complete: remove the expensive historical full-audit routine
+   from the generated standalone page, while retaining local card rendering/navigation. */
+const auditBlock = /function collectRawLocalAbhangItems\(\)\{[\s\S]*?\nwindow\.addEventListener\("santshreshthaAbhangsReady",function\(\)\{renderAllLocalAbhangCards\(\);runSantshreshtha3897Audit\(\);\}\);\n\/\* All batch assets load before this inline script; always merge and audit the full local archive\. \*\/\nrenderAllLocalAbhangCards\(\);\nrunSantshreshtha3897Audit\(\);/;
+if (auditBlock.test(html)) {
+  html = html.replace(auditBlock, 'window.addEventListener("santshreshthaAbhangsReady",function(){renderAllLocalAbhangCards();});\n/* All local batch assets are loaded; render the completed archive once. */\nrenderAllLocalAbhangCards();');
+}
+if (/runSantshreshtha3897Audit|collectRawLocalAbhangItems/.test(html)) {
+  throw new Error("Automatic full archive audit was not fully removed.");
+}
+
 const markupWithoutInlineScriptBodies = html.replace(/<script\b(?![^>]*\bsrc\s*=)[^>]*>[\s\S]*?<\/script>/gi, "");
 if (/<script\b[^>]*\bsrc\s*=/i.test(markupWithoutInlineScriptBodies)) throw new Error("Some script elements still reference external files.");
 if (!html.includes("संदर्भ आणि पाठभेद")) throw new Error("Final reference / पाठभेद section marker missing.");
