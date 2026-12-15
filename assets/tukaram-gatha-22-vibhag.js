@@ -76,31 +76,38 @@ function classify(card){
  card.dataset.topicVibhagName=groups[best].name;
  return best;
 }
+/* Build the searchable text once. Reading innerText and normalizing thousands
+   of cards on every keystroke was blocking the mobile keyboard. */
+const cardRecords=[...host.querySelectorAll(".approvedCard[data-abhang]")].map(card=>{
+ const topic=classify(card);
+ const n=String(card.dataset.abhang||"");
+ const indexedText=abhangTextIndex.get(n)||"";
+ const cardText=[card.textContent||"",card.dataset.searchText||"",indexedText].join(" ");
+ return {card,n,topic,haystack:normalizeSearch(cardText)};
+});
+const counts=Array(groups.length).fill(0);
+cardRecords.forEach(record=>counts[record.topic]++);
+panel.querySelector('[data-count="all"]').textContent=mar(cardRecords.length);
+groups.forEach((g,i)=>{const el=panel.querySelector('[data-count="'+i+'"]');if(el)el.textContent=mar(counts[i]);});
+let searchTimer=null;
 function refresh(){
- const cards=[...host.querySelectorAll(".approvedCard[data-abhang]")];
- const counts=Array(groups.length).fill(0);
- cards.forEach(card=>{const k=classify(card);counts[k]++;});
- panel.querySelector('[data-count="all"]').textContent=mar(cards.length);
- groups.forEach((g,i)=>{const el=panel.querySelector('[data-count="'+i+'"]');if(el)el.textContent=mar(counts[i]);});
- let visible=0, exact=false;
- cards.forEach(card=>{
-  const n=String(card.dataset.abhang||"");
-  const numericQuery=/^\d+$/.test(search);
-  const indexedText=abhangTextIndex.get(n)||"";
-  const cardText=[card.innerText||card.textContent||"",card.dataset.searchText||"",indexedText].join(" ");
-  const haystack=normalizeSearch(cardText);
-  const queryWords=search.split(" ").filter(Boolean);
+ const numericQuery=/^\d+$/.test(search);
+ const queryWords=search.split(" ").filter(Boolean);
+ let visible=0;
+ cardRecords.forEach(({card,n,topic,haystack})=>{
   const matchesText=!search||(numericQuery?(latin(n)===search):(haystack.includes(search)||queryWords.every(word=>haystack.includes(word))));
-  const matchesSearch=matchesText;
-  const matchesGroup=selected==="all"||Number(card.dataset.topicVibhag)===Number(selected);
-  const show=matchesSearch&&matchesGroup;
+  const show=matchesText&&(selected==="all"||topic===Number(selected));
   card.hidden=!show;
-  if(show){visible++;if(search)exact=true;}
+  if(show)visible++;
  });
- summary.textContent=search?(exact?(visible===1?"१ अभंग सापडला.":"शोधाशी जुळणारे "+mar(visible)+" अभंग सापडले."):"या नावाचा/शब्दाचा/क्रमांकाचा अभंग सापडला नाही."):(selected==="all"?"सर्व उपलब्ध अभंग दाखवत आहोत.":groups[Number(selected)].name+" • "+mar(visible)+" अभंग");
- hint.textContent=search?(exact?"शोध परिणाम खाली दिसत आहेत":"शब्द किंवा क्रमांक तपासा"):"क्रमांक, अभंगाचे नाव किंवा शब्द टाइप करा";
+ summary.textContent=search?(visible?(visible===1?"१ अभंग सापडला.":"शोधाशी जुळणारे "+mar(visible)+" अभंग सापडले."):"या नावाचा/शब्दाचा/क्रमांकाचा अभंग सापडला नाही."):(selected==="all"?"सर्व उपलब्ध अभंग दाखवत आहोत.":groups[Number(selected)].name+" • "+mar(visible)+" अभंग");
+ hint.textContent=search?(visible?"शोध परिणाम खाली दिसत आहेत":"शब्द किंवा क्रमांक तपासा"):"क्रमांक, अभंगाचे नाव किंवा शब्द टाइप करा";
 }
-input.addEventListener("input",()=>{search=normalizeSearch(input.value);refresh();});
+input.addEventListener("input",()=>{
+ search=normalizeSearch(input.value);
+ if(searchTimer!==null)clearTimeout(searchTimer);
+ searchTimer=setTimeout(()=>{searchTimer=null;refresh();},100);
+});
 chips.addEventListener("click",e=>{
  const button=e.target.closest("button[data-vibhag]");
  if(!button)return;
