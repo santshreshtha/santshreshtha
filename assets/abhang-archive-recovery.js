@@ -83,14 +83,15 @@ function studyFor(n,item){
  if(!lines.length) return "";
  return '<details open class="abhangItem" id="gatha-abhang-'+n+'"><summary><strong>'+esc(item.title||lines[0])+'</strong></summary><div class="abhangBody"><h3>मूळ अभंग</h3><div class="verse">'+lines.map(esc).join("<br><br>")+'</div><p>या अभंगाचा सविस्तर अभ्यास तयार होत आहे.</p></div></details>';
 }
+const existingCards=new Map([...grid.querySelectorAll(".approvedCard[data-abhang]")].map(card=>[Number(card.dataset.abhang),card]));
 byNumber.forEach((item,n)=>{
  /* Never present placeholder records or independently AI-authored compositions as historical Tukaram Gatha. Keep them in the audit map so missing/unverified serials remain visible in the status report. */
  if(isPlaceholder(item)||isAI(item)){
-  const unverifiedCard=grid.querySelector('.approvedCard[data-abhang="'+n+'"]');
+  const unverifiedCard=existingCards.get(n);
   if(unverifiedCard) unverifiedCard.remove();
   return;
  }
- let card=grid.querySelector('.approvedCard[data-abhang="'+n+'"]');
+ let card=existingCards.get(n);
  if(!card){
   card=document.createElement("a");
   card.className="approvedCard";
@@ -102,6 +103,7 @@ byNumber.forEach((item,n)=>{
   const open=document.createElement("span"); open.className="cardOpen"; open.textContent="अभ्यास उघडा →";
   card.append(no,title,theme,open);
   grid.append(card);
+  existingCards.set(n,card);
  }
  card.dataset.recordType=isPlaceholder(item)?"placeholder":(isAI(item)?"independent":"source-review");
  const title=card.querySelector("strong");
@@ -174,7 +176,11 @@ if(!grid.__santshreshthaDelegatedOpen){
 /* The legacy inline renderer also appends some early batches. Watch those
    insertions, remove duplicate serials and keep the entire archive ordered. */
 if(typeof MutationObserver!=="undefined"){
- const observer=new MutationObserver(()=>normalizeGrid());
+ let normalizeTimer=null;
+ const observer=new MutationObserver(()=>{
+  if(normalizeTimer!==null) clearTimeout(normalizeTimer);
+  normalizeTimer=setTimeout(()=>{normalizeTimer=null;normalizeGrid();},180);
+ });
  observer.observe(grid,{childList:true});
 }
 })();
