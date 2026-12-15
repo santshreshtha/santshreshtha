@@ -22,16 +22,18 @@
 (function(){
  const frame=document.querySelector(".gathaArchive");
  if(!frame)return;
- frame.addEventListener("load",function(){
+ function inject(){
   try{
    const doc=frame.contentDocument;
-   if(!doc||doc.getElementById("santshreshtha22VibhagScript"))return;
+   if(!doc||doc.readyState!=="complete"||doc.getElementById("santshreshtha22VibhagScript"))return;
    const script=doc.createElement("script");
    script.id="santshreshtha22VibhagScript";
    script.src="assets/tukaram-gatha-22-vibhag.js?v=1";
    doc.body.appendChild(script);
   }catch(error){console.error("तुकाराम गाथा विषयविभाग लोड झाले नाहीत.",error);}
- });
+ }
+ frame.addEventListener("load",inject);
+ inject();
 })();
 </script>
 </body>
