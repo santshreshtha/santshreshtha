@@ -31,6 +31,6 @@
   section.className = "abhangExtra";
   section.innerHTML = "<h2>सखोल अभ्यास व भावार्थ — " + d.theme + "</h2>" +
     sections.map((s,i) => "<h2>" + (i+1) + ". " + s[0] + "</h2><p>" + s[1].replace(/\\n\\n/g,"<br><br>") + "</p>").join("") +
-    "<p class=\"source-note\">पाठनोंद: उपलब्ध ऑनलाइन पाठांची तुलना करून अर्थ मांडला आहे. ही शासकीय प्रमाणित आवृत्ती असल्याचा दावा नाही. संदिग्ध शब्द किंवा पाठभेद असल्यास तो निश्चित न मानता सावधपणे समजावा.</p>";
+    "<p class=\"source-note\">पाठनोंद: हा अभ्यास उपलब्ध पाठांच्या तुलनेवर आधारित आहे; शासकीय प्रमाणित आवृत्ती असल्याचा दावा नाही. मुख्य हरिपाठाची मोजणी २८ अभंग अशी ठेवली आहे. काही ऑनलाइन आवृत्त्यांत त्यानंतर स्वतंत्र २९वा मजकूरही दिलेला दिसतो; तो या २८ अभंगांच्या संग्रहात समाविष्ट केलेला नाही. पाठतुलनेसाठी: <a href=\"https://www.transliteral.org/pages/z120819164738/view\" target=\"_blank\" rel=\"noopener\">TransLiteral</a> · <a href=\"https://sa.wikisource.org/wiki/%E0%A4%B9%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%BE%E0%A4%A0%3A_-_%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A4%95%E0%A5%83%E0%A4%A4%3A\" target=\"_blank\" rel=\"noopener\">Wikisource</a> · <a href=\"https://www.marathi.sanskritdocuments.org/documents/haripatha-gyaana.pdf\" target=\"_blank\" rel=\"noopener\">SanskritDocuments PDF</a>. संदिग्ध शब्द किंवा पाठभेद असल्यास एकच वाचन अंतिम मानू नये.</p>";
   root.appendChild(section);
 })();
