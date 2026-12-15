@@ -51,7 +51,7 @@ Object.keys(window).filter(k=>k.indexOf("__abhangLocal")===0).forEach(k=>{
  const batch=window[k]; if(!Array.isArray(batch))return;
  batch.forEach(item=>{
   const n=String(Number(item&&item.number)||""); if(!n||n==="0")return;
-  const lines=Array.isArray(item.lines)?item.lines:(typeof item.poem==="string"?item.poem.split(/\\n+/):(typeof item.verse==="string"?item.verse.split(/\\n+/):[]));
+  const lines=Array.isArray(item.lines)?item.lines:(typeof item.poem==="string"?item.poem.split(/\n+/):(typeof item.verse==="string"?item.verse.split(/\n+/):[]));
   const text=[item.title,item.theme,item.source,item.poem,item.verse,...lines].filter(Boolean).join(" ");
   const prior=abhangTextIndex.get(n)||"";
   if(text.length>prior.length)abhangTextIndex.set(n,text);
