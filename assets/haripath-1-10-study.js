@@ -36,6 +36,6 @@
   const section = document.createElement("section");
   section.className = "abhangExtra";
   section.innerHTML = "<h2>सखोल अध्यापन, भावार्थ व निरूपण — " + d.theme + "</h2>" +
-    sectionSpecs.map((s) => "<h2>" + s[0] + "</h2><p>" + s[1].replace(/\\n\\n/g,"<br><br>") + "</p>").join("");
+    sectionSpecs.map((s) => "<h2>" + s[0] + "</h2><p>" + s[1].replace(/\n\n/g,"<br><br>") + "</p>").join("");
   root.appendChild(section);
 })();
