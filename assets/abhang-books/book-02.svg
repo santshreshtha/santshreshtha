@@ -15,7 +15,7 @@
  <path d="M20 18L286 17l15 251-265 20z" fill="none" stroke="url(#silver)" stroke-width="3"/>
  <path d="M30 28L277 27l13 231-247 19z" fill="none" stroke="#dce9d6" stroke-width="1.5"/>
  <g fill="url(#silver)" text-anchor="middle" font-family="serif">
-  <text x="157" y="93" font-size="46" font-weight="bold">हरिपाठ</text>
+  <text x="157" y="78" font-size="25" font-weight="bold">संपूर्ण</text><text x="157" y="116" font-size="42" font-weight="bold">हरिपाठ</text>
   <path d="M82 113h150" stroke="#dce9d6" stroke-width="2"/>
   <text x="157" y="145" font-size="20">श्री विठ्ठल नामस्मरण</text>
   <g transform="translate(157 205)" stroke="url(#silver)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
