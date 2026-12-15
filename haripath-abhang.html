@@ -117,6 +117,26 @@ main{width:min(1040px,calc(100% - 40px));margin:28px auto 54px}
  .verse{font-size:34px;line-height:2.15}
  .abhangExtra h2{font-size:34px}
 }
+
+/* अंतिम वाचन-सुधारणा: डेस्कटॉपवर 34px, मोबाइलवर 19px; परिच्छेदांतील अनावश्यक मोकळी जागा कमी */
+.abhangBody p,.abhangExtra p{
+  margin:0 0 12px !important;
+  padding:0 !important;
+}
+.abhangExtra h2{margin:20px 0 12px !important}
+.abhangBody h3{margin:20px 0 12px !important}
+.abhangExtra{margin-top:20px !important;padding:4px 18px 16px !important}
+@media(min-width:601px){
+  .abhangBody p,.abhangExtra p{font-size:34px !important;line-height:1.75 !important}
+  .abhangBody h3,.abhangExtra h2{font-size:30px !important;line-height:1.45 !important}
+  .verse{font-size:34px !important;line-height:1.85 !important}
+}
+@media(max-width:600px){
+  .abhangBody p,.abhangExtra p{font-size:19px !important;line-height:1.8 !important}
+  .abhangBody h3,.abhangExtra h2{font-size:19px !important;line-height:1.45 !important}
+  .verse{font-size:20px !important;line-height:1.85 !important}
+  .abhangExtra{padding:4px 13px 14px !important}
+}
 </style></head><body>
 <header><div class="nav"><a class="brand" href="index.html"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ लोगो"><span class="brandName">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><a class="back" href="abhang-dnyaneshwar.html">← सर्व हरिपाठ अभंग</a></div></header>
 <section class="hero"><div class="eyebrow">॥ श्री ज्ञानेश्वर माऊली ॥</div><h1>हरिपाठ अभंग</h1><p>मूळ अभंग आणि त्याचा मुख्य आशय</p></section>
@@ -134,7 +154,7 @@ else{
  root.innerHTML='<div class="detailHead"><div class="abhangCover"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग '+id+'</small></div><div><div class="number">अभंग क्रमांक '+id+'</div><h2 class="title">'+title+'</h2><div class="theme">'+theme+'</div></div></div><div class="abhangBody">'+body+'</div>';
  document.title=title+' | हरिपाठ | संतश्रेष्ठ';
 }
-</script><script src="assets/haripath-1-10-study.js?v=20261215-15"></script><script src="assets/haripath-11-28-study.js?v=20261215-15"></script><script>
+</script><script src="assets/haripath-1-10-study.js?v=20261215-16"></script><script src="assets/haripath-11-28-study.js?v=20261215-16"></script><script>
 /* Final display cleanup: hide retired Q&A and source-note blocks from older cached study scripts. */
 document.querySelectorAll("#detail .abhangExtra h2").forEach(function(h){
   if(/अभ्यास, प्रश्नोत्तरे व चिंतन/.test(h.textContent)){
