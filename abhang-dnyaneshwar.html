@@ -40,6 +40,25 @@ footer{background:#173e38;color:#e6eee3;text-align:center;padding:24px;font-size
  .abhangTheme{font-size:16px;line-height:1.65}
  .abhangItem .cardSummary{min-height:124px}
 }
+
+/* अंतिम कार्ड मांडणी: प्रत्येक रांगेतील कार्डांची उंची व अंतर एकसमान */
+#cards{align-items:stretch;column-gap:20px;row-gap:20px}
+.abhangItem{height:100%;display:block}
+.abhangItem .cardSummary{height:100%;min-height:154px;align-content:center}
+.abhangItem .cardSummary>strong{font-size:clamp(24px,2.15vw,28px);line-height:1.5}
+.abhangTheme{font-size:16px;line-height:1.65}
+@media(max-width:980px){
+ #cards{column-gap:16px;row-gap:16px}
+ .abhangItem .cardSummary{min-height:150px}
+}
+@media(max-width:760px){
+ .abhangItem .cardSummary{min-height:136px}
+ .abhangItem .cardSummary>strong{font-size:23px;line-height:1.5}
+}
+@media(max-width:620px){
+ #cards{row-gap:14px}
+ .abhangItem .cardSummary{min-height:130px}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">🚩 संतश्रेष्ठ<small>मराठी डिजिटल ज्ञानकोश</small></a><a class="back" href="abhang-sangrah.html">← अभंग व भावार्थ</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">॥ श्री ज्ञानेश्वर माऊली ॥</div><h1>हरिपाठ अभंग</h1><p>नामस्मरण, संतसंग, आत्मचिंतन आणि भक्तिमार्ग यांचा माऊलींनी दिलेला अमृतमय उपदेश. हरिनामाच्या चिंतनातून अंतःकरणाचा प्रवास.</p><div class="stats"><span>२८ अभंग</span><span>मूळ पाठ</span><span>मुख्य आशय</span><span>वारकरी परंपरा</span></div></div></section>
