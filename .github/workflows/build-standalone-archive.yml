@@ -10,6 +10,7 @@ on:
     paths:
       - ".github/workflows/build-standalone-archive.yml"
       - "scripts/build-standalone-html.mjs"
+      - "scripts/optimize-hero-images.sh"
       - "assets/**"
       - "final-abhang.html"
 
@@ -29,6 +30,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Optimize local hero images for faster mobile loading
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y webp
+          bash scripts/optimize-hero-images.sh
       - name: Inline every local archive script into final-abhang.html
         run: node scripts/build-standalone-html.mjs
       - name: Commit standalone HTML to the same working branch
@@ -38,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add final-abhang.html
+          git add final-abhang.html assets/*-fast.webp
           if git diff --cached --quiet; then
             echo "No standalone HTML changes."
           else
