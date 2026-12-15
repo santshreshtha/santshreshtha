@@ -31,10 +31,10 @@ if(!host)return;
 const panel=document.createElement("section");
 panel.className="gathaFinder";
 panel.setAttribute("aria-label","अभंग शोध आणि २२ विषयविभाग");
-panel.innerHTML='<div class="finderHeading"><div><span class="finderEyebrow">तुकाराम गाथा • विषयानुसार अभ्यास</span><h2>अभंग शोधा आणि २२ विभागांतून निवडा</h2><p>प्रत्येक अभंगाला आशयानुसार एकच मुख्य विभाग दिला आहे.</p></div><label class="numberSearch"><span>अभंग क्रमांक शोधा</span><input id="gathaNumberSearch" type="search" inputmode="numeric" autocomplete="off" placeholder="उदा. १२३ किंवा 123" aria-label="अभंग क्रमांक शोधा"><small id="gathaSearchHint">क्रमांक टाइप करा</small></label></div><div class="vibhagGrid" id="gathaVibhagGrid"><button type="button" class="vibhagChip active" data-vibhag="all"><b>सर्व अभंग</b><span class="vibhagCount" data-count="all">०</span></button>'+groups.map((g,i)=>'<button type="button" class="vibhagChip" data-vibhag="'+i+'"><b>'+g.name+'</b><span class="vibhagCount" data-count="'+i+'">०</span></button>').join("")+'</div><div class="finderFoot"><span id="gathaFilterSummary" aria-live="polite">सर्व उपलब्ध अभंग दाखवत आहोत.</span><button type="button" id="gathaClearFilter">फिल्टर काढा</button></div>';
+panel.innerHTML='<div class="finderHeading"><div><span class="finderEyebrow">तुकाराम गाथा • विषयानुसार अभ्यास</span><h2>अभंग शोधा आणि २२ विभागांतून निवडा</h2><p>प्रत्येक अभंगाला आशयानुसार एकच मुख्य विभाग दिला आहे.</p></div><label class="numberSearch"><span>अभंग क्रमांक, नाव किंवा अभंगातील शब्द शोधा</span><input id="gathaNumberSearch" type="search" inputmode="search" autocomplete="off" placeholder="उदा. १२३, केला रावणाचा वध, पांडुरंग" aria-label="अभंग क्रमांक, नाव किंवा अभंगातील शब्द शोधा"><small id="gathaSearchHint">क्रमांक, पहिली ओळ किंवा एखादा शब्द टाइप करा</small></label></div><div class="vibhagGrid" id="gathaVibhagGrid"><button type="button" class="vibhagChip active" data-vibhag="all"><b>सर्व अभंग</b><span class="vibhagCount" data-count="all">०</span></button>'+groups.map((g,i)=>'<button type="button" class="vibhagChip" data-vibhag="'+i+'"><b>'+g.name+'</b><span class="vibhagCount" data-count="'+i+'">०</span></button>').join("")+'</div><div class="finderFoot"><span id="gathaFilterSummary" aria-live="polite">सर्व उपलब्ध अभंग दाखवत आहोत.</span><button type="button" id="gathaClearFilter">फिल्टर काढा</button></div>';
 host.parentNode.insertBefore(panel,host);
 const style=document.createElement("style");
-style.textContent='.approvedCard[hidden]{display:none!important}.gathaFinder{margin:0 0 22px;padding:20px;border:1px solid #d9c69e;border-radius:18px;background:linear-gradient(145deg,#fffdf7,#f1f4e9 58%,#f8f0df);box-shadow:0 8px 24px #304b3510}.finderHeading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:17px}.finderEyebrow{font-size:12px;font-weight:800;letter-spacing:.5px;color:#98713d}.finderHeading h2{margin:5px 0;color:#315846;font:700 25px/1.4 Mukta,serif}.finderHeading p{margin:0;color:#748071;font-size:14px}.numberSearch{display:flex;flex-direction:column;gap:5px;min-width:190px;color:#52664f;font-size:13px;font-weight:700}.numberSearch input{width:100%;min-height:43px;border:1px solid #c9d5c2;border-radius:10px;padding:9px 12px;background:#fffefa;color:#304538;font:600 17px Mukta,sans-serif;outline:none}.numberSearch input:focus{border-color:#527a59;box-shadow:0 0 0 3px #527a5920}.numberSearch small{font-weight:400;color:#8a806b}.vibhagGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.vibhagChip{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:43px;padding:8px 10px;border:1px solid #dce3d4;border-radius:10px;background:#fffefa;color:#405b47;text-align:left;font:600 13px/1.4 Mukta,sans-serif;cursor:pointer}.vibhagChip b{font-weight:700}.vibhagChip.active{background:linear-gradient(135deg,#244b38,#3c684c);border-color:#244b38;color:#fff8e9}.vibhagCount{flex:0 0 auto;min-width:24px;padding:2px 6px;border-radius:20px;background:#eee8d8;color:#75572f;text-align:center;font-size:11px}.vibhagChip.active .vibhagCount{background:#f4e3bd;color:#31513b}.finderFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;color:#718073;font-size:13px}.finderFoot button{border:0;background:transparent;color:#8a6332;font:700 13px Mukta,sans-serif;text-decoration:underline;cursor:pointer}@media(max-width:720px){.gathaFinder{padding:15px;border-radius:14px}.finderHeading{display:block}.finderHeading h2{font-size:21px}.numberSearch{margin-top:14px}.vibhagGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.vibhagChip{min-height:46px;padding:8px;font-size:12px}.finderFoot{font-size:12px}}';
+style.textContent='.approvedCard[hidden]{display:none!important}.gathaFinder{margin:0 0 22px;padding:20px;border:1px solid #d9c69e;border-radius:18px;background:linear-gradient(145deg,#fffdf7,#f1f4e9 58%,#f8f0df);box-shadow:0 8px 24px #304b3510}.finderHeading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:17px}.finderEyebrow{font-size:12px;font-weight:800;letter-spacing:.5px;color:#98713d}.finderHeading h2{margin:5px 0;color:#315846;font:700 25px/1.4 Mukta,serif}.finderHeading p{margin:0;color:#748071;font-size:14px}.numberSearch{display:flex;flex-direction:column;gap:5px;min-width:260px;max-width:390px;flex:0 1 390px;color:#52664f;font-size:13px;font-weight:700}.numberSearch input{width:100%;min-height:43px;border:1px solid #c9d5c2;border-radius:10px;padding:9px 12px;background:#fffefa;color:#304538;font:600 17px Mukta,sans-serif;outline:none}.numberSearch input:focus{border-color:#527a59;box-shadow:0 0 0 3px #527a5920}.numberSearch small{font-weight:400;color:#8a806b}.vibhagGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.vibhagChip{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:43px;padding:8px 10px;border:1px solid #dce3d4;border-radius:10px;background:#fffefa;color:#405b47;text-align:left;font:600 13px/1.4 Mukta,sans-serif;cursor:pointer}.vibhagChip b{font-weight:700}.vibhagChip.active{background:linear-gradient(135deg,#244b38,#3c684c);border-color:#244b38;color:#fff8e9}.vibhagCount{flex:0 0 auto;min-width:24px;padding:2px 6px;border-radius:20px;background:#eee8d8;color:#75572f;text-align:center;font-size:11px}.vibhagChip.active .vibhagCount{background:#f4e3bd;color:#31513b}.finderFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;color:#718073;font-size:13px}.finderFoot button{border:0;background:transparent;color:#8a6332;font:700 13px Mukta,sans-serif;text-decoration:underline;cursor:pointer}@media(max-width:720px){.gathaFinder{padding:15px;border-radius:14px}.finderHeading{display:block}.finderHeading h2{font-size:21px}.numberSearch{margin-top:14px}.vibhagGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.vibhagChip{min-height:46px;padding:8px;font-size:12px}.finderFoot{font-size:12px}}';
 document.head.appendChild(style);
 const input=panel.querySelector("#gathaNumberSearch");
 const chips=panel.querySelector("#gathaVibhagGrid");
@@ -42,6 +42,20 @@ const summary=panel.querySelector("#gathaFilterSummary");
 const hint=panel.querySelector("#gathaSearchHint");
 const mar=s=>String(s).replace(/[0-9]/g,d=>"०१२३४५६७८९"[+d]);
 const latin=s=>String(s).replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
+const normalizeSearch=s=>String(s||"").normalize("NFC").toLocaleLowerCase()
+ .replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d))
+ .replace(/[॥।,;:!?“”"'(){}\[\]<>·•—–_\\/\\-]+/g," ")
+ .replace(/\s+/g," ").trim();
+const abhangTextIndex=new Map();
+Object.keys(window).filter(k=>k.indexOf("__abhangLocal")===0).forEach(k=>{
+ const batch=window[k]; if(!Array.isArray(batch))return;
+ batch.forEach(item=>{
+  const n=String(Number(item&&item.number)||""); if(!n||n==="0")return;
+  const text=[item.title,item.theme,item.source,...(Array.isArray(item.lines)?item.lines:[])].filter(Boolean).join(" ");
+  const prior=abhangTextIndex.get(n)||"";
+  if(text.length>prior.length)abhangTextIndex.set(n,text);
+ });
+});
 let selected="all",search="";
 function classify(card){
  const n=card.dataset.abhang||"";
@@ -70,16 +84,22 @@ function refresh(){
  let visible=0, exact=false;
  cards.forEach(card=>{
   const n=String(card.dataset.abhang||"");
-  const matchesSearch=!search||latin(n)===search;
+  const numericQuery=/^\d+$/.test(search);
+  const indexedText=abhangTextIndex.get(n)||"";
+  const cardText=[card.innerText||card.textContent||"",card.dataset.searchText||"",indexedText].join(" ");
+  const haystack=normalizeSearch(cardText);
+  const queryWords=search.split(" ").filter(Boolean);
+  const matchesText=!search||(numericQuery?(latin(n)===search):(haystack.includes(search)||queryWords.every(word=>haystack.includes(word))));
+  const matchesSearch=matchesText;
   const matchesGroup=selected==="all"||Number(card.dataset.topicVibhag)===Number(selected);
   const show=matchesSearch&&matchesGroup;
   card.hidden=!show;
   if(show){visible++;if(search)exact=true;}
  });
- summary.textContent=search?(exact?"अभंग क्रमांक "+mar(search)+" दाखवत आहोत.":"या क्रमांकाचा अभंग उपलब्ध/दृश्यमान नाही."):(selected==="all"?"सर्व उपलब्ध अभंग दाखवत आहोत.":groups[Number(selected)].name+" • "+mar(visible)+" अभंग");
- hint.textContent=search?(exact?"अभंग सापडला":"क्रमांक तपासा"):"क्रमांक टाइप करा";
+ summary.textContent=search?(exact?(visible===1?"१ अभंग सापडला.":"शोधाशी जुळणारे "+mar(visible)+" अभंग सापडले."):"या नावाचा/शब्दाचा/क्रमांकाचा अभंग सापडला नाही."):(selected==="all"?"सर्व उपलब्ध अभंग दाखवत आहोत.":groups[Number(selected)].name+" • "+mar(visible)+" अभंग");
+ hint.textContent=search?(exact?"शोध परिणाम खाली दिसत आहेत":"शब्द किंवा क्रमांक तपासा"):"क्रमांक, अभंगाचे नाव किंवा शब्द टाइप करा";
 }
-input.addEventListener("input",()=>{search=latin(input.value).replace(/[^0-9]/g,"");if(search!==input.value)input.value=search;refresh();});
+input.addEventListener("input",()=>{search=normalizeSearch(input.value);refresh();});
 chips.addEventListener("click",e=>{
  const button=e.target.closest("button[data-vibhag]");
  if(!button)return;
