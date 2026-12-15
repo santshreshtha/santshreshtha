@@ -92,7 +92,12 @@ panel.querySelector("#gathaClearFilter").addEventListener("click",()=>{
  chips.querySelectorAll(".vibhagChip").forEach(x=>x.classList.toggle("active",x.dataset.vibhag==="all"));
  refresh();
 });
-const observer=new MutationObserver(()=>refresh());
+let refreshTimer=null;
+function scheduleRefresh(){
+ if(refreshTimer!==null)clearTimeout(refreshTimer);
+ refreshTimer=setTimeout(()=>{refreshTimer=null;refresh();},180);
+}
+const observer=new MutationObserver(scheduleRefresh);
 observer.observe(host,{childList:true,subtree:true});
 window.addEventListener("santshreshthaAbhangsReady",refresh);
 refresh();
