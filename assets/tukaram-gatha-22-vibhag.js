@@ -44,7 +44,7 @@ const mar=s=>String(s).replace(/[0-9]/g,d=>"०१२३४५६७८९"[+d])
 const latin=s=>String(s).replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d));
 const normalizeSearch=s=>String(s||"").normalize("NFC").toLocaleLowerCase()
  .replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d))
- .replace(/[॥।,;:!?“”"'(){}\[\]<>·•—–_\\/\\-]+/g," ")
+.replace(/[॥।,;:!?“”"'(){}\[\]<>·•—–_\/-]+/g," ")
  .replace(/\s+/g," ").trim();
 const abhangTextIndex=new Map();
 Object.keys(window).filter(k=>k.indexOf("__abhangLocal")===0).forEach(k=>{
