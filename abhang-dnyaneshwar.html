@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#203b36;--green:#174f48;--teal:#2f7970;--gold:#bd9857;--paper:#fffdf6;--muted:#65766d;--line:#d9e4d8}
+:root{--ink:#203b36;--green:#174f48;--gold:#bd9857;--paper:#fffdf6;--muted:#65766d;--line:#d9e4d8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#e6f0e9 0,#f4f1e5 48%,#e7eee7 100%);color:var(--ink);font-family:"Hind Vadodara",sans-serif}
 .wrap{width:min(1080px,92%);margin:auto}header{position:sticky;top:0;z-index:10;background:#fffdf2ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:21px;font-weight:700;color:var(--green);text-decoration:none}.brand small{display:block;font-size:11px;color:#9a7943;letter-spacing:.5px}.back{color:var(--green);text-decoration:none;border:1px solid var(--line);border-radius:30px;padding:8px 14px}
@@ -14,14 +14,18 @@
 .eyebrow{color:#f0dcae;letter-spacing:2px;font-size:13px}.hero h1{font:clamp(34px,5vw,54px) "Tiro Devanagari Marathi",serif;margin:10px 0;color:#fff5d9}.hero p{max-width:760px;margin:0 auto;color:#e8eee2;line-height:1.9;font-size:17px}
 .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.stats span{border:1px solid #ffffff55;border-radius:30px;padding:7px 15px;color:#fff4d9;font-size:14px}
 main{padding:28px 0 60px}.intro,.guide{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 10px 28px #284c3510}.intro h2,.guide h2{font:25px "Tiro Devanagari Marathi",serif;color:var(--green);margin:0 0 8px}.intro p,.guide p{line-height:1.9;color:#53675b;margin:5px 0}
-.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:24px 0 14px}.search{flex:1;min-width:220px;border:1px solid #cbd9cd;border-radius:12px;padding:13px 15px;background:#fffdf8;font:16px "Hind Vadodara",sans-serif;color:var(--ink);outline:none}.search:focus{border-color:var(--teal);box-shadow:0 0 0 3px #2f797022}.count{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.abh-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 8px 22px #294b350b;transition:transform .18s,border-color .18s}.abh-card:hover{transform:translateY(-2px);border-color:#b7cbbd}
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e5eadf;padding-bottom:12px;margin-bottom:15px}.number{background:#e4eee7;color:#1c5c50;border-radius:30px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}.theme{font-size:14px;color:#9a7843;text-align:right}
-.verse{font:20px/1.95 "Tiro Devanagari Marathi",serif;color:#263f36}.verse p{margin:0 0 3px}.essence{margin-top:16px;padding:13px 15px;background:#edf4ed;border-left:3px solid #b38b4e;border-radius:8px}.essence strong{color:#275c50;font-size:14px}.essence p{margin:4px 0 0;line-height:1.8;color:#52665a}
-.source-note{font-size:13px;color:#69786c;line-height:1.8}.source-note a{color:#28675e}
-.empty{display:none;text-align:center;padding:30px;background:#fffdf6;border-radius:14px;color:var(--muted)}
+.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:24px 0 14px}.search{flex:1;min-width:220px;border:1px solid #cbd9cd;border-radius:12px;padding:13px 15px;background:#fffdf8;font:16px "Hind Vadodara",sans-serif;color:var(--ink);outline:none}.search:focus{border-color:#2f7970;box-shadow:0 0 0 3px #2f797022}.count{color:var(--muted);font-size:14px}
+.abhangItem{display:block;margin:14px 0;border:1px solid #e5ddc9;border-radius:15px;overflow:hidden;background:#fffdf7;box-shadow:0 7px 20px #294b350b}
+.abhangItem summary{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-areas:"cover number" "cover title" "cover theme";align-items:center;column-gap:16px;row-gap:3px;min-height:126px;padding:20px 24px;cursor:pointer;list-style:none;background:linear-gradient(105deg,#f0eddd,#fffaf0 68%,#f6edda);border-bottom:1px solid #e8dcc4}
+.abhangItem summary::-webkit-details-marker{display:none}.abhangItem summary:after{content:"＋";grid-column:2;grid-row:1;justify-self:end;color:#99733c;font-size:18px}.abhangItem[open] summary:after{content:"−"}
+.abhangCover{grid-area:cover;width:88px;height:88px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:#fff9e8;background:radial-gradient(circle at 50% 30%,#4e8b7b 0%,#1d5b56 60%,#143e42 100%);border:2px solid #d4bc82;box-shadow:0 5px 12px #1c382522;font-family:"Tiro Devanagari Marathi",serif}.abhangCover span{font:9px "Hind Vadodara",sans-serif;color:#f4e7c4}.abhangCover strong{font-size:20px;color:#fff4d5}.abhangCover small{font:10px "Hind Vadodara",sans-serif;color:#f4e7c4}
+.abhangNumber{grid-area:number;color:#9b743c;font-size:12px;font-weight:700;align-self:end}.abhangItem summary>strong{grid-area:title;display:block;min-width:0;font:clamp(19px,3.3vw,26px)/1.4 "Tiro Devanagari Marathi",serif;color:#244d3b;overflow-wrap:break-word}.abhangTheme{grid-area:theme;color:#78836f;font-size:13px;line-height:1.5}
+.abhangBody{padding:24px clamp(15px,4vw,38px) 34px}.abhangBody h3,.abhangExtra h2{display:flex;align-items:center;gap:10px;font:20px "Hind Vadodara",sans-serif;color:#2f563e;margin:18px 0 13px;padding:12px 15px;border:1px solid #e8dfc9;border-left:4px solid var(--gold);border-radius:9px;background:linear-gradient(100deg,#f5f1e4,#fffdf7);box-shadow:0 3px 9px #344c3008}.abhangBody h3:before,.abhangExtra h2:before{content:"✦";font-size:12px;color:var(--gold)}
+.verse{white-space:normal;background:radial-gradient(circle at 92% 8%,#e5ecd9 0,transparent 27%),radial-gradient(circle at 5% 95%,#f3e5cd 0,transparent 28%),linear-gradient(145deg,#f7f4e7,#fffdf7);border:1px solid #e4d5b4;border-left:4px solid #72906d;border-radius:14px;padding:22px 25px;font:19px/2.15 "Tiro Devanagari Marathi",serif;color:#315541;box-shadow:inset 0 1px #fff,0 6px 16px #6c5a3210}.verse p{margin:0 0 3px}
+.abhangExtra{margin:20px 0 0;padding:2px 17px 16px;border:1px solid #dfe5d5;border-radius:14px;background:linear-gradient(145deg,#f4f7ee,#fffdf8 65%,#f8f0e3)}.abhangExtra h2{margin-top:16px}.essence{padding:0 3px}.essence strong{display:none}.essence p{margin:4px 0 0;line-height:1.9;color:#52665a;font-size:16px}
+.source-note{font-size:13px;color:#69786c;line-height:1.8}.source-note a{color:#28675e}.empty{display:none;text-align:center;padding:30px;background:#fffdf6;border-radius:14px;color:var(--muted)}
 footer{background:#173e38;color:#e6eee3;text-align:center;padding:24px;font-size:14px}footer a{color:#f0d9a5}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:40px 0 36px}.intro,.guide{padding:18px}.abh-card{padding:17px}.verse{font-size:19px}.card-top{align-items:flex-start}.theme{max-width:58%}}
+@media(max-width:760px){.hero{padding:40px 0 36px}.intro,.guide{padding:18px}.abhangItem summary{grid-template-columns:76px minmax(0,1fr);column-gap:13px;padding:16px;min-height:112px}.abhangCover{width:76px;height:76px}.abhangCover strong{font-size:18px}.abhangBody{padding:16px 13px 28px}.abhangBody h3,.abhangExtra h2{font-size:17px;margin:15px 0 10px;padding:10px 11px}.verse{font-size:17px;line-height:2.05;padding:16px 13px}.essence p{font-size:15px}.abhangExtra{padding:2px 10px 12px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">🚩 संतश्रेष्ठ<small>मराठी डिजिटल ज्ञानकोश</small></a><a class="back" href="abhang-sangrah.html">← अभंग व भावार्थ</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">॥ श्री ज्ञानेश्वर माऊली ॥</div><h1>हरिपाठ अभंग</h1><p>नामस्मरण, संतसंग, आत्मचिंतन आणि भक्तिमार्ग यांचा माऊलींनी दिलेला अमृतमय उपदेश. हरिनामाच्या चिंतनातून अंतःकरणाचा प्रवास.</p><div class="stats"><span>२८ अभंग</span><span>मूळ पाठ</span><span>मुख्य आशय</span><span>वारकरी परंपरा</span></div></div></section>
@@ -29,149 +33,373 @@ footer{background:#173e38;color:#e6eee3;text-align:center;padding:24px;font-size
 <section class="intro"><h2>हरिपाठ म्हणजे काय?</h2><p>संत ज्ञानेश्वर माऊलींच्या हरिपाठात हरिनामाचे महत्त्व, भावभक्ती, सद्गुरूंचे मार्गदर्शन, संतसंग, समदृष्टी आणि नित्य साधना यांचा उपदेश आढळतो. येथे प्रचलित २८ अभंगांचा क्रमवार पाठ दिला आहे. प्रत्येक अभंगाखाली त्याचा मुख्य आशय संक्षेपाने मांडला आहे.</p></section>
 <section class="guide"><h2>वाचन व अभ्यास कसा करावा?</h2><p>प्रथम अभंगाचा मूळ पाठ शांतपणे वाचा. त्यानंतर मुख्य आशय समजून घ्या. पुढील अभ्यासात प्रत्येक अभंगासाठी शब्दार्थ, ओळीवार भावार्थ, तत्त्वचिंतन, कीर्तन निरूपण आणि जीवनातील उपयोग स्वतंत्रपणे विस्तारता येईल.</p><p class="source-note">पाठभेद काही मुद्रित व ऑनलाइन आवृत्त्यांत आढळतात. येथे आधार घेतलेल्या पाठाचा संदर्भ: <a href="https://www.transliteral.org/pages/z120819164738/view" target="_blank" rel="noopener">श्री ज्ञानेश्वर महाराज हरिपाठ – TransLiteral</a>. अंतिम शुद्धलेखन व पाठभेदांची पडताळणी अधिकृत/विश्वसनीय मुद्रित आवृत्तीशी तुलना करून करणे आवश्यक आहे.</p></section>
 <div class="tools"><input class="search" id="search" type="search" placeholder="अभंग क्रमांक, शब्द किंवा विषय शोधा..." aria-label="हरिपाठ अभंग शोधा"><span class="count" id="count">२८ पैकी २८ अभंग</span></div>
-<section class="grid" id="cards"><article class="abh-card" data-search="नामस्मरणाची महती देवाचिये द्वारीं उभा क्षणभरी । तेणें मुक्‍ति चारी साधियेल्या ॥१॥ हरि मुखें म्हणा हरि मुखें म्हणा । पुण्याची गणना कोण करी ॥२॥ असोनि संसारीं जिव्हे वेगु करी । वेदशास्त्र उभारी बाह्या सदा ॥३॥ ज्ञानदेव म्हणे व्यासाचिया खुणा । द्वारकेचा राणा पांडवां घरीं ॥४॥">
- <div class="card-top"><span class="number">अभंग 1</span><span class="theme">नामस्मरणाची महती</span></div>
- <div class="verse"><p>देवाचिये द्वारीं उभा क्षणभरी । तेणें मुक्‍ति चारी साधियेल्या ॥१॥</p><p>हरि मुखें म्हणा हरि मुखें म्हणा । पुण्याची गणना कोण करी ॥२॥</p><p>असोनि संसारीं जिव्हे वेगु करी । वेदशास्त्र उभारी बाह्या सदा ॥३॥</p><p>ज्ञानदेव म्हणे व्यासाचिया खुणा । द्वारकेचा राणा पांडवां घरीं ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>देवदर्शनाचा भाव, हरिनामाचे स्मरण आणि संसारात राहूनही भक्तिमार्ग धरता येतो, हा संदेश.</p></div>
- </article>
-<article class="abh-card" data-search="वेदांचा सार आणि हरिनाम चहूं वेदीं जाण षट्‌शास्त्रीं कारण । अठराहीं पुराणें हरीसी गाती ॥१॥ मंथुनी नवनीता तैसें घे अनंता । वायां व्यर्थ कथा सांडी मार्ग ॥२॥ एक हरि आत्मा जीवशिव सम । वायां दुर्गमी न घालीं मन ॥३॥ ज्ञानदेवा पाठ हरि हा वैकुंठ । भरला घनदाट हरि दिसे ॥४॥">
- <div class="card-top"><span class="number">अभंग 2</span><span class="theme">वेदांचा सार आणि हरिनाम</span></div>
- <div class="verse"><p>चहूं वेदीं जाण षट्‌शास्त्रीं कारण । अठराहीं पुराणें हरीसी गाती ॥१॥</p><p>मंथुनी नवनीता तैसें घे अनंता । वायां व्यर्थ कथा सांडी मार्ग ॥२॥</p><p>एक हरि आत्मा जीवशिव सम । वायां दुर्गमी न घालीं मन ॥३॥</p><p>ज्ञानदेवा पाठ हरि हा वैकुंठ । भरला घनदाट हरि दिसे ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>वेद-पुराणांचा गाभा हरिनामात आहे; सार स्वीकारून निरर्थक गुंतागुंत सोडावी.</p></div>
- </article>
-<article class="abh-card" data-search="सगुण-निर्गुणाचा विचार त्रिगुण असार निर्गुण हें सार । सारासार विचार हरिपाठ ॥१॥ सगुण निर्गुण गुणांचें अगुण । हरिविणें मत व्यर्थ जाय ॥२॥ अव्यक्‍त निराकार राहीं ज्या आकार । जेथुनी चराचर त्यासी भजें ॥३॥ ज्ञानदेवा ध्यानीं रामकृष्ण मनीं । अनंत जन्मांनीं पुण्य होय ॥४॥">
- <div class="card-top"><span class="number">अभंग 3</span><span class="theme">सगुण-निर्गुणाचा विचार</span></div>
- <div class="verse"><p>त्रिगुण असार निर्गुण हें सार । सारासार विचार हरिपाठ ॥१॥</p><p>सगुण निर्गुण गुणांचें अगुण । हरिविणें मत व्यर्थ जाय ॥२॥</p><p>अव्यक्‍त निराकार राहीं ज्या आकार । जेथुनी चराचर त्यासी भजें ॥३॥</p><p>ज्ञानदेवा ध्यानीं रामकृष्ण मनीं । अनंत जन्मांनीं पुण्य होय ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>सगुण-निर्गुण विचारातून परमात्मतत्त्वाचे चिंतन आणि रामकृष्ण नामात मन स्थिर करणे.</p></div>
- </article>
-<article class="abh-card" data-search="भावभक्ती आणि संसार भावेंवीण भक्‍ति भक्‍तिवीण मुक्‍ति । बळेंवीण शक्‍ति बोलूं नये ॥१॥ कैसेनि दैवत प्रसन्न त्वरित । उगा राहें निवांत शिणसी वायां ॥२॥ सायासें करिसी प्रपञ्च दिननिशीं । हरिसी न भजसी कोण्या गुणे ॥३॥ ज्ञानदेव म्हणे हरिजप करणें । तुटेल धरणें प्रपंचाचें ॥४॥">
- <div class="card-top"><span class="number">अभंग 4</span><span class="theme">भावभक्ती आणि संसार</span></div>
- <div class="verse"><p>भावेंवीण भक्‍ति भक्‍तिवीण मुक्‍ति । बळेंवीण शक्‍ति बोलूं नये ॥१॥</p><p>कैसेनि दैवत प्रसन्न त्वरित । उगा राहें निवांत शिणसी वायां ॥२॥</p><p>सायासें करिसी प्रपञ्च दिननिशीं । हरिसी न भजसी कोण्या गुणे ॥३॥</p><p>ज्ञानदेव म्हणे हरिजप करणें । तुटेल धरणें प्रपंचाचें ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>भावाशिवाय भक्ती नाही; दैनंदिन कष्टांबरोबर हरिस्मरणही आवश्यक आहे.</p></div>
- </article>
-<article class="abh-card" data-search="सद्गुरू व संतसंगती योग याग विधी येणें नोहे सिद्धि । वायांचि उपाधि दंभधर्म ॥१॥ भावेंवीण देव न कळे निःसंदेह । गुरुवीण अनुभव कैसा कळे ॥२॥ तपेवीण दैवत दिधल्यावीण प्राप्त । गुजेवीण हित कोण सांगे ॥३॥ ज्ञानदेव मार्ग दृष्टांताची मात । साधूचे संगती तरुणोपाय ॥४॥">
- <div class="card-top"><span class="number">अभंग 5</span><span class="theme">सद्गुरू व संतसंगती</span></div>
- <div class="verse"><p>योग याग विधी येणें नोहे सिद्धि । वायांचि उपाधि दंभधर्म ॥१॥</p><p>भावेंवीण देव न कळे निःसंदेह । गुरुवीण अनुभव कैसा कळे ॥२॥</p><p>तपेवीण दैवत दिधल्यावीण प्राप्त । गुजेवीण हित कोण सांगे ॥३॥</p><p>ज्ञानदेव मार्ग दृष्टांताची मात । साधूचे संगती तरुणोपाय ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>केवळ बाह्य विधी नव्हे; अंतरीचा भाव, सद्गुरूंचा अनुभव आणि संतसंग महत्त्वाचा.</p></div>
- </article>
-<article class="abh-card" data-search="साधुबोधाचा अंतःअनुभव साधुबोध झाला तो नुरोनियां ठेला । ठायींच मुराला अनुभवें ॥१॥ कापुराची वाती उजळली ज्योती । ठायींच समाप्ती झाली जैसी ॥२॥ मोक्षरेखें आला भाग्ये विनटला । साधूचा अंकिला हरिभक्‍त ॥३॥ ज्ञानदेवा गोडी संगती सज्जनीं । हरि दिसे जनीं आत्मतत्त्वीं ॥४॥">
- <div class="card-top"><span class="number">अभंग 6</span><span class="theme">साधुबोधाचा अंतःअनुभव</span></div>
- <div class="verse"><p>साधुबोध झाला तो नुरोनियां ठेला । ठायींच मुराला अनुभवें ॥१॥</p><p>कापुराची वाती उजळली ज्योती । ठायींच समाप्ती झाली जैसी ॥२॥</p><p>मोक्षरेखें आला भाग्ये विनटला । साधूचा अंकिला हरिभक्‍त ॥३॥</p><p>ज्ञानदेवा गोडी संगती सज्जनीं । हरि दिसे जनीं आत्मतत्त्वीं ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>संतांच्या सहवासातून अनुभवलेला बोध अंतःकरणात स्थिर होतो.</p></div>
- </article>
-<article class="abh-card" data-search="भक्तीचे महत्त्व पर्वताप्रमाणें पातक करणें । वज्रलेप होणें अभक्‍तांसी ॥१॥ नाहीं ज्यांसी भक्‍ति ते पतित अभक्‍त । हरीसी न भजत दैवहत ॥२॥ अनंत वाचाळ बरळती बरळ । त्यां कैंचा दयाळ पावे हरी ॥३॥ ज्ञानदेवा प्रमाण आत्मा हा निधान । सर्वांघटीं पूर्ण एक नांदे ॥४॥">
- <div class="card-top"><span class="number">अभंग 7</span><span class="theme">भक्तीचे महत्त्व</span></div>
- <div class="verse"><p>पर्वताप्रमाणें पातक करणें । वज्रलेप होणें अभक्‍तांसी ॥१॥</p><p>नाहीं ज्यांसी भक्‍ति ते पतित अभक्‍त । हरीसी न भजत दैवहत ॥२॥</p><p>अनंत वाचाळ बरळती बरळ । त्यां कैंचा दयाळ पावे हरी ॥३॥</p><p>ज्ञानदेवा प्रमाण आत्मा हा निधान । सर्वांघटीं पूर्ण एक नांदे ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>दिखाऊ वाचाळपणाऐवजी खरी भक्ती आणि सर्वांमध्ये वसणाऱ्या आत्मतत्त्वाची जाणीव.</p></div>
- </article>
-<article class="abh-card" data-search="संतसंग आणि नामामृत संतांचे संगती मनोमार्गगती । आकळावा श्रीपति येणें पंथें ॥१॥ रामकृष्ण वाचा भाव हा जीवाचा । आत्मा जो शिवाचा राम जप ॥२॥ एकतत्त्वी नाम साधिती साधन । द्वैताचें बंधन न बाधिजे ॥३॥ नामामृत गोडी वैष्णवां लाधली । योगियां साधली जीवनकळा ॥४॥ सत्वर उच्चार प्रल्हादी बिंबला । उद्धवा लाधला कृष्णदाता ॥५॥ ज्ञानदेव म्हणे नाम हें सुलभ । सर्वत्र दुर्लभ विरळा जाणे ॥६॥">
- <div class="card-top"><span class="number">अभंग 8</span><span class="theme">संतसंग आणि नामामृत</span></div>
- <div class="verse"><p>संतांचे संगती मनोमार्गगती । आकळावा श्रीपति येणें पंथें ॥१॥</p><p>रामकृष्ण वाचा भाव हा जीवाचा । आत्मा जो शिवाचा राम जप ॥२॥</p><p>एकतत्त्वी नाम साधिती साधन । द्वैताचें बंधन न बाधिजे ॥३॥</p><p>नामामृत गोडी वैष्णवां लाधली । योगियां साधली जीवनकळा ॥४॥</p><p>सत्वर उच्चार प्रल्हादी बिंबला । उद्धवा लाधला कृष्णदाता ॥५॥</p><p>ज्ञानदेव म्हणे नाम हें सुलभ । सर्वत्र दुर्लभ विरळा जाणे ॥६॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>संतसंग, नामस्मरण आणि अद्वैतभाव यांचा साधनामार्ग.</p></div>
- </article>
-<article class="abh-card" data-search="नामाशिवाय ज्ञान अपुरे विष्णुविणें जप व्यर्थ त्याचें ज्ञान । रामकृष्णीं मन नाहीं ज्याचे ॥१॥ उपजोनी करंटा नेणें अद्वय वाटा । रामकृष्णीं पैठा कैसा होय ॥२॥ द्वैताची झाडणी गुरुविण ज्ञान । त्या कैंचें कीर्तन घडे नामीं ॥३॥ ज्ञानदेव म्हणे सगुण हें ध्यान । नामपाठ मौन प्रपंचाचें ॥४॥">
- <div class="card-top"><span class="number">अभंग 9</span><span class="theme">नामाशिवाय ज्ञान अपुरे</span></div>
- <div class="verse"><p>विष्णुविणें जप व्यर्थ त्याचें ज्ञान । रामकृष्णीं मन नाहीं ज्याचे ॥१॥</p><p>उपजोनी करंटा नेणें अद्वय वाटा । रामकृष्णीं पैठा कैसा होय ॥२॥</p><p>द्वैताची झाडणी गुरुविण ज्ञान । त्या कैंचें कीर्तन घडे नामीं ॥३॥</p><p>ज्ञानदेव म्हणे सगुण हें ध्यान । नामपाठ मौन प्रपंचाचें ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>मनात हरिनाम नसल्यास जप-ज्ञान अपुरे ठरते; गुरुबोधाची गरज अधोरेखित.</p></div>
- </article>
-<article class="abh-card" data-search="तीर्थयात्रा आणि अंतरीचे नाम त्रिवेणीसंगमीं नाना तीर्थें भ्रमीं । चित्त नाहीं नामीं तरी ते व्यर्थ ॥१॥ नामासी विन्मुख तो नर पापिया । हरीविण धांवया न पावे कोणी ॥२॥ पुराणप्रसिद्ध बोलिले वाल्मिक । नामें तिन्ही लोक उद्धरती ॥३॥ ज्ञानदेव म्हणे नाम जपा हरिचें । परंपरा त्याचें कुळ शुद्ध ॥४॥">
- <div class="card-top"><span class="number">अभंग 10</span><span class="theme">तीर्थयात्रा आणि अंतरीचे नाम</span></div>
- <div class="verse"><p>त्रिवेणीसंगमीं नाना तीर्थें भ्रमीं । चित्त नाहीं नामीं तरी ते व्यर्थ ॥१॥</p><p>नामासी विन्मुख तो नर पापिया । हरीविण धांवया न पावे कोणी ॥२॥</p><p>पुराणप्रसिद्ध बोलिले वाल्मिक । नामें तिन्ही लोक उद्धरती ॥३॥</p><p>ज्ञानदेव म्हणे नाम जपा हरिचें । परंपरा त्याचें कुळ शुद्ध ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>तीर्थाटनाबरोबर चित्तात नाम असणे महत्त्वाचे; नामस्मरण सर्वांना उन्नत करते.</p></div>
- </article>
-<article class="abh-card" data-search="हरिनामाची अंतःशुद्धी हरिउच्चारणीं अनंत पापराशी । जातील लयासी क्षणमात्रें ॥१॥ तृण अग्निमेळें समरस झालें । तैसें नामें केलें जपता हरी ॥२॥ हरिउच्चारण मंत्र पैं अगाध । पळे भूतबाधा भय याचें ॥३॥ ज्ञानदेव म्हणे हरि माझा समर्थ । न करवे अर्थ उपनिषदां ॥४॥">
- <div class="card-top"><span class="number">अभंग 11</span><span class="theme">हरिनामाची अंतःशुद्धी</span></div>
- <div class="verse"><p>हरिउच्चारणीं अनंत पापराशी । जातील लयासी क्षणमात्रें ॥१॥</p><p>तृण अग्निमेळें समरस झालें । तैसें नामें केलें जपता हरी ॥२॥</p><p>हरिउच्चारण मंत्र पैं अगाध । पळे भूतबाधा भय याचें ॥३॥</p><p>ज्ञानदेव म्हणे हरि माझा समर्थ । न करवे अर्थ उपनिषदां ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>हरिउच्चाराने अंतःकरणातील दोष विरघळतात, असा नाममहिमा.</p></div>
- </article>
-<article class="abh-card" data-search="भावाने परमात्मप्राप्ती तीर्थ व्रत नेम भावेवीण सिद्धी । वायांची उपाधी करिसी जनां ॥१॥ भावबळें आकळे येरवी नाकळे । करतळीं आंवळे तैसा हरी ॥२॥ पारियाचा रवा घेतां भूमीवरी । यत्न परोपरी साधन तैसें ॥३॥ ज्ञानदेव म्हणे निवृत्ति निर्गुण । दिधलें संपूर्ण माझे हातीं ॥४॥">
- <div class="card-top"><span class="number">अभंग 12</span><span class="theme">भावाने परमात्मप्राप्ती</span></div>
- <div class="verse"><p>तीर्थ व्रत नेम भावेवीण सिद्धी । वायांची उपाधी करिसी जनां ॥१॥</p><p>भावबळें आकळे येरवी नाकळे । करतळीं आंवळे तैसा हरी ॥२॥</p><p>पारियाचा रवा घेतां भूमीवरी । यत्न परोपरी साधन तैसें ॥३॥</p><p>ज्ञानदेव म्हणे निवृत्ति निर्गुण । दिधलें संपूर्ण माझे हातीं ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>तीर्थ-व्रतांपेक्षा भावशक्तीने परमेश्वराची अनुभूती जवळ येते.</p></div>
- </article>
-<article class="abh-card" data-search="हरिचिंतनातील समाधान समाधि हरीची सम सुखेंवीण । न साधेल जाण द्वैतबुद्धि ॥१॥ बुद्धीचें वैभव अन्य नाहीं दुजें । एका केशवराजे सकळ सिद्धि ॥२॥ ऋद्धि सिद्धि अन्य निधि अवघीच उपाधी । जंव त्या परमानंदी मन नाहीं ॥३॥ ज्ञानदेवीं रम्य रमलें समाधान । हरीचें चिंतन सर्वकाळ ॥४॥">
- <div class="card-top"><span class="number">अभंग 13</span><span class="theme">हरिचिंतनातील समाधान</span></div>
- <div class="verse"><p>समाधि हरीची सम सुखेंवीण । न साधेल जाण द्वैतबुद्धि ॥१॥</p><p>बुद्धीचें वैभव अन्य नाहीं दुजें । एका केशवराजे सकळ सिद्धि ॥२॥</p><p>ऋद्धि सिद्धि अन्य निधि अवघीच उपाधी । जंव त्या परमानंदी मन नाहीं ॥३॥</p><p>ज्ञानदेवीं रम्य रमलें समाधान । हरीचें चिंतन सर्वकाळ ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>द्वैतबुद्धी सोडून हरिचिंतनात स्थिर झाल्यावर समाधान प्राप्त होते.</p></div>
- </article>
-<article class="abh-card" data-search="नित्य हरिपाठाचे महत्त्व नित्य सत्य मित हरिपाठ ज्यासी । कळिकाळ त्यासी न पाहे दृष्टी ॥१॥ रामकृष्णीं वाचा अनंतराशी तप । पापाचे कळप पळती पुढें ॥२॥ हरि हरि हरि मंत्र हा शिवाचा । म्हणती जे वाचा तया मोक्ष ॥३॥ ज्ञानदेवा पाठ नारायण नाम । पाविजे उत्तम निज स्थान ॥४॥">
- <div class="card-top"><span class="number">अभंग 14</span><span class="theme">नित्य हरिपाठाचे महत्त्व</span></div>
- <div class="verse"><p>नित्य सत्य मित हरिपाठ ज्यासी । कळिकाळ त्यासी न पाहे दृष्टी ॥१॥</p><p>रामकृष्णीं वाचा अनंतराशी तप । पापाचे कळप पळती पुढें ॥२॥</p><p>हरि हरि हरि मंत्र हा शिवाचा । म्हणती जे वाचा तया मोक्ष ॥३॥</p><p>ज्ञानदेवा पाठ नारायण नाम । पाविजे उत्तम निज स्थान ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>नियमित, संयमित आणि सत्यभावाने हरिपाठ केल्याचे महत्त्व.</p></div>
- </article>
-<article class="abh-card" data-search="एकत्वदृष्टी आणि समबुद्धी एक नाम हरि द्वैतनाम दूरी । अद्वैत कुसरी विरळा जाणे ॥१॥ समबुद्धि घेतां समान श्रीहरी । शमदमां वरी हरि झाला ॥२॥ सर्वांघटी राम देहादेहीं एक । सूर्य प्रकाशक सहस्ररश्मी ॥३॥ ज्ञानदेवा चित्तीं हरिपाठ नेमा । मागिलिया जन्मा मुक्‍त झालों ॥४॥">
- <div class="card-top"><span class="number">अभंग 15</span><span class="theme">एकत्वदृष्टी आणि समबुद्धी</span></div>
- <div class="verse"><p>एक नाम हरि द्वैतनाम दूरी । अद्वैत कुसरी विरळा जाणे ॥१॥</p><p>समबुद्धि घेतां समान श्रीहरी । शमदमां वरी हरि झाला ॥२॥</p><p>सर्वांघटी राम देहादेहीं एक । सूर्य प्रकाशक सहस्ररश्मी ॥३॥</p><p>ज्ञानदेवा चित्तीं हरिपाठ नेमा । मागिलिया जन्मा मुक्‍त झालों ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>सर्व जीवांत एकच परमात्मतत्त्व पाहण्याची समदृष्टी.</p></div>
- </article>
-<article class="abh-card" data-search="रामकृष्ण नामाची साधना हरिनाम जपे तो नर दुर्लभ । वाचेसी सुलभ राम कृष्ण ॥१॥ राम कृष्ण नामीं उन्मनी साधली । तयासी लाधली सकळ सिद्धि ॥२॥ सिद्धि बुद्धि धर्म हरिपाठीं आले । प्रपंची निमाले साधुसंगे ॥३॥ ज्ञानदेवीं नाम रामकृष्ण ठसा । तेणें दशदिशा आत्माराम ॥४॥">
- <div class="card-top"><span class="number">अभंग 16</span><span class="theme">रामकृष्ण नामाची साधना</span></div>
- <div class="verse"><p>हरिनाम जपे तो नर दुर्लभ । वाचेसी सुलभ राम कृष्ण ॥१॥</p><p>राम कृष्ण नामीं उन्मनी साधली । तयासी लाधली सकळ सिद्धि ॥२॥</p><p>सिद्धि बुद्धि धर्म हरिपाठीं आले । प्रपंची निमाले साधुसंगे ॥३॥</p><p>ज्ञानदेवीं नाम रामकृष्ण ठसा । तेणें दशदिशा आत्माराम ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>रामकृष्ण नामाच्या अखंड स्मरणातून अंतर्मनाची एकाग्रता.</p></div>
- </article>
-<article class="abh-card" data-search="हरिपाठ कीर्तनाचे फल हरिपाठकीर्ति मुखें जरी गाय । पवित्रचि होय देह त्याचा ॥१॥ तपाचे सामर्थ्ये तपिन्नला अमूप । चिरंजीव कल्प वैकुंठीं नांदे ॥२॥ मतृपितृभ्रात सगोत्र अपार । चतुर्भुज नर होऊनि ठेले ॥३॥ ज्ञान गूढगम्य ज्ञानदेवा लाधलें । निवृत्तीनें दिधलें माझें हातीं ॥४॥">
- <div class="card-top"><span class="number">अभंग 17</span><span class="theme">हरिपाठ कीर्तनाचे फल</span></div>
- <div class="verse"><p>हरिपाठकीर्ति मुखें जरी गाय । पवित्रचि होय देह त्याचा ॥१॥</p><p>तपाचे सामर्थ्ये तपिन्नला अमूप । चिरंजीव कल्प वैकुंठीं नांदे ॥२॥</p><p>मतृपितृभ्रात सगोत्र अपार । चतुर्भुज नर होऊनि ठेले ॥३॥</p><p>ज्ञान गूढगम्य ज्ञानदेवा लाधलें । निवृत्तीनें दिधलें माझें हातीं ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>हरिपाठाचे कीर्तन आणि नामगायन भक्तीभाव दृढ करतात.</p></div>
- </article>
-<article class="abh-card" data-search="हरिनाम संकीर्तन हरिवंशपुराण हरिनाम संकीर्तन । हरिविण सौजन्य नेणे कोणी ॥१॥ त्या नरा लाधलें वैकुंठ जोडलें । सकळही घडलें तीर्थाटण ॥२॥ मनोमार्गें गेला तो तेथें मुकला । हरिपाठीं स्थिरावला तोचि धन्य ॥३॥ ज्ञानदेवा गोडी हरिनामाची जोडी । रामकृष्णी आवडी सर्वकाळ ॥४॥">
- <div class="card-top"><span class="number">अभंग 18</span><span class="theme">हरिनाम संकीर्तन</span></div>
- <div class="verse"><p>हरिवंशपुराण हरिनाम संकीर्तन । हरिविण सौजन्य नेणे कोणी ॥१॥</p><p>त्या नरा लाधलें वैकुंठ जोडलें । सकळही घडलें तीर्थाटण ॥२॥</p><p>मनोमार्गें गेला तो तेथें मुकला । हरिपाठीं स्थिरावला तोचि धन्य ॥३॥</p><p>ज्ञानदेवा गोडी हरिनामाची जोडी । रामकृष्णी आवडी सर्वकाळ ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>हरिनाम संकीर्तनाने मन स्थिर होते आणि तीर्थाटनाचा भावार्थ अंतरी जागतो.</p></div>
- </article>
-<article class="abh-card" data-search="वैष्णवांचे नामसंकीर्तन नामसंकीर्तन वैष्णवांची जोडी । पापें अनंत कोटी गेलीं त्यांची ॥१॥ अनंत जन्मांचें तप एक नाम । सर्व मार्ग सुगम हरिपाठी ॥२॥ योग याग क्रिया धर्माधर्म माया । गेले ते विलया हरिपाठी ॥३॥ ज्ञानदेवी यज्ञयाग क्रिया धर्म । हरीविण नेम नाहीं दुजा ॥४॥">
- <div class="card-top"><span class="number">अभंग 19</span><span class="theme">वैष्णवांचे नामसंकीर्तन</span></div>
- <div class="verse"><p>नामसंकीर्तन वैष्णवांची जोडी । पापें अनंत कोटी गेलीं त्यांची ॥१॥</p><p>अनंत जन्मांचें तप एक नाम । सर्व मार्ग सुगम हरिपाठी ॥२॥</p><p>योग याग क्रिया धर्माधर्म माया । गेले ते विलया हरिपाठी ॥३॥</p><p>ज्ञानदेवी यज्ञयाग क्रिया धर्म । हरीविण नेम नाहीं दुजा ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>नामसंकीर्तन हा भक्तिमार्ग सुलभ करणारा साधनमार्ग.</p></div>
- </article>
-<article class="abh-card" data-search="नारायण नामाचा सार वेदशास्त्रपुराण श्रुतीचें वचन । एक नारायण सारा जप ॥१॥ जप तप कर्म हरीविण धर्म । वाउगाचि श्रम व्यर्थ जाय ॥२॥ हरीपाठी गेले ते निवांताचि ठेले । भ्रमर गुंतले सुमनकळिके ॥३॥ ज्ञानदेवीं मंत्र हरिनामाचें शस्त्र । यमें कुळगोत्र वर्जियेलें ॥४॥">
- <div class="card-top"><span class="number">अभंग 20</span><span class="theme">नारायण नामाचा सार</span></div>
- <div class="verse"><p>वेदशास्त्रपुराण श्रुतीचें वचन । एक नारायण सारा जप ॥१॥</p><p>जप तप कर्म हरीविण धर्म । वाउगाचि श्रम व्यर्थ जाय ॥२॥</p><p>हरीपाठी गेले ते निवांताचि ठेले । भ्रमर गुंतले सुमनकळिके ॥३॥</p><p>ज्ञानदेवीं मंत्र हरिनामाचें शस्त्र । यमें कुळगोत्र वर्जियेलें ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>नारायण नामाशिवाय कर्मकांड अपुरे; नामस्मरणाला केंद्रस्थानी ठेवावे.</p></div>
- </article>
-<article class="abh-card" data-search="काळवेळ न पाहता नाम काळ वेळ नाम उच्चारितां नाहीं । दोन्ही पक्ष पाहीं उद्धरती ॥१॥ रामकृष्ण नाम सर्व दोषां हरण । जडजीवां तारण हरि एक ॥२॥ हरिनाम सार जिव्हा या नामाची । उपमा त्या देवाची कोण वानी ॥३॥ ज्ञानदेवा सांग झाला हरिपाठ । पूर्वजां वैकुंठ मार्ग सोपा ॥४॥">
- <div class="card-top"><span class="number">अभंग 21</span><span class="theme">काळवेळ न पाहता नाम</span></div>
- <div class="verse"><p>काळ वेळ नाम उच्चारितां नाहीं । दोन्ही पक्ष पाहीं उद्धरती ॥१॥</p><p>रामकृष्ण नाम सर्व दोषां हरण । जडजीवां तारण हरि एक ॥२॥</p><p>हरिनाम सार जिव्हा या नामाची । उपमा त्या देवाची कोण वानी ॥३॥</p><p>ज्ञानदेवा सांग झाला हरिपाठ । पूर्वजां वैकुंठ मार्ग सोपा ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>नामस्मरणासाठी विशिष्ट वेळेची अट नाही; प्रत्येक क्षणी नाम घेता येते.</p></div>
- </article>
-<article class="abh-card" data-search="नित्य नामनियम नित्यनेम नामीं ते प्राणी दुर्लभ । लक्षुमीवल्लभ तयां जवळी ॥१॥ नारायण हरी नारायण हरी । भुक्‍ति मुक्‍ति चारी घरीं त्यांच्या ॥२॥ हरिविण जन्म नर्कचि पैं जाणा । यमाचा पाहुणा प्राणी होय ॥३॥ ज्ञानदेव पुसे निवृत्तिसी चाड । गगनाहूनि वाड नाम आहे ॥४॥">
- <div class="card-top"><span class="number">अभंग 22</span><span class="theme">नित्य नामनियम</span></div>
- <div class="verse"><p>नित्यनेम नामीं ते प्राणी दुर्लभ । लक्षुमीवल्लभ तयां जवळी ॥१॥</p><p>नारायण हरी नारायण हरी । भुक्‍ति मुक्‍ति चारी घरीं त्यांच्या ॥२॥</p><p>हरिविण जन्म नर्कचि पैं जाणा । यमाचा पाहुणा प्राणी होय ॥३॥</p><p>ज्ञानदेव पुसे निवृत्तिसी चाड । गगनाहूनि वाड नाम आहे ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>नित्य नामस्मरण करणारा भक्त भगवंताच्या कृपेच्या जवळ राहतो.</p></div>
- </article>
-<article class="abh-card" data-search="नामाची सहज साधना सात पांच तीन दशकांचा मेळा । एक तत्त्वी कळा दावी हरी ॥१॥ तैसें नव्हे नाम सर्वत्र वरिष्ठ । तेथें कांहीं कष्ट न लागती ॥२॥ अजपा जपणें उलट प्राणाचा । येथेंही मनाचा निर्धार असे ॥३॥ ज्ञानदेवा जिणें नामेंविण व्यर्थ । रामकृष्णीं पंथ क्रमियेला ॥४॥">
- <div class="card-top"><span class="number">अभंग 23</span><span class="theme">नामाची सहज साधना</span></div>
- <div class="verse"><p>सात पांच तीन दशकांचा मेळा । एक तत्त्वी कळा दावी हरी ॥१॥</p><p>तैसें नव्हे नाम सर्वत्र वरिष्ठ । तेथें कांहीं कष्ट न लागती ॥२॥</p><p>अजपा जपणें उलट प्राणाचा । येथेंही मनाचा निर्धार असे ॥३॥</p><p>ज्ञानदेवा जिणें नामेंविण व्यर्थ । रामकृष्णीं पंथ क्रमियेला ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>अजपा जपाचा संकेत आणि नामसाधनेतील मनाचा दृढनिश्चय.</p></div>
- </article>
-<article class="abh-card" data-search="सर्वांमध्ये रामदर्शन जप तप कर्म क्रिया नेम धर्म । सर्वांघटीं राम भाव शुद्ध ॥१॥ न सोडी हा भावो टाकी रे संदेहो । रामकृष्ण टाहो नित्य फोडी ॥२॥ जाति वित्त गोत्र कुळ शीळ मात । भजकां त्वरित भावनायुक्‍त ॥३॥ ज्ञानदेव ध्यानीं रामकृष्ण मनीं । वैकुंठभुवनीं घर केलें ॥४॥">
- <div class="card-top"><span class="number">अभंग 24</span><span class="theme">सर्वांमध्ये रामदर्शन</span></div>
- <div class="verse"><p>जप तप कर्म क्रिया नेम धर्म । सर्वांघटीं राम भाव शुद्ध ॥१॥</p><p>न सोडी हा भावो टाकी रे संदेहो । रामकृष्ण टाहो नित्य फोडी ॥२॥</p><p>जाति वित्त गोत्र कुळ शीळ मात । भजकां त्वरित भावनायुक्‍त ॥३॥</p><p>ज्ञानदेव ध्यानीं रामकृष्ण मनीं । वैकुंठभुवनीं घर केलें ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>जात-पात, कुल किंवा बाह्य ओळखींपलीकडे शुद्ध भावभक्ती महत्त्वाची.</p></div>
- </article>
-<article class="abh-card" data-search="हरिउच्चार आणि मुक्ती जाणीव नेणीव भगवंतीं नाही । हरिउच्चारणी पाही मोक्ष सदा ॥१॥ नारायण हरी उच्चार नामाचा । तेथें कळिकाळाचा रीघ नाहीं ॥२॥ तेथील प्रमाण नेणवे वेदांसी । तें जीवजंतूंसीं केवीं कळे ॥३॥ ज्ञानदेव फळ नारायण पाठ । सर्वत्र वैकुंठ केलें असे ॥४॥">
- <div class="card-top"><span class="number">अभंग 25</span><span class="theme">हरिउच्चार आणि मुक्ती</span></div>
- <div class="verse"><p>जाणीव नेणीव भगवंतीं नाही । हरिउच्चारणी पाही मोक्ष सदा ॥१॥</p><p>नारायण हरी उच्चार नामाचा । तेथें कळिकाळाचा रीघ नाहीं ॥२॥</p><p>तेथील प्रमाण नेणवे वेदांसी । तें जीवजंतूंसीं केवीं कळे ॥३॥</p><p>ज्ञानदेव फळ नारायण पाठ । सर्वत्र वैकुंठ केलें असे ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>हरिनामाच्या उच्चारात अंतःकरणाची मुक्ती आणि परमात्मस्मरणाचा अनुभव.</p></div>
- </article>
-<article class="abh-card" data-search="एक तत्त्व नाम एक तत्त्व नाम दृढ धरीं मना । हरीसी करुणा येईल तुझी ॥१॥ तें नाम सोपें रे रामकृष्ण गोविंद । वाचेसी सद्गद जपे आधीं ॥२॥ नामापरतें तत्त्व नाहीं रे अन्यथा । वायां आणि पंथा जाशी झणी ॥३॥ ज्ञानदेव नाम जपमाळ अंतरी । धरोनी श्रीहरी जपे सदा ॥४॥">
- <div class="card-top"><span class="number">अभंग 26</span><span class="theme">एक तत्त्व नाम</span></div>
- <div class="verse"><p>एक तत्त्व नाम दृढ धरीं मना । हरीसी करुणा येईल तुझी ॥१॥</p><p>तें नाम सोपें रे रामकृष्ण गोविंद । वाचेसी सद्गद जपे आधीं ॥२॥</p><p>नामापरतें तत्त्व नाहीं रे अन्यथा । वायां आणि पंथा जाशी झणी ॥३॥</p><p>ज्ञानदेव नाम जपमाळ अंतरी । धरोनी श्रीहरी जपे सदा ॥४॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>एक तत्त्व म्हणून नाम दृढ धरण्याचा उपदेश.</p></div>
- </article>
-<article class="abh-card" data-search="नाम, करुणा आणि सदाचार सर्व सुख गोडी साही शास्त्रें निवडी । रिकामा अर्धघडी राहूं नको ॥१॥ लटिका व्यवहार सर्व हा संसार । वायां येरझार हरीविण ॥२॥ नाममंत्र जप कोटी जाईल पाप । रामकृष्णीं संकल्प धरूनी राहे ॥३॥ निजवृत्ति हे काढी माया तोडी । इंद्रियांसवडी लपूं नको ॥४॥ तीर्थीं व्रतीं भाव धरीं रे करुणा । शांति दया पाहुणा हरि करीं ॥५॥">
- <div class="card-top"><span class="number">अभंग 27</span><span class="theme">नाम, करुणा आणि सदाचार</span></div>
- <div class="verse"><p>सर्व सुख गोडी साही शास्त्रें निवडी । रिकामा अर्धघडी राहूं नको ॥१॥</p><p>लटिका व्यवहार सर्व हा संसार । वायां येरझार हरीविण ॥२॥</p><p>नाममंत्र जप कोटी जाईल पाप । रामकृष्णीं संकल्प धरूनी राहे ॥३॥</p><p>निजवृत्ति हे काढी माया तोडी । इंद्रियांसवडी लपूं नको ॥४॥</p><p>तीर्थीं व्रतीं भाव धरीं रे करुणा । शांति दया पाहुणा हरि करीं ॥५॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>नामस्मरणाबरोबर माया, अहंकार सोडून करुणा, शांती आणि दया आचरणात आणावी.</p></div>
- </article>
-<article class="abh-card" data-search="अठ्ठावीस अभंगांची समाप्ती अभंग हरिपाठ असती अठ्ठावीस । रचिले विश्वासें ज्ञानदेवें ॥१॥ नित्य पाठ करी इंद्रायणीतीरीं । होय अधिकारी सर्वथा तो ॥२॥ असावें एकाग्रीं स्वस्थ चित्त मन । उल्हासें करून स्मरण जीवी ॥३॥ अंतकाळीं तैसा संकटाचें वेळीं । हरि तया सांभाळी अंतर्बाह्य ॥४॥ संतसज्जनानीं घेतली प्रचीती । आळशी मंदमती केवीं तरें ॥५॥ श्रीगुरु निवृत्ति वचन प्रेमळ । तोषला तात्काळ ज्ञानदेव ॥६॥">
- <div class="card-top"><span class="number">अभंग 28</span><span class="theme">अठ्ठावीस अभंगांची समाप्ती</span></div>
- <div class="verse"><p>अभंग हरिपाठ असती अठ्ठावीस । रचिले विश्वासें ज्ञानदेवें ॥१॥</p><p>नित्य पाठ करी इंद्रायणीतीरीं । होय अधिकारी सर्वथा तो ॥२॥</p><p>असावें एकाग्रीं स्वस्थ चित्त मन । उल्हासें करून स्मरण जीवी ॥३॥</p><p>अंतकाळीं तैसा संकटाचें वेळीं । हरि तया सांभाळी अंतर्बाह्य ॥४॥</p><p>संतसज्जनानीं घेतली प्रचीती । आळशी मंदमती केवीं तरें ॥५॥</p><p>श्रीगुरु निवृत्ति वचन प्रेमळ । तोषला तात्काळ ज्ञानदेव ॥६॥</p></div>
- <div class="essence"><strong>मुख्य आशय</strong><p>हरिपाठात अठ्ठावीस अभंग असल्याचे सांगणारा समारोपाचा अभंग.</p></div>
- </article></section><div class="empty" id="empty">या शोधासाठी अभंग सापडला नाही.</div>
+<section id="cards"><details open class="abhangItem" id="haripath-1" data-search="नामस्मरणाची महती देवाचिये द्वारीं उभा क्षणभरी । तेणें मुक्‍ति चारी साधियेल्या ॥१॥ हरि मुखें म्हणा हरि मुखें म्हणा । पुण्याची गणना कोण करी ॥२॥ असोनि संसारीं जिव्हे वेगु करी । वेदशास्त्र उभारी बाह्या सदा ॥३॥ ज्ञानदेव म्हणे व्यासाचिया खुणा । द्वारकेचा राणा पांडवां घरीं ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १</small></div>
+ <span class="abhangNumber">अभंग 1</span>
+ <strong>नामस्मरणाची महती</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>देवाचिये द्वारीं उभा क्षणभरी । तेणें मुक्‍ति चारी साधियेल्या ॥१॥</p><p>हरि मुखें म्हणा हरि मुखें म्हणा । पुण्याची गणना कोण करी ॥२॥</p><p>असोनि संसारीं जिव्हे वेगु करी । वेदशास्त्र उभारी बाह्या सदा ॥३॥</p><p>ज्ञानदेव म्हणे व्यासाचिया खुणा । द्वारकेचा राणा पांडवां घरीं ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>देवदर्शनाचा भाव, हरिनामाचे स्मरण आणि संसारात राहूनही भक्तिमार्ग धरता येतो, हा संदेश.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-2" data-search="वेदांचा सार आणि हरिनाम चहूं वेदीं जाण षट्‌शास्त्रीं कारण । अठराहीं पुराणें हरीसी गाती ॥१॥ मंथुनी नवनीता तैसें घे अनंता । वायां व्यर्थ कथा सांडी मार्ग ॥२॥ एक हरि आत्मा जीवशिव सम । वायां दुर्गमी न घालीं मन ॥३॥ ज्ञानदेवा पाठ हरि हा वैकुंठ । भरला घनदाट हरि दिसे ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २</small></div>
+ <span class="abhangNumber">अभंग 2</span>
+ <strong>वेदांचा सार आणि हरिनाम</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>चहूं वेदीं जाण षट्‌शास्त्रीं कारण । अठराहीं पुराणें हरीसी गाती ॥१॥</p><p>मंथुनी नवनीता तैसें घे अनंता । वायां व्यर्थ कथा सांडी मार्ग ॥२॥</p><p>एक हरि आत्मा जीवशिव सम । वायां दुर्गमी न घालीं मन ॥३॥</p><p>ज्ञानदेवा पाठ हरि हा वैकुंठ । भरला घनदाट हरि दिसे ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>वेद-पुराणांचा गाभा हरिनामात आहे; सार स्वीकारून निरर्थक गुंतागुंत सोडावी.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-3" data-search="सगुण-निर्गुणाचा विचार त्रिगुण असार निर्गुण हें सार । सारासार विचार हरिपाठ ॥१॥ सगुण निर्गुण गुणांचें अगुण । हरिविणें मत व्यर्थ जाय ॥२॥ अव्यक्‍त निराकार राहीं ज्या आकार । जेथुनी चराचर त्यासी भजें ॥३॥ ज्ञानदेवा ध्यानीं रामकृष्ण मनीं । अनंत जन्मांनीं पुण्य होय ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग ३</small></div>
+ <span class="abhangNumber">अभंग 3</span>
+ <strong>सगुण-निर्गुणाचा विचार</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>त्रिगुण असार निर्गुण हें सार । सारासार विचार हरिपाठ ॥१॥</p><p>सगुण निर्गुण गुणांचें अगुण । हरिविणें मत व्यर्थ जाय ॥२॥</p><p>अव्यक्‍त निराकार राहीं ज्या आकार । जेथुनी चराचर त्यासी भजें ॥३॥</p><p>ज्ञानदेवा ध्यानीं रामकृष्ण मनीं । अनंत जन्मांनीं पुण्य होय ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>सगुण-निर्गुण विचारातून परमात्मतत्त्वाचे चिंतन आणि रामकृष्ण नामात मन स्थिर करणे.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-4" data-search="भावभक्ती आणि संसार भावेंवीण भक्‍ति भक्‍तिवीण मुक्‍ति । बळेंवीण शक्‍ति बोलूं नये ॥१॥ कैसेनि दैवत प्रसन्न त्वरित । उगा राहें निवांत शिणसी वायां ॥२॥ सायासें करिसी प्रपञ्च दिननिशीं । हरिसी न भजसी कोण्या गुणे ॥३॥ ज्ञानदेव म्हणे हरिजप करणें । तुटेल धरणें प्रपंचाचें ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग ४</small></div>
+ <span class="abhangNumber">अभंग 4</span>
+ <strong>भावभक्ती आणि संसार</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>भावेंवीण भक्‍ति भक्‍तिवीण मुक्‍ति । बळेंवीण शक्‍ति बोलूं नये ॥१॥</p><p>कैसेनि दैवत प्रसन्न त्वरित । उगा राहें निवांत शिणसी वायां ॥२॥</p><p>सायासें करिसी प्रपञ्च दिननिशीं । हरिसी न भजसी कोण्या गुणे ॥३॥</p><p>ज्ञानदेव म्हणे हरिजप करणें । तुटेल धरणें प्रपंचाचें ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>भावाशिवाय भक्ती नाही; दैनंदिन कष्टांबरोबर हरिस्मरणही आवश्यक आहे.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-5" data-search="सद्गुरू व संतसंगती योग याग विधी येणें नोहे सिद्धि । वायांचि उपाधि दंभधर्म ॥१॥ भावेंवीण देव न कळे निःसंदेह । गुरुवीण अनुभव कैसा कळे ॥२॥ तपेवीण दैवत दिधल्यावीण प्राप्त । गुजेवीण हित कोण सांगे ॥३॥ ज्ञानदेव मार्ग दृष्टांताची मात । साधूचे संगती तरुणोपाय ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग ५</small></div>
+ <span class="abhangNumber">अभंग 5</span>
+ <strong>सद्गुरू व संतसंगती</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>योग याग विधी येणें नोहे सिद्धि । वायांचि उपाधि दंभधर्म ॥१॥</p><p>भावेंवीण देव न कळे निःसंदेह । गुरुवीण अनुभव कैसा कळे ॥२॥</p><p>तपेवीण दैवत दिधल्यावीण प्राप्त । गुजेवीण हित कोण सांगे ॥३॥</p><p>ज्ञानदेव मार्ग दृष्टांताची मात । साधूचे संगती तरुणोपाय ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>केवळ बाह्य विधी नव्हे; अंतरीचा भाव, सद्गुरूंचा अनुभव आणि संतसंग महत्त्वाचा.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-6" data-search="साधुबोधाचा अंतःअनुभव साधुबोध झाला तो नुरोनियां ठेला । ठायींच मुराला अनुभवें ॥१॥ कापुराची वाती उजळली ज्योती । ठायींच समाप्ती झाली जैसी ॥२॥ मोक्षरेखें आला भाग्ये विनटला । साधूचा अंकिला हरिभक्‍त ॥३॥ ज्ञानदेवा गोडी संगती सज्जनीं । हरि दिसे जनीं आत्मतत्त्वीं ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग ६</small></div>
+ <span class="abhangNumber">अभंग 6</span>
+ <strong>साधुबोधाचा अंतःअनुभव</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>साधुबोध झाला तो नुरोनियां ठेला । ठायींच मुराला अनुभवें ॥१॥</p><p>कापुराची वाती उजळली ज्योती । ठायींच समाप्ती झाली जैसी ॥२॥</p><p>मोक्षरेखें आला भाग्ये विनटला । साधूचा अंकिला हरिभक्‍त ॥३॥</p><p>ज्ञानदेवा गोडी संगती सज्जनीं । हरि दिसे जनीं आत्मतत्त्वीं ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>संतांच्या सहवासातून अनुभवलेला बोध अंतःकरणात स्थिर होतो.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-7" data-search="भक्तीचे महत्त्व पर्वताप्रमाणें पातक करणें । वज्रलेप होणें अभक्‍तांसी ॥१॥ नाहीं ज्यांसी भक्‍ति ते पतित अभक्‍त । हरीसी न भजत दैवहत ॥२॥ अनंत वाचाळ बरळती बरळ । त्यां कैंचा दयाळ पावे हरी ॥३॥ ज्ञानदेवा प्रमाण आत्मा हा निधान । सर्वांघटीं पूर्ण एक नांदे ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग ७</small></div>
+ <span class="abhangNumber">अभंग 7</span>
+ <strong>भक्तीचे महत्त्व</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>पर्वताप्रमाणें पातक करणें । वज्रलेप होणें अभक्‍तांसी ॥१॥</p><p>नाहीं ज्यांसी भक्‍ति ते पतित अभक्‍त । हरीसी न भजत दैवहत ॥२॥</p><p>अनंत वाचाळ बरळती बरळ । त्यां कैंचा दयाळ पावे हरी ॥३॥</p><p>ज्ञानदेवा प्रमाण आत्मा हा निधान । सर्वांघटीं पूर्ण एक नांदे ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>दिखाऊ वाचाळपणाऐवजी खरी भक्ती आणि सर्वांमध्ये वसणाऱ्या आत्मतत्त्वाची जाणीव.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-8" data-search="संतसंग आणि नामामृत संतांचे संगती मनोमार्गगती । आकळावा श्रीपति येणें पंथें ॥१॥ रामकृष्ण वाचा भाव हा जीवाचा । आत्मा जो शिवाचा राम जप ॥२॥ एकतत्त्वी नाम साधिती साधन । द्वैताचें बंधन न बाधिजे ॥३॥ नामामृत गोडी वैष्णवां लाधली । योगियां साधली जीवनकळा ॥४॥ सत्वर उच्चार प्रल्हादी बिंबला । उद्धवा लाधला कृष्णदाता ॥५॥ ज्ञानदेव म्हणे नाम हें सुलभ । सर्वत्र दुर्लभ विरळा जाणे ॥६॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग ८</small></div>
+ <span class="abhangNumber">अभंग 8</span>
+ <strong>संतसंग आणि नामामृत</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>संतांचे संगती मनोमार्गगती । आकळावा श्रीपति येणें पंथें ॥१॥</p><p>रामकृष्ण वाचा भाव हा जीवाचा । आत्मा जो शिवाचा राम जप ॥२॥</p><p>एकतत्त्वी नाम साधिती साधन । द्वैताचें बंधन न बाधिजे ॥३॥</p><p>नामामृत गोडी वैष्णवां लाधली । योगियां साधली जीवनकळा ॥४॥</p><p>सत्वर उच्चार प्रल्हादी बिंबला । उद्धवा लाधला कृष्णदाता ॥५॥</p><p>ज्ञानदेव म्हणे नाम हें सुलभ । सर्वत्र दुर्लभ विरळा जाणे ॥६॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>संतसंग, नामस्मरण आणि अद्वैतभाव यांचा साधनामार्ग.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-9" data-search="नामाशिवाय ज्ञान अपुरे विष्णुविणें जप व्यर्थ त्याचें ज्ञान । रामकृष्णीं मन नाहीं ज्याचे ॥१॥ उपजोनी करंटा नेणें अद्वय वाटा । रामकृष्णीं पैठा कैसा होय ॥२॥ द्वैताची झाडणी गुरुविण ज्ञान । त्या कैंचें कीर्तन घडे नामीं ॥३॥ ज्ञानदेव म्हणे सगुण हें ध्यान । नामपाठ मौन प्रपंचाचें ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग ९</small></div>
+ <span class="abhangNumber">अभंग 9</span>
+ <strong>नामाशिवाय ज्ञान अपुरे</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>विष्णुविणें जप व्यर्थ त्याचें ज्ञान । रामकृष्णीं मन नाहीं ज्याचे ॥१॥</p><p>उपजोनी करंटा नेणें अद्वय वाटा । रामकृष्णीं पैठा कैसा होय ॥२॥</p><p>द्वैताची झाडणी गुरुविण ज्ञान । त्या कैंचें कीर्तन घडे नामीं ॥३॥</p><p>ज्ञानदेव म्हणे सगुण हें ध्यान । नामपाठ मौन प्रपंचाचें ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>मनात हरिनाम नसल्यास जप-ज्ञान अपुरे ठरते; गुरुबोधाची गरज अधोरेखित.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-10" data-search="तीर्थयात्रा आणि अंतरीचे नाम त्रिवेणीसंगमीं नाना तीर्थें भ्रमीं । चित्त नाहीं नामीं तरी ते व्यर्थ ॥१॥ नामासी विन्मुख तो नर पापिया । हरीविण धांवया न पावे कोणी ॥२॥ पुराणप्रसिद्ध बोलिले वाल्मिक । नामें तिन्ही लोक उद्धरती ॥३॥ ज्ञानदेव म्हणे नाम जपा हरिचें । परंपरा त्याचें कुळ शुद्ध ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १०</small></div>
+ <span class="abhangNumber">अभंग 10</span>
+ <strong>तीर्थयात्रा आणि अंतरीचे नाम</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>त्रिवेणीसंगमीं नाना तीर्थें भ्रमीं । चित्त नाहीं नामीं तरी ते व्यर्थ ॥१॥</p><p>नामासी विन्मुख तो नर पापिया । हरीविण धांवया न पावे कोणी ॥२॥</p><p>पुराणप्रसिद्ध बोलिले वाल्मिक । नामें तिन्ही लोक उद्धरती ॥३॥</p><p>ज्ञानदेव म्हणे नाम जपा हरिचें । परंपरा त्याचें कुळ शुद्ध ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>तीर्थाटनाबरोबर चित्तात नाम असणे महत्त्वाचे; नामस्मरण सर्वांना उन्नत करते.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-11" data-search="हरिनामाची अंतःशुद्धी हरिउच्चारणीं अनंत पापराशी । जातील लयासी क्षणमात्रें ॥१॥ तृण अग्निमेळें समरस झालें । तैसें नामें केलें जपता हरी ॥२॥ हरिउच्चारण मंत्र पैं अगाध । पळे भूतबाधा भय याचें ॥३॥ ज्ञानदेव म्हणे हरि माझा समर्थ । न करवे अर्थ उपनिषदां ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग ११</small></div>
+ <span class="abhangNumber">अभंग 11</span>
+ <strong>हरिनामाची अंतःशुद्धी</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>हरिउच्चारणीं अनंत पापराशी । जातील लयासी क्षणमात्रें ॥१॥</p><p>तृण अग्निमेळें समरस झालें । तैसें नामें केलें जपता हरी ॥२॥</p><p>हरिउच्चारण मंत्र पैं अगाध । पळे भूतबाधा भय याचें ॥३॥</p><p>ज्ञानदेव म्हणे हरि माझा समर्थ । न करवे अर्थ उपनिषदां ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>हरिउच्चाराने अंतःकरणातील दोष विरघळतात, असा नाममहिमा.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-12" data-search="भावाने परमात्मप्राप्ती तीर्थ व्रत नेम भावेवीण सिद्धी । वायांची उपाधी करिसी जनां ॥१॥ भावबळें आकळे येरवी नाकळे । करतळीं आंवळे तैसा हरी ॥२॥ पारियाचा रवा घेतां भूमीवरी । यत्न परोपरी साधन तैसें ॥३॥ ज्ञानदेव म्हणे निवृत्ति निर्गुण । दिधलें संपूर्ण माझे हातीं ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १२</small></div>
+ <span class="abhangNumber">अभंग 12</span>
+ <strong>भावाने परमात्मप्राप्ती</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>तीर्थ व्रत नेम भावेवीण सिद्धी । वायांची उपाधी करिसी जनां ॥१॥</p><p>भावबळें आकळे येरवी नाकळे । करतळीं आंवळे तैसा हरी ॥२॥</p><p>पारियाचा रवा घेतां भूमीवरी । यत्न परोपरी साधन तैसें ॥३॥</p><p>ज्ञानदेव म्हणे निवृत्ति निर्गुण । दिधलें संपूर्ण माझे हातीं ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>तीर्थ-व्रतांपेक्षा भावशक्तीने परमेश्वराची अनुभूती जवळ येते.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-13" data-search="हरिचिंतनातील समाधान समाधि हरीची सम सुखेंवीण । न साधेल जाण द्वैतबुद्धि ॥१॥ बुद्धीचें वैभव अन्य नाहीं दुजें । एका केशवराजे सकळ सिद्धि ॥२॥ ऋद्धि सिद्धि अन्य निधि अवघीच उपाधी । जंव त्या परमानंदी मन नाहीं ॥३॥ ज्ञानदेवीं रम्य रमलें समाधान । हरीचें चिंतन सर्वकाळ ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १३</small></div>
+ <span class="abhangNumber">अभंग 13</span>
+ <strong>हरिचिंतनातील समाधान</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>समाधि हरीची सम सुखेंवीण । न साधेल जाण द्वैतबुद्धि ॥१॥</p><p>बुद्धीचें वैभव अन्य नाहीं दुजें । एका केशवराजे सकळ सिद्धि ॥२॥</p><p>ऋद्धि सिद्धि अन्य निधि अवघीच उपाधी । जंव त्या परमानंदी मन नाहीं ॥३॥</p><p>ज्ञानदेवीं रम्य रमलें समाधान । हरीचें चिंतन सर्वकाळ ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>द्वैतबुद्धी सोडून हरिचिंतनात स्थिर झाल्यावर समाधान प्राप्त होते.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-14" data-search="नित्य हरिपाठाचे महत्त्व नित्य सत्य मित हरिपाठ ज्यासी । कळिकाळ त्यासी न पाहे दृष्टी ॥१॥ रामकृष्णीं वाचा अनंतराशी तप । पापाचे कळप पळती पुढें ॥२॥ हरि हरि हरि मंत्र हा शिवाचा । म्हणती जे वाचा तया मोक्ष ॥३॥ ज्ञानदेवा पाठ नारायण नाम । पाविजे उत्तम निज स्थान ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १४</small></div>
+ <span class="abhangNumber">अभंग 14</span>
+ <strong>नित्य हरिपाठाचे महत्त्व</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>नित्य सत्य मित हरिपाठ ज्यासी । कळिकाळ त्यासी न पाहे दृष्टी ॥१॥</p><p>रामकृष्णीं वाचा अनंतराशी तप । पापाचे कळप पळती पुढें ॥२॥</p><p>हरि हरि हरि मंत्र हा शिवाचा । म्हणती जे वाचा तया मोक्ष ॥३॥</p><p>ज्ञानदेवा पाठ नारायण नाम । पाविजे उत्तम निज स्थान ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>नियमित, संयमित आणि सत्यभावाने हरिपाठ केल्याचे महत्त्व.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-15" data-search="एकत्वदृष्टी आणि समबुद्धी एक नाम हरि द्वैतनाम दूरी । अद्वैत कुसरी विरळा जाणे ॥१॥ समबुद्धि घेतां समान श्रीहरी । शमदमां वरी हरि झाला ॥२॥ सर्वांघटी राम देहादेहीं एक । सूर्य प्रकाशक सहस्ररश्मी ॥३॥ ज्ञानदेवा चित्तीं हरिपाठ नेमा । मागिलिया जन्मा मुक्‍त झालों ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १५</small></div>
+ <span class="abhangNumber">अभंग 15</span>
+ <strong>एकत्वदृष्टी आणि समबुद्धी</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>एक नाम हरि द्वैतनाम दूरी । अद्वैत कुसरी विरळा जाणे ॥१॥</p><p>समबुद्धि घेतां समान श्रीहरी । शमदमां वरी हरि झाला ॥२॥</p><p>सर्वांघटी राम देहादेहीं एक । सूर्य प्रकाशक सहस्ररश्मी ॥३॥</p><p>ज्ञानदेवा चित्तीं हरिपाठ नेमा । मागिलिया जन्मा मुक्‍त झालों ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>सर्व जीवांत एकच परमात्मतत्त्व पाहण्याची समदृष्टी.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-16" data-search="रामकृष्ण नामाची साधना हरिनाम जपे तो नर दुर्लभ । वाचेसी सुलभ राम कृष्ण ॥१॥ राम कृष्ण नामीं उन्मनी साधली । तयासी लाधली सकळ सिद्धि ॥२॥ सिद्धि बुद्धि धर्म हरिपाठीं आले । प्रपंची निमाले साधुसंगे ॥३॥ ज्ञानदेवीं नाम रामकृष्ण ठसा । तेणें दशदिशा आत्माराम ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १६</small></div>
+ <span class="abhangNumber">अभंग 16</span>
+ <strong>रामकृष्ण नामाची साधना</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>हरिनाम जपे तो नर दुर्लभ । वाचेसी सुलभ राम कृष्ण ॥१॥</p><p>राम कृष्ण नामीं उन्मनी साधली । तयासी लाधली सकळ सिद्धि ॥२॥</p><p>सिद्धि बुद्धि धर्म हरिपाठीं आले । प्रपंची निमाले साधुसंगे ॥३॥</p><p>ज्ञानदेवीं नाम रामकृष्ण ठसा । तेणें दशदिशा आत्माराम ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>रामकृष्ण नामाच्या अखंड स्मरणातून अंतर्मनाची एकाग्रता.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-17" data-search="हरिपाठ कीर्तनाचे फल हरिपाठकीर्ति मुखें जरी गाय । पवित्रचि होय देह त्याचा ॥१॥ तपाचे सामर्थ्ये तपिन्नला अमूप । चिरंजीव कल्प वैकुंठीं नांदे ॥२॥ मतृपितृभ्रात सगोत्र अपार । चतुर्भुज नर होऊनि ठेले ॥३॥ ज्ञान गूढगम्य ज्ञानदेवा लाधलें । निवृत्तीनें दिधलें माझें हातीं ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १७</small></div>
+ <span class="abhangNumber">अभंग 17</span>
+ <strong>हरिपाठ कीर्तनाचे फल</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>हरिपाठकीर्ति मुखें जरी गाय । पवित्रचि होय देह त्याचा ॥१॥</p><p>तपाचे सामर्थ्ये तपिन्नला अमूप । चिरंजीव कल्प वैकुंठीं नांदे ॥२॥</p><p>मतृपितृभ्रात सगोत्र अपार । चतुर्भुज नर होऊनि ठेले ॥३॥</p><p>ज्ञान गूढगम्य ज्ञानदेवा लाधलें । निवृत्तीनें दिधलें माझें हातीं ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>हरिपाठाचे कीर्तन आणि नामगायन भक्तीभाव दृढ करतात.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-18" data-search="हरिनाम संकीर्तन हरिवंशपुराण हरिनाम संकीर्तन । हरिविण सौजन्य नेणे कोणी ॥१॥ त्या नरा लाधलें वैकुंठ जोडलें । सकळही घडलें तीर्थाटण ॥२॥ मनोमार्गें गेला तो तेथें मुकला । हरिपाठीं स्थिरावला तोचि धन्य ॥३॥ ज्ञानदेवा गोडी हरिनामाची जोडी । रामकृष्णी आवडी सर्वकाळ ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १८</small></div>
+ <span class="abhangNumber">अभंग 18</span>
+ <strong>हरिनाम संकीर्तन</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>हरिवंशपुराण हरिनाम संकीर्तन । हरिविण सौजन्य नेणे कोणी ॥१॥</p><p>त्या नरा लाधलें वैकुंठ जोडलें । सकळही घडलें तीर्थाटण ॥२॥</p><p>मनोमार्गें गेला तो तेथें मुकला । हरिपाठीं स्थिरावला तोचि धन्य ॥३॥</p><p>ज्ञानदेवा गोडी हरिनामाची जोडी । रामकृष्णी आवडी सर्वकाळ ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>हरिनाम संकीर्तनाने मन स्थिर होते आणि तीर्थाटनाचा भावार्थ अंतरी जागतो.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-19" data-search="वैष्णवांचे नामसंकीर्तन नामसंकीर्तन वैष्णवांची जोडी । पापें अनंत कोटी गेलीं त्यांची ॥१॥ अनंत जन्मांचें तप एक नाम । सर्व मार्ग सुगम हरिपाठी ॥२॥ योग याग क्रिया धर्माधर्म माया । गेले ते विलया हरिपाठी ॥३॥ ज्ञानदेवी यज्ञयाग क्रिया धर्म । हरीविण नेम नाहीं दुजा ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग १९</small></div>
+ <span class="abhangNumber">अभंग 19</span>
+ <strong>वैष्णवांचे नामसंकीर्तन</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>नामसंकीर्तन वैष्णवांची जोडी । पापें अनंत कोटी गेलीं त्यांची ॥१॥</p><p>अनंत जन्मांचें तप एक नाम । सर्व मार्ग सुगम हरिपाठी ॥२॥</p><p>योग याग क्रिया धर्माधर्म माया । गेले ते विलया हरिपाठी ॥३॥</p><p>ज्ञानदेवी यज्ञयाग क्रिया धर्म । हरीविण नेम नाहीं दुजा ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>नामसंकीर्तन हा भक्तिमार्ग सुलभ करणारा साधनमार्ग.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-20" data-search="नारायण नामाचा सार वेदशास्त्रपुराण श्रुतीचें वचन । एक नारायण सारा जप ॥१॥ जप तप कर्म हरीविण धर्म । वाउगाचि श्रम व्यर्थ जाय ॥२॥ हरीपाठी गेले ते निवांताचि ठेले । भ्रमर गुंतले सुमनकळिके ॥३॥ ज्ञानदेवीं मंत्र हरिनामाचें शस्त्र । यमें कुळगोत्र वर्जियेलें ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २०</small></div>
+ <span class="abhangNumber">अभंग 20</span>
+ <strong>नारायण नामाचा सार</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>वेदशास्त्रपुराण श्रुतीचें वचन । एक नारायण सारा जप ॥१॥</p><p>जप तप कर्म हरीविण धर्म । वाउगाचि श्रम व्यर्थ जाय ॥२॥</p><p>हरीपाठी गेले ते निवांताचि ठेले । भ्रमर गुंतले सुमनकळिके ॥३॥</p><p>ज्ञानदेवीं मंत्र हरिनामाचें शस्त्र । यमें कुळगोत्र वर्जियेलें ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>नारायण नामाशिवाय कर्मकांड अपुरे; नामस्मरणाला केंद्रस्थानी ठेवावे.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-21" data-search="काळवेळ न पाहता नाम काळ वेळ नाम उच्चारितां नाहीं । दोन्ही पक्ष पाहीं उद्धरती ॥१॥ रामकृष्ण नाम सर्व दोषां हरण । जडजीवां तारण हरि एक ॥२॥ हरिनाम सार जिव्हा या नामाची । उपमा त्या देवाची कोण वानी ॥३॥ ज्ञानदेवा सांग झाला हरिपाठ । पूर्वजां वैकुंठ मार्ग सोपा ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २१</small></div>
+ <span class="abhangNumber">अभंग 21</span>
+ <strong>काळवेळ न पाहता नाम</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>काळ वेळ नाम उच्चारितां नाहीं । दोन्ही पक्ष पाहीं उद्धरती ॥१॥</p><p>रामकृष्ण नाम सर्व दोषां हरण । जडजीवां तारण हरि एक ॥२॥</p><p>हरिनाम सार जिव्हा या नामाची । उपमा त्या देवाची कोण वानी ॥३॥</p><p>ज्ञानदेवा सांग झाला हरिपाठ । पूर्वजां वैकुंठ मार्ग सोपा ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>नामस्मरणासाठी विशिष्ट वेळेची अट नाही; प्रत्येक क्षणी नाम घेता येते.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-22" data-search="नित्य नामनियम नित्यनेम नामीं ते प्राणी दुर्लभ । लक्षुमीवल्लभ तयां जवळी ॥१॥ नारायण हरी नारायण हरी । भुक्‍ति मुक्‍ति चारी घरीं त्यांच्या ॥२॥ हरिविण जन्म नर्कचि पैं जाणा । यमाचा पाहुणा प्राणी होय ॥३॥ ज्ञानदेव पुसे निवृत्तिसी चाड । गगनाहूनि वाड नाम आहे ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २२</small></div>
+ <span class="abhangNumber">अभंग 22</span>
+ <strong>नित्य नामनियम</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>नित्यनेम नामीं ते प्राणी दुर्लभ । लक्षुमीवल्लभ तयां जवळी ॥१॥</p><p>नारायण हरी नारायण हरी । भुक्‍ति मुक्‍ति चारी घरीं त्यांच्या ॥२॥</p><p>हरिविण जन्म नर्कचि पैं जाणा । यमाचा पाहुणा प्राणी होय ॥३॥</p><p>ज्ञानदेव पुसे निवृत्तिसी चाड । गगनाहूनि वाड नाम आहे ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>नित्य नामस्मरण करणारा भक्त भगवंताच्या कृपेच्या जवळ राहतो.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-23" data-search="नामाची सहज साधना सात पांच तीन दशकांचा मेळा । एक तत्त्वी कळा दावी हरी ॥१॥ तैसें नव्हे नाम सर्वत्र वरिष्ठ । तेथें कांहीं कष्ट न लागती ॥२॥ अजपा जपणें उलट प्राणाचा । येथेंही मनाचा निर्धार असे ॥३॥ ज्ञानदेवा जिणें नामेंविण व्यर्थ । रामकृष्णीं पंथ क्रमियेला ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २३</small></div>
+ <span class="abhangNumber">अभंग 23</span>
+ <strong>नामाची सहज साधना</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>सात पांच तीन दशकांचा मेळा । एक तत्त्वी कळा दावी हरी ॥१॥</p><p>तैसें नव्हे नाम सर्वत्र वरिष्ठ । तेथें कांहीं कष्ट न लागती ॥२॥</p><p>अजपा जपणें उलट प्राणाचा । येथेंही मनाचा निर्धार असे ॥३॥</p><p>ज्ञानदेवा जिणें नामेंविण व्यर्थ । रामकृष्णीं पंथ क्रमियेला ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>अजपा जपाचा संकेत आणि नामसाधनेतील मनाचा दृढनिश्चय.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-24" data-search="सर्वांमध्ये रामदर्शन जप तप कर्म क्रिया नेम धर्म । सर्वांघटीं राम भाव शुद्ध ॥१॥ न सोडी हा भावो टाकी रे संदेहो । रामकृष्ण टाहो नित्य फोडी ॥२॥ जाति वित्त गोत्र कुळ शीळ मात । भजकां त्वरित भावनायुक्‍त ॥३॥ ज्ञानदेव ध्यानीं रामकृष्ण मनीं । वैकुंठभुवनीं घर केलें ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २४</small></div>
+ <span class="abhangNumber">अभंग 24</span>
+ <strong>सर्वांमध्ये रामदर्शन</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>जप तप कर्म क्रिया नेम धर्म । सर्वांघटीं राम भाव शुद्ध ॥१॥</p><p>न सोडी हा भावो टाकी रे संदेहो । रामकृष्ण टाहो नित्य फोडी ॥२॥</p><p>जाति वित्त गोत्र कुळ शीळ मात । भजकां त्वरित भावनायुक्‍त ॥३॥</p><p>ज्ञानदेव ध्यानीं रामकृष्ण मनीं । वैकुंठभुवनीं घर केलें ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>जात-पात, कुल किंवा बाह्य ओळखींपलीकडे शुद्ध भावभक्ती महत्त्वाची.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-25" data-search="हरिउच्चार आणि मुक्ती जाणीव नेणीव भगवंतीं नाही । हरिउच्चारणी पाही मोक्ष सदा ॥१॥ नारायण हरी उच्चार नामाचा । तेथें कळिकाळाचा रीघ नाहीं ॥२॥ तेथील प्रमाण नेणवे वेदांसी । तें जीवजंतूंसीं केवीं कळे ॥३॥ ज्ञानदेव फळ नारायण पाठ । सर्वत्र वैकुंठ केलें असे ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २५</small></div>
+ <span class="abhangNumber">अभंग 25</span>
+ <strong>हरिउच्चार आणि मुक्ती</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>जाणीव नेणीव भगवंतीं नाही । हरिउच्चारणी पाही मोक्ष सदा ॥१॥</p><p>नारायण हरी उच्चार नामाचा । तेथें कळिकाळाचा रीघ नाहीं ॥२॥</p><p>तेथील प्रमाण नेणवे वेदांसी । तें जीवजंतूंसीं केवीं कळे ॥३॥</p><p>ज्ञानदेव फळ नारायण पाठ । सर्वत्र वैकुंठ केलें असे ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>हरिनामाच्या उच्चारात अंतःकरणाची मुक्ती आणि परमात्मस्मरणाचा अनुभव.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-26" data-search="एक तत्त्व नाम एक तत्त्व नाम दृढ धरीं मना । हरीसी करुणा येईल तुझी ॥१॥ तें नाम सोपें रे रामकृष्ण गोविंद । वाचेसी सद्गद जपे आधीं ॥२॥ नामापरतें तत्त्व नाहीं रे अन्यथा । वायां आणि पंथा जाशी झणी ॥३॥ ज्ञानदेव नाम जपमाळ अंतरी । धरोनी श्रीहरी जपे सदा ॥४॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २६</small></div>
+ <span class="abhangNumber">अभंग 26</span>
+ <strong>एक तत्त्व नाम</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>एक तत्त्व नाम दृढ धरीं मना । हरीसी करुणा येईल तुझी ॥१॥</p><p>तें नाम सोपें रे रामकृष्ण गोविंद । वाचेसी सद्गद जपे आधीं ॥२॥</p><p>नामापरतें तत्त्व नाहीं रे अन्यथा । वायां आणि पंथा जाशी झणी ॥३॥</p><p>ज्ञानदेव नाम जपमाळ अंतरी । धरोनी श्रीहरी जपे सदा ॥४॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>एक तत्त्व म्हणून नाम दृढ धरण्याचा उपदेश.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-27" data-search="नाम, करुणा आणि सदाचार सर्व सुख गोडी साही शास्त्रें निवडी । रिकामा अर्धघडी राहूं नको ॥१॥ लटिका व्यवहार सर्व हा संसार । वायां येरझार हरीविण ॥२॥ नाममंत्र जप कोटी जाईल पाप । रामकृष्णीं संकल्प धरूनी राहे ॥३॥ निजवृत्ति हे काढी माया तोडी । इंद्रियांसवडी लपूं नको ॥४॥ तीर्थीं व्रतीं भाव धरीं रे करुणा । शांति दया पाहुणा हरि करीं ॥५॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २७</small></div>
+ <span class="abhangNumber">अभंग 27</span>
+ <strong>नाम, करुणा आणि सदाचार</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>सर्व सुख गोडी साही शास्त्रें निवडी । रिकामा अर्धघडी राहूं नको ॥१॥</p><p>लटिका व्यवहार सर्व हा संसार । वायां येरझार हरीविण ॥२॥</p><p>नाममंत्र जप कोटी जाईल पाप । रामकृष्णीं संकल्प धरूनी राहे ॥३॥</p><p>निजवृत्ति हे काढी माया तोडी । इंद्रियांसवडी लपूं नको ॥४॥</p><p>तीर्थीं व्रतीं भाव धरीं रे करुणा । शांति दया पाहुणा हरि करीं ॥५॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>नामस्मरणाबरोबर माया, अहंकार सोडून करुणा, शांती आणि दया आचरणात आणावी.</p></section>
+</div>
+</details>
+<details open class="abhangItem" id="haripath-28" data-search="अठ्ठावीस अभंगांची समाप्ती अभंग हरिपाठ असती अठ्ठावीस । रचिले विश्वासें ज्ञानदेवें ॥१॥ नित्य पाठ करी इंद्रायणीतीरीं । होय अधिकारी सर्वथा तो ॥२॥ असावें एकाग्रीं स्वस्थ चित्त मन । उल्हासें करून स्मरण जीवी ॥३॥ अंतकाळीं तैसा संकटाचें वेळीं । हरि तया सांभाळी अंतर्बाह्य ॥४॥ संतसज्जनानीं घेतली प्रचीती । आळशी मंदमती केवीं तरें ॥५॥ श्रीगुरु निवृत्ति वचन प्रेमळ । तोषला तात्काळ ज्ञानदेव ॥६॥">
+<summary>
+ <div class="abhangCover" aria-hidden="true"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग २८</small></div>
+ <span class="abhangNumber">अभंग 28</span>
+ <strong>अठ्ठावीस अभंगांची समाप्ती</strong>
+ <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span>
+</summary>
+<div class="abhangBody">
+ <h3>मूळ अभंग</h3>
+ <p>अभंग हरिपाठ असती अठ्ठावीस । रचिले विश्वासें ज्ञानदेवें ॥१॥</p><p>नित्य पाठ करी इंद्रायणीतीरीं । होय अधिकारी सर्वथा तो ॥२॥</p><p>असावें एकाग्रीं स्वस्थ चित्त मन । उल्हासें करून स्मरण जीवी ॥३॥</p><p>अंतकाळीं तैसा संकटाचें वेळीं । हरि तया सांभाळी अंतर्बाह्य ॥४॥</p><p>संतसज्जनानीं घेतली प्रचीती । आळशी मंदमती केवीं तरें ॥५॥</p><p>श्रीगुरु निवृत्ति वचन प्रेमळ । तोषला तात्काळ ज्ञानदेव ॥६॥</p>
+ <section class="abhangExtra"><h2>अभंगाचा मुख्य आशय</h2><strong>मुख्य आशय</strong><p>हरिपाठात अठ्ठावीस अभंग असल्याचे सांगणारा समारोपाचा अभंग.</p></section>
+</div>
+</details></section><div class="empty" id="empty">या शोधासाठी अभंग सापडला नाही.</div>
 </main><footer>॥ रामकृष्ण हरी ॥<br><span>संतश्रेष्ठ • वारकरी संतपरंपरेचा डिजिटल ज्ञानप्रवास</span></footer>
 <script>
-const input=document.getElementById('search'), cards=[...document.querySelectorAll('.abh-card')], count=document.getElementById('count'), empty=document.getElementById('empty');
+const input=document.getElementById('search'), cards=[...document.querySelectorAll('.abhangItem')], count=document.getElementById('count'), empty=document.getElementById('empty');
 const marathiDigits=n=>String(n).replace(/[0-9]/g,d=>'०१२३४५६७८९'[+d]);
 input.addEventListener('input',()=>{const q=input.value.trim().toLocaleLowerCase('mr');let shown=0;cards.forEach(card=>{const match=card.dataset.search.toLocaleLowerCase('mr').includes(q);card.style.display=match?'':'none';if(match)shown++;});count.textContent=marathiDigits(shown)+' पैकी '+marathiDigits(cards.length)+' अभंग';empty.style.display=shown?'none':'block';});
 </script></body></html>
