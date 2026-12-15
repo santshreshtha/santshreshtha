@@ -76,19 +76,6 @@ main{width:min(1040px,calc(100% - 40px));margin:28px auto 54px}
  .abhangExtra{padding:4px 13px 18px;margin-top:22px}
 }
 
-/* अभंग २७ : पाठभेद स्वतंत्रपणे आणि स्पष्टपणे दाखवणे */
-.variant-note{margin:24px 0 8px;padding:20px 22px;border:1px solid #d9c59d;border-left:5px solid #a87935;border-radius:13px;background:linear-gradient(135deg,#fbf1dc,#fffaf0);color:#563c27}
-.variant-note h3{margin:0 0 10px;font-size:23px;color:#704321}
-.variant-note p{margin:8px 0;font-size:20px;line-height:1.9}
-.variant-note .variant-verse{padding:12px 14px;border-radius:9px;background:#fffdf7;color:#315846;text-align:center;font:26px/2 "Tiro Devanagari Marathi",serif}
-.variant-note .variant-source{font-size:16px;color:#76644f}
-@media(max-width:600px){.variant-note{padding:15px}.variant-note h3{font-size:19px}.variant-note p{font-size:17px}.variant-note .variant-verse{font-size:19px}.variant-note .variant-source{font-size:14px}}
-
-.variant-note{margin:24px 0 8px;padding:18px 20px;border:1px solid #d9c59d;border-left:5px solid #a87935;border-radius:13px;background:linear-gradient(135deg,#fbf1dc,#fffaf0);color:#563c27}
-.variant-note h3{margin:0 0 10px;font-size:23px;color:#704321}
-.variant-note p{margin:8px 0;font-size:19px;line-height:1.9}
-.variant-note .variant-source{font-size:15px;color:#76644f}
-@media(max-width:600px){.variant-note{padding:14px}.variant-note h3{font-size:19px}.variant-note p{font-size:16px}.variant-note .variant-source{font-size:13px}}
 </style></head><body>
 <header><div class="nav"><a class="brand" href="index.html"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ लोगो"><span class="brandName">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><a class="back" href="abhang-dnyaneshwar.html">← सर्व हरिपाठ अभंग</a></div></header>
 <section class="hero"><div class="eyebrow">॥ श्री ज्ञानेश्वर माऊली ॥</div><h1>हरिपाठ अभंग</h1><p>मूळ अभंग आणि त्याचा मुख्य आशय</p></section>
@@ -103,18 +90,7 @@ else{
  const theme=(entry.summary.match(/<span class="abhangTheme">([\s\S]*?)<\/span>/)||[])[1]||"संत ज्ञानेश्वर माऊली";
  const body=entry.body.replace(/<h3>मूळ अभंग<\/h3>/,'<h3>मूळ अभंग</h3>');
 
- const variantTexts={
-  2:"काही पाठांत पहिल्या चरणात ‘षट्‌शास्त्रीं’ असे वाचन आढळते; येथे तुमच्या निवडीनुसार ‘साहि शास्त्रीं’ ठेवले आहे.",
-  6:"चौथ्या चरणात काही पाठांत ‘जनीं वनीं आत्मतत्त्वीं’ असे विस्तारित वाचन आढळते; येथे ‘जनीं आत्मतत्त्वीं’ हा पाठ ठेवला आहे.",
-  11:"तिसऱ्या चरणात काही प्रकाशित पाठांत ‘पळे भूतबाधा भेणें याचें’ असे वाचन आढळते; येथे ‘पळे भूतबाधा भय याचें’ हा पाठ ठेवला आहे.",
-  18:"पहिल्या चरणाच्या शेवटी काही पाठांत ‘हरिविण सौजन्य नेणे कांहीं’ असे वाचन आढळते; येथे ‘नेणे कोणी’ हा पाठ ठेवला आहे.",
-  20:"पहिल्या चरणात काही पाठांत ‘एक नारायण सार जप’ असे वाचन आढळते; येथे ‘एक नारायण सारा जप’ हा पाठ ठेवला आहे.",
-  22:"तिसऱ्या चरणात काही पाठांत ‘हरिविण जन्म तो नर्कचि पैं जाणा’ असे वाचन आढळते; येथे ‘हरिविण जन्म नर्कचि पैं जाणा’ हा पाठ ठेवला आहे.",
-  24:"तिसऱ्या चरणात काही पाठांत ‘जाति वित्त गोत कुळ’ असे वाचन आढळते; येथे ‘जाति वित्त गोत्र कुळ’ हा पाठ ठेवला आहे.",
-  26:"तिसऱ्या चरणात काही पाठांत ‘वायां आणिका पंथा’ असे वाचन आढळते; येथे ‘वायां आणि पंथा’ हा पाठ ठेवला आहे."
- };
- const variantNote=variantTexts[id]?'<aside class="variant-note"><h3>पाठभेदाची नोंद</h3><p>'+variantTexts[id]+'</p><p class="variant-source">ही नोंद विविध प्रकाशित पाठांतील वाचनभेद दाखवते. निवडलेला मुख्य पाठ बदललेला नाही.</p></aside>':"";
- root.innerHTML='<div class="detailHead"><div class="abhangCover"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग '+id+'</small></div><div><div class="number">अभंग क्रमांक '+id+'</div><h2 class="title">'+title+'</h2><div class="theme">'+theme+'</div></div></div><div class="abhangBody">'+body+variantNote+'</div>';
+ root.innerHTML='<div class="detailHead"><div class="abhangCover"><span>॥ राम कृष्ण हरी ॥</span><strong>हरिपाठ</strong><small>अभंग '+id+'</small></div><div><div class="number">अभंग क्रमांक '+id+'</div><h2 class="title">'+title+'</h2><div class="theme">'+theme+'</div></div></div><div class="abhangBody">'+body+'</div>';
  document.title=title+' | हरिपाठ | संतश्रेष्ठ';
 }
 </script><script src="assets/haripath-1-10-study.js"></script><script src="assets/haripath-11-28-study.js"></script></body></html>
