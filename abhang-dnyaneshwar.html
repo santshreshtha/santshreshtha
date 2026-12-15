@@ -59,8 +59,44 @@ footer{background:#173e38;color:#e6eee3;text-align:center;padding:24px;font-size
  #cards{row-gap:14px}
  .abhangItem .cardSummary{min-height:130px}
 }
+
+/* संतश्रेष्ठ मुख्य संकेतस्थळाशी सुसंगत वारकरी रंगसंगती */
+:root{--ink:#321b13;--green:#315846;--gold:#bd843c;--paper:#fffdf8;--muted:#72594a;--line:#ead8b9}
+body{background:radial-gradient(ellipse at top,#fff8e9 0,#f4ead7 52%,#edf0e6 100%);color:var(--ink)}
+header{background:#fffaf2ed;border-color:#ead8b9}
+.brand{display:flex;align-items:center;gap:10px;color:#702b19;text-decoration:none;font-size:28px;font-weight:700}
+.brand .seal{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #e9c77a;box-shadow:0 4px 12px #6d301d22}
+.brandName{font:700 27px/1.2 "Tiro Devanagari Marathi",serif;color:#702b19}
+.brandName small{display:block;font:12px "Hind Vadodara",sans-serif;color:#8b6740;letter-spacing:0}
+.back{color:#6a2818;border-color:#e5cfa9;background:#fffaf0}
+.hero{background:linear-gradient(115deg,#32130d 0%,#582719 48%,#98713c 100%);border-bottom:4px solid #e5bd72}
+.hero:before,.hero:after{border-color:#f3d99b55}
+.eyebrow{color:#f4d99f}
+.hero h1{color:#fff3d6;text-shadow:0 2px 10px #170b0870}
+.hero p{color:#f8ead0}
+.stats span{border-color:#f4dfb477;background:#ffffff0d}
+.intro,.guide{background:#fffdf8;border-color:#e7d4b2;box-shadow:0 10px 28px #5a32100d}
+.intro h2,.guide h2{color:#642b1b}
+#cards{gap:20px}
+.abhangItem{background:#fffdf8;border-color:#e7d4b2;box-shadow:0 8px 22px #57351b12}
+.abhangItem .cardSummary{background:linear-gradient(110deg,#fff8e9,#fffdf8 70%,#f8eedc);border-color:#ead9bb}
+.abhangCover{background:radial-gradient(circle at 50% 25%,#557b5d,#315846 62%,#193f35);border-color:#dfbd78}
+.abhangNumber{color:#94652e}
+.abhangItem .cardSummary>strong{color:#47251a}
+.abhangTheme{color:#74614c}
+.cardLink:hover{border-color:#c49a59;box-shadow:0 12px 28px #57351b1c}
+.search{border-color:#ddc9a7;background:#fffdf8}
+.search:focus{border-color:#98713c;box-shadow:0 0 0 3px #bd843c22}
+.count{color:#705943}
+.empty{background:#fffdf8;color:#705943}
+footer{background:linear-gradient(110deg,#210d09,#4b2117);border-top:4px solid #bd843c;color:#f5e5c5;padding:28px 16px;text-align:center}
+footer strong{font:26px "Tiro Devanagari Marathi",serif;color:#f5d99e}
+footer p{margin:7px 0;color:#f1dfbf}
+footer small{color:#d9c6a5}
+footer a{color:#f6dba5;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.brand{gap:7px}.brand .seal{width:39px;height:39px}.brandName{font-size:22px}.brandName small{font-size:10px}.hero{padding:42px 0 36px}}
 </style></head><body>
-<header><div class="wrap nav"><a class="brand" href="index.html">🚩 संतश्रेष्ठ<small>मराठी डिजिटल ज्ञानकोश</small></a><a class="back" href="abhang-sangrah.html">← अभंग व भावार्थ</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ लोगो"><span class="brandName">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><a class="back" href="abhang-sangrah.html">← अभंग व भावार्थ</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">॥ श्री ज्ञानेश्वर माऊली ॥</div><h1>हरिपाठ अभंग</h1><p>नामस्मरण, संतसंग, आत्मचिंतन आणि भक्तिमार्ग यांचा माऊलींनी दिलेला अमृतमय उपदेश. हरिनामाच्या चिंतनातून अंतःकरणाचा प्रवास.</p><div class="stats"><span>२८ अभंग</span><span>मूळ पाठ</span><span>मुख्य आशय</span><span>वारकरी परंपरा</span></div></div></section>
 <main class="wrap">
 <section class="intro"><h2>हरिपाठ म्हणजे काय?</h2><p>संत ज्ञानेश्वर माऊलींच्या हरिपाठात हरिनामाचे महत्त्व, भावभक्ती, सद्गुरूंचे मार्गदर्शन, संतसंग, समदृष्टी आणि नित्य साधना यांचा उपदेश आढळतो. येथे प्रचलित २८ अभंगांचा क्रमवार पाठ दिला आहे. प्रत्येक अभंगाखाली त्याचा मुख्य आशय संक्षेपाने मांडला आहे.</p></section>
@@ -178,7 +214,7 @@ footer{background:#173e38;color:#e6eee3;text-align:center;padding:24px;font-size
  <span class="abhangNumber">अभंग 28</span>
  <strong>अभंग हरिपाठ असती अठ्ठावीस</strong>
  <span class="abhangTheme">संत ज्ञानेश्वर माऊली • हरिनाम चिंतन</span></div></a></section><div class="empty" id="empty">या शोधासाठी अभंग सापडला नाही.</div>
-</main><footer>॥ रामकृष्ण हरी ॥<br><span>संतश्रेष्ठ • वारकरी संतपरंपरेचा डिजिटल ज्ञानप्रवास</span></footer>
+</main><footer><div class="wrap"><strong>॥ राम कृष्ण हरी ॥</strong><p>संतश्रेष्ठ • वारकरी परंपरेचा डिजिटल परिवार</p><small>संत परंपरेचा डिजिटल प्रवास</small><p><a href="index.html">मुख्यपृष्ठ</a> · <a href="abhang-sangrah.html">अभंग व भावार्थ</a> · <a href="#top">पुन्हा वर जा ↑</a></p></div></footer>
 <script>
 const input=document.getElementById('search'), cards=[...document.querySelectorAll('.abhangItem')], count=document.getElementById('count'), empty=document.getElementById('empty');
 const marathiDigits=n=>String(n).replace(/[0-9]/g,d=>'०१२३४५६७८९'[+d]);
