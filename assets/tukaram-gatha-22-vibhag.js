@@ -89,24 +89,37 @@ const counts=Array(groups.length).fill(0);
 cardRecords.forEach(record=>counts[record.topic]++);
 panel.querySelector('[data-count="all"]').textContent=mar(cardRecords.length);
 groups.forEach((g,i)=>{const el=panel.querySelector('[data-count="'+i+'"]');if(el)el.textContent=mar(counts[i]);});
-let searchTimer=null;
+let searchTimer=null, refreshToken=0;
 function refresh(){
- const numericQuery=/^\d+$/.test(search);
+ const token=++refreshToken;
+ const numericQuery=/^\\d+$/.test(search);
  const queryWords=search.split(" ").filter(Boolean);
- let visible=0;
- cardRecords.forEach(({card,n,topic,haystack})=>{
-  const matchesText=!search||(numericQuery?(latin(n)===search):(haystack.includes(search)||queryWords.every(word=>haystack.includes(word))));
-  const show=matchesText&&(selected==="all"||topic===Number(selected));
-  card.hidden=!show;
-  if(show)visible++;
- });
- summary.textContent=search?(visible?(visible===1?"१ अभंग सापडला.":"शोधाशी जुळणारे "+mar(visible)+" अभंग सापडले."):"या नावाचा/शब्दाचा/क्रमांकाचा अभंग सापडला नाही."):(selected==="all"?"सर्व उपलब्ध अभंग दाखवत आहोत.":groups[Number(selected)].name+" • "+mar(visible)+" अभंग");
- hint.textContent=search?(visible?"शोध परिणाम खाली दिसत आहेत":"शब्द किंवा क्रमांक तपासा"):"क्रमांक, अभंगाचे नाव किंवा शब्द टाइप करा";
+ let visible=0,index=0;
+ /* Process a small batch at a time so long archives never monopolize
+    the main thread or make the mobile keyboard feel frozen. */
+ function processBatch(){
+  if(token!==refreshToken)return;
+  const stop=Math.min(index+48,cardRecords.length);
+  for(;index<stop;index++){
+   const {card,n,topic,haystack}=cardRecords[index];
+   const matchesText=!search||(numericQuery?(latin(n)===search):(haystack.includes(search)||queryWords.every(word=>haystack.includes(word))));
+   const show=matchesText&&(selected==="all"||topic===Number(selected));
+   card.hidden=!show;
+   if(show)visible++;
+  }
+  if(index<cardRecords.length){
+   setTimeout(processBatch,0);
+   return;
+  }
+  summary.textContent=search?(visible?(visible===1?"१ अभंग सापडला.":"शोधाशी जुळणारे "+mar(visible)+" अभंग सापडले."):"या नावाचा/शब्दाचा/क्रमांकाचा अभंग सापडला नाही."):(selected==="all"?"सर्व उपलब्ध अभंग दाखवत आहोत.":groups[Number(selected)].name+" • "+mar(visible)+" अभंग");
+  hint.textContent=search?(visible?"शोध परिणाम खाली दिसत आहेत":"शब्द किंवा क्रमांक तपासा"):"क्रमांक, अभंगाचे नाव किंवा शब्द टाइप करा";
+ }
+ processBatch();
 }
 input.addEventListener("input",()=>{
  search=normalizeSearch(input.value);
  if(searchTimer!==null)clearTimeout(searchTimer);
- searchTimer=setTimeout(()=>{searchTimer=null;refresh();},100);
+ searchTimer=setTimeout(()=>{searchTimer=null;refresh();},350);
 });
 chips.addEventListener("click",e=>{
  const button=e.target.closest("button[data-vibhag]");
