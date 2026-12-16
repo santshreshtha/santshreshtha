@@ -31,6 +31,24 @@ footer{background:linear-gradient(110deg,#263e31,#496c56);color:#e9efdf;text-ali
 .expanded-study .study-card:nth-child(6) h3{color:#8a6a28}
 .expanded-study .study-card:nth-child(7) h3{color:#47745b}
 .expanded-study .study-card:nth-child(8) h3{color:#80516a}
+
+/* Desktop reading-size update: increase all literature typography by 5px. Mobile sizing remains unchanged. */
+@media(min-width:651px){
+ body{font-size:23px}
+ h1{font-size:clamp(32px,calc(4vw + 5px),42px)!important}
+ h2{font-size:29px!important}
+ h3{font-size:26px!important}
+ h4{font-size:22px!important}
+ p,li{font-size:23px!important}
+ .brand{font-size:29px!important}
+ .meta{font-size:19px!important}
+ .kicker{font-size:19px}
+ .expanded-study h3,.study-card h3{font-size:26px!important}
+ .expanded-study h4,.study-card h4{font-size:22px!important}
+ .expanded-study p,.expanded-study li,.study-card p,.study-card li{font-size:23px!important}
+ .expanded-study blockquote,.study-card blockquote,blockquote{font-size:24px!important}
+ .back,.key,.note,.callout,.summary{font-size:23px}
+}
 </style>
 </head>
 <body>
