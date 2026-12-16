@@ -46,6 +46,38 @@ footer{background:linear-gradient(110deg,#263e31,#496c56);color:#e9efdf;text-ali
 footer p{color:#e9efdf}
 @media(max-width:680px){.stats{grid-template-columns:1fr}.partGrid{grid-template-columns:1fr}.brand{font-size:21px}.brand small{font-size:10px}.intro,.panel{padding:18px;margin:13px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Muktabai topic cards — premium responsive category grid */
+.partGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.categoryCard{position:relative;display:flex;align-items:flex-start;gap:14px;min-height:164px;padding:19px 17px 18px;background:linear-gradient(145deg,#fffefa 0%,#f2f6ec 100%);border:1px solid #d6e1d2;border-radius:17px;text-decoration:none;color:var(--green);box-shadow:0 8px 22px rgba(49,88,71,.07);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;overflow:hidden}
+.categoryCard:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#bd843c,#6d9273)}
+.categoryCard:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(49,88,71,.13);border-color:#bdcfae}
+.cardNumber{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#496c56,#315847);border:1px solid #d8bd83;color:#fff7df;font:700 20px "Tiro Devanagari Marathi",serif;box-shadow:0 4px 10px rgba(49,88,71,.16)}
+.cardContent{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px}
+.cardContent strong{font:20px/1.45 "Tiro Devanagari Marathi",serif;color:#315847}
+.cardContent small{font-size:15px;line-height:1.7;color:#657267}
+.cardStatus{align-self:flex-start;margin-top:3px;padding:4px 11px;border-radius:30px;font-size:13px;font-weight:700}
+.cardStatus.available{background:#e6efe2;color:#315847;border:1px solid #cbdcc5}
+.cardStatus.pending{background:#f5efdf;color:#89642f;border:1px solid #e8d9b9}
+.cardArrow{position:absolute;right:14px;bottom:12px;color:#a47a3d;font-size:19px}
+.categoryPending{background:linear-gradient(145deg,#fbfaf5,#f0f0e8);border-style:dashed;box-shadow:none}
+.categoryPending:before{background:linear-gradient(180deg,#c9b88f,#cbd5c6)}
+.categoryPending .cardNumber{background:linear-gradient(145deg,#7c8878,#647466);border-color:#d6d4c3}
+@media(max-width:900px){.partGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}}
+@media(max-width:560px){.partGrid{grid-template-columns:1fr;gap:11px}.categoryCard{min-height:130px;padding:16px 15px}.cardContent strong{font-size:19px}.cardContent small{font-size:15px}}
+
+
+/* Main 42-abhang collection feature card */
+.indexFeature{padding:0!important;overflow:hidden;border-color:#cbdcc5!important}
+.indexFeatureLink{display:flex;align-items:center;gap:20px;padding:22px 25px;text-decoration:none;background:radial-gradient(circle at 95% 10%,rgba(226,190,125,.28),transparent 32%),linear-gradient(115deg,#f7f9ef,#fffaf0)}
+.indexFeatureSeal{flex:0 0 76px;width:76px;height:76px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#496c56,#315847);border:2px solid #d6b56f;color:#fff3d3;font:700 34px "Tiro Devanagari Marathi",serif;box-shadow:0 7px 17px rgba(49,88,71,.17)}
+.indexFeatureCopy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.indexFeatureCopy strong{font:23px/1.45 "Tiro Devanagari Marathi",serif;color:#315847}
+.indexFeatureCopy small{font-size:16px;line-height:1.7;color:#657267}
+.indexFeatureAction{align-self:flex-start;margin-top:4px;padding:7px 13px;border-radius:25px;background:#315847;color:#fff8e9;font-size:15px;font-weight:700}
+.indexFeatureAction b{margin-left:7px;color:#f1d69e}
+@media(max-width:560px){.indexFeatureLink{gap:13px;padding:17px 14px}.indexFeatureSeal{flex-basis:58px;width:58px;height:58px;border-radius:17px;font-size:27px}.indexFeatureCopy strong{font-size:19px}.indexFeatureCopy small{font-size:15px}.indexFeatureAction{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -60,6 +92,12 @@ footer p{color:#e9efdf}
 <p>संत मुक्ताबाईंच्या अभंगवाणीचा स्रोताधारित वाचनसंग्रह. उपलब्ध पाठ, संदर्भ आणि भावार्थ यांची पडताळणी करूनच अभंग प्रकाशित केले जात आहेत.</p><div class="note"><strong>संपादकीय नोंद:</strong> सध्या पंढरी माहात्म्य, नामपर आणि ताटीचे अभंग हे तीन विभाग वाचनासाठी खुले आहेत. उर्वरित विषयांची विभागनावे राखली आहेत; मात्र मूळ पाठ व संदर्भ पडताळणी पूर्ण होईपर्यंत ते उघडले जाणार नाहीत. अप्रमाणित किंवा नव्याने रचलेला मजकूर मुक्ताईंच्या नावाने दाखवला जाणार नाही.</div>
 <p><a class="back" href="muktabai-42-bhavarth-01-10.html">पहिले १० अभंग — स्रोताधारित भावार्थ अभ्यास वाचा →</a>　<a class="back" href="muktabai-42-bhavarth-11-20.html">अभंग ११–२० — भावार्थ अभ्यास →</a>　<a class="back" href="muktabai-42-bhavarth-21-30.html">अभंग २१–३० — भावार्थ अभ्यास →</a></p>
 
+</section>
+<section class="panel indexFeature">
+<a class="indexFeatureLink" href="muktabai-42-abhang-suchikram.html">
+<span class="indexFeatureSeal">४२</span>
+<span class="indexFeatureCopy"><strong>मुख्य ४२ अभंग — क्रमवार कार्ड संग्रह</strong><small>प्रत्येक अभंगाचे स्वतंत्र कार्ड निवडा. मुद्रित पृष्ठसंदर्भासह थेट भावार्थ-अभ्यास उघडा.</small><span class="indexFeatureAction">४२ अभंगांची कार्ड सूची उघडा <b aria-hidden="true">↗</b></span></span>
+</a>
 </section>
 <section class="panel">
 <h2>गाथेची स्रोत-नोंद आणि संपादकीय स्पष्टता</h2>
@@ -82,19 +120,19 @@ footer p{color:#e9efdf}
 <h2>विषयानुसार गाथा वाचन</h2>
 <p>खाली तेरा विषयविभाग आहेत. उपलब्ध विभाग निवडल्यावर अभंग आणि भावार्थ उघडतील; राखीव विभागांवर पाठ पडताळणीची स्थिती स्पष्ट दिली आहे.</p>
 <div class="partGrid">
-<a class="part" href="muktabai-pandhari.html" aria-label="पंढरी माहात्म्यपर अभंग वाचा"><span class="num">१</span><span><strong>पंढरी माहात्म्यपर अभंग</strong><small>पांडुरंग, पुंडलिक आणि पंढरी क्षेत्राचे महात्म्य</small></span></a>
-<a class="part" href="muktabai-naam.html" aria-label="नामपर अभंग वाचा"><span class="num">२</span><span><strong>नामपर अभंग</strong><small>हरिनाम, नामस्मरण आणि मुक्तीचा विचार</small></span></a>
-<div class="part partPending" aria-label="संतपर अभंग — सध्या प्रकाशित नाही"><span class="num">३</span><span><strong>संतपर अभंग</strong><small>संतस्वभाव, संतसंग आणि करुणा</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
-<div class="part partPending" aria-label="उपदेशपर अभंग — सध्या प्रकाशित नाही"><span class="num">४</span><span><strong>उपदेशपर अभंग</strong><small>आत्मचिंतन, विवेक आणि साधकाला मार्गदर्शन</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
-<a class="part" href="muktabai-tati.html" aria-label="ताटीचे अभंग वाचा"><span class="num">५</span><span><strong>ताटीचे अभंग</strong><small>ज्ञानेश्वर माऊलींना केलेला उपदेश आणि समदृष्टी</small></span></a>
-<div class="part partPending" aria-label="चांगदेव संवाद — सध्या प्रकाशित नाही"><span class="num">६</span><span><strong>चांगदेव संवाद</strong><small>योग, आत्मज्ञान आणि गुरुबोध</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
-<div class="part partPending" aria-label="भक्तिगर्व परिहार — सध्या प्रकाशित नाही"><span class="num">७</span><span><strong>भक्तिगर्व परिहार</strong><small>अहंकार, भक्ती आणि आत्मपरीक्षण</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
-<div class="part partPending" aria-label="ज्ञानदेवांची मुक्ताईस सनद — सध्या प्रकाशित नाही"><span class="num">८</span><span><strong>ज्ञानदेवांची मुक्ताईस सनद</strong><small>ज्ञानसंवाद आणि आध्यात्मिक मार्गदर्शन</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
-<div class="part partPending" aria-label="ओव्या — सध्या प्रकाशित नाही"><span class="num">९</span><span><strong>ओव्या</strong><small>ओवीरचना आणि तत्त्वचिंतन</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
-<div class="part partPending" aria-label="सासुरवास अभंग — सध्या प्रकाशित नाही"><span class="num">१०</span><span><strong>सासुरवास अभंग</strong><small>अनुभवकथन आणि रूपकात्मक मांडणी</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
-<div class="part partPending" aria-label="पांडुरंग स्तुती — सध्या प्रकाशित नाही"><span class="num">११</span><span><strong>पांडुरंग स्तुती</strong><small>विठ्ठलभक्ती आणि स्तुतिपर रचना</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
-<div class="part partPending" aria-label="हळदीचे अभंग — सध्या प्रकाशित नाही"><span class="num">१२</span><span><strong>हळदीचे अभंग</strong><small>लोकपरंपरेशी निगडित रचना</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
-<div class="part partPending" aria-label="पाळणे अभंग — सध्या प्रकाशित नाही"><span class="num">१३</span><span><strong>पाळणे अभंग</strong><small>पाळणा आणि भक्तिपर लोकवाङ्मय</small><small class="pendingTag">मूळ पाठ व संदर्भ पडताळणी बाकी</small></span></div>
+<a class="part categoryCard" href="muktabai-pandhari.html" aria-label="पंढरी माहात्म्यपर अभंग वाचा"><span class="cardNumber">१</span><span class="cardContent"><strong>पंढरी माहात्म्यपर अभंग</strong><small>पांडुरंग, पुंडलिक आणि पंढरी क्षेत्राचे माहात्म्य</small><span class="cardStatus available">अभंग वाचा</span></span><span class="cardArrow" aria-hidden="true">↗</span></a>
+<a class="part categoryCard" href="muktabai-naam.html" aria-label="नामपर अभंग वाचा"><span class="cardNumber">२</span><span class="cardContent"><strong>नामपर अभंग</strong><small>हरिनाम, नामस्मरण आणि मुक्तीचा विचार</small><span class="cardStatus available">अभंग वाचा</span></span><span class="cardArrow" aria-hidden="true">↗</span></a>
+<article class="part categoryCard categoryPending" aria-label="संतपर अभंग — स्रोत पडताळणी बाकी"><span class="cardNumber">३</span><span class="cardContent"><strong>संतपर अभंग</strong><small>संतस्वभाव, संतसंग आणि करुणा</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
+<article class="part categoryCard categoryPending" aria-label="उपदेशपर अभंग — स्रोत पडताळणी बाकी"><span class="cardNumber">४</span><span class="cardContent"><strong>उपदेशपर अभंग</strong><small>आत्मचिंतन, विवेक आणि साधकाला मार्गदर्शन</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
+<a class="part categoryCard" href="muktabai-tati.html" aria-label="ताटीचे अभंग वाचा"><span class="cardNumber">५</span><span class="cardContent"><strong>ताटीचे अभंग</strong><small>ज्ञानेश्वर माऊलींना केलेला उपदेश आणि समदृष्टी</small><span class="cardStatus available">अभंग वाचा</span></span><span class="cardArrow" aria-hidden="true">↗</span></a>
+<article class="part categoryCard categoryPending" aria-label="चांगदेव संवाद — स्रोत पडताळणी बाकी"><span class="cardNumber">६</span><span class="cardContent"><strong>चांगदेव संवाद</strong><small>योग, आत्मज्ञान आणि गुरुबोध</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
+<article class="part categoryCard categoryPending" aria-label="भक्तिगर्व परिहार — स्रोत पडताळणी बाकी"><span class="cardNumber">७</span><span class="cardContent"><strong>भक्तिगर्व परिहार</strong><small>अहंकार, भक्ती आणि आत्मपरीक्षण</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
+<article class="part categoryCard categoryPending" aria-label="ज्ञानदेवांची मुक्ताईस सनद — स्रोत पडताळणी बाकी"><span class="cardNumber">८</span><span class="cardContent"><strong>ज्ञानदेवांची मुक्ताईस सनद</strong><small>ज्ञानसंवाद आणि आध्यात्मिक मार्गदर्शन</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
+<article class="part categoryCard categoryPending" aria-label="ओव्या — स्रोत पडताळणी बाकी"><span class="cardNumber">९</span><span class="cardContent"><strong>ओव्या</strong><small>ओवीरचना आणि तत्त्वचिंतन</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
+<article class="part categoryCard categoryPending" aria-label="सासुरवास अभंग — स्रोत पडताळणी बाकी"><span class="cardNumber">१०</span><span class="cardContent"><strong>सासुरवास अभंग</strong><small>अनुभवकथन आणि रूपकात्मक मांडणी</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
+<article class="part categoryCard categoryPending" aria-label="पांडुरंग स्तुती — स्रोत पडताळणी बाकी"><span class="cardNumber">११</span><span class="cardContent"><strong>पांडुरंग स्तुती</strong><small>विठ्ठलभक्ती आणि स्तुतिपर रचना</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
+<article class="part categoryCard categoryPending" aria-label="हळदीचे अभंग — स्रोत पडताळणी बाकी"><span class="cardNumber">१२</span><span class="cardContent"><strong>हळदीचे अभंग</strong><small>लोकपरंपरेशी निगडित रचना</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
+<article class="part categoryCard categoryPending" aria-label="पाळणे अभंग — स्रोत पडताळणी बाकी"><span class="cardNumber">१३</span><span class="cardContent"><strong>पाळणे अभंग</strong><small>पाळणा आणि भक्तिपर लोकवाङ्मय</small><span class="cardStatus pending">स्रोत-पडताळणी सुरू</span></span><span class="cardArrow" aria-hidden="true">↗</span></article>
 </div>
 </section>
 
