@@ -118,7 +118,9 @@ header{position:relative;top:auto;z-index:1;backdrop-filter:none}
 /* FINAL LOCK — USER APPROVED: हरिपाठ मुख्य Hero Banner. बदल/रीडिझाइन फक्त वापरकर्त्याच्या स्पष्ट परवानगीने. */
 /* हरिपाठ मुख्य Hero Banner — दिलेला मूळ फोटो पूर्ण प्रमाणात */
 .haripath-hero{width:100%;margin:0;padding:0;background:#f5ead5;overflow:hidden;border-bottom:3px solid #c7a76b;line-height:0}
-.haripath-hero img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}
+.haripath-hero img{display:block;width:auto;height:auto;max-width:100%;max-height:min(72vh,720px);object-fit:contain;object-position:center;margin:0 auto}
+@media(max-width:700px){.haripath-hero img{max-height:260px}}
+@media(max-width:420px){.haripath-hero img{max-height:230px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><img class="seal" src="assets/logo.webp" alt="संतश्रेष्ठ लोगो"><span class="brandName">संतश्रेष्ठ<small>वारकरी परंपरेचा डिजिटल परिवार</small></span></a><a class="back" href="abhang-sangrah.html">← अभंग व भावार्थ</a></div></header>
 
