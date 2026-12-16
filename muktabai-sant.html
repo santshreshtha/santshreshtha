@@ -1,42 +1,63 @@
 <!doctype html>
 <html lang="mr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#315847">
-<meta name="description" content="संत मुक्ताबाईंचे संतपर अभंग — मूळ पाठ आणि सोपा भावार्थ.">
+<meta name="description" content="संत मुक्ताबाईंचे संतपर अभंग — अभंगनिहाय वाचन व भावार्थ.">
 <title>संतपर अभंग | संत मुक्ताबाई | संतश्रेष्ठ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#315847;--gold:#bd843c;--paper:#fffdf7;--line:#d9e2d4;--ink:#304238;--muted:#52665a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e9eee2,#f5efdf 55%,#e9eee5);color:var(--ink);font-family:"Hind Vadodara",sans-serif}
-.wrap{width:min(1050px,94%);margin:auto}header{position:sticky;top:0;z-index:5;padding:13px 0;background:#fffaf2ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:700 24px "Tiro Devanagari Marathi",serif;color:#702b19;text-decoration:none}.back{color:var(--green);text-decoration:none;border:1px solid var(--line);border-radius:25px;padding:8px 13px}
-main{padding:28px 0 60px}.panel,.abhang{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(17px,3vw,27px);margin:16px 0;box-shadow:0 9px 25px #344b350d}
-h1,h2,h3{font-family:"Tiro Devanagari Marathi",serif;color:var(--green)}h1{font-size:clamp(27px,4vw,37px);margin:0 0 10px}h2{font-size:24px;margin:0 0 12px}h3{font-size:21px;margin:0 0 10px}
-p,li{font-size:18px;line-height:1.9;color:var(--muted)}.kicker{color:#a16b2d;font-weight:700}.meta{font-size:14px;color:#7a806f;margin:0 0 12px}
-.verse{font:20px/2 "Tiro Devanagari Marathi",serif;color:#315846;background:#f7f0df;border-left:4px solid var(--gold);border-radius:9px;padding:15px 18px;white-space:normal}
-.meaning{padding:13px 16px;background:#f0f4eb;border:1px solid var(--line);border-radius:11px;margin-top:12px}
-.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.index a{display:block;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#f7f8f1;color:#315847;text-decoration:none;font-weight:600}
-footer{background:linear-gradient(110deg,#263e31,#496c56);color:#e9efdf;text-align:center;padding:24px;border-top:4px solid var(--gold)}footer p{color:#e9efdf}
-@media(max-width:650px){.brand{font-size:21px}p,li{font-size:17px}.index{grid-template-columns:1fr}.verse{font-size:18px}}
-/* Desktop literature text +5px; mobile sizing and approved typefaces remain unchanged. */
-@media(min-width:651px){body{font-size:23px}h1{font-size:clamp(32px,calc(4vw + 5px),42px)!important}h2{font-size:29px!important}h3{font-size:26px!important}p,li{font-size:23px!important}.brand{font-size:29px!important}.meta{font-size:19px!important}.back{font-size:23px}.verse{font-size:24px}.meaning{font-size:23px}}
-</style></head>
+:root{--ink:#321b13;--green:#315846;--gold:#bd843c;--paper:#fffdf8;--line:#ead8b9;--muted:#71685c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#fff8e9,#f2eadb 58%,#edf0e6);color:var(--ink);font-family:"Hind Vadodara",sans-serif}
+.wrap{width:min(1040px,calc(100% - 36px));margin:auto}
+header{background:#fffaf2ed;border-bottom:1px solid var(--line)}
+.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:700 25px "Tiro Devanagari Marathi",serif;color:#702b19;text-decoration:none}
+.back{color:#6a2818;border:1px solid #e5cfa9;background:#fffaf0;border-radius:25px;padding:8px 14px;text-decoration:none}
+.hero{background:linear-gradient(115deg,#32130d,#582719 52%,#98713c);border-bottom:4px solid var(--gold);color:#fff;text-align:center;padding:30px 15px}
+.eyebrow{color:#f4d99f;font-size:13px;letter-spacing:1px}
+.hero h1{font:clamp(28px,5vw,42px) "Tiro Devanagari Marathi",serif;color:#fff3d6;margin:8px 0 0}
+main{padding:25px 0 55px}
+.collection{padding:22px;background:var(--paper);border:1px solid #e7d4b2;border-radius:18px;box-shadow:0 14px 36px #57351b14}
+.sectionTitle{font:23px "Tiro Devanagari Marathi",serif;color:var(--green);margin:0 0 17px}
+.count{font:16px "Hind Vadodara",sans-serif;color:#8c7658;margin-left:8px}
+.abhangList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.abhangLink{position:relative;min-height:145px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:17px;background:linear-gradient(145deg,#fffdf8,#f8f0df);border:1px solid #e8d8bb;border-radius:15px;text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s}
+.abhangLink:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;border-radius:15px 0 0 15px;background:linear-gradient(#c9a46a,#789276)}
+.abhangLink:hover{transform:translateY(-3px);box-shadow:0 12px 24px #57351b14;border-color:#c9a46a}
+.numberBadge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#557b5d,#315846);border:1.5px solid #dfbd78;color:#fff4d5;font:18px "Tiro Devanagari Marathi",serif}
+.linkText strong{display:block;font:18px/1.55 "Tiro Devanagari Marathi",serif;color:#47251a}
+.cardAction{display:inline-block;color:#315846;font-size:15px;font-weight:700;margin-top:auto}
+.arrow{position:absolute;right:14px;bottom:13px;color:#91642d;font-size:20px}
+footer{background:linear-gradient(110deg,#210d09,#4b2117);border-top:4px solid var(--gold);color:#f5e5c5;padding:22px 16px;text-align:center}
+@media(max-width:700px){.wrap{width:calc(100% - 20px)}.abhangList{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.abhangLink{min-height:132px;padding:14px 12px}.linkText strong{font-size:16px;line-height:1.55}.hero{padding:25px 12px}.collection{padding:15px}.sectionTitle{font-size:21px}}
+@media(max-width:360px){.abhangList{grid-template-columns:1fr}.abhangLink{min-height:105px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html">संतश्रेष्ठ</a><a class="back" href="abhang-muktai.html">← मुक्ताई गाथेकडे परत</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html">संतश्रेष्ठ</a><a class="back" href="abhang-muktai.html">← मुक्ताई गाथा</a></div></header>
+<section class="hero"><div class="eyebrow">॥ संत मुक्ताबाई अभंग गाथा ॥</div><h1>संतपर अभंग</h1></section>
 <main class="wrap">
-<section class="panel"><div class="kicker">॥ मुक्ताई गाथा · विषयविभाग ३ ॥</div><h1>संतपर अभंग</h1><p>संतस्वभाव, संतसंग, समता, शांती, क्षमा, दया आणि हरिभक्ती यांचा विचार मांडणारे निवडक नऊ अभंग येथे एकत्र दिले आहेत. प्रत्येक अभंगाचा मूळ पाठ आणि त्यावर आधारित सोपा भावार्थ स्वतंत्रपणे वाचता येईल.</p><div class="meaning"><strong>पाठाविषयी महत्त्वाची नोंद:</strong> हा विभाग उपलब्ध ऑनलाइन संकलनातील संतपर वर्गीकरणावर आधारित प्राथमिक निवड आहे. जुन्या गाथांमध्ये पाठभेद व लेखकत्वासंबंधी फरक संभवतात; म्हणून या नऊ रचनांना अंतिम चिकित्सक आवृत्तीचा निर्विवाद क्रमांक समजू नये.</div></section>
-<section class="panel"><h2>अभंग अनुक्रमणिका</h2><div class="index">
-<a href="muktabai-sant-abhang-01.html">1. आदि अंतु हरि सर्वां घटीं पूर्ण</a><a href="muktabai-sant-abhang-02.html">2. परब्रह्मीं चित्त निरंतर धंदा</a><a href="muktabai-sant-abhang-03.html">3. सर्व सर्व सुख अहं तेचि दुःख</a><a href="muktabai-sant-abhang-04.html">4. पूजा पूज्य वितें पूजक पैं चित्ते</a><a href="muktabai-sant-abhang-05.html">5. अविट हे न विटे हरिचे हे गुण</a><a href="muktabai-sant-abhang-06.html">6. व्यक्त अव्यक्तीचें रूपस मोहाचें</a><a href="muktabai-sant-abhang-07.html">7. मनें मन चोरी मनोमय</a><a href="muktabai-sant-abhang-08.html">8. सर्व रूपी निर्गुण संचलें</a><a href="muktabai-sant-abhang-09.html">9. उर्णाचिया गळां बांधली दोरी</a>
-</div></section>
-<section class="abhang" id="sant-1"><h2>१. आदि अंतु हरि सर्वां घटीं पूर्ण</h2><p class="meta">विषय: संतस्वभाव, हरिनाम, शांती आणि करुणा</p><div class="verse">आदि अंतु हरि सर्वां घटीं पूर्ण ।<br>जाणोनि संतजन प्रेमभरित ॥१॥<br>रामनाम चिर्चे प्रेम वोसंडत ।<br>नित्यानित्य तृप्त हरिभक्ती ॥२॥<br>शांति क्षमा दया सावध पैं चित्तीं ।<br>आनंदे डुल्लती सनकादिक ॥३॥<br>मुक्ताई म्हणे नाम श्रीहरीचे जोडी ।<br>नित्यता आवडी चरणसेवे ॥४॥</div><div class="meaning"><strong>भावार्थ:</strong> परमेश्वर सर्वांच्या अंतःकरणात आहे, ही जाणीव संतांच्या मनात प्रेम निर्माण करते. हरिनामामुळे भक्ती दृढ होते आणि शांती, क्षमा व दया हे गुण मनात जागृत राहतात. मुक्ताईंच्या मते संतत्वाची ओळख केवळ बोलण्यात नसून या गुणांच्या आचरणात आहे.</div></section>
-<section class="abhang" id="sant-2"><h2>२. परब्रह्मीं चित्त निरंतर धंदा</h2><p class="meta">विषय: ब्रह्मचिंतन आणि एकात्मभाव</p><div class="verse">परब्रह्मीं चित्त निरंतर धंदा ।<br>तथा नाहीं कदा गर्भवास ॥१॥<br>उपजोनी जनीं धन्य ते योनी ।<br>चित्त नारायण मुक्तलग ॥२॥<br>अव्यक्तीं पैं व्यक्ति चित्तासि अनुभव ।<br>सर्व सर्व देव भरला दिसे ॥३॥<br>ज्ञेय ज्ञाता ज्ञान उन्मनी विज्ञान ।<br>चित्त नारायण झालें त्याचें ॥४॥<br>आदि अंतीं हरि सर्व त्याचा जाला ।<br>परतोनि अबोला प्रपंचैसी ॥५॥<br>मुक्ताईचे निरंतर मुक्त ।<br>हरि सिंचित आम्हां घरीं ॥६॥</div><div class="meaning"><strong>भावार्थ:</strong> ज्याचे चित्त सतत परब्रह्माच्या चिंतनात रमते, त्याला सर्वत्र नारायणाचे अस्तित्व जाणवते. ज्ञाता, ज्ञान आणि ज्ञेय यांतील भेद विरघळून एकात्मतेचा अनुभव येतो. हा अभंग अंतर्मुख चिंतन आणि संसारातील आसक्ती कमी करण्याचा विचार मांडतो.</div></section>
-<section class="abhang" id="sant-3"><h2>३. सर्व सर्व सुख अहं तेचि दुःख</h2><p class="meta">विषय: अहंकारत्याग आणि विवेक</p><div class="verse">सर्व सर्व सुख अहं तेचि दुःख ।<br>मोहममता विष त्यजीयेलें ॥१॥<br>साधक बाधक करूनि विवेक ।<br>मति मार्ग तर्क शोधियेला ॥२॥<br>सर्वतीर्थ हरि दुमाळु धनुवो ।<br>चोळला कणवा चातकाचा ॥३॥<br>सूक्ष्ममार्ग त्याचा भक्त देहीं मायेचा ।<br>आकळावयाचा सत्त्व घरीं ॥४॥<br>वेद जंव वाणी श्रुति तुपें ।<br>काहाणी ऐको जाय ।<br>कर्णी तंव परता जाय ॥५॥<br>मुक्ताई सोहंभावें भरलें दिसे देवें ।<br>मूर्तामूर्त सोहंभावे हरि घोटी ॥६॥</div><div class="meaning"><strong>भावार्थ:</strong> ‘मी’पण आणि मोह-ममता यांमुळे दुःख वाढते. साधकाने विवेकाने योग्य आणि अयोग्य यांचा विचार करावा. परमात्मतत्त्व शब्दांच्या पलीकडे असले तरी शुद्ध अंतःकरणाने त्याची अनुभूती घेता येते, असा या रचनेचा आशय आहे.</div></section>
-<section class="abhang" id="sant-4"><h2>४. पूजा पूज्य वितें पूजक पैं चित्ते</h2><p class="meta">विषय: अंतर्मनातील पूजा आणि भक्तिभाव</p><div class="verse">पूजा पूज्य वितें पूजक पैं चित्ते ।<br>पाली दंडवतें भाव शीळ ॥१॥<br>चंपक सुमनें पूजी कातळीनें ।<br>धूप दिप मनें मानसिक ॥२॥<br>भावातीत भावो वोगरी अरावो ।<br>पाहुणा पंढरीरावो हरि माझा ॥३॥<br>मुक्ताई संपन्न विस्तारूनि अन्न ।<br>सेवी नारायण हरि माझा ॥४॥</div><div class="meaning"><strong>भावार्थ:</strong> खरी पूजा बाह्य उपचारांपुरती मर्यादित नसते. शुद्ध मन, नम्रता आणि प्रेम हाच पूजेचा खरा गाभा आहे. मनातील भक्तिभावाने केलेली सेवा परमेश्वराला अर्पण होते, असा मुक्ताईंचा भाव आहे.</div></section>
-<section class="abhang" id="sant-5"><h2>५. अविट हे न विटे हरिचे हे गुण</h2><p class="meta">विषय: हरिध्यान आणि साधनेची पूर्णता</p><div class="verse">अविट हे न विटे हरिचे हे गुण ।<br>सवे सनातन ध्यातां रूपें ॥१॥<br>साध्य हैं साधन हरिरूपें ध्यान ।<br>रामकृष्णकीर्तन मुक्त आम्हीं ॥२॥<br>असंधि बटु नटलों में साधे नाहीं ।<br>त्या यमाचें भय आम्हां ॥३॥<br>मुक्तता पूर्णता मुक्ताई साधिली ।<br>साधना दिधली चांगयासी ॥४॥</div><div class="meaning"><strong>भावार्थ:</strong> हरिचे गुण आणि त्याचे ध्यान कधीही जुने होत नाही. रामकृष्ण नामाच्या कीर्तनातून मन शुद्ध व स्थिर होते. मुक्ताई साधना आणि साध्य यांचा केंद्रबिंदू हरिचे चिंतन असल्याचे सांगतात.</div></section>
-<section class="abhang" id="sant-6"><h2>६. व्यक्त अव्यक्तीचें रूपस मोहाचें</h2><p class="meta">विषय: सद्गुरुकृपा आणि अद्वैतदृष्टी</p><div class="verse">व्यक्त अव्यक्तीचें रूपस मोहाचें ।<br>एकतत्त्व दीपाचें हृदयीं नांदे ॥१॥<br>चांगवा फावलें फावोनी घेतलें ।<br>निवृत्तीनें दिवले आमुच्या करीं ॥२॥<br>आदि मध्य यासी सर्वत्र निवासी ।<br>एक रूपें निशी दवडितु ॥३॥<br>मुक्ताई पूर्णता एकरूपें चित्ता ।<br>आदि अंतु कथा सांडियेली ॥४॥</div><div class="meaning"><strong>भावार्थ:</strong> सद्गुरू निवृत्तिनाथांच्या कृपेने मुक्ताईंच्या अंतःकरणात आत्मज्ञानाचा दीप प्रज्वलित झाला. साकार आणि निराकार अशा सर्व रूपांत एकच तत्त्व आहे, हे ओळखल्यावर मनाला एकात्मतेचा अनुभव येतो.</div></section>
-<section class="abhang" id="sant-7"><h2>७. मनें मन चोरी मनोमय</h2><p class="meta">विषय: मनोनिग्रह आणि गुरुमार्ग</p><div class="verse">मनें मन चोरी मनोमय ।<br>धरी कुंडली आधारी सहस्रवरी ॥१॥<br>मन है वोगरु आदि हरिहरु ।<br>करी पाहुणेरु आदिरूपा ॥२॥<br>सविया विसरू घेसील पडिमरु ।<br>गुरुकृपा विरु विरे सदां ॥३॥<br>मुक्ता मुक्तचित्तें गुरुमार्ग विते ।<br>पावन त्वरिते भव भाव ॥४॥</div><div class="meaning"><strong>भावार्थ:</strong> मन बाह्य विषयांतून परत स्वतःच्या अंतरंगाकडे वळले की साधनेचा मार्ग खुला होतो. गुरुकृपा मनाला स्थैर्य देते आणि साधकाला आत्मचिंतनाकडे नेते. या रचनेत योगपर संज्ञा असल्याने त्यांचा अर्थ परंपरेतील संदर्भ लक्षात घेऊन समजून घ्यावा.</div></section>
-<section class="abhang" id="sant-8"><h2>८. सर्व रूपी निर्गुण संचलें</h2><p class="meta">विषय: सगुण-निर्गुण समन्वय आणि समता</p><div class="verse">सर्व रूपी निर्गुण संचलें में सर्वदा ।<br>आकार संपदा नाहीं तया ॥१॥<br>आकारिती भक्त मायामय काम ।<br>सर्वत्र निःसीम अंतरी आहे ॥२॥<br>निवृत्तीचा उच्छेदु निवृत्ति तत्त्वता ।<br>सर्वही समता सांगितली ॥३॥<br>मुक्ताई अविट मुक्तपंथरत ।<br>जीवीं शिवीं अनंत तत्त्वविद ॥४॥</div><div class="meaning"><strong>भावार्थ:</strong> सगुण रूपांतही निर्गुण परमात्मतत्त्वच व्यापलेले आहे. भक्ताच्या प्रेमानुसार देव विविध रूपांत अनुभवास येतो; परंतु त्याचे मूळ तत्त्व सर्वांच्या अंतःकरणात समान आहे. ही जाणीव समतेकडे नेते.</div></section>
-<section class="abhang" id="sant-9"><h2>९. उर्णाचिया गळां बांधली दोरी</h2><p class="meta">विषय: अज्ञान, एकतत्त्व आणि गुरुबोध</p><div class="verse">उर्णाचिया गळां बांधली दोरी ।<br>पाहों जाय घरीं तंव तंतु नाहीं ॥१॥<br>तैसें झालें बाई जंव एकतत्त्व नाहीं ।<br>दुजी जंव साई तंव है अंध ॥२॥<br>ऐसी मी हो अंध जात होतें वायां ।<br>प्रकृति सावया पावली तेथें ॥३॥<br>मुक्ताई सावध करी निवृत्तिराज ।<br>हरिप्रेमें उमज एकतत्त्वें ॥४॥</div><div class="meaning"><strong>भावार्थ:</strong> अज्ञानामुळे जगातील भेद खरे वाटतात; पण एकाच परमात्मतत्त्वाची जाणीव झाली की द्वैताचा भ्रम कमी होतो. सद्गुरू निवृत्तिनाथांनी आपल्याला जागृत करून हरिप्रेमातून एकत्वाचा बोध दिला, असे मुक्ताई सांगतात.</div></section>
-<section class="panel"><h2>पुढील अभ्यास</h2><p>या प्राथमिक विभागात नऊ रचनांचे पाठ आणि संक्षिप्त भावार्थ दिले आहेत. पुढील टप्प्यात प्रत्येक अभंगासाठी स्वतंत्र पान, चरणनिहाय अर्थ, कठीण शब्द, तात्त्विक विवेचन आणि कीर्तनकारांसाठी मुद्दे तयार करताना प्रमाणित गाथांतील पाठभेद पुन्हा तपासले जातील.</p><p class="meta">संदर्भाधार: संतवाणी — “मुक्ताबाई गाथा, भाग ३ (संतपर अभंग)”; संतज्ञान — “मुक्ताबाईंचे संकलित अभंग”. ऑनलाइन संकलनातील वर्गीकरण/पाठ यांना अंतिम समीक्षात्मक आवृत्ती मानलेले नाही.</p></section>
-</main><footer>संतश्रेष्ठ · संत परंपरेचा डिजिटल प्रवास</footer></body></html>
+<section class="collection">
+<h2 class="sectionTitle">संतपर अभंग सूची <span class="count">९ अभंग</span></h2>
+<div class="abhangList">
+<a class="abhangLink" href="muktabai-sant-abhang-01.html"><span class="numberBadge">१</span><span class="linkText"><strong>आदि अंतु हरि सर्वां घटीं पूर्ण</strong></span><span class="cardAction">अभंग व भावार्थ वाचा ↗</span></a>
+<a class="abhangLink" href="muktabai-sant-abhang-02.html"><span class="numberBadge">२</span><span class="linkText"><strong>परब्रह्मीं चित्त निरंतर धंदा</strong></span><span class="cardAction">अभंग व भावार्थ वाचा ↗</span></a>
+<a class="abhangLink" href="muktabai-sant-abhang-03.html"><span class="numberBadge">३</span><span class="linkText"><strong>सर्व सर्व सुख अहं तेचि दुःख</strong></span><span class="cardAction">अभंग व भावार्थ वाचा ↗</span></a>
+<a class="abhangLink" href="muktabai-sant-abhang-04.html"><span class="numberBadge">४</span><span class="linkText"><strong>पूजा पूज्य वितें पूजक पैं चित्ते</strong></span><span class="cardAction">अभंग व भावार्थ वाचा ↗</span></a>
+<a class="abhangLink" href="muktabai-sant-abhang-05.html"><span class="numberBadge">५</span><span class="linkText"><strong>अविट हे न विटे हरिचे हे गुण</strong></span><span class="cardAction">अभंग व भावार्थ वाचा ↗</span></a>
+<a class="abhangLink" href="muktabai-sant-abhang-06.html"><span class="numberBadge">६</span><span class="linkText"><strong>व्यक्त अव्यक्तीचें रूपस मोहाचें</strong></span><span class="cardAction">अभंग व भावार्थ वाचा ↗</span></a>
+<a class="abhangLink" href="muktabai-sant-abhang-07.html"><span class="numberBadge">७</span><span class="linkText"><strong>मनें मन चोरी मनोमय</strong></span><span class="cardAction">अभंग व भावार्थ वाचा ↗</span></a>
+<a class="abhangLink" href="muktabai-sant-abhang-08.html"><span class="numberBadge">८</span><span class="linkText"><strong>सर्व रूपी निर्गुण संचलें</strong></span><span class="cardAction">अभंग व भावार्थ वाचा ↗</span></a>
+<a class="abhangLink" href="muktabai-sant-abhang-09.html"><span class="numberBadge">९</span><span class="linkText"><strong>उर्णाचिया गळां बांधली दोरी</strong></span><span class="cardAction">अभंग व भावार्थ वाचा ↗</span></a>
+</div>
+</section>
+</main>
+<footer>॥ राम कृष्ण हरी ॥</footer>
+</body>
+</html>
