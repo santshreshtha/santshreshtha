@@ -13,9 +13,10 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:linear-gradient(145deg,#e9eee2,#f5efdf 55%,#e9eee5);color:var(--ink);font-family:"Hind Vadodara",sans-serif}
-.wrap{width:min(1080px,92%);margin:auto}
-.muktabaiGathaHero{display:block;width:100%;margin:0;overflow:hidden;background:#302016;border-bottom:4px solid #bd9655;line-height:0}
-.muktabaiGathaHero img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center top}
+.wrap{width:min(1240px,96%);margin-inline:auto}
+.muktabaiGathaHero{display:block;width:100%;max-width:100%;margin:0;overflow:hidden;background:#302016;border-bottom:4px solid #bd9655;line-height:0}
+.muktabaiGathaHero img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center top}
+@media(max-width:680px){.wrap{width:94%}.muktabaiGathaHero img{width:100%;height:auto;object-fit:contain}}
 header{position:sticky;top:0;z-index:5;padding:13px 0;background:#fffaf2ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font:700 25px "Tiro Devanagari Marathi",serif;color:#702b19;text-decoration:none}
