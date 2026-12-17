@@ -15,6 +15,127 @@
 .arrow{position:absolute;right:14px;bottom:13px;color:#91642d;font-size:20px}
 @media(max-width:700px){.abhangList{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.abhangLink{min-height:136px;padding:13px 11px 17px;gap:8px}.numberBadge{width:32px;height:32px;flex-basis:32px;font-size:15px}.linkText strong{font-size:18px;line-height:1.5}.linkText small{font-size:14px;line-height:1.45}.arrow{right:10px;bottom:8px;font-size:18px}}
 
+
+/* पंढरी माहात्म्यपर मास्टरप्रमाणे अंतिम फॉन्ट आकार — नामपर सूची */
+/* सर्व मजकुराचा फॉन्ट सध्याच्या आकारापेक्षा 5px मोठा — मुक्ताई अभंग वाचनसुलभता */
+.brand{font-size:30px}
+.back{font-size:21px}
+.eyebrow{font-size:18px}
+.hero h1{font-size:clamp(33px,calc(5vw + 5px),47px)}
+.hero p{font-size:22px}
+.intro h2{font-size:31px}
+.intro p{font-size:24px}
+.sectionTitle{font-size:28px}
+.count{font-size:19px}
+.numberBadge{font-size:22px}
+.linkText strong{font-size:23px}
+.linkText small{font-size:16px}
+.arrow{font-size:25px}
+.abhangCover span,.abhangCover small{font-size:15px}
+.abhangCover strong{font-size:25px}
+.number{font-size:19px}
+.title{font-size:clamp(28px,calc(4vw + 5px),37px)}
+.theme{font-size:20px}
+.abhangBody h3,.meaning h3,.studySection h3{font-size:30px}
+.meaning p,.studySection p{font-size:27px}
+.verse{font-size:34px}
+.wordList dt{font-size:26px}
+.wordList dd{font-size:24px}
+.lineStudy h4{font-size:24px}
+.lineStudy blockquote{font-size:28px}
+.source{font-size:21px}
+.lessonPoint strong{font-size:25px}
+.simpleQuote{font-size:27px}
+.kirtanSteps li{font-size:24px}
+.navBtn{font-size:19px}
+@media(max-width:700px){
+ .back{font-size:20px}
+ .hero h1{font-size:clamp(33px,calc(5vw + 5px),47px)}
+ .hero p{font-size:22px}
+ .intro h2{font-size:31px}
+ .intro p{font-size:23px}
+ .sectionTitle{font-size:28px}
+ .count{font-size:19px}
+ .numberBadge{font-size:20px}
+ .linkText strong{font-size:23px}
+ .linkText small{font-size:16px}
+ .arrow{font-size:23px}
+ .abhangCover span,.abhangCover small{font-size:15px}
+ .abhangCover strong{font-size:25px}
+ .number{font-size:19px}
+ .title{font-size:clamp(28px,calc(4vw + 5px),37px)}
+ .theme{font-size:20px}
+ .abhangBody h3,.meaning h3,.studySection h3{font-size:27px}
+ .meaning p,.studySection p{font-size:25px}
+ .verse{font-size:29px}
+ .wordList dt{font-size:25px}
+ .wordList dd{font-size:23px}
+ .lineStudy h4{font-size:23px}
+ .lineStudy blockquote{font-size:26px}
+ .source{font-size:21px}
+ .lessonPoint strong{font-size:24px}
+ .simpleQuote{font-size:25px}
+ .kirtanSteps li{font-size:23px}
+ .navBtn{font-size:19px}
+}
+@media(max-width:380px){
+ .verse{font-size:27px}
+ .meaning p,.studySection p{font-size:24px}
+ .lineStudy blockquote{font-size:25px}
+}
+
+
+/* डेस्कटॉप स्क्रीनसाठी स्वतंत्र फॉन्ट वाढ — मोबाइलचे सध्याचे आकार कायम */
+@media(min-width:701px){
+ .brand{font-size:35px}
+ .back{font-size:26px}
+ .eyebrow{font-size:23px}
+ .hero h1{font-size:clamp(38px,calc(5vw + 10px),52px)}
+ .hero p{font-size:27px}
+ .intro h2{font-size:36px}
+ .intro p{font-size:29px}
+ .sectionTitle{font-size:33px}
+ .count{font-size:24px}
+ .numberBadge{font-size:27px}
+ .linkText strong{font-size:28px}
+ .linkText small{font-size:21px}
+ .arrow{font-size:30px}
+ .abhangCover span,.abhangCover small{font-size:20px}
+ .abhangCover strong{font-size:30px}
+ .number{font-size:24px}
+ .title{font-size:clamp(33px,calc(4vw + 10px),42px)}
+ .theme{font-size:25px}
+ .abhangBody h3,.meaning h3,.studySection h3{font-size:35px}
+ .meaning p,.studySection p{font-size:32px}
+ .verse{font-size:39px}
+ .wordList dt{font-size:31px}
+ .wordList dd{font-size:29px}
+ .lineStudy h4{font-size:29px}
+ .lineStudy blockquote{font-size:33px}
+ .source{font-size:26px}
+ .lessonPoint strong{font-size:30px}
+ .simpleQuote{font-size:32px}
+ .kirtanSteps li{font-size:29px}
+ .navBtn{font-size:24px}
+}
+
+/* Desktop reading-size update: increase all literature typography by 5px. Mobile sizing remains unchanged. */
+@media(min-width:651px){
+ body{font-size:23px}
+ h1{font-size:clamp(32px,calc(4vw + 5px),42px)!important}
+ h2{font-size:29px!important}
+ h3{font-size:26px!important}
+ h4{font-size:22px!important}
+ p,li{font-size:23px!important}
+ .brand{font-size:29px!important}
+ .meta{font-size:19px!important}
+ .kicker{font-size:19px}
+ .expanded-study h3,.study-card h3{font-size:26px!important}
+ .expanded-study h4,.study-card h4{font-size:22px!important}
+ .expanded-study p,.expanded-study li,.study-card p,.study-card li{font-size:23px!important}
+ .expanded-study blockquote,.study-card blockquote,blockquote{font-size:24px!important}
+ .back,.key,.note,.callout,.summary{font-size:23px}
+}
 </style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">संतश्रेष्ठ</a><a class="back" href="abhang-muktai.html">← मुक्ताई गाथा</a></div></header><section class="hero"><div class="eyebrow">॥ संत मुक्ताबाई अभंग गाथा ॥</div><h1>नामपर अभंग</h1><p>नामस्मरण • हरिभक्ती • आत्मविचार</p></section><main class="wrap"><section class="intro panel"><div class="kicker">॥ मुक्ताईंची अभंगवाणी ॥</div><h2 id="pageHeading">अभंगांचे क्रमवार वाचन</h2><p id="pageIntro">अभंगाचे नाव निवडा. प्रत्येक अभंग स्वतंत्र पानासारख्या स्वच्छ वाचनरचनेत, मूळ पाठ आणि भावार्थासह उघडेल.</p></section><section id="listing" class="panel collection">
 <h2 class="sectionTitle">नामपर अभंग — अभंग सूची <span class="count">७ अभंग उपलब्ध</span></h2>
 <div class="abhangList">
