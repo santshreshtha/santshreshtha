@@ -1,13 +1,13 @@
 {
   "request": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "city_id": null,
     "latitude": 17.83841,
     "longitude": 76.62331,
     "timezone": "Asia/Kolkata",
     "profile": "maharashtrian-smarta"
   },
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "location": {
     "latitude": 17.83841,
     "longitude": 76.62331,
@@ -34,11 +34,11 @@
   },
   "api_version": "0.3.0",
   "timezone_data_version": "2026f",
-  "generated_at": "2026-12-17T19:21:22Z",
+  "generated_at": "2026-12-18T19:22:18Z",
   "vara": {
-    "number": 6,
-    "id": "shukravara",
-    "name": "Shukravara"
+    "number": 7,
+    "id": "shanivara",
+    "name": "Shanivara"
   },
   "masa": {
     "amanta": {
@@ -73,20 +73,20 @@
   },
   "day_window": {
     "basis": "sunrise_to_next_sunrise",
-    "start": "2026-12-18T06:48:02+05:30",
-    "end": "2026-12-19T06:48:34+05:30"
+    "start": "2026-12-19T06:48:34+05:30",
+    "end": "2026-12-20T06:49:05+05:30"
   },
   "sun": {
     "sunrise": {
       "status": "occurs",
-      "time": "2026-12-18T06:48:02+05:30",
+      "time": "2026-12-19T06:48:34+05:30",
       "next_time": null,
       "reason": null,
       "moon_sun_separation_deg": null
     },
     "sunset": {
       "status": "occurs",
-      "time": "2026-12-18T17:51:55+05:30",
+      "time": "2026-12-19T17:52:22+05:30",
       "next_time": null,
       "reason": null,
       "moon_sun_separation_deg": null
@@ -95,37 +95,29 @@
   "moon": {
     "moonrise": {
       "status": "occurs",
-      "time": "2026-12-18T12:58:21+05:30",
+      "time": "2026-12-19T13:36:44+05:30",
       "next_time": null,
       "reason": null,
-      "moon_sun_separation_deg": 102.77
+      "moon_sun_separation_deg": 115.47
     },
     "moonset": {
       "status": "occurs",
-      "time": "2026-12-19T01:35:47+05:30",
+      "time": "2026-12-20T02:32:28+05:30",
       "next_time": null,
       "reason": null,
-      "moon_sun_separation_deg": 109.21
+      "moon_sun_separation_deg": 122.34
     }
   },
   "tithi": {
     "at_sunrise": {
-      "number": 9,
-      "id": "shukla-navami",
-      "name": "Navami",
+      "number": 10,
+      "id": "shukla-dashami",
+      "name": "Dashami",
       "paksha": "shukla",
-      "start": "2026-12-17T23:26:29+05:30",
-      "end": "2026-12-18T23:14:42+05:30"
+      "start": "2026-12-18T23:14:42+05:30",
+      "end": "2026-12-19T22:09:52+05:30"
     },
     "spans": [
-      {
-        "number": 9,
-        "id": "shukla-navami",
-        "name": "Navami",
-        "paksha": "shukla",
-        "start": "2026-12-17T23:26:29+05:30",
-        "end": "2026-12-18T23:14:42+05:30"
-      },
       {
         "number": 10,
         "id": "shukla-dashami",
@@ -133,28 +125,28 @@
         "paksha": "shukla",
         "start": "2026-12-18T23:14:42+05:30",
         "end": "2026-12-19T22:09:52+05:30"
+      },
+      {
+        "number": 11,
+        "id": "shukla-ekadashi",
+        "name": "Ekadashi",
+        "paksha": "shukla",
+        "start": "2026-12-19T22:09:52+05:30",
+        "end": "2026-12-20T20:15:05+05:30"
       }
     ],
     "unavailable_reason": null
   },
   "nakshatra": {
     "at_sunrise": {
-      "number": 26,
-      "id": "uttara-bhadrapada",
-      "name": "Uttara Bhadrapada",
+      "number": 27,
+      "id": "revati",
+      "name": "Revati",
       "paksha": null,
-      "start": "2026-12-17T15:30:55+05:30",
-      "end": "2026-12-18T16:10:22+05:30"
+      "start": "2026-12-18T16:10:22+05:30",
+      "end": "2026-12-19T15:58:13+05:30"
     },
     "spans": [
-      {
-        "number": 26,
-        "id": "uttara-bhadrapada",
-        "name": "Uttara Bhadrapada",
-        "paksha": null,
-        "start": "2026-12-17T15:30:55+05:30",
-        "end": "2026-12-18T16:10:22+05:30"
-      },
       {
         "number": 27,
         "id": "revati",
@@ -162,28 +154,28 @@
         "paksha": null,
         "start": "2026-12-18T16:10:22+05:30",
         "end": "2026-12-19T15:58:13+05:30"
+      },
+      {
+        "number": 1,
+        "id": "ashwini",
+        "name": "Ashwini",
+        "paksha": null,
+        "start": "2026-12-19T15:58:13+05:30",
+        "end": "2026-12-20T14:55:58+05:30"
       }
     ],
     "unavailable_reason": null
   },
   "yoga": {
     "at_sunrise": {
-      "number": 17,
-      "id": "vyatipata",
-      "name": "Vyatipata",
+      "number": 18,
+      "id": "variyan",
+      "name": "Variyan",
       "paksha": null,
-      "start": "2026-12-17T13:21:49+05:30",
-      "end": "2026-12-18T12:19:03+05:30"
+      "start": "2026-12-18T12:19:03+05:30",
+      "end": "2026-12-19T10:35:07+05:30"
     },
     "spans": [
-      {
-        "number": 17,
-        "id": "vyatipata",
-        "name": "Vyatipata",
-        "paksha": null,
-        "start": "2026-12-17T13:21:49+05:30",
-        "end": "2026-12-18T12:19:03+05:30"
-      },
       {
         "number": 18,
         "id": "variyan",
@@ -191,36 +183,28 @@
         "paksha": null,
         "start": "2026-12-18T12:19:03+05:30",
         "end": "2026-12-19T10:35:07+05:30"
+      },
+      {
+        "number": 19,
+        "id": "parigha",
+        "name": "Parigha",
+        "paksha": null,
+        "start": "2026-12-19T10:35:07+05:30",
+        "end": "2026-12-20T08:10:12+05:30"
       }
     ],
     "unavailable_reason": null
   },
   "karana": {
     "at_sunrise": {
-      "number": 17,
-      "id": "balava",
-      "name": "Balava",
+      "number": 19,
+      "id": "taitila",
+      "name": "Taitila",
       "paksha": null,
-      "start": "2026-12-17T23:26:29+05:30",
-      "end": "2026-12-18T11:27:15+05:30"
+      "start": "2026-12-18T23:14:42+05:30",
+      "end": "2026-12-19T10:48:49+05:30"
     },
     "spans": [
-      {
-        "number": 17,
-        "id": "balava",
-        "name": "Balava",
-        "paksha": null,
-        "start": "2026-12-17T23:26:29+05:30",
-        "end": "2026-12-18T11:27:15+05:30"
-      },
-      {
-        "number": 18,
-        "id": "kaulava",
-        "name": "Kaulava",
-        "paksha": null,
-        "start": "2026-12-18T11:27:15+05:30",
-        "end": "2026-12-18T23:14:42+05:30"
-      },
       {
         "number": 19,
         "id": "taitila",
@@ -228,6 +212,22 @@
         "paksha": null,
         "start": "2026-12-18T23:14:42+05:30",
         "end": "2026-12-19T10:48:49+05:30"
+      },
+      {
+        "number": 20,
+        "id": "garaja",
+        "name": "Garaja",
+        "paksha": null,
+        "start": "2026-12-19T10:48:49+05:30",
+        "end": "2026-12-19T22:09:52+05:30"
+      },
+      {
+        "number": 21,
+        "id": "vanija",
+        "name": "Vanija",
+        "paksha": null,
+        "start": "2026-12-19T22:09:52+05:30",
+        "end": "2026-12-20T09:18:23+05:30"
       }
     ],
     "unavailable_reason": null
@@ -270,6 +270,14 @@
         "paksha": null,
         "start": "2026-12-17T09:13:14+05:30",
         "end": "2026-12-19T15:58:13+05:30"
+      },
+      {
+        "number": 1,
+        "id": "mesha",
+        "name": "Mesha",
+        "paksha": null,
+        "start": "2026-12-19T15:58:13+05:30",
+        "end": "2026-12-21T18:36:15+05:30"
       }
     ],
     "unavailable_reason": null
@@ -296,17 +304,17 @@
     "unavailable_reason": null
   },
   "grahas": {
-    "at": "2026-12-18T06:48:02+05:30",
+    "at": "2026-12-19T06:48:34+05:30",
     "lunar_node": "mean",
     "grahas": [
       {
         "id": "surya",
         "name": "Surya",
         "english": "Sun",
-        "longitude": 241.8816517010109,
+        "longitude": 242.89966302715163,
         "rashi_number": 9,
         "rashi": "Dhanu",
-        "degree_in_rashi": 1.8816517010108953,
+        "degree_in_rashi": 2.8996630271516324,
         "nakshatra_number": 19,
         "nakshatra": "Mula",
         "pada": 1,
@@ -316,12 +324,12 @@
         "id": "chandra",
         "name": "Chandra",
         "english": "Moon",
-        "longitude": 341.5442576326731,
+        "longitude": 354.8100115592609,
         "rashi_number": 12,
         "rashi": "Meena",
-        "degree_in_rashi": 11.544257632673123,
-        "nakshatra_number": 26,
-        "nakshatra": "Uttara Bhadrapada",
+        "degree_in_rashi": 24.810011559260886,
+        "nakshatra_number": 27,
+        "nakshatra": "Revati",
         "pada": 3,
         "retrograde": false
       },
@@ -329,10 +337,10 @@
         "id": "mangal",
         "name": "Mangal",
         "english": "Mars",
-        "longitude": 133.05259561770708,
+        "longitude": 133.29791296007826,
         "rashi_number": 5,
         "rashi": "Simha",
-        "degree_in_rashi": 13.052595617707084,
+        "degree_in_rashi": 13.297912960078264,
         "nakshatra_number": 10,
         "nakshatra": "Magha",
         "pada": 4,
@@ -342,10 +350,10 @@
         "id": "budha",
         "name": "Budha",
         "english": "Mercury",
-        "longitude": 233.71886904474496,
+        "longitude": 235.27180448791813,
         "rashi_number": 8,
         "rashi": "Vrishchika",
-        "degree_in_rashi": 23.718869044744963,
+        "degree_in_rashi": 25.271804487918132,
         "nakshatra_number": 18,
         "nakshatra": "Jyeshtha",
         "pada": 3,
@@ -355,10 +363,10 @@
         "id": "guru",
         "name": "Guru",
         "english": "Jupiter",
-        "longitude": 122.746915031109,
+        "longitude": 122.72879813709275,
         "rashi_number": 5,
         "rashi": "Simha",
-        "degree_in_rashi": 2.7469150311089976,
+        "degree_in_rashi": 2.7287981370927525,
         "nakshatra_number": 10,
         "nakshatra": "Magha",
         "pada": 1,
@@ -368,23 +376,23 @@
         "id": "shukra",
         "name": "Shukra",
         "english": "Venus",
-        "longitude": 196.18347929590084,
+        "longitude": 197.05284892530526,
         "rashi_number": 7,
         "rashi": "Tula",
-        "degree_in_rashi": 16.18347929590084,
+        "degree_in_rashi": 17.052848925305256,
         "nakshatra_number": 15,
         "nakshatra": "Swati",
-        "pada": 3,
+        "pada": 4,
         "retrograde": false
       },
       {
         "id": "shani",
         "name": "Shani",
         "english": "Saturn",
-        "longitude": 343.74034794113106,
+        "longitude": 343.7541655644352,
         "rashi_number": 12,
         "rashi": "Meena",
-        "degree_in_rashi": 13.740347941131063,
+        "degree_in_rashi": 13.754165564435198,
         "nakshatra_number": 26,
         "nakshatra": "Uttara Bhadrapada",
         "pada": 4,
@@ -394,10 +402,10 @@
         "id": "rahu",
         "name": "Rahu",
         "english": "North node",
-        "longitude": 299.34584826272413,
+        "longitude": 299.29283675560737,
         "rashi_number": 10,
         "rashi": "Makara",
-        "degree_in_rashi": 29.345848262724132,
+        "degree_in_rashi": 29.292836755607368,
         "nakshatra_number": 23,
         "nakshatra": "Dhanishtha",
         "pada": 2,
@@ -407,10 +415,10 @@
         "id": "ketu",
         "name": "Ketu",
         "english": "South node",
-        "longitude": 119.34584826272413,
+        "longitude": 119.29283675560737,
         "rashi_number": 4,
         "rashi": "Karka",
-        "degree_in_rashi": 29.345848262724132,
+        "degree_in_rashi": 29.292836755607368,
         "nakshatra_number": 9,
         "nakshatra": "Ashlesha",
         "pada": 4,
@@ -420,31 +428,13 @@
   },
   "shubh_yogas": [
     {
-      "id": "amrit-siddhi",
-      "name": "Amrit Siddhi Yoga",
-      "how": "A particular Nakshatra on each weekday",
-      "note": null,
-      "special": true,
-      "start": "2026-12-18T16:10:22+05:30",
-      "end": "2026-12-19T06:48:34+05:30"
-    },
-    {
       "id": "ravi-yoga",
       "name": "Ravi Yoga",
       "how": "The Moon's Nakshatra is 4, 6, 9, 10, 13 or 20 counted from the Sun's",
       "note": null,
       "special": false,
-      "start": "2026-12-18T16:10:22+05:30",
-      "end": "2026-12-19T06:48:34+05:30"
-    },
-    {
-      "id": "sarvartha-siddhi",
-      "name": "Sarvartha Siddhi Yoga",
-      "how": "Particular Nakshatras on each weekday",
-      "note": null,
-      "special": false,
-      "start": "2026-12-18T16:10:22+05:30",
-      "end": "2026-12-19T06:48:34+05:30"
+      "start": "2026-12-19T06:48:34+05:30",
+      "end": "2026-12-20T06:49:05+05:30"
     }
   ],
   "shubh_rule_version": "2026.10.1",
@@ -453,8 +443,8 @@
       "id": "rahu_kalam",
       "name": "Rahu Kalam",
       "kind": "inauspicious",
-      "start": "2026-12-18T10:56:59+05:30",
-      "end": "2026-12-18T12:19:59+05:30",
+      "start": "2026-12-19T09:34:31+05:30",
+      "end": "2026-12-19T10:57:30+05:30",
       "applicable": true,
       "reason": null
     },
@@ -462,8 +452,8 @@
       "id": "yamaganda",
       "name": "Yamaganda",
       "kind": "inauspicious",
-      "start": "2026-12-18T15:05:57+05:30",
-      "end": "2026-12-18T16:28:56+05:30",
+      "start": "2026-12-19T13:43:27+05:30",
+      "end": "2026-12-19T15:06:25+05:30",
       "applicable": true,
       "reason": null
     },
@@ -471,8 +461,8 @@
       "id": "gulika_kalam",
       "name": "Gulika Kalam",
       "kind": "inauspicious",
-      "start": "2026-12-18T08:11:01+05:30",
-      "end": "2026-12-18T09:34:00+05:30",
+      "start": "2026-12-19T06:48:34+05:30",
+      "end": "2026-12-19T08:11:33+05:30",
       "applicable": true,
       "reason": null
     },
@@ -480,8 +470,8 @@
       "id": "abhijit_muhurta",
       "name": "Abhijit Muhurta",
       "kind": "auspicious",
-      "start": "2026-12-18T11:57:51+05:30",
-      "end": "2026-12-18T12:42:06+05:30",
+      "start": "2026-12-19T11:58:21+05:30",
+      "end": "2026-12-19T12:42:36+05:30",
       "applicable": true,
       "reason": null
     },
@@ -489,8 +479,8 @@
       "id": "brahma_muhurta",
       "name": "Brahma Muhurta",
       "kind": "auspicious",
-      "start": "2026-12-18T05:04:33+05:30",
-      "end": "2026-12-18T05:56:18+05:30",
+      "start": "2026-12-19T05:05:04+05:30",
+      "end": "2026-12-19T05:56:49+05:30",
       "applicable": true,
       "reason": null
     }
