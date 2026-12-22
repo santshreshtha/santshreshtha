@@ -539,6 +539,63 @@ footer{padding:28px 16px 30px;font-size:17px;line-height:1.8}
 
 .wrap{width:min(920px,calc(100% - 32px))}.detailCard{width:100%;max-width:920px}.studySection{margin-top:22px;padding:20px}.studySection h3{font-size:24px;line-height:1.5;padding:13px 16px}.studySection p,.meaning p{font-size:21px;line-height:1.9}.verse{font-size:27px;line-height:2;padding:24px}
 @media(max-width:700px){.wrap{width:calc(100% - 20px)}.detailCard{max-width:none}.detailHead{padding:14px;gap:12px}.detailHead>div:last-child{min-width:0}.detailHead .title{font-size:clamp(22px,5.8vw,28px);line-height:1.4}.detailHead .theme{font-size:15px;line-height:1.55}.abhangBody{padding:16px 12px 22px}.abhangBody h3,.studySection h3{font-size:21px;padding:12px}.verse{font-size:23px;line-height:1.9;padding:18px 12px}.studySection{padding:14px;margin-top:18px}.studySection p,.meaning p{font-size:19px;line-height:1.85}.wordList{grid-template-columns:1fr}.wordList dt{font-size:19px}.wordList dd{font-size:17px}.lineStudy blockquote{font-size:20px}.kirtanSteps li{font-size:18px}.detailNav{flex-wrap:wrap}.navBtn{font-size:15px;padding:10px 12px}}
+
+/* पाळणे अभंग — अंतिम दृश्य-सुसंगती व वाचनसुलभता */
+:root{--ink:#30251d;--green:#315846;--gold:#bd843c;--paper:#fffdf8}
+body{background:radial-gradient(ellipse at 50% 0%,#fff9eb 0,#f2ecdf 58%,#e9eee5 100%)}
+header{background:rgba(255,251,243,.96);box-shadow:0 3px 14px rgba(48,37,29,.05)}
+.hero{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.08),transparent 25%),linear-gradient(118deg,#153f35 0%,#315846 52%,#244a3b 100%);border-bottom:4px solid #bd843c;padding:36px 16px}
+.hero h1{letter-spacing:.2px;text-shadow:0 2px 10px rgba(0,0,0,.16)}
+.hero p{max-width:760px;margin:0 auto;line-height:1.7}
+main{padding-top:22px}
+.intro{border-color:#e3d3b5;box-shadow:0 8px 24px rgba(60,48,30,.06)}
+.intro .kicker{letter-spacing:.2px}
+.intro h2{line-height:1.5}
+.detailCard{box-shadow:0 12px 32px rgba(54,43,28,.08);border-color:#e6d8c1}
+.detailHead{background:linear-gradient(110deg,#f5ead5,#fffaf1 60%,#edf2e8);gap:18px}
+.abhangCover{box-shadow:0 5px 14px rgba(25,63,53,.18)}
+.abhangBody>h3{font-weight:700}
+.verse{box-shadow:inset 0 1px 0 rgba(255,255,255,.8);border-left-width:5px}
+.studySection{box-shadow:0 5px 15px rgba(54,43,28,.035)}
+.studySection h3{font-weight:700;letter-spacing:.1px}
+.lineStudy blockquote{font-weight:600}
+.wordList div{transition:border-color .18s ease,transform .18s ease}
+.wordList div:hover{border-color:#cdb98f;transform:translateY(-1px)}
+.lessonPoint{box-shadow:0 2px 8px rgba(54,43,28,.025)}
+.kirtanSteps li{border-color:#e8deca}
+.detailNav{padding-top:4px}
+.navBtn{box-shadow:0 3px 9px rgba(49,88,70,.13);transition:background .18s ease,transform .18s ease}
+.navBtn:hover{background:#244738;transform:translateY(-1px)}
+footer{background:linear-gradient(110deg,#173b32,#244a3b);border-top-color:#bd843c;line-height:1.9}
+.abhangLink{min-height:150px;justify-content:center;padding:18px 20px 22px;gap:12px}
+.abhangLink .numberBadge{width:42px;height:42px;flex-basis:42px;font-size:20px}
+.abhangLink .linkText strong{font-size:21px;line-height:1.5}
+.abhangLink .linkText small{font-size:16px;line-height:1.6}
+.abhangLink .arrow{font-size:22px}
+.abhangLink:focus-visible,.navBtn:focus-visible,.back:focus-visible{outline:3px solid #bd843c;outline-offset:3px}
+@media(max-width:700px){
+ .hero{padding:27px 14px}
+ .hero h1{font-size:clamp(30px,7vw,39px)}
+ .hero p{font-size:17px;line-height:1.65}
+ .intro{padding:17px 16px}
+ .intro h2{font-size:25px}
+ .intro p{font-size:17px;line-height:1.8}
+ .abhangLink{min-height:128px;padding:14px 13px 19px;gap:9px}
+ .abhangLink .numberBadge{width:38px;height:38px;flex-basis:38px;font-size:18px}
+ .abhangLink .linkText strong{font-size:19px}
+ .abhangLink .linkText small{font-size:14px;line-height:1.5}
+ .detailHead{padding:15px;gap:12px}
+ .studySection{box-shadow:0 3px 10px rgba(54,43,28,.025)}
+ .detailNav{gap:9px}
+}
+@media(max-width:420px){
+ .abhangList{grid-template-columns:1fr}
+ .abhangLink{min-height:112px;display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center}
+ .abhangLink .arrow{right:12px;bottom:9px}
+ .abhangLink .linkText{padding-right:18px}
+}
+@media(prefers-reduced-motion:reduce){.abhangLink,.navBtn,.wordList div{transition:none}}
+
 </style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">संतश्रेष्ठ</a><a class="back" href="abhang-muktai.html">← मुक्ताई गाथा</a></div></header><section class="hero"><div class="eyebrow">॥ संत मुक्ताबाई अभंग गाथा ॥</div><h1>पाळणे अभंग</h1><p>अंगाईचे रूपक • चांगदेव संवाद • आत्मज्ञान आणि शांती</p></section><main class="wrap"><section class="intro panel"><div class="kicker">॥ मुक्ताईंची पाळणागीते ॥</div><h2>चांगा जन्मला माध्यान्ह काळीं</h2><p>चांगदेवाचा आध्यात्मिक जन्म आणि मुक्ताईंचे मातृत्व</p></section><article class="detailCard" id="abhang-1"><div class="detailHead"><div class="abhangCover"><span>॥ राम कृष्ण हरी ॥</span><strong>मुक्ताई</strong><small>अभंग 1</small></div><div><div class="number">मुक्ताई गाथा • पाळणे अभंग</div><h2 class="title">चांगा जन्मला माध्यान्ह काळीं</h2><div class="theme">चांगदेवाचा आध्यात्मिक जन्म आणि मुक्ताईंचे मातृत्व</div></div></div><div class="abhangBody"><h3>मूळ अभंग</h3><div class="verse"><p>चांगा जन्मला माध्यान्ह काळीं ।</p><p>मायबापें दोन्ही नाहीसीं जालीं ॥१॥</p><p>मुळींच चांगा नाहींसा जाला ।</p><p>मुक्ताई म्हणे चांगया भलाभला ॥२॥</p><p>वटेश्वर चांगा मुळीं लागला ।</p><p>पोसणा घेतला मुक्ताईनें ॥३॥</p></div>
 <section class="studySection study-context"><h3>१. अभंगाचा संदर्भ आणि पार्श्वभूमी</h3><p>या पाळण्यात चांगदेवाच्या आध्यात्मिक परिवर्तनाचे चित्र आहे. ‘माध्यान्ह’ ही पूर्ण प्रकाशाची प्रतिमा मानल्यास अज्ञानाचा अंधार निवळून ज्ञानप्रकाश उगवण्याचा आशय उलगडतो. मुक्ताईंचे मातृत्व येथे मार्गदर्शकाच्या करुणेचे रूप घेते.</p></section>
 <section class="studySection study-simple"><h3>२. संपूर्ण अभंगाचा सोपा भावार्थ</h3><p>चांगदेवाच्या जीवनात ज्ञानाचा प्रकाश उगवला. जुन्या अज्ञानरूपी आधारांचा लोप झाला आणि त्यांचे जीवन नव्या आध्यात्मिक जाणिवेने बदलले. मुक्ताई त्यांना प्रेमाने स्वीकारून ज्ञानमार्गावर सांभाळतात.</p></section>
