@@ -485,6 +485,58 @@ footer{padding:28px 16px 30px;font-size:17px;line-height:1.8}
 .stutiVerse .stanzaLabel{display:block;margin:13px 0 4px;color:#98703b;font:600 14px "Hind Vadodara",sans-serif;letter-spacing:.3px}
 .stutiVerse p{margin-bottom:6px}
 @media(max-width:700px){.textualNote{font-size:15px;line-height:1.85}.stutiVerse .stanzaLabel{font-size:13px}}
+
+/* अंतिम प्रतिसादक्षम मांडणी — सर्व आधीच्या आकार-नियमांवर एकसंध नियंत्रण */
+.wrap{width:min(920px,calc(100% - 32px))}
+.detailCard{width:100%;max-width:920px}
+.detailHead{min-width:0}
+.detailHead>div:last-child{min-width:0}
+.detailHead .title{overflow-wrap:anywhere}
+.studySection{margin-top:22px;padding:20px}
+.studySection h3{font-size:24px;line-height:1.5;padding:13px 16px}
+.studySection p,.meaning p{font-size:21px;line-height:1.9}
+.verse{font-size:27px;line-height:2;padding:24px}
+.wordList dt{font-size:20px}
+.wordList dd{font-size:18px;line-height:1.75}
+.lineStudy h4{font-size:18px}
+.lineStudy blockquote{font-size:22px;line-height:1.8}
+.lessonPoint strong{font-size:20px}
+.kirtanSteps li{font-size:19px;line-height:1.75}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 20px)}
+ main{padding:16px 0 32px}
+ .detailCard{width:100%;max-width:none;border-radius:14px}
+ .detailHead{padding:14px;gap:12px}
+ .detailHead .title{font-size:clamp(22px,5.8vw,28px);line-height:1.4}
+ .detailHead .theme{font-size:15px;line-height:1.55}
+ .abhangBody{padding:16px 12px 22px}
+ .abhangBody h3,.meaning h3,.studySection h3{font-size:21px;line-height:1.5;padding:12px}
+ .verse{font-size:23px;line-height:1.9;padding:18px 12px}
+ .meaning{padding:14px;margin-top:18px}
+ .meaning p,.studySection p{font-size:19px;line-height:1.85}
+ .studySection{padding:14px;margin-top:18px}
+ .studySection h3{margin:-1px -1px 14px}
+ .wordList{grid-template-columns:1fr;gap:8px}
+ .wordList div{padding:12px}
+ .wordList dt{font-size:19px}
+ .wordList dd{font-size:17px;line-height:1.7}
+ .lineStudy{padding:14px 0}
+ .lineStudy h4{font-size:17px}
+ .lineStudy blockquote{font-size:20px;line-height:1.75;padding:12px}
+ .lessonPoint{padding:12px;margin:9px 0}
+ .lessonPoint strong{font-size:19px}
+ .kirtanSteps li{font-size:18px;line-height:1.75;padding:12px 12px 12px 46px}
+ .detailNav{flex-wrap:wrap}
+ .navBtn{font-size:15px;padding:10px 12px}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 16px)}
+ .detailHead{padding:12px;gap:9px}
+ .detailHead .theme{font-size:14px}
+ .verse{font-size:21px}
+ .meaning p,.studySection p{font-size:18px}
+}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">संतश्रेष्ठ</a><a class="back" href="abhang-muktai.html">← मुक्ताई गाथा</a></div></header>
 <section class="hero"><div class="eyebrow">॥ संत मुक्ताबाई अभंग गाथा ॥</div><h1>हळदीचे अभंग</h1><p>चांगा-वटेश्वर • शांतीचे मंगलरूप • आत्मज्ञानाचा विवाहसोहळा</p></section>
