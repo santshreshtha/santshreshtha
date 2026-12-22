@@ -24,14 +24,14 @@
 @media(max-width:390px){.abhangIndex{grid-template-columns:1fr}.abhangIndex a{min-height:46px}}
 
 /* स्वतंत्र अभंग कार्ड सूची — उपदेशपर विभागाच्या Master Design प्रमाणे */
-.abhangList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.abhangList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .abhangLink{position:relative;min-height:142px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:17px;background:linear-gradient(145deg,#fffdf8 0%,#f8f0df 100%);border:1px solid #e8d8bb;border-radius:15px;text-decoration:none;color:var(--ink);box-shadow:0 5px 15px #57351b08;transition:transform .18s,box-shadow .18s,border-color .18s}
 .abhangLink:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;border-radius:15px 0 0 15px;background:linear-gradient(#c9a46a,#789276)}
 .abhangLink:hover{transform:translateY(-3px);box-shadow:0 12px 24px #57351b14;border-color:#c9a46a}
 .numberBadge{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#557b5d,#315846);border:1.5px solid #dfbd78;color:#fff4d5;font:17px "Tiro Devanagari Marathi",serif}
 .linkText{display:block;width:100%;padding-right:12px}.linkText strong{display:block;font:18px/1.5 "Tiro Devanagari Marathi",serif;color:#47251a}.linkText small{display:block;color:#796d5c;margin-top:4px;font-size:14px;line-height:1.55}.arrow{position:absolute;right:14px;bottom:13px;color:#91642d;font-size:20px}
 .detailNav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}.navBtn{display:inline-block;padding:11px 16px;border-radius:25px;background:#315846;color:#fff8e9;text-decoration:none;font-weight:600}.navBtn.disabled{opacity:.35;pointer-events:none}
-@media(max-width:700px){.abhangList{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.abhangLink{min-height:136px;padding:13px 11px 17px;gap:8px}.numberBadge{width:34px;height:34px;flex-basis:34px;font-size:15px}.linkText strong{font-size:16px}.linkText small{font-size:12px}.arrow{right:10px;bottom:8px;font-size:18px}.detailNav{gap:8px}.navBtn{font-size:14px;padding:10px 12px}}
+@media(max-width:700px){.abhangList{grid-template-columns:1fr;gap:11px}.abhangLink{min-height:136px;padding:13px 11px 17px;gap:8px}.numberBadge{width:34px;height:34px;flex-basis:34px;font-size:15px}.linkText strong{font-size:16px}.linkText small{font-size:12px}.arrow{right:10px;bottom:8px;font-size:18px}.detailNav{gap:8px}.navBtn{font-size:14px;padding:10px 12px}}
 @media(max-width:390px){.abhangList{grid-template-columns:1fr}}
 
 /* कार्ड विभागाची मांडणी — उपदेशपर Master Design शी सुसंगत */
