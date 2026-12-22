@@ -373,6 +373,40 @@ footer{padding:28px 16px 30px;font-size:17px;line-height:1.8}
  }
  .kirtanSteps li:before{width:29px;height:29px;font-size:16px}
 }
+
+/* सातवा विभाग — स्वच्छ मूळ क्रमांक, मजकूरापासून स्वतंत्र */
+.kirtanSteps{
+ list-style:decimal outside;
+ counter-reset:none;
+ padding-left:42px;
+ margin:0;
+}
+.kirtanSteps li{
+ display:list-item;
+ counter-increment:none;
+ position:static;
+ padding:14px 16px;
+ margin:11px 0;
+ background:#fff;
+ border:1px solid #eadfc9;
+ border-radius:12px;
+ font-size:23px;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+}
+.kirtanSteps li::before{content:none!important;display:none!important}
+.kirtanSteps li::marker{
+ color:#8a642b;
+ font-size:19px;
+ font-weight:700;
+}
+@media(max-width:700px){
+ .kirtanSteps{padding-left:34px}
+ .kirtanSteps li{padding:12px 12px;font-size:21px;line-height:1.9}
+ .kirtanSteps li::marker{font-size:17px}
+}
+/* पानाच्या मध्ये नेव्हिगेशन पट्टी स्थिर/फ्लोटिंग राहू नये */
+.detailNav{position:static!important;z-index:auto!important}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">संतश्रेष्ठ</a><a class="back" href="abhang-muktai.html">← मुक्ताई गाथा</a></div></header>
 <section class="hero"><div class="eyebrow">॥ संत मुक्ताबाई अभंग गाथा ॥</div><h1>उबगले संसारा मजला</h1><p>सासुरवास अभंग २ • प्रपंचातील भेदभाव • अंतर्मुक्तीची विनवणी</p></section>
