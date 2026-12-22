@@ -407,6 +407,78 @@ footer{padding:28px 16px 30px;font-size:17px;line-height:1.8}
 }
 /* पानाच्या मध्ये नेव्हिगेशन पट्टी स्थिर/फ्लोटिंग राहू नये */
 .detailNav{position:static!important;z-index:auto!important}
+
+/* अभंग क्रमांकाचे चौकोनी वारकरी चिन्ह — मजकूर नीट बसण्यासाठी अंतिम आकार */
+.detailHead{align-items:center;gap:20px}
+.abhangCover{
+ flex:0 0 94px!important;
+ width:94px!important;
+ height:94px!important;
+ min-width:94px;
+ min-height:94px;
+ padding:8px 5px;
+ box-sizing:border-box;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ overflow:hidden;
+ text-align:center;
+ line-height:1.2;
+ border-radius:17px;
+}
+.abhangCover span{
+ display:block;
+ max-width:100%;
+ font-family:"Hind Vadodara",sans-serif;
+ font-size:10px!important;
+ line-height:1.35;
+ white-space:nowrap;
+ letter-spacing:0;
+}
+.abhangCover strong{
+ display:block;
+ font-family:"Tiro Devanagari Marathi",serif;
+ font-size:21px!important;
+ line-height:1.25;
+ white-space:nowrap;
+}
+.abhangCover small{
+ display:block;
+ font-family:"Hind Vadodara",sans-serif;
+ font-size:12px!important;
+ line-height:1.3;
+ white-space:nowrap;
+}
+@media(max-width:700px){
+ .detailHead{gap:13px;padding:17px;align-items:center}
+ .abhangCover{
+  flex:0 0 78px!important;
+  width:78px!important;
+  height:78px!important;
+  min-width:78px;
+  min-height:78px;
+  padding:6px 3px;
+  border-radius:14px;
+  gap:4px;
+ }
+ .abhangCover span{font-size:8px!important}
+ .abhangCover strong{font-size:18px!important}
+ .abhangCover small{font-size:11px!important}
+ .detailHead .title{font-size:clamp(21px,5.5vw,26px);line-height:1.4}
+ .detailHead .theme{font-size:13px;line-height:1.6}
+}
+@media(max-width:360px){
+ .detailHead{gap:10px;padding:13px}
+ .abhangCover{
+  flex-basis:70px!important;width:70px!important;height:70px!important;
+  min-width:70px;min-height:70px;
+ }
+ .abhangCover span{font-size:7px!important}
+ .abhangCover strong{font-size:16px!important}
+ .abhangCover small{font-size:10px!important}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">संतश्रेष्ठ</a><a class="back" href="abhang-muktai.html">← मुक्ताई गाथा</a></div></header>
 <section class="hero"><div class="eyebrow">॥ संत मुक्ताबाई अभंग गाथा ॥</div><h1>बाई मी जाते माहेराला</h1><p>सासुरवास अभंग १ • संसाररूपक • आत्मस्वरूपाची ओढ</p></section>
