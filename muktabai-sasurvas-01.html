@@ -328,6 +328,51 @@ footer{padding:28px 16px 30px;font-size:17px;line-height:1.8}
  .navBtn{text-align:center;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.abhangLink,.navBtn{transition:none}}
+
+/* सातवा विभाग — क्रमांक मजकुरावर न येता स्वतंत्र स्तंभात */
+.kirtanSteps{counter-reset:kstep;list-style:none;padding:0;margin:0}
+.kirtanSteps li{
+ counter-increment:kstep;
+ display:grid;
+ grid-template-columns:34px minmax(0,1fr);
+ align-items:start;
+ column-gap:13px;
+ padding:15px 16px;
+ margin:11px 0;
+ position:relative;
+ background:#fff;
+ border:1px solid #eadfc9;
+ border-radius:12px;
+ font-size:24px;
+ line-height:1.85;
+ overflow-wrap:anywhere;
+}
+.kirtanSteps li:before{
+ content:counter(kstep);
+ position:static;
+ display:grid;
+ place-items:center;
+ width:32px;
+ height:32px;
+ margin-top:2px;
+ border-radius:50%;
+ background:#8a642b;
+ color:#fff;
+ font-size:17px;
+ line-height:1;
+ font-weight:700;
+}
+.kirtanSteps li strong{display:inline}
+@media(max-width:700px){
+ .kirtanSteps li{
+  grid-template-columns:30px minmax(0,1fr);
+  column-gap:10px;
+  padding:13px 12px;
+  font-size:23px;
+  line-height:1.9;
+ }
+ .kirtanSteps li:before{width:29px;height:29px;font-size:16px}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">संतश्रेष्ठ</a><a class="back" href="abhang-muktai.html">← मुक्ताई गाथा</a></div></header>
 <section class="hero"><div class="eyebrow">॥ संत मुक्ताबाई अभंग गाथा ॥</div><h1>बाई मी जाते माहेराला</h1><p>सासुरवास अभंग १ • संसाररूपक • आत्मस्वरूपाची ओढ</p></section>
