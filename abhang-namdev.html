@@ -17,7 +17,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:linear-gradient(145deg,#edf0e6,#f6f0e2 55%,#e9eee5);color:var(--ink);font-family:"Hind Vadodara",sans-serif}
 a{color:inherit}
-.topbar{height:48px;background:#fffdf7;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1120px)/2));font-weight:600}
+.topbar{height:58px;background:#fffdf7ed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1120px)/2));font-weight:600;box-shadow:0 3px 12px #44351a08}
 .brand{font-family:"Tiro Devanagari Marathi",serif;color:#573021;text-decoration:none;font-size:20px}
 .toplink{border:1px solid #dfd0b1;border-radius:24px;padding:7px 15px;text-decoration:none;color:#65402b;font-size:14px}
 .hero{width:100%;overflow:hidden;background:#302016;border-bottom:4px solid var(--gold);line-height:0}
@@ -25,7 +25,7 @@ a{color:inherit}
 .wrap{width:min(1080px,92%);margin:auto}
 main{padding:24px 0 44px}
 .intro,.sourceNote,.categoryPanel,.selectionPanel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #40331a0b}
-.intro{padding:25px 28px;margin:0 auto 20px;border-left:4px solid var(--green2)}
+.intro{position:relative;padding:30px 34px;margin:0 auto 22px;border-left:5px solid var(--green2);overflow:hidden}.intro:after{content:"नाम";position:absolute;right:22px;top:8px;font:700 78px "Tiro Devanagari Marathi",serif;color:#3158460a;pointer-events:none}.intro>*{position:relative;z-index:1}
 .kicker{color:#8b6a36;font-size:13px;font-weight:700;letter-spacing:.02em}
 h1,h2,h3{font-family:"Tiro Devanagari Marathi",serif}
 h1{font-size:clamp(26px,3vw,38px);line-height:1.4;color:var(--green);margin:4px 0 8px}
@@ -34,28 +34,28 @@ h3{font-size:19px;color:#315744;margin:0 0 7px}
 p{line-height:1.9;color:#5d5a50;margin:9px 0}
 .introLead{font-size:17px}
 .notice{margin-top:14px;padding:13px 16px;background:#f7f1e3;border-left:4px solid var(--gold);border-radius:8px;color:#574b3a;line-height:1.85}
-.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 2px 14px}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 2px 16px}.sectionHead h2{padding-left:12px;border-left:4px solid var(--gold)}
 .sectionSub{font-size:14px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{display:block;text-decoration:none;background:linear-gradient(145deg,#fffdf8,#f7f1e4);border:1px solid #e5d9c1;border-left:4px solid #7e927b;border-radius:14px;padding:17px 17px 15px;min-height:148px;transition:transform .18s ease,box-shadow .18s ease}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;display:block;text-decoration:none;background:linear-gradient(145deg,#fffefa 0%,#f7f1e4 100%);border:1px solid #e5d9c1;border-left:4px solid #7e927b;border-radius:16px;padding:19px 19px 17px;min-height:164px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;box-shadow:0 5px 16px #243d2c08}
 .card:hover{transform:translateY(-2px);box-shadow:0 8px 18px #243d2c16}
-.card .num{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--green2);color:white;font-weight:700;margin-bottom:9px}
+.card .num{display:inline-grid;place-items:center;width:35px;height:35px;border-radius:50%;background:linear-gradient(145deg,#557b5d,#244c3c);border:1px solid #d9bd80;color:#fff8e7;font-weight:700;margin-bottom:11px;box-shadow:0 3px 8px #244c3c20}
 .card .count{font-size:12px;color:#94723d;margin-left:7px}
-.card p{font-size:14px;line-height:1.65;margin:5px 0 0}
+.card p{font-size:15px;line-height:1.75;margin:7px 0 0}
 .card .go{display:block;text-align:right;color:#8d6a34;font-size:13px;margin-top:6px}
-.selectionPanel{padding:22px 24px;margin-top:24px}
+.selectionPanel{padding:25px 26px;margin-top:28px}
 .selection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.sample{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fffdf8}
+.sample{border:1px solid var(--line);border-top:3px solid #6f8a70;border-radius:13px;padding:17px;background:linear-gradient(145deg,#fffefa,#f8f2e6)}
 .sample .tag{font-size:12px;color:#94723d;font-weight:700}
 .sample strong{display:block;color:#315744;font-family:"Tiro Devanagari Marathi",serif;font-size:17px;line-height:1.6;margin:6px 0}
 .sample a{font-size:13px;color:#315846}
-.sourceNote{padding:20px 24px;margin-top:20px}
+.sourceNote{padding:24px 27px;margin-top:22px}
 .sourceNote ul{padding-left:20px;line-height:1.9;color:#62594c}
 .sourceNote a{color:#285d49}
 footer{background:#193d31;color:#f5efdf;text-align:center;padding:25px 12px;border-top:4px solid var(--gold);line-height:1.8}
 footer strong{font-family:"Tiro Devanagari Marathi",serif;font-size:20px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.selection{grid-template-columns:1fr}.intro{padding:20px}.topbar{padding:0 16px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.card{min-height:0}.topbar{height:46px}.brand{font-size:18px}main{padding-top:16px}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.selection{grid-template-columns:1fr}.intro{padding:22px}.topbar{padding:0 16px}.card{min-height:150px;padding:15px}.card p{font-size:14px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr;gap:11px}.card{min-height:0;padding:16px 17px}.topbar{height:50px}.brand{font-size:18px}main{padding-top:15px}.intro{padding:20px 18px}.intro:after{font-size:58px;right:12px}.selectionPanel,.sourceNote{padding:19px 17px}.sectionHead{margin-top:25px}.sectionSub{font-size:12px}}
 </style>
 </head>
 <body>
@@ -63,13 +63,13 @@ footer strong{font-family:"Tiro Devanagari Marathi",serif;font-size:20px}
 <section class="hero" aria-label="संत नामदेव महाराज गाथा — संतश्रेष्ठ"><img src="assets/Namdevgatha-hero.png" alt="संत नामदेव महाराज गाथा — अभंग व भावार्थ" fetchpriority="high" decoding="async"></section>
 <main class="wrap">
 <section class="intro">
-<div class="kicker">॥ श्री विठ्ठलाय नमः ॥</div>
+<div class="kicker">॥ श्री विठ्ठलाय नमः ॥</div><div class="kicker" style="margin-top:5px;color:#6f8069">संतश्रेष्ठ · संतसाहित्य अभ्यासमाला</div>
 <h1>संत नामदेव महाराज यांचे अभंग</h1>
 <p class="introLead">नामभक्ती, विठ्ठलाशी जिव्हाळ्याचा संवाद, संतसंगती, आत्मचिंतन आणि लोकभाषेतील भक्तिप्रबोधन — या विविध अंगांनी नामदेव महाराजांची अभंगवाणी आपल्यासमोर उलगडते.</p>
 <div class="notice"><strong>संपादकीय भूमिका :</strong> नामदेवांच्या नावाने उपलब्ध असलेल्या सर्व रचना एकाच ऐतिहासिक लेखकाच्या आहेत असे गृहीत धरले जाणार नाही. वेगवेगळ्या गाथा-संपादनांत अभंगसंख्या व पाठभेद बदलतात. म्हणून प्रत्येक अभंगासाठी उपलब्ध ग्रंथसंदर्भ, आवृत्ती, अभंगक्रमांक आणि पर्यायी वाचन स्वतंत्रपणे नोंदवले जाईल. स्रोत निश्चित नसेल तर तो स्पष्टपणे “पूरक ऑनलाइन पाठ” म्हणून दर्शवला जाईल.</div>
 </section>
 
-<div class="sectionHead"><div><h2>गाथेचे विषयविभाग</h2><div class="sectionSub">स्रोतांमध्ये आढळणाऱ्या विषयशीर्षकांवर आधारित अभ्यासरचना</div></div><div class="sectionSub">११ प्रमुख विभाग</div></div>
+<div class="sectionHead"><div><h2>नामदेव गाथेचे विषयविभाग</h2><div class="sectionSub">अभंगांच्या आशयानुसार मांडलेली अभ्यासयात्रा</div></div><div class="sectionSub">११ अभ्यासविभाग</div></div>
 <section class="grid" aria-label="नामदेव गाथेचे विषयविभाग">
 <a class="card" href="https://www.santsahitya.in/namdev/naammahima/" target="_blank" rel="noopener"><span class="num">१</span><span class="count">ऑनलाइन सूची : १६३ अभंग</span><h3>नाममहिमा</h3><p>नामस्मरण, नामसंकीर्तन आणि भक्तिमार्गातील नामाचे स्थान.</p><span class="go">स्रोतपाठ पहा ↗</span></a>
 <a class="card" href="https://www.santsahitya.in/namdev/vitthache-abhang/" target="_blank" rel="noopener"><span class="num">२</span><span class="count">ऑनलाइन सूची : ५३ अभंग</span><h3>विठाचे अभंग</h3><p>विठ्ठलाशी सखा-भाव, संवाद आणि भक्ताच्या अंतःकरणातील जिव्हाळा.</p><span class="go">स्रोतपाठ पहा ↗</span></a>
