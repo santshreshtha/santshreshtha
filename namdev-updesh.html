@@ -491,7 +491,7 @@ function renderDetail(a){
  if(a.n>1){const prev=document.createElement("a");prev.href="namdev-updesh.html?abhang="+(a.n-1);prev.textContent="← मागील अभंग";bottom.append(prev);}
  if(a.n<abhangs.length){const next=document.createElement("a");next.href="namdev-updesh.html?abhang="+(a.n+1);next.className="primary";next.textContent="पुढील अभंग →";bottom.append(next);}
  wrap.append(bottom);
- const source=document.createElement("div");source.className="source-note";source.innerHTML='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051243/view" target="_blank" rel="noopener">अभंग १–२</a> · <a href="https://www.transliteral.org/pages/z140503051456/view" target="_blank" rel="noopener">अभंग ३–५</a> · TransLiteral Foundations (CC BY-NC-SA 4.0).';wrap.append(source);
+ const source=document.createElement("div");source.className="source-note";let sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051243/view" target="_blank" rel="noopener">अभंग १–२</a> · <a href="https://www.transliteral.org/pages/z140503051456/view" target="_blank" rel="noopener">अभंग ३–५</a>';if(a.n>=6&&a.n<=8)sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051606/view" target="_blank" rel="noopener">अभंग ६–८</a>';if(a.n>=9&&a.n<=11)sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051707/view" target="_blank" rel="noopener">अभंग ९–११</a>';source.innerHTML=sourceLinks+' · TransLiteral Foundations (CC BY-NC-SA 4.0).';wrap.append(source);
  content.replaceChildren(wrap);
 }
 if(selected>=1&&selected<=abhangs.length)renderDetail(abhangs[selected-1]);else renderIndex();
