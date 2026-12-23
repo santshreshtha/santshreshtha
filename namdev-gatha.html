@@ -17,7 +17,7 @@ a{color:#285d49}.brand{font:700 20px "Tiro Devanagari Marathi",serif;text-decora
 main{width:min(1000px,92%);margin:28px auto 50px}.intro,.topic{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 16px;box-shadow:0 6px 20px #40331a0b}
 h1,h2{font-family:"Tiro Devanagari Marathi",serif;color:var(--green)}h1{font-size:clamp(25px,4vw,36px);margin:4px 0 8px}h2{font-size:23px;margin:0 0 8px}
 p{line-height:1.85;color:#62594c}.status{background:#f7f1e3;border-left:4px solid var(--gold);padding:12px 15px;border-radius:8px}
-.topic{scroll-margin-top:15px}.topic summary{list-style:none;cursor:pointer;position:relative;padding:2px 34px 2px 0}.topic summary::-webkit-details-marker{display:none}.topic summary:after{content:"＋";position:absolute;right:2px;top:12px;color:var(--green);font-size:24px;font-weight:700}.topic[open] summary:after{content:"−"}.topic summary h2{margin:3px 0 0}.toggleHint{display:block;font-size:13px;color:#8b6a36;margin-top:5px}.topic-content{padding-top:14px}.meta{font-size:13px;color:#92703a;font-weight:700}
+.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.topic{scroll-margin-top:15px;margin:0;padding:18px 20px}.topic summary{list-style:none;cursor:pointer;position:relative;padding:2px 34px 2px 0}.topic summary::-webkit-details-marker{display:none}.topic summary:after{content:"＋";position:absolute;right:2px;top:12px;color:var(--green);font-size:24px;font-weight:700}.topic[open] summary:after{content:"−"}.topic summary h2{margin:3px 0 0}.toggleHint{display:block;font-size:13px;color:#8b6a36;margin-top:5px}.topic-content{padding-top:14px}.topic summary h2{font-size:21px}.topic summary:after{top:18px}.meta{font-size:13px;color:#92703a;font-weight:700}
 .topic-intro{margin:6px 0 14px}
 .abhang-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .abhang-card{background:#fffefa;border:1px solid #e7ddc8;border-left:4px solid #52745d;border-radius:12px;padding:16px;box-shadow:0 3px 12px #40331a08;min-width:0}
@@ -26,6 +26,7 @@ p{line-height:1.85;color:#62594c}.status{background:#f7f1e3;border-left:4px soli
 .card-meta{font-size:12px;color:#8b6a36;font-weight:700;margin-bottom:6px}
 .bhavarth{border-top:1px solid #eee4d2;margin-top:12px;padding-top:10px;color:#62594c}
 .pending{padding:13px;border:1px dashed #cbb98f;border-radius:10px;background:#fbf7ed;line-height:1.8}
+@media(max-width:760px){.topic-list{grid-template-columns:1fr;gap:11px}}
 @media(max-width:640px){main{width:94%;margin-top:16px}.intro,.topic{padding:16px}.abhang-grid{grid-template-columns:1fr;gap:10px}.abhang-card{padding:14px}}
 </style>
 </head>
@@ -37,6 +38,7 @@ p{line-height:1.85;color:#62594c}.status{background:#f7f1e3;border-left:4px soli
 <h1>संत नामदेव महाराजांची गाथा</h1>
 <p>संत नामदेव महाराजांच्या अभंगवाणीतील भक्ती, नामस्मरण, विठ्ठलप्रेम आणि जीवनबोध यांचा विभागनिहाय अभ्यास.</p>
 </section>
+<div class="topic-list">
 <details class="topic" id="aatmaswarupsthiti"><summary><span class="meta">विभाग 1 / २६</span><h2>आत्मस्वरूपस्थिति</h2><span class="toggleHint">विभाग उघडा / बंद करा</span></summary><div class="topic-content"><div class="pending"><strong>अभंग कार्ड रचना निश्चित:</strong> पाठ-पडताळणी पूर्ण झाल्यावर प्रत्येक अभंगासाठी स्वतंत्र कार्ड जोडले जाईल. सध्या अप्रमाणित किंवा रिकामे अभंग कार्ड दाखवलेले नाही.</div></div></details>
 <details class="topic" id="updesh"><summary><span class="meta">विभाग 2 / २६</span><h2>उपदेश</h2><span class="toggleHint">विभाग उघडा / बंद करा</span></summary><div class="topic-content"><div class="pending"><strong>अभंग कार्ड रचना निश्चित:</strong> पाठ-पडताळणी पूर्ण झाल्यावर प्रत्येक अभंगासाठी स्वतंत्र कार्ड जोडले जाईल. सध्या अप्रमाणित किंवा रिकामे अभंग कार्ड दाखवलेले नाही.</div></div></details>
 <details class="topic" id="updesh-2"><summary><span class="meta">विभाग 3 / २६</span><h2>उपदेश २</h2><span class="toggleHint">विभाग उघडा / बंद करा</span></summary><div class="topic-content"><div class="pending"><strong>अभंग कार्ड रचना निश्चित:</strong> पाठ-पडताळणी पूर्ण झाल्यावर प्रत्येक अभंगासाठी स्वतंत्र कार्ड जोडले जाईल. सध्या अप्रमाणित किंवा रिकामे अभंग कार्ड दाखवलेले नाही.</div></div></details>
@@ -63,6 +65,7 @@ p{line-height:1.85;color:#62594c}.status{background:#f7f1e3;border-left:4px soli
 <details class="topic" id="shrikrushnlila"><summary><span class="meta">विभाग 24 / २६</span><h2>श्रीकृष्णलीला</h2><span class="toggleHint">विभाग उघडा / बंद करा</span></summary><div class="topic-content"><div class="pending"><strong>अभंग कार्ड रचना निश्चित:</strong> पाठ-पडताळणी पूर्ण झाल्यावर प्रत्येक अभंगासाठी स्वतंत्र कार्ड जोडले जाईल. सध्या अप्रमाणित किंवा रिकामे अभंग कार्ड दाखवलेले नाही.</div></div></details>
 <details class="topic" id="naamsankirtan-mahatmya"><summary><span class="meta">विभाग 25 / २६</span><h2>नामसंकीर्तन माहात्म्य</h2><span class="toggleHint">विभाग उघडा / बंद करा</span></summary><div class="topic-content"><div class="pending"><strong>अभंग कार्ड रचना निश्चित:</strong> पाठ-पडताळणी पूर्ण झाल्यावर प्रत्येक अभंगासाठी स्वतंत्र कार्ड जोडले जाईल. सध्या अप्रमाणित किंवा रिकामे अभंग कार्ड दाखवलेले नाही.</div></div></details>
 <details class="topic" id="shrinamdev-charitra"><summary><span class="meta">विभाग 26 / २६</span><h2>श्रीनामदेव चरित्र</h2><span class="toggleHint">विभाग उघडा / बंद करा</span></summary><div class="topic-content"><div class="pending"><strong>अभंग कार्ड रचना निश्चित:</strong> पाठ-पडताळणी पूर्ण झाल्यावर प्रत्येक अभंगासाठी स्वतंत्र कार्ड जोडले जाईल. सध्या अप्रमाणित किंवा रिकामे अभंग कार्ड दाखवलेले नाही.</div></div></details>
+</div>
 </main>
 </body>
 </html>
