@@ -489,12 +489,12 @@ const selected=Number(params.get("abhang")||0);
 const content=document.getElementById("content");
 const title=document.getElementById("title");
 function renderIndex(){
- title.textContent="संसारिकांस उपदेश — ५ अभंग";
+ title.textContent="संसारिकांस उपदेश — १४ अभंग";
  const intro=document.createElement("div");intro.className="pending";
- intro.innerHTML="<strong>या पहिल्या टप्प्यात ५ अभंग समाविष्ट आहेत.</strong><p>खालील कार्ड निवडा. प्रत्येक कार्ड उघडल्यावर मूळ अभंग, शब्दार्थ, ओळीवार भावार्थ आणि सविस्तर आठ भागांचा अभ्यास स्वतंत्रपणे उघडेल.</p>";
+ intro.innerHTML="<strong>या विभागात अभंग १ ते १४ समाविष्ट आहेत.</strong><p>खालील कार्ड निवडा. प्रत्येक कार्ड उघडल्यावर मूळ अभंग, शब्दार्थ, ओळीवार भावार्थ आणि सविस्तर आठ भागांचा अभ्यास स्वतंत्रपणे उघडेल.</p>";
  const grid=document.createElement("div");grid.className="abhang-index";
  abhangs.forEach(a=>{const link=document.createElement("a");link.className="abhang-index-card";link.href="namdev-updesh.html?abhang="+a.n;
- const m=document.createElement("span");m.className="card-meta";m.textContent="अभंग क्रमांक "+a.n+" / ५";
+ const m=document.createElement("span");m.className="card-meta";m.textContent="अभंग क्रमांक "+a.n+" / १४";
  const h=document.createElement("h3");h.textContent=a.title;
  const p=document.createElement("p");p.className="abhang-preview";p.textContent=a.poem.split("\n").slice(0,2).join(" ");
  const r=document.createElement("span");r.className="read-link";r.textContent="सविस्तर वाचा →";
@@ -506,7 +506,7 @@ function renderDetail(a){
  const wrap=document.createElement("div");wrap.className="abhang-detail-wrap";
  const nav=document.createElement("div");nav.className="abhang-page-nav";
  const back=document.createElement("a");back.href="namdev-updesh.html";back.textContent="← सर्व अभंगांकडे परत";
- const count=document.createElement("span");count.className="meta";count.textContent="अभंग "+a.n+" / ५";
+ const count=document.createElement("span");count.className="meta";count.textContent="अभंग "+a.n+" / १४";
  nav.append(back,count);wrap.append(nav);
  const card=document.createElement("article");card.className="abhang-card";
  const meta=document.createElement("span");meta.className="card-meta";meta.textContent="संसारिकांस उपदेश · अभंग "+a.n;
@@ -522,7 +522,7 @@ function renderDetail(a){
  if(a.n>1){const prev=document.createElement("a");prev.href="namdev-updesh.html?abhang="+(a.n-1);prev.textContent="← मागील अभंग";bottom.append(prev);}
  if(a.n<abhangs.length){const next=document.createElement("a");next.href="namdev-updesh.html?abhang="+(a.n+1);next.className="primary";next.textContent="पुढील अभंग →";bottom.append(next);}
  wrap.append(bottom);
- const source=document.createElement("div");source.className="source-note";let sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051243/view" target="_blank" rel="noopener">अभंग १–२</a> · <a href="https://www.transliteral.org/pages/z140503051456/view" target="_blank" rel="noopener">अभंग ३–५</a>';if(a.n>=6&&a.n<=8)sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051606/view" target="_blank" rel="noopener">अभंग ६–८</a>';if(a.n>=9&&a.n<=11)sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051707/view" target="_blank" rel="noopener">अभंग ९–११</a>';if(a.n>=12&&a.n<=14)sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051757/view" target="_blank" rel="noopener">अभंग १२–१४</a>';source.innerHTML=sourceLinks+' · TransLiteral Foundations (CC BY-NC-SA 4.0). अभंग १२–१४ मध्ये “नामा” अशी मुद्रा असल्याने त्यांचे लेखकत्व स्वतंत्र चिकित्सक पडताळणीशिवाय निश्चित मानू नये.';wrap.append(source);
+ const source=document.createElement("div");source.className="source-note";let sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051243/view" target="_blank" rel="noopener">अभंग १–२</a> · <a href="https://www.transliteral.org/pages/z140503051456/view" target="_blank" rel="noopener">अभंग ३–५</a>';if(a.n>=6&&a.n<=8)sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051606/view" target="_blank" rel="noopener">अभंग ६–८</a>';if(a.n>=9&&a.n<=11)sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051707/view" target="_blank" rel="noopener">अभंग ९–११</a>';if(a.n>=12&&a.n<=14)sourceLinks='<strong>मूळ ऑनलाइन पाठ:</strong> <a href="https://www.transliteral.org/pages/z140503051757/view" target="_blank" rel="noopener">अभंग १२–१४</a>';source.innerHTML=sourceLinks+' · TransLiteral Foundations. मूळ पाठातील जुनी शब्दरूपे उपलब्ध वाचनाप्रमाणे ठेवली आहेत. या पानावरील पाठरूपांतर व भावार्थ CC BY-NC-SA 4.0 अटींनुसार श्रेयासह आणि त्याच परवान्याखाली वितरित केले आहेत. “नामा” नाममुद्रा एकटी लेखकत्वाचा निर्णायक पुरावा नाही; मुद्रित/हस्तलिखित पाठतुलना होईपर्यंत लेखकत्व अंतिम मानू नये.';wrap.append(source);
  content.replaceChildren(wrap);
 }
 if(selected>=1&&selected<=abhangs.length)renderDetail(abhangs[selected-1]);else renderIndex();
