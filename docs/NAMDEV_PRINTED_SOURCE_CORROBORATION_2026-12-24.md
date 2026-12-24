@@ -149,7 +149,7 @@ Internet Archive वरील `sant-namdev-gatha` नोंदीत “Sant Nam
 संदर्भ:
 - N.V. Satara पुस्तक-सूची: https://nvsatara.org/books.php?+page_no=13&subject=धार्मिक.&submit=1
 - पर्यायी सूची पान: https://nvsatara.org/books.php?+page_no=25&subject=धार्मिक.&submit=1
-- संशोधन लेखातील २००८ पृष्ठसंदर्भ: https://oldror.lbp.world/UploadedData/2_sambhaji%20jadav (लेखाच्या PDF मधील संदर्भसूची; वेब नोंदेत पूर्ण PDF फाइल नाव स्वतंत्रपणे पडताळणे बाकी)
+- संशोधन लेखातील २००८ पृष्ठसंदर्भ: https://oldror.lbp.world/UploadedData/2_sambhaji%20jadav.pdf (लेखाच्या PDF मधील संदर्भसूची)
 - एम.ए. अभ्यासक्रम प्रत: https://www.svcdraja.org/pdf/syllabus/M.A_Marathi_Sem_III_IV.pdf
 - SGBAU अभ्यासक्रम प्रत: https://sgbau.ac.in/Syllabus-Curriculum%28CBCS%292022-23/सीबीसीएस%20२०२२%20एम.%20ए.%20(मराठी)%20सत्र%203-%204%20अभ्यासक्रम%20दि.%2012%20ऑगस्ट%2023.pdf
 
