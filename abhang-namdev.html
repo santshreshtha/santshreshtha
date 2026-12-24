@@ -56,6 +56,25 @@ footer{background:#193d31;color:#f5efdf;text-align:center;padding:25px 12px;bord
 footer strong{font-family:"Tiro Devanagari Marathi",serif;font-size:20px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.selection{grid-template-columns:1fr}.intro{padding:22px}.topbar{padding:0 16px}.card{min-height:150px;padding:15px}.card p{font-size:14px}}
 @media(max-width:480px){.grid{grid-template-columns:1fr;gap:11px}.card{min-height:0;padding:16px 17px}.topbar{height:50px}.brand{font-size:18px}main{padding-top:15px}.intro{padding:20px 18px}.intro:after{font-size:58px;right:12px}.selectionPanel,.sourceNote{padding:19px 17px}.sectionHead{margin-top:25px}.sectionSub{font-size:12px}}
+
+/* सर्व विषयविभागांची मुख्य कार्ड-सूची */
+.topic-overview{margin:28px 0 24px;padding:clamp(20px,3vw,30px);background:linear-gradient(145deg,#fffdf7,#f5efdf);border:1px solid #dfd0ae;border-left:5px solid #315b45;border-radius:18px;box-shadow:0 8px 24px #40331a0b}
+.topic-overview-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+.topic-overview-head h2{margin:4px 0 6px}.topic-overview-head p{margin:0;max-width:700px}
+.topic-total{flex:none;background:#244c3c;color:#fff8e8;border:1px solid #c9a96b;border-radius:30px;padding:9px 15px;font-weight:700;font-size:14px}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.topic-card{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:142px;padding:15px 16px;background:#fffefa;border:1px solid #e6dcc8;border-left:4px solid #648767;border-radius:13px;text-decoration:none;color:#30261d;box-shadow:0 4px 13px #344c3009;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.topic-card:hover{transform:translateY(-2px);border-color:#c4ad7c;box-shadow:0 8px 18px #344c3015}
+.topic-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#92703a;font-size:13px}.topic-card-top small{color:#52745d;font-size:12px;font-weight:700}
+.topic-card strong{font:600 19px/1.55 "Tiro Devanagari Marathi",serif;color:#244c3c}
+.topic-status{font-size:13px;color:#76644d;line-height:1.55}.topic-open{margin-top:auto;text-align:right;font-size:12px;font-weight:700;color:#8d6a34}
+.topic-card.moved{border-left-color:#b18a4b}.topic-card.partial{border-left-color:#a9824a}.topic-card.ready{border-left-color:#527b60}
+.topic-footnote{margin:16px 0 0;padding:11px 14px;border-radius:9px;background:#f4efdf;color:#675a45;font-size:13px}
+.topic-card:focus-visible{outline:3px solid #bd9655;outline-offset:3px}
+/* Hero asset unchanged; crop its embedded empty lower area in the display only */
+.hero img{height:clamp(150px,19vw,230px);max-height:230px;object-fit:cover;object-position:center top}
+@media(max-width:800px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.topic-overview-head{display:block}.topic-total{display:inline-block;margin-top:12px}.topic-grid{grid-template-columns:1fr;gap:10px}.topic-card{min-height:0;padding:14px}.topic-card strong{font-size:18px}.hero img{height:150px}}
 </style>
 </head>
 <body>
@@ -69,6 +88,33 @@ footer strong{font-family:"Tiro Devanagari Marathi",serif;font-size:20px}
 </section>
 
 <div class="notice"><strong>संपादकीय स्पष्टता:</strong> नामदेव गाथेच्या संकलनात इतर संतांच्या रचनांची मिसळ झाल्याचे स्रोतांवरून दिसते. म्हणून फक्त विभागाचे नाव किंवा “नामा म्हणे” या नाममुद्रेवरून लेखकत्व निश्चित केलेले नाही. संपूर्ण पाठतुलना व मुद्रित/हस्तलिखित पडताळणी झाल्याशिवाय कोणताही अभंग नामदेव महाराजांच्या नावाने अंतिम केला जाणार नाही.</div>
+<section class="topic-overview" id="namdev-topics" aria-labelledby="topics-title">
+<div class="topic-overview-head"><div><span class="dhruv-kicker">नामदेव गाथा · सर्व विषयविभाग</span><h2 id="topics-title">सर्व विभाग एकाच ठिकाणी</h2><p>विभाग निवडा. उपलब्ध अभंगकार्डे स्वतंत्रपणे उघडतील; ज्या संचांचे लेखकत्व किंवा पाठपडताळणी सुरू आहे, त्यांची स्थिती स्पष्ट दिली आहे.</p></div><span class="topic-total">२१ विषयविभाग</span></div>
+<div class="topic-grid">
+<a class="topic-card moved" href="namdev-vishay.html?topic=updesh"><span class="topic-card-top"><b>विभाग 1</b><small>३० अभंग</small></span><strong>उपदेश</strong><span class="topic-status">जनाबाई गाथेत वर्गीकृत</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=aatmsukh"><span class="topic-card-top"><b>विभाग 2</b><small>२७३ अभंग</small></span><strong>आत्मसुख</strong><span class="topic-status">लेखकत्व पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=bhaktavatsalta"><span class="topic-card-top"><b>विभाग 3</b><small>१०८ + ७७ अभंग</small></span><strong>भक्तवत्सलता</strong><span class="topic-status">दोन स्वतंत्र संच; पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card ready" href="#dhruvcharitra"><span class="topic-card-top"><b>विभाग 4</b><small>३३ अभंग</small></span><strong>ध्रुवचरित्र</strong><span class="topic-status">३३ स्वतंत्र अभंगकार्ड उपलब्ध</span><span class="topic-open">खालील ३३ अभंगकार्डे पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=naammahima"><span class="topic-card-top"><b>विभाग 5</b><small>१६३ अभंग</small></span><strong>नाममहिमा</strong><span class="topic-status">लेखकत्व व पाठतुलना सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=pandharimahatmya"><span class="topic-card-top"><b>विभाग 6</b><small>५३ अभंग</small></span><strong>पंढरीमाहात्म्य</strong><span class="topic-status">लेखकत्व पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=pouranik-charitre"><span class="topic-card-top"><b>विभाग 7</b><small>१५ अभंग</small></span><strong>पौराणिक चरित्रे</strong><span class="topic-status">लेखकत्व पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=shrirammahatmya"><span class="topic-card-top"><b>विभाग 8</b><small>२६ अभंग</small></span><strong>श्रीराममाहात्म्य</strong><span class="topic-status">लेखकत्व पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=rupake"><span class="topic-card-top"><b>विभाग 9</b><small>संख्या पडताळणी बाकी</small></span><strong>रूपके</strong><span class="topic-status">अभंगनिहाय तपासणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=santmahima"><span class="topic-card-top"><b>विभाग 10</b><small>४४ अभंग</small></span><strong>संतमहिमा</strong><span class="topic-status">लेखकत्व पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=santcharitre"><span class="topic-card-top"><b>विभाग 11</b><small>संख्या पडताळणी बाकी</small></span><strong>संतचरित्रे</strong><span class="topic-status">अभंगनिहाय तपासणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=shivratrmahatmya"><span class="topic-card-top"><b>विभाग 12</b><small>५५ अभंग</small></span><strong>शिवरात्रमाहात्म्य</strong><span class="topic-status">लेखकत्व पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=sudamcharitra"><span class="topic-card-top"><b>विभाग 13</b><small>२८ अभंग</small></span><strong>सुदामचरित्र</strong><span class="topic-status">लेखकत्व पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=tirthawali"><span class="topic-card-top"><b>विभाग 14</b><small>६२ अभंग</small></span><strong>तीर्थावळी</strong><span class="topic-status">पाठ व लेखकत्व पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card partial" href="namdev-vishay.html?topic=shrivitthalmahatmya"><span class="topic-card-top"><b>विभाग 15</b><small>८७ अभंग</small></span><strong>श्रीविठ्ठलमाहात्म्य</strong><span class="topic-status">८१–८६ जनाबाई पाठाशी जुळतात</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card partial" href="namdev-vishay.html?topic=gavlan"><span class="topic-card-top"><b>विभाग 16</b><small>३४ अभंग</small></span><strong>गवळण</strong><span class="topic-status">५–६ विष्णुदास नामा नाममुद्रा</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card partial" href="namdev-vishay.html?topic=dronparva-katha"><span class="topic-card-top"><b>विभाग 17</b><small>२८२ अभंग</small></span><strong>द्रोणपर्व कथा</strong><span class="topic-status">२८२ विष्णुदास नामा नाममुद्रा</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card review" href="namdev-vishay.html?topic=balkrida"><span class="topic-card-top"><b>विभाग 18</b><small>१८३ अभंग</small></span><strong>बालक्रीडा</strong><span class="topic-status">लेखकत्व पडताळणी सुरू</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card partial" href="namdev-vishay.html?topic=shrikrushnlila"><span class="topic-card-top"><b>विभाग 19</b><small>५४ अभंग</small></span><strong>श्रीकृष्णलीला</strong><span class="topic-status">४४ विष्णुदास नामा नाममुद्रा</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card moved" href="namdev-vishay.html?topic=naamsankirtan-mahatmya"><span class="topic-card-top"><b>विभाग 20</b><small>१५ अभंग</small></span><strong>नामसंकीर्तन माहात्म्य</strong><span class="topic-status">जनाबाई गाथेत वर्गीकृत</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+<a class="topic-card partial" href="namdev-vishay.html?topic=shrinamdev-charitra"><span class="topic-card-top"><b>विभाग 21</b><small>१५० अभंग</small></span><strong>श्रीनामदेव चरित्र</strong><span class="topic-status">७ विष्णुदास नामा नाममुद्रा</span><span class="topic-open">विभागाची नोंद व स्रोत पहा →</span></a>
+</div>
+<p class="topic-footnote">टीप: विभागाच्या मूळ ऑनलाइन सूचीतील अभंगसंख्या ही लेखकत्व सिद्ध झाल्याचे प्रमाण नाही. स्थलांतरित किंवा अनिश्चित पाठांना नामदेव महाराजांचे अभंग म्हणून दाखवलेले नाही.</p>
+</section>
 <section class="dhruv-section" id="dhruvcharitra" aria-labelledby="dhruv-title">
 <div class="dhruv-heading"><div><span class="dhruv-kicker">नामदेव गाथा · विशेष अभंगसंच</span><h2 id="dhruv-title">ध्रुवचरित्र — ३३ अभंग</h2><p>प्रत्येक अभंगाचे स्वतंत्र कार्ड निवडा. क्लिक केल्यावर त्या अभंगाचे स्वतंत्र वाचन-पान उघडेल; मध्ये वेगळे सूची-पान उघडावे लागणार नाही.</p></div><span class="dhruv-total">एकूण ३३ अभंग</span></div>
 <div class="dhruv-tools"><label for="dhruvSearch">अभंग शोधा</label><input id="dhruvSearch" type="search" placeholder="क्रमांक, पहिली ओळ किंवा विषय शोधा…"></div>
