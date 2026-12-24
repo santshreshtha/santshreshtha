@@ -1,0 +1,449 @@
+<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244c3c"><title>नामदेव गाथा विषयविभाग | संतश्रेष्ठ</title><link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet"><style>
+:root{--green:#244c3c;--green-soft:#eaf1e9;--gold:#bd9655;--paper:#fffdf7;--ink:#2c2118;--line:#e5d8bd;--muted:#6d6253}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,#edf0e6 0%,#f6f0e2 100%);color:var(--ink);font-family:"Hind Vadodara",sans-serif}
+header{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:13px max(18px,calc((100% - 1040px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px}
+a{color:#285d49}
+.brand{font:700 20px "Tiro Devanagari Marathi",serif;text-decoration:none;color:#573021}
+header>a:last-child{font-size:15px;font-weight:600;text-decoration:none}
+main{width:min(1040px,94%);margin:24px auto 56px}
+.back{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;text-decoration:none;font-weight:600;background:#fffdf7;border:1px solid var(--line);border-radius:30px;padding:9px 15px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px);box-shadow:0 10px 30px #40331a0d}
+h1,h2{font-family:"Tiro Devanagari Marathi",serif;color:var(--green)}
+h1{font-size:clamp(29px,4vw,40px);line-height:1.35;margin:7px 0 16px}
+h2{font-size:clamp(22px,2.5vw,27px);line-height:1.45}
+.meta{font-size:14px;color:#8b6a36;font-weight:700;letter-spacing:.1px}
+.notice{background:linear-gradient(135deg,#f8f2e4,#f4eedf);border:1px solid #eadfc9;border-left:5px solid var(--gold);padding:15px 18px;border-radius:12px;margin:18px 0;color:#514737;line-height:1.85;font-size:16px}
+.content{font-size:19px;line-height:2;color:#40392f}
+.content>h2{margin:30px 0 16px;padding:0 0 10px;border-bottom:2px solid #e8dfce}
+.content p,.content li{line-height:2}
+.content a{color:inherit;text-decoration:none}.content a.abhang-index-card{pointer-events:auto;cursor:pointer}
+.pending{padding:16px 18px;border:1px solid #e9dfcb;border-left:4px solid #b89a61;border-radius:12px;background:#faf6ec;line-height:1.9;color:#514737}
+.content .pending+.pending{margin-top:12px}
+.abhang-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:stretch}
+.abhang-card{background:#fffefa;border:1px solid #e6dcc8;border-top:4px solid #52745d;border-radius:15px;padding:20px;box-shadow:0 5px 18px #40331a0a;min-width:0;display:flex;flex-direction:column}
+.abhang-card h3{font-family:"Tiro Devanagari Marathi",serif;color:#244c3c;font-size:22px;line-height:1.5;margin:2px 0 12px}
+.abhang-card p{white-space:pre-line;margin:8px 0;color:#40392f;line-height:2;font-size:18px}
+.card-meta{display:inline-block;align-self:flex-start;font-size:13px;color:#785b2d;font-weight:700;background:#f5efdf;border-radius:20px;padding:5px 11px;margin-bottom:8px}
+.abhang-text{font-family:"Tiro Devanagari Marathi","Hind Vadodara",serif;font-size:19px!important;line-height:2.05!important;color:#30291f!important}
+.bhavarth{border-top:1px solid #e9dfcf;margin-top:16px;padding:14px 15px 4px;background:#f8f5ed;border-radius:10px;color:#514737}
+.bhavarth strong{display:block;color:#244c3c;font-size:17px;margin-bottom:4px}
+.bhavarth p{font-size:17px;line-height:1.95;margin:5px 0 10px}
+@media(max-width:760px){main{width:94%;margin-top:16px}.abhang-grid{grid-template-columns:1fr;gap:14px}.panel{padding:20px}.abhang-card{padding:18px}.abhang-card h3{font-size:23px}.abhang-text{font-size:20px!important}.abhang-card p{font-size:18px}.bhavarth p{font-size:18px}}
+@media(max-width:440px){header{padding:11px 14px}header>a:last-child{font-size:13px}main{width:95%}.panel{padding:16px;border-radius:15px}.notice{padding:13px 14px;font-size:15px}.content{font-size:18px}.abhang-card{padding:15px}.abhang-text{font-size:19px!important}}
+
+/* Focused reading controls for the 28-abhang section */
+.abhang-tools{margin:20px 0 22px;padding:16px 18px;border:1px solid #e6dcc8;border-radius:14px;background:#f8f5ec}
+.abhang-tools-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.abhang-tools-title{font-weight:700;color:#244c3c;font-size:18px}
+.abhang-tools-count{font-size:14px;color:#79633d}
+.abhang-jump{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.abhang-jump a{display:flex;align-items:center;justify-content:center;min-height:38px;border:1px solid #dfd3ba;border-radius:9px;background:#fffdf7;color:#244c3c;text-decoration:none;font-weight:700;font-size:15px}
+.abhang-jump a:hover,.abhang-jump a:focus{background:#eaf1e9;border-color:#52745d;outline:2px solid transparent}
+.abhang-toggle-all{border:1px solid #52745d;border-radius:22px;background:#244c3c;color:#fffdf7;padding:8px 14px;font:600 14px "Hind Vadodara",sans-serif;cursor:pointer}
+.bhavarth-fold{margin-top:15px;border-top:1px solid #e9dfcf;padding-top:12px}
+.bhavarth-fold summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;border:1px solid #d9c9a7;border-radius:22px;background:#f4efdf;color:#244c3c;padding:8px 14px;font-size:16px;font-weight:700}
+.bhavarth-fold summary::-webkit-details-marker{display:none}
+.bhavarth-fold summary:after{content:"＋";font-size:17px}
+.bhavarth-fold[open] summary:after{content:"−"}
+.bhavarth-fold .bhavarth{margin-top:12px}
+.abhang-card{scroll-margin-top:90px}
+@media(max-width:640px){.abhang-tools{padding:13px}.abhang-jump{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.abhang-jump a{min-height:35px;font-size:14px}.abhang-tools-title{font-size:17px}.bhavarth-fold summary{font-size:16px}}
+
+/* Abhang index cards and individual reading page */
+.abhang-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.abhang-index-card{display:flex;flex-direction:column;gap:9px;min-height:150px;padding:17px 18px;border:1px solid #e4d9c3;border-top:4px solid #52745d;border-radius:14px;background:#fffefa;color:#2c2118;text-decoration:none;box-shadow:0 5px 16px #40331a0a;transition:transform .18s ease,box-shadow .18s ease}
+.abhang-index-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #40331a16}
+.abhang-index-card .card-meta{margin:0;align-self:flex-start}
+.abhang-index-card h3{font-family:"Tiro Devanagari Marathi",serif;font-size:20px;line-height:1.5;color:#244c3c;margin:0}
+.abhang-index-card .abhang-preview{font-size:15px;line-height:1.75;color:#625747;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.abhang-index-card .read-link{margin-top:auto;font-size:14px;font-weight:700;color:#8b6a36}
+.abhang-detail-wrap{max-width:850px;margin:18px auto 0}
+.abhang-detail-wrap .abhang-card{padding:clamp(20px,3vw,32px);border-top-width:5px}
+.abhang-detail-wrap .abhang-card h3{font-size:clamp(24px,3vw,30px);margin:8px 0 18px}
+.abhang-detail-wrap .abhang-text{font-size:21px!important;line-height:2.15!important;white-space:pre-line}
+.abhang-detail-wrap .bhavarth{margin-top:24px;padding:18px 20px}
+.abhang-detail-wrap .bhavarth p{font-size:19px;line-height:2}
+.abhang-page-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.abhang-page-nav a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d9c9a7;border-radius:24px;padding:10px 16px;background:#fffdf7;color:#244c3c;text-decoration:none;font-weight:700}
+.abhang-page-nav a.primary{background:#244c3c;color:#fffdf7;border-color:#244c3c}
+@media(max-width:850px){.abhang-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.abhang-index{grid-template-columns:1fr;gap:11px}.abhang-index-card{min-height:0;padding:15px 16px}.abhang-index-card h3{font-size:20px}.abhang-detail-wrap .abhang-text{font-size:19px!important}.abhang-detail-wrap .bhavarth p{font-size:18px}}
+
+.detailed-analysis{margin-top:24px;padding:clamp(18px,2.8vw,28px);border:1px solid #e5dcc9;border-radius:16px;background:#fffdf8;color:#40392f}
+.detailed-analysis>h3{font-family:"Tiro Devanagari Marathi",serif;font-size:clamp(23px,2.7vw,29px);color:#244c3c;margin:0 0 12px;padding-bottom:12px;border-bottom:2px solid #e9dfcf}
+.detailed-analysis p,.detailed-analysis li{font-size:17px;line-height:2;margin:8px 0}
+.detailed-analysis .analysis-intro{font-size:18px;color:#514737;background:#f6f1e5;padding:14px 16px;border-radius:10px}
+.analysis-section{margin-top:22px}
+.analysis-section h4{font-family:"Tiro Devanagari Marathi",serif;font-size:20px;color:#285641;margin:0 0 10px}
+.analysis-section ul,.analysis-section ol{padding-left:24px;margin:8px 0}
+.analysis-verse{padding:14px 16px;margin:12px 0;border-left:3px solid #bd9655;background:#faf7ef;border-radius:0 10px 10px 0}
+.analysis-verse>strong{color:#634c28;font-size:17px;line-height:1.8}
+.analysis-verse p{margin:8px 0}
+.analysis-note{padding:13px 16px;background:#edf3ed;border:1px solid #dbe6da;border-radius:10px;color:#3e5143;margin-top:16px!important}
+@media(max-width:600px){.detailed-analysis{padding:16px}.detailed-analysis p,.detailed-analysis li{font-size:17px}.analysis-section h4{font-size:19px}}
+
+.detailed-analysis{margin-top:24px;padding:clamp(18px,2.8vw,28px);border:1px solid #e5dcc9;border-radius:16px;background:#fffdf8;color:#40392f}
+.detailed-analysis>h3{font-family:"Tiro Devanagari Marathi",serif;font-size:clamp(23px,2.7vw,29px);color:#244c3c;margin:0 0 12px;padding-bottom:12px;border-bottom:2px solid #e9dfcf}
+.detailed-analysis p,.detailed-analysis li{font-size:17px;line-height:2;margin:8px 0}
+.detailed-analysis .analysis-intro{font-size:18px;color:#514737;background:#f6f1e5;padding:14px 16px;border-radius:10px}
+.analysis-section{margin-top:22px}
+.analysis-section h4{font-family:"Tiro Devanagari Marathi",serif;font-size:20px;color:#285641;margin:0 0 10px}
+.analysis-section ul,.analysis-section ol{padding-left:24px;margin:8px 0}
+.analysis-verse{padding:14px 16px;margin:12px 0;border-left:3px solid #bd9655;background:#faf7ef;border-radius:0 10px 10px 0}
+.analysis-verse>strong{color:#634c28;font-size:17px;line-height:1.8}
+.analysis-verse p{margin:8px 0}
+.analysis-note{padding:13px 16px;background:#edf3ed;border:1px solid #dbe6da;border-radius:10px;color:#3e5143;margin-top:16px!important}
+.final-bhavarth{background:linear-gradient(145deg,#f1f6ed,#fffdf8);padding:18px 20px;border:1px solid #dfe8d8;border-left:4px solid #527a59;border-radius:12px}
+.final-bhavarth h4{font-size:22px}
+@media(max-width:600px){.detailed-analysis{padding:16px}.detailed-analysis p,.detailed-analysis li{font-size:17px}.analysis-section h4{font-size:19px}}
+
+/* अभंग अभ्यास : वाचनसुलभ, उबदार आणि लयबद्ध मांडणी */
+.detailed-analysis{max-width:100%;margin-top:28px;padding:clamp(20px,3.2vw,34px);border:1px solid #e3ddc9;border-radius:20px;background:linear-gradient(155deg,#fffefa 0%,#fbfaf2 54%,#f7f8f0 100%);box-shadow:0 10px 30px rgba(48,65,48,.07);color:#342f27}
+.detailed-analysis>h3{display:flex;align-items:center;gap:12px;font-family:"Tiro Devanagari Marathi",serif;font-size:clamp(24px,2.8vw,30px);line-height:1.5;color:#214b3a;margin:0 0 20px;padding:0 0 15px;border-bottom:1px solid #e6d9b9}
+.detailed-analysis>h3:before{content:"✦";display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;height:34px;border-radius:50%;background:#e9f0e7;color:#9a783d;font-size:17px}
+.detailed-analysis p,.detailed-analysis li{font-size:18px;line-height:2.05;color:#403b32;margin:9px 0}
+.detailed-analysis .analysis-intro{font-size:18px;line-height:2.05;color:#344c3d;background:linear-gradient(110deg,#edf4eb,#f7f2e4);border:1px solid #dce7d8;border-left:4px solid #66896b;padding:18px 20px 18px 22px;border-radius:4px 14px 14px 4px;margin:0 0 26px}
+.analysis-section{margin-top:27px;padding:0 0 22px;border-bottom:1px solid #eee7d8}
+.analysis-section:last-child{border-bottom:0;padding-bottom:0}
+.analysis-section h4{display:flex;align-items:flex-start;gap:10px;font-family:"Tiro Devanagari Marathi",serif;font-size:21px;line-height:1.65;color:#24543f;margin:0 0 13px;padding:9px 13px;background:linear-gradient(90deg,#edf3e9 0%,#f8f5e9 75%,transparent 100%);border-left:3px solid #b58c4b;border-radius:0 9px 9px 0}
+.analysis-section h4:after{content:"";height:1px;flex:1;align-self:center;background:linear-gradient(90deg,#d9c89f,transparent)}
+.analysis-section ul,.analysis-section ol{padding-left:25px;margin:12px 0}
+.analysis-section li{padding-left:3px;margin:7px 0}
+.analysis-section li::marker{color:#a27c3e}
+.analysis-verse{padding:16px 19px;margin:14px 0;border:1px solid #e9e2d1;border-left:4px solid #b18a4b;background:linear-gradient(115deg,#fffdf7,#f8f5eb);border-radius:5px 13px 13px 5px;box-shadow:0 3px 10px rgba(70,58,35,.035)}
+.analysis-verse:nth-of-type(even){border-left-color:#6c9277;background:linear-gradient(115deg,#f1f6ef,#fffefa)}
+.analysis-verse>strong{display:inline-block;color:#765a2c;font-size:18px;line-height:1.8;margin-bottom:3px}
+.analysis-verse p{margin:7px 0}
+.analysis-section p strong{color:#28543f}
+.analysis-section:not(.final-bhavarth) ul li strong{color:#755a2e}
+.final-bhavarth{margin-top:30px;padding:21px 23px;background:linear-gradient(135deg,#eaf2e8 0%,#f7f3e5 100%);border:1px solid #d9e4d5;border-left:5px solid #527b60;border-radius:5px 16px 16px 5px}
+.final-bhavarth h4{font-size:23px;background:transparent;border-left:0;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid #d6dfd0}
+.final-bhavarth h4:after{display:none}
+@media(max-width:600px){.detailed-analysis{padding:17px 15px;border-radius:15px;margin-top:20px}.detailed-analysis>h3{font-size:23px;margin-bottom:15px}.detailed-analysis p,.detailed-analysis li{font-size:17px;line-height:1.95}.detailed-analysis .analysis-intro{font-size:17px;padding:14px 15px}.analysis-section{margin-top:22px;padding-bottom:17px}.analysis-section h4{font-size:19px;padding:8px 10px;gap:7px}.analysis-verse{padding:13px 14px;margin:11px 0}.analysis-verse>strong{font-size:17px}.final-bhavarth{padding:16px 15px}.final-bhavarth h4{font-size:20px}}
+
+/* अंतिम वाचन-अनुभव सुधारणा : नामदेव अभंग अभ्यास */
+header{position:relative;top:auto}
+.detailed-analysis{max-width:820px;margin:26px auto 0;padding:clamp(22px,3.4vw,36px);background:#fffef9;border:1px solid #e3ddca;border-radius:20px;box-shadow:0 12px 34px rgba(43,62,45,.065)}
+.detailed-analysis>h3{display:block;font-size:clamp(25px,3vw,31px);line-height:1.55;color:#214b3a;margin:0 0 20px;padding:0 0 15px;border-bottom:2px solid #e8dfca}
+.detailed-analysis>h3:before{content:"✥";display:inline-grid;place-items:center;width:34px;height:34px;margin-right:11px;vertical-align:middle;border-radius:50%;background:#edf3e9;color:#a17d43;font-size:18px}
+.detailed-analysis p,.detailed-analysis li{font-size:18px;line-height:2.08;color:#39372f;margin:10px 0}
+.detailed-analysis .analysis-intro{font-size:18.5px;line-height:2.08;color:#344b3c;background:linear-gradient(120deg,#edf4eb,#f8f3e5);border:1px solid #dce6d8;border-left:5px solid #6e9275;padding:19px 21px;border-radius:5px 15px 15px 5px;margin:0 0 25px}
+.analysis-section{margin:25px 0 0;padding:19px 19px 20px;background:#fffefa;border:1px solid #ebe5d7;border-radius:14px;box-shadow:0 3px 12px rgba(57,49,32,.035)}
+.analysis-section:nth-of-type(odd){background:#fbfaf4}
+.analysis-section h4{display:block;font-size:21px;line-height:1.65;color:#24523f;margin:0 0 14px;padding:0 0 11px;background:transparent;border:0;border-bottom:1px solid #e8e0cf;border-radius:0}
+.analysis-section h4:before{content:"";display:inline-block;width:8px;height:8px;margin:0 10px 2px 0;border-radius:50%;background:#b18a4b;box-shadow:0 0 0 4px #f4eedf}
+.analysis-section h4:after{display:none}
+.analysis-section ul,.analysis-section ol{padding-left:26px;margin:12px 0}
+.analysis-section li{padding-left:3px;margin:8px 0}
+.analysis-section li::marker{color:#a17c43}
+.analysis-verse{padding:17px 19px;margin:14px 0;border:1px solid #e8e0cf;border-left:4px solid #b28b4d;background:#faf7ee;border-radius:5px 13px 13px 5px;box-shadow:none}
+.analysis-verse:nth-of-type(even){border-left-color:#73927a;background:#f1f6ef}
+.analysis-verse>strong{display:block;color:#72572d;font-size:18px;line-height:1.8;margin:0 0 5px}
+.analysis-verse p{margin:8px 0}
+.analysis-section p strong{color:#24523f}
+.analysis-section:not(.final-bhavarth) ul li strong{color:#765b31}
+.final-bhavarth{margin:27px 0 0;padding:22px 23px;background:linear-gradient(135deg,#eaf2e8 0%,#f8f3e6 100%);border:1px solid #d8e2d4;border-left:5px solid #527b60;border-radius:5px 16px 16px 5px;box-shadow:0 5px 16px rgba(51,75,53,.05)}
+.final-bhavarth h4{font-size:23px;background:transparent;border:0;border-bottom:1px solid #d6dfd0;border-radius:0;padding:0 0 12px;margin-bottom:12px}
+.final-bhavarth h4:before{background:#668a6d;box-shadow:0 0 0 4px #e2ecdf}
+.final-bhavarth h4:after{display:none}
+.abhang-detail-wrap{max-width:900px}
+.abhang-detail-wrap .abhang-card{padding:clamp(22px,3.4vw,36px);border-top-width:5px}
+.abhang-detail-wrap .abhang-text{font-size:22px!important;line-height:2.2!important;letter-spacing:.1px}
+@media(max-width:600px){
+ .detailed-analysis{margin-top:20px;padding:18px 15px;border-radius:16px}
+ .detailed-analysis>h3{font-size:24px;margin-bottom:16px}
+ .detailed-analysis p,.detailed-analysis li{font-size:18px;line-height:2}
+ .detailed-analysis .analysis-intro{font-size:18px;padding:15px 15px}
+ .analysis-section{margin-top:18px;padding:16px 13px 17px;border-radius:12px}
+ .analysis-section h4{font-size:20px;padding-bottom:9px}
+ .analysis-verse{padding:14px 13px;margin:12px 0}
+ .analysis-verse>strong{font-size:18px}
+ .final-bhavarth{padding:17px 15px}
+ .final-bhavarth h4{font-size:21px}
+ .abhang-detail-wrap .abhang-card{padding:17px 14px}
+ .abhang-detail-wrap .abhang-text{font-size:20px!important;line-height:2.1!important}
+}
+
+/* अभंगाचे शीर्षक व मूळ काव्य मध्यभागी; विवेचन डावीकडून वाचनीय */
+.abhang-detail-wrap{width:100%;max-width:900px;margin:22px auto 0}
+.abhang-detail-wrap>.abhang-card{width:100%;margin:0 auto;align-items:stretch}
+.abhang-detail-wrap>.abhang-card>.card-meta{align-self:center;text-align:center}
+.abhang-detail-wrap>.abhang-card>h3{text-align:center;width:100%;margin:12px auto 20px;line-height:1.7}
+.abhang-detail-wrap>.abhang-card>.abhang-text{
+ display:block;width:100%;max-width:680px;margin:0 auto;
+ text-align:center;text-align-last:center;
+ white-space:pre-line;line-height:2.25!important;
+ padding:8px 8px 16px;
+}
+.abhang-detail-wrap>.abhang-card>.bhavarth,
+.abhang-detail-wrap>.abhang-card>.detailed-analysis{text-align:left}
+.abhang-detail-wrap>.abhang-card>.bhavarth p,
+.abhang-detail-wrap>.abhang-card>.detailed-analysis p,
+.abhang-detail-wrap>.abhang-card>.detailed-analysis li{text-align:left;text-align-last:auto}
+@media(max-width:600px){
+ .abhang-detail-wrap{max-width:100%;margin:16px auto 0}
+ .abhang-detail-wrap>.abhang-card{width:100%;padding:18px 14px}
+ .abhang-detail-wrap>.abhang-card>h3{font-size:24px;margin:10px auto 15px}
+ .abhang-detail-wrap>.abhang-card>.abhang-text{font-size:20px!important;line-height:2.15!important;padding:7px 2px 14px}
+}
+
+/* आठही मुख्य विभागांची शीर्षके मध्यभागी */
+.detailed-analysis>h3,
+.detailed-analysis .analysis-section>h4{
+ text-align:center;
+ text-align-last:center;
+}
+.detailed-analysis .analysis-section>h4{
+ display:block;
+ width:100%;
+ padding:10px 12px 12px;
+ line-height:1.7;
+}
+.detailed-analysis .analysis-section>h4:before{
+ display:inline-block;
+ vertical-align:middle;
+ margin:0 10px 3px 0;
+}
+.detailed-analysis .analysis-section>h4:after{display:none}
+.detailed-analysis .final-bhavarth>h4{
+ text-align:center;
+ text-align-last:center;
+}
+@media(max-width:600px){
+ .detailed-analysis>h3{ text-align:center; }
+ .detailed-analysis .analysis-section>h4{font-size:20px;padding:9px 7px 11px}
+}
+
+/* वाचनसुलभता सुधारणा : गडद रंगछटा व मोठा मजकूर */
+.detailed-analysis{
+ background:#f8f4e9;
+ border-color:#cfc3a8;
+ color:#29271f;
+}
+.detailed-analysis>h3{
+ color:#173d2d;
+ font-size:clamp(28px,3.2vw,33px);
+ border-bottom-color:#b99a61;
+}
+.detailed-analysis>h3:before{
+ background:#dce8d9;
+ color:#805b20;
+}
+.detailed-analysis p,.detailed-analysis li{
+ color:#292820;
+ font-size:20px;
+ line-height:2.12;
+}
+.detailed-analysis .analysis-intro{
+ color:#263d2e;
+ background:linear-gradient(120deg,#dce9d9,#eee2c4);
+ border-color:#b9cbb5;
+ border-left-color:#416b4d;
+ font-size:20px;
+}
+.analysis-section{
+ background:#fffaf0;
+ border-color:#d8c9a9;
+}
+.analysis-section:nth-of-type(odd){background:#f0f3e9}
+.analysis-section h4{
+ color:#173f2e;
+ border-bottom-color:#cbb88e;
+ font-size:23px;
+}
+.analysis-section h4:before{
+ background:#9a7537;
+ box-shadow:0 0 0 4px #e8dcc0;
+}
+.analysis-section li::marker{color:#76521c}
+.analysis-verse{
+ background:#f2ead8;
+ border-color:#d5c29a;
+ border-left-color:#8a6428;
+}
+.analysis-verse:nth-of-type(even){
+ background:#e5eee2;
+ border-left-color:#426e4d;
+}
+.analysis-verse>strong{color:#563c16;font-size:20px}
+.analysis-section p strong{color:#174b35}
+.analysis-section:not(.final-bhavarth) ul li strong{color:#674719}
+.final-bhavarth{
+ background:linear-gradient(135deg,#dce9d9 0%,#efe3c8 100%);
+ border-color:#b8cbb5;
+ border-left-color:#315e40;
+}
+.final-bhavarth h4{color:#173f2e;border-bottom-color:#b7c8b2}
+.abhang-detail-wrap>.abhang-card>.abhang-text{
+ font-size:24px!important;
+ line-height:2.25!important;
+ color:#25251f!important;
+}
+.abhang-detail-wrap>.abhang-card>h3{
+ color:#173f2e;
+ font-size:clamp(27px,3.2vw,32px);
+}
+.abhang-detail-wrap>.abhang-card>.card-meta{
+ color:#563d17;background:#e8d9b6;
+}
+.abhang-detail-wrap>.abhang-card>.bhavarth{
+ background:#e9efe4;color:#29372d;border-color:#b9c9b3;
+}
+.abhang-detail-wrap>.abhang-card>.bhavarth p{
+ font-size:20px;line-height:2.1;color:#292820;
+}
+@media(max-width:600px){
+ .detailed-analysis{background:#f8f4e9}
+ .detailed-analysis>h3{font-size:27px}
+ .detailed-analysis p,.detailed-analysis li{font-size:19px;line-height:2.05}
+ .detailed-analysis .analysis-intro{font-size:19px}
+ .analysis-section{background:#fffaf0}
+ .analysis-section h4{font-size:21px}
+ .analysis-verse>strong{font-size:19px}
+ .abhang-detail-wrap>.abhang-card>.abhang-text{
+  font-size:21px!important;line-height:2.2!important;
+ }
+ .abhang-detail-wrap>.abhang-card>h3{font-size:25px}
+ .abhang-detail-wrap>.abhang-card>.bhavarth p{font-size:19px}
+}
+
+/* अंतिम अक्षरवाढ: नामदेव अभंग अभ्यास — डेस्कटॉप व मोबाइल */
+.detailed-analysis p,
+.detailed-analysis li{font-size:22px!important;line-height:2.12!important}
+.detailed-analysis .analysis-intro{font-size:22px!important;line-height:2.12!important}
+.detailed-analysis>h3{font-size:32px!important}
+.analysis-section h4{font-size:24px!important;line-height:1.7!important}
+.analysis-verse>strong{font-size:21px!important}
+.final-bhavarth h4{font-size:26px!important}
+.abhang-detail-wrap>.abhang-card>.abhang-text{font-size:25px!important;line-height:2.25!important}
+.abhang-detail-wrap>.abhang-card>h3{font-size:32px!important}
+@media(max-width:760px){
+ .detailed-analysis p,.detailed-analysis li{font-size:21px!important;line-height:2.08!important}
+ .detailed-analysis .analysis-intro{font-size:21px!important;line-height:2.08!important}
+ .detailed-analysis>h3{font-size:27px!important;line-height:1.6!important}
+ .analysis-section h4{font-size:23px!important;line-height:1.7!important}
+ .analysis-verse>strong{font-size:20px!important}
+ .final-bhavarth h4{font-size:24px!important}
+ .abhang-detail-wrap>.abhang-card>.abhang-text{font-size:23px!important;line-height:2.2!important}
+ .abhang-detail-wrap>.abhang-card>h3{font-size:27px!important}
+}
+@media(max-width:420px){
+ .detailed-analysis p,.detailed-analysis li{font-size:20px!important;line-height:2.05!important}
+ .detailed-analysis .analysis-intro{font-size:20px!important}
+ .analysis-section h4{font-size:22px!important}
+ .abhang-detail-wrap>.abhang-card>.abhang-text{font-size:22px!important}
+}
+
+/* डेस्कटॉपवर सर्व वाचन मजकूर आणखी 5px मोठा */
+@media(min-width:761px){
+ .detailed-analysis p,
+ .detailed-analysis li{font-size:27px!important}
+ .detailed-analysis .analysis-intro{font-size:27px!important}
+ .detailed-analysis>h3{font-size:37px!important}
+ .analysis-section h4{font-size:29px!important}
+ .analysis-verse>strong{font-size:26px!important}
+ .final-bhavarth h4{font-size:31px!important}
+ .abhang-detail-wrap>.abhang-card>.abhang-text{font-size:30px!important}
+ .abhang-detail-wrap>.abhang-card>h3{font-size:37px!important}
+}
+
+/* अंतिम मांडणी संतुलन: अभंगाच्या ओळी व कडव्यांचा प्रवाह */
+.abhang-detail-wrap>.abhang-card>.abhang-text{
+ width:100%;max-width:760px;
+ margin:0 auto;
+ padding:8px 0 14px;
+ line-height:2.12!important;
+ overflow-wrap:normal;
+ word-break:normal;
+}
+@media(max-width:760px){
+ .abhang-detail-wrap>.abhang-card>.abhang-text{
+  max-width:100%;
+  font-size:22px!important;
+  line-height:2.08!important;
+  padding:6px 0 12px;
+ }
+ .abhang-detail-wrap>.abhang-card{padding-left:18px;padding-right:18px}
+}
+@media(max-width:420px){
+ .abhang-detail-wrap>.abhang-card>.abhang-text{
+  font-size:21px!important;
+  line-height:2.05!important;
+ }
+}
+
+/* अंतिम रंगसंगती: अधिक गडद, उबदार आणि स्पष्ट — नामदेव विभागापुरती */
+body{background:linear-gradient(145deg,#e1e8dc 0%,#eee5d2 100%)}
+.panel{background:#fffaf0;border-color:#d7c7a5;box-shadow:0 12px 32px rgba(63,48,25,.10)}
+.abhang-detail-wrap>.abhang-card{background:#fffaf0;border-color:#cdbd9d;border-top-color:#426b50}
+.detailed-analysis{background:linear-gradient(150deg,#fff9ec 0%,#f5f0df 100%);border-color:#d5c39e;box-shadow:0 12px 32px rgba(57,65,42,.10)}
+.detailed-analysis>h3{color:#183f30;border-bottom-color:#c9ad70}
+.detailed-analysis .analysis-intro{background:linear-gradient(115deg,#dce9d7,#eee4c7);border-color:#c5d4bd;border-left-color:#426b50;color:#263f31}
+.analysis-section{background:#f3f4e8;border-color:#d5d9c2;box-shadow:0 4px 13px rgba(57,65,42,.06)}
+.analysis-section:nth-of-type(odd){background:#f8f1df}
+.analysis-section h4{color:#1d4936;border-bottom-color:#d9c99f}
+.analysis-section h4:before{background:#a77b35;box-shadow:0 0 0 4px #eee2c5}
+.analysis-verse{background:#f3ead5;border-color:#ddcba4;border-left-color:#a77b35}
+.analysis-verse:nth-of-type(even){background:#e7eee1;border-left-color:#52785a}
+.analysis-verse>strong{color:#65491e}
+.final-bhavarth{background:linear-gradient(135deg,#dfeadd 0%,#f0e5c9 100%);border-color:#c5d6c0;border-left-color:#426b50}
+.analysis-section p strong{color:#1d5039}
+.analysis-section:not(.final-bhavarth) ul li strong{color:#684c20}
+</style></head><body><header><a class="brand" href="index.html">संतश्रेष्ठ</a><a href="namdev-gatha.html">नामदेव गाथा विभाग</a></header><main><a class="back" href="namdev-gatha.html">← सर्व विभागांकडे परत</a><section class="panel"><div class="meta" id="number"></div><h1 id="title">विभाग उघडत आहे…</h1><div class="notice">या पानावरील माहिती संतश्रेष्ठवरच उपलब्ध आहे. लेखकत्वाची स्वतंत्र खात्री नसलेला पाठ प्रमाणित अभंग म्हणून दाखवलेला नाही.</div><div class="content" id="content"></div></section></main><script>const topics=[{"id":"updesh","title":"उपदेश","number":1,"body":"<div class=\"pending\"><strong>विभाग स्थलांतरित — संत जनाबाई:</strong><p>ऑनलाइन “उपदेश” संचातील १–३० अभंग जनाबाईंच्या “जनी”, “नामयाची जनी”, “दासी जनी” अशा नाममुद्रांसह स्वतंत्र जनाबाई उपदेशसंग्रहाशी जुळतात. हा ३० अभंगांचा संच नामदेव गाथेच्या विभागसूचीतून काढून संत जनाबाईंच्या गाथा विभागात ठेवला आहे.</p><p><a href=\"abhang-janabai.html\">संत जनाबाई गाथा विभाग →</a> · <a href=\"janabai-updesh-2.html\">उपदेशपर अभंग १–३० →</a></p></div>"},{"id":"aatmsukh","title":"आत्मसुख","number":2,"body":"<div class=\"pending\"><strong>विभागाची उर्वरित व्याप्ती — अभंग १–२७३:</strong><p>अभंग ६ आणि २५१ यांच्या शेवटच्या ओळींमध्ये “विष्णुदास” ही स्पष्ट नाममुद्रा आढळल्याने हे दोन अभंग नामदेव महाराजांच्या विभागातून वेगळे करून विष्णुदास नामा यांच्या स्वतंत्र वर्गीकरणात हलवले आहेत. उर्वरित अभंगांचे लेखकत्व स्वतंत्रपणे तपासायचे आहे; “नामा म्हणे” या एकट्या मुद्रेवरून लेखकत्व निश्चित केलेले नाही.</p><p><a href=\"abhang-vishnudas-nama.html#namdev-gatha-transfers\">विष्णुदास नामा — स्थलांतरित अभंग नोंद →</a></p></div>"},{"id":"bhaktavatsalta","title":"भक्तवत्सलता","number":3,"body":"<div class=\"pending\"><strong>पहिला संच — भक्तवत्सलता १, अभंग १–१०८:</strong><p>हा स्वतंत्र १०८ अभंगांचा संच आहे. यातील काही अभंगांत “विष्णुदास नामा”सारख्या वेगळ्या नाममुद्रा आढळतात; म्हणून या संचाचे लेखकत्व अभंगनिहाय पडताळणीअंतर्गत आहे. केवळ “नामा म्हणे” या एकट्या मुद्रेवरून संपूर्ण संच नामदेव महाराजांचा ठरवलेला नाही.</p></div><div class=\"pending\"><strong>दुसरा संच — भक्तवत्सलता २, अभंग १–७७: जनाबाई विभागात स्थलांतर</strong><p>या स्वतंत्र संचातील ७१ अभंगांचे पाठ/क्रम स्वतंत्र जनाबाई अभंगसंग्रहाशी उच्च-विश्वासाने जुळले आहेत. हे ७१ अभंग आता जनाबाई गाथेच्या स्वतंत्र विभागात वर्गीकृत केले आहेत. अभंग २१, २९, ४१, ५२, ५५ आणि ५६ हे सहा सामायिक/अनिश्चित पाठ आहेत; त्यांना नामदेव किंवा जनाबाई यांपैकी कोणाच्याही प्रमाणित रचनांत मिसळलेले नाही, तर स्वतंत्र पडताळणी नोंदीत ठेवले आहे.</p><p><a href=\"abhang-janabai.html\">जनाबाई गाथा विभाग →</a> · <a href=\"janabai-namdevgatha-crosswalk.html#bhaktavatsalta-2\">७७ अभंगांची संपूर्ण क्रमांक-जुळणी व स्रोत →</a></p></div>"},{"id":"dhruvcharitra","title":"ध्रुवचरित्र","number":4,"body":"<div class=\"pending\"><strong>विभागाची व्याप्ती — अभंग १ ते ३३:</strong><p>उपलब्ध ऑनलाइन गाथा-सूचीत ध्रुवचरित्राचे ३३ अभंग आहेत. स्वतंत्र ऑनलाइन पाठातही ३१–३३ हे अखेरचे अभंग सलग दिसतात आणि ३३व्या अभंगात “ऐसें झालें पूर्ण ध्रुवाचें आख्यान” असे सांगून फलश्रुती दिली आहे. कथानकाचा मुख्य प्रवाह ध्रुवाची कौटुंबिक पार्श्वभूमी, दृढ निश्चय, तपश्चर्या, विष्णुदर्शन आणि ध्रुवपदप्राप्ती असा आहे.</p></div><div class=\"pending\"><strong>आख्यानरचना व नाममुद्रा:</strong><p>पहिल्या अभंगात ध्रुवकथेपूर्वी रावण–सीता, पराशर आणि विश्वामित्र यांच्या पुराणकथांतील स्त्रीमोहाची उदाहरणे उपोद्घात म्हणून येतात. पहिल्या अभंगाच्या शेवटी “नामा म्हणे” अशी मुद्रा आहे; २९व्या अभंगात “नामया माउली” असा उल्लेख आणि ३२–३३मध्ये पुन्हा “नामा म्हणे” अशी समाप्ती आढळते. हे पाठातील शब्दरूप जसे आहेत तसेच जतन करावेत.</p></div><div class=\"pending\"><strong>लेखकत्वावरील संपादकीय निर्णय:</strong><p>“नामा म्हणे” ही मुद्रा या आख्यानात आढळते; मात्र नामदेव गाथेत विष्णुदास नामा व इतर नामसादृश्य कवींच्या रचनाही मिसळल्याचे मराठी विश्वकोश नमूद करतो. त्यामुळे केवळ नाममुद्रेवरून ध्रुवचरित्राचे लेखकत्व तेराव्या शतकातील संत नामदेव महाराजांना निश्चितपणे देता येत नाही. हा विभाग “नामदेव गाथा सूचीतील ध्रुवचरित्र” म्हणून ठेवावा. सर्व ३३ अभंगांची चिकित्सक मुद्रित गाथा आणि उपलब्ध हस्तलिखितांशी पाठतुलना होईपर्यंत लेखकत्व संशोधनाधीन नोंदवावे.</p></div>"},{"id":"naammahima","title":"नाममहिमा","number":5,"body":"<div class=\"pending\"><strong>विभागाची व्याप्ती — अभंग १ ते १६३:</strong><p>उपलब्ध डिजिटल गाथा-सूचीत नाममहिमा १–१६३ असा संच आहे. पहिल्या अभंगात नामाला कर्म, धर्म, स्नान, संध्या आणि वेदसार म्हणून गौरविले आहे. पुढील अभंगांत नामस्मरण, केशवभक्ती, संतसंग, सद्गुरूंचे महत्त्व आणि नामाविना साधन अपूर्ण असल्याचा विचार येतो. ऑनलाइन सूचीतील १६३वा अभंग संतजनांच्या नामगायनाने समाप्त होतो.</p></div><div class=\"pending\"><strong>पाठपडताळणी आणि नाममुद्रांतील विविधता:</strong><p>उपलब्ध पाठात “नामा म्हणे”, “नामदेव म्हणे”, “नामदेव” आणि “नामा” अशी विविध समाप्ती दिसतात. काही स्वतंत्र डिजिटल आवृत्त्यांत अभंगांच्या क्रमांक/खंड-विभागणीमध्ये मांडणीचा फरक दिसतो; म्हणून वेबसाइटवरील १–१६३ ही संख्या संबंधित ऑनलाइन सूचीची संख्या म्हणूनच नमूद करावी. प्रत्येक अभंगाची सुरुवात, शेवटची ओळ आणि क्रमांक एकाच आधारपाठाशी जुळवून घ्यावेत; वेगवेगळ्या आवृत्त्यांतील क्रमांक सरमिसळ करू नयेत.</p></div><div class=\"pending\"><strong>लेखकत्वावरील संपादकीय निर्णय:</strong><p>मराठी विश्वकोशानुसार नामदेव गाथेत विष्णुदास नामा आणि इतर नामसादृश्य कवींच्या रचना समाविष्ट झाल्यामुळे संपूर्ण गाथेचे लेखकत्व निर्णायकपणे निश्चित करणे कठीण आहे. म्हणून “नाममहिमा — नामदेव गाथा सूचीतील १६३ अभंग” अशी ओळख ठेवावी. नाममुद्रेतील प्रत्येक रूप जसेच्या तसे जतन करून अभंगनिहाय चिकित्सक गाथा व हस्तलिखितांशी तुलना करावी; संपूर्ण संचाचे लेखकत्व निर्विवाद असल्याचा दावा करू नये.</p></div>"},{"id":"pandharimahatmya","title":"पंढरीमाहात्म्य","number":6,"body":"<div class=\"pending\"><strong>विभागाची व्याप्ती — अभंग १ ते ५३:</strong><p>उपलब्ध डिजिटल गाथा-सूचीत पंढरीमाहात्म्याचे ५३ अभंग आहेत. पहिल्या अभंगात सहस्र ऋषी, स्कंद आणि कैलासावरील शिवसंवाद अशी पौराणिक चौकट उभी राहते. पुढे पंढरीक्षेत्र, पुंडलिक, चंद्रभागा आणि विठ्ठलभक्तीचे माहात्म्य येते. ५२व्या अभंगात पंढरीतील स्नानाचे फल सांगितले आहे; ५३व्या अभंगात विठ्ठलाच्या वचनाने आख्यानाचा समारोप होतो.</p></div><div class=\"pending\"><strong>नाममुद्रा आणि पाठातील शब्दरूपे:</strong><p>उपलब्ध ऑनलाइन पाठात अभंग ४ मध्ये “नामा म्हणे” असा उल्लेख आहे; अभंग ५२ मध्ये “नामया स्वामि केशवाचें” आणि ५३ मध्ये “नामयासी पुसा” अशी वेगळी रूपे दिसतात. पहिल्या अभंगातील स्कंद–शिव संवाद आणि अखेरच्या अभंगांतील नाममुद्रा या दोन्ही गोष्टींची नोंद ठेवावी. या शब्दरूपांचे आधुनिकीकरण, एकसारखीकरण किंवा परस्परांशी सरमिसळ करू नये.</p></div><div class=\"pending\"><strong>लेखकत्वावरील संपादकीय निर्णय:</strong><p>हा विभाग “नामदेव गाथा सूचीतील पंढरीमाहात्म्य” म्हणून ठेवावा. पौराणिक संवादरचना आणि नाममुद्रांतील विविधता लक्षात घेऊन सर्व ५३ अभंगांचे लेखकत्व स्वतंत्रपणे तपासावे. मराठी विश्वकोशात नमूद केलेली नामदेव गाथेच्या लेखकत्वाबाबतची सर्वसाधारण चिकित्सक सावधगिरी या विभागालाही लागू होते. निर्णायक संपादित पाठ किंवा हस्तलिखिताशी अभंगनिहाय तुलना होईपर्यंत संत नामदेव महाराजांचे प्रमाणित लेखन असा अंतिम दावा करू नये.</p></div>"},{"id":"pouranik-charitre","title":"पौराणिक चरित्रे","number":7,"body":"<div class=\"pending\"><strong>विभागाची रचना — एकूण १५ अभंग:</strong><p>उपलब्ध ऑनलाइन गाथा-सूचीत “चरित्रे” या विभागाखाली एकूण १५ अभंग दोन स्वतंत्र आख्यानांत विभागले आहेत: पौराणिक-चरित्रें-दशावतारवर्णन १–९ आणि प्रल्हादचरित्र १–६. या दोन संचांचे क्रमांक स्वतंत्र आहेत; १–१५ अशी सलग क्रमांक-मालिका म्हणून त्यांची मांडणी करू नये.</p></div><div class=\"pending\"><strong>दशावतारवर्णन आणि प्रल्हादचरित्राचा आशय:</strong><p>दशावतारवर्णनाच्या पहिल्या अभंगात मत्स्यरूप, मार्कंडेयाला दाखविलेली माया आणि वटपत्रावरील बाळमुकुंद यांचा संदर्भ येतो. प्रल्हादचरित्रात हिरण्यकश्यपूचे वरदान, प्रल्हादाची भक्ती आणि नरसिंहावताराद्वारे भक्तरक्षण असे कथानक आहे. प्रल्हादचरित्राच्या सहाव्या अभंगात “नामया स्वामि वरदहस्ता” अशी समाप्ती दिसते. कथानकातील पुराणसंदर्भ आणि अभंगातील शब्दरूपे भावार्थात स्वतंत्रपणे जपावीत.</p></div><div class=\"pending\"><strong>लेखकत्व व संपादकीय निर्णय:</strong><p>ऑनलाइन गाथा-सूचीत हे आख्यान नामदेवांच्या गाथेत दिलेले असले तरी विभागाचे शीर्षक किंवा “नामया स्वामि” अशी नाममुद्रा एकटी लेखकत्वाचा निर्णायक पुरावा ठरत नाही. दोन्ही उपआख्यानांचे पहिले व शेवटचे अभंग, सर्व नाममुद्रा आणि उपलब्ध मुद्रित/हस्तलिखित पाठ स्वतंत्रपणे तपासावेत. “नामदेव गाथा सूचीतील पौराणिक चरित्रे” अशी ओळख ठेवावी; दोन स्वतंत्र संचांची रचना आणि क्रमांक बदलू नयेत.</p></div>"},{"id":"shrirammahatmya","title":"श्रीराममाहात्म्य","number":8,"body":"<div class=\"pending\"><strong>विभागाची रचना — एकूण २६ अभंग:</strong><p>उपलब्ध ऑनलाइन पाठात श्रीराममाहात्म्याचे तीन स्वतंत्र संच आहेत: रामजन्म १–१७, रामचरित्र १–८ आणि सीताशुद्धी १. या संचांची बेरीज २६ होते; मात्र प्रत्येक उपविभागाचे क्रमांकन स्वतंत्र ठेवावे. ऑनलाइन सूची आणि स्वतंत्र गाथा-पान या दोन्ही ठिकाणी हीच विभागणी नोंदलेली आहे.</p></div><div class=\"pending\"><strong>तीन उपविभागांचा आशय:</strong><p>रामजन्माच्या आरंभी वसिष्ठ दशरथाला राण्यांच्या डोहाळ्यांची पूर्तता करण्यास सांगतात; पुढे कैकेयीच्या सदनातील प्रसंग येतो. रामचरित्राच्या आठ अभंगांत रामनामाचा महिमा आणि रामकथेचे श्रवण-कीर्तन यांचा गौरव आहे. सीताशुद्धीच्या एकमेव अभंगात हनुमंत लंकेत सीतेचा शोध घेतो. या तीन वेगळ्या कथाभागांची आशयमांडणी एकमेकांत मिसळू नये.</p></div><div class=\"pending\"><strong>लेखकत्व व संपादकीय निर्णय:</strong><p>उपलब्ध डिजिटल स्रोत या २६ अभंगांना नामदेव गाथेच्या श्रीराममाहात्म्य विभागात ठेवतात; मात्र त्या वर्गीकरणावरून ऐतिहासिक लेखकत्व स्वतंत्रपणे सिद्ध होत नाही. प्रत्येक उपविभागातील पहिली-शेवटची ओळ, नाममुद्रा आणि पाठभेद जतन करून चिकित्सक मुद्रित गाथा/हस्तलिखितांशी तुलना करावी. “नामदेव गाथा सूचीतील श्रीराममाहात्म्य” अशी ओळख ठेवावी आणि रामजन्म १–१७, रामचरित्र १–८, सीताशुद्धी १ ही मूळ विभागणी कायम ठेवावी.</p></div>"},{"id":"rupake","title":"रूपके","number":9,"body":"<div class=\"pending\"><strong>विभागाची रचना — स्वतंत्र रूपकात्मक रचना:</strong><p>उपलब्ध ऑनलाइन गाथा-सूचीत “रूपके” हा एक सलग कथासंच नसून शेत, कुळवाडी, घोंगडे, गोंधळ, डांक, हरिजागर, कूट आणि धेनु अशा स्वतंत्र शीर्षकांखालील रचनांचा समूह आहे. उदाहरणार्थ, घोंगडे या शीर्षकाखाली १–२ असे दोन अभंग आणि कूट या शीर्षकाखाली १–१६ अशी स्वतंत्र क्रमांक-मालिका दिलेली आहे; हरिजागरमध्ये स्वतंत्र अभंग नोंदलेला आहे. प्रत्येक शीर्षकाची मूळ क्रमांक-मालिका स्वतंत्र ठेवावी; सर्व रूपकांना एकत्रित सलग क्रमांक देऊ नयेत.</p></div><div class=\"pending\"><strong>रूपकांचा आशय आणि काव्यरूप:</strong><p>या रचनांत शेती, कुळवाडी, घोंगडे, लोकपरंपरेतील गोंधळ-जागर, कूटप्रश्न आणि धेनु अशा दैनंदिन जीवनातील प्रतिमांद्वारे आध्यात्मिक किंवा भक्तिपर आशय व्यक्त होतो. “घोंगडे”मधील पावसाळा, थंडी आणि प्रेमाच्या पुराची प्रतिमा रूपकात्मक आहे; “कूट”मधील कथन सूचक व कोड्याच्या स्वरूपाचे आहे. भावार्थ लिहिताना प्रतिमेचा लौकिक अर्थ, रूपकातील आध्यात्मिक सूचकता आणि मूळ छंद/ध्रुवपद यांचा वेगळा विचार करावा.</p></div><div class=\"pending\"><strong>नाममुद्रा व लेखकत्वावरील महत्त्वाची नोंद:</strong><p>घोंगडेच्या तिसऱ्या चरणात “नामया विष्णुदास” अशी स्पष्ट मुद्रा आढळते. ही मुद्रा तेराव्या शतकातील संत नामदेव महाराजांचीच आहे असे गृहीत धरू नये; विष्णुदास नामा या स्वतंत्र कवीशी संबंधित रचनांचा नामदेवगाथेत समावेश झाल्याची शक्यता मराठी साहित्यसंदर्भांत नोंदली आहे. म्हणून प्रत्येक रूपकाची शेवटची ओळ, नाममुद्रा आणि पाठभेद स्वतंत्रपणे नोंदवावेत. “नामदेव गाथा सूचीतील रूपके” अशी सावध ओळख ठेवावी; सर्व रचना एका रचनाकाराच्या नावावर प्रमाणित करू नयेत.</p></div>"},{"id":"santmahima","title":"संतमहिमा","number":10,"body":"<div class=\"pending\"><strong>विभागाची व्याप्ती — अभंग १ ते ४४:</strong><p>उपलब्ध ऑनलाइन पाठात संतमहिमा हा विभाग अभंग १–४४ असा सलग आहे. TransLiteral मध्ये त्याची विभागणी १–१०, ११–२०, २१–३० आणि ३१–४४ अशी आहे. शेवटच्या ४४व्या अभंगात संतांच्या कुळाच्या कल्याणाची, अहंकार दूर राहण्याची आणि पांडुरंगनाम मुखी असण्याची प्रार्थना येते. त्यामुळे ४४ ही संख्या या ऑनलाइन पाठाच्या विभागरचनेशी जुळते.</p></div><div class=\"pending\"><strong>आशय व नाममुद्रा:</strong><p>पहिल्या अभंगात संतांना “ब्रह्ममूर्ति” म्हणून गौरवून दीनजनांच्या उद्धाराचे कार्य सांगितले आहे. पुढील अभंगांत संतसंग, हरिभक्ती, संतकृपा, तीर्थमहिमा, वैष्णवांचे रक्षण आणि संतांच्या सहवासाचे महत्त्व येते. ऑनलाइन पाठातील अभंग २१ मध्ये “नामा म्हणे” आणि शेवटच्या ४४व्या अभंगातही “नामा म्हणे” अशी नाममुद्रा नोंदलेली आहे. या नोंदी डिजिटल पाठातील वाचन म्हणूनच घ्याव्यात.</p></div><div class=\"pending\"><strong>लेखकत्व व संपादकीय निर्णय:</strong><p>विभागाच्या ऑनलाइन शीर्षकात संत नामदेवांचे नाव दिलेले असले, तरी केवळ शीर्षक व नाममुद्रेवरून सर्व ४४ अभंगांचे लेखकत्व निर्णायक ठरत नाही. मराठी विश्वकोशाने नामदेवगाथेतील रचनाकारत्वाबाबत मिश्रण व अनिश्चितता नोंदवली आहे. म्हणून वेबसाइटवर “नामदेव गाथा सूचीतील संतमहिमा” अशी सावध ओळख ठेवावी; मुद्रित चिकित्सक आवृत्तीशी तुलना झाल्याचा दावा करू नये.</p></div>"},{"id":"santcharitre","title":"संतचरित्रे","number":11,"body":"<div class=\"pending\"><strong>विभागाची रचना — स्वतंत्र संतचरित्रात्मक आख्याने:</strong><p>TransLiteral च्या संतचरित्रे मुख्य सूचीमध्ये कबीर, कमाल, मीराबाई, भानुदास, जगमित्र नागा, संताजी पवार, बोधलेबाबा, जनसवंत, जनाबाई, गोरोबा कुंभार, राका कुंभार, नरसी मेहता आणि चोखामेळा अशी स्वतंत्र उपशीर्षके दिसतात. त्यामुळे हा एकच सलग अभंगक्रम नसून विविध संतभक्तांच्या चरित्रकथांचे संकलन आहे. प्रत्येक उपशीर्षकाची अभंगसंख्या आणि क्रमांक स्वतंत्र मोजणे आवश्यक आहे; मुख्य पानाच्या शीर्षकावरून एकत्रित संख्या निश्चित करू नये.</p></div><div class=\"pending\"><strong>जनाबाईंच्या रचनांची स्वतंत्र ओळख:</strong><p>या विभागात “संतचरित्रे - जनाबाई” अशी स्वतंत्र नोंद आहे. त्या नोंदीत जनाबाईविषयी कथन करणारे अभंग तसेच “नामा म्हणे” अशी समाप्ती असलेली स्वतंत्र रचना दिसते. मात्र जनाबाईंच्या संतचरित्रलेखनाचा स्वतंत्र अभ्यासही उपलब्ध आहे; त्यामुळे जनाबाईंचे लेखन, नामदेवांनी जनाबाईविषयी रचलेले अभंग आणि इतर संतांची चरित्रे यांची सरमिसळ करू नये. चरित्राचा विषय आणि रचनाकार हे वेगळे दाखवावेत.</p></div><div class=\"pending\"><strong>लेखकत्व व संपादकीय निर्णय:</strong><p>मुख्य ऑनलाइन पान संतचरित्रे नामदेवांच्या अभंगसंग्रहात दाखवते; पण सर्व उपआख्याने एकाच रचनाकाराची आहेत, असे गृहीत धरणे योग्य नाही. मराठी विश्वकोश नामदेवगाथेतील रचनाकारत्वाबाबत सावधगिरी नोंदवतो. म्हणून विभागाची ओळख “नामदेव गाथा सूचीतील संतचरित्रात्मक संकलन” अशी ठेवावी. प्रत्येक उपआख्यानासाठी पहिली-शेवटची ओळ, अंतर्गत क्रमांक, नाममुद्रा आणि उपलब्ध मुद्रित पाठ यांची स्वतंत्र पडताळणी करावी.</p></div>"},{"id":"shivratrmahatmya","title":"शिवरात्रमाहात्म्य","number":12,"body":"<div class=\"pending\"><strong>विभागाची व्याप्ती — अभंग १ ते ५५:</strong><p>उपलब्ध ऑनलाइन पाठात शिवरात्रमाहात्म्याची अभंग १–५५ अशी क्रमांक-मालिका आहे. TransLiteral मध्ये अभंग १–५, ४१–४५, ४६–५० आणि ५१–५५ अशा स्वतंत्र पानांवर विभागणी दिसते. प्रारंभी कैलासस्थ शिव, पार्वती, शिवाचे योगिराज स्वरूप आणि शिवरात्रीव्रताचा संदर्भ येतो; पुढील कथनात व्रत, उपवास, पूजन व रात्रजागरणाचे माहात्म्य विस्ताराने येते.</p></div><div class=\"pending\"><strong>आख्यानाचा आशय:</strong><p>हा विभाग केवळ शिवस्तुती नसून शिवरात्रीव्रताच्या माहात्म्याचे कथात्मक निरूपण आहे. प्रारंभीच्या अभंगांत शिवस्तुती व नामस्मरण, तर पुढे व्रतकथा आणि भक्तिभावाचे फल यांचा विस्तार आहे. ऑनलाइन पाठातील अभंग १ ची सुरुवात “कैलासींचा देव भोळा चक्रवर्ती” अशी आहे. ही ओळ विभागाची ओळख पटविण्यास उपयुक्त पाठखूण आहे.</p></div><div class=\"pending\"><strong>पाठनोंद, नाममुद्रा व लेखकत्व:</strong><p>५५ ही उपलब्ध ऑनलाइन आवृत्तीतील संख्या म्हणून नोंदवावी. काही ऑनलाइन प्रतिलिपींमध्ये नाममुद्रेच्या शब्दलेखनात फरक/OCR-दोष संभवतात; मूळ मुद्रित किंवा विश्वसनीय प्रत न पाहता “नामा म्हणे”सारखे वाचन स्वतःहून प्रमाणित करू नये. नामदेवगाथेतील रचनाकारत्वाबाबत उपलब्ध संशोधन सावध भूमिका सुचवते. म्हणून “नामदेव गाथा सूचीतील शिवरात्रमाहात्म्य” अशी ओळख ठेवावी; सर्व ५५ अभंगांचे लेखकत्व अंतिमरीत्या सिद्ध झाले आहे, असा दावा करू नये.</p></div>"},{"id":"sudamcharitra","title":"सुदामचरित्र","number":14,"body":"<div class=\"pending\"><strong>विभागाची व्याप्ती — अभंग १ ते २८:</strong><p>उपलब्ध नामदेव-गाथा ऑनलाइन सूचीमध्ये सुदामचरित्र १–२८ असा २८ अभंगांचा संच आहे. कथानकात सुदाम्याची विपन्नावस्था, त्याची कृष्णभक्ती, द्वारकेला भेट, पोह्यांचा प्रसंग, कृष्णाचे आतिथ्य आणि सुदाम्याच्या घरी झालेला परिवर्तनाचा अनुभव यांचा क्रम येतो. अभंग २६–२८ मध्ये पोह्यांचा प्रसंग, सुदाम्याचा निरोप आणि घरी परतल्यावरचा प्रसंग पुढे चालतो.</p></div><div class=\"pending\"><strong>नाममुद्रा व आवृत्तीभेद:</strong><p>ऑनलाइन पाठातील अभंग २५–२८ च्या उपलब्ध मजकुरात “नामा म्हणे” अशी समाप्ती दिसते; अभंग २६ मध्ये “नामा म्हणे दुजा नाहीं देवावीण” आणि अभंग २७ मध्ये “नामा म्हणे चोर” असे वाचन आहे. वेगवेगळ्या ऑनलाइन संकेतस्थळांवर काही शब्दरूपे व क्रमांक मांडणी बदलू शकते. म्हणून २८ अभंगांची एकच प्रमाणित आवृत्ती असल्याचा दावा न करता वापरलेल्या पाठाचा क्रम व वाचन स्पष्ट ठेवावे.</p></div><div class=\"pending\"><strong>लेखकत्व व संपादकीय निर्णय:</strong><p>“नामा म्हणे” ही नाममुद्रा एकटी रचनाकाराचे ऐतिहासिक लेखकत्व सिद्ध करत नाही. मराठी विश्वकोशानुसार नामदेवगाथेत विष्णुदास नामा व इतर नामसादृश्य कवींच्या रचनाही समाविष्ट आहेत. सुदामचरित्राला “नामदेव गाथा सूचीतील सुदामचरित्र” अशी ओळख द्यावी; सर्व २८ अभंग संत नामदेव महाराजांचेच आहेत असा निर्विवाद दावा करू नये. तसेच एकनाथांच्या गाथेतील स्वतंत्र सुदामचरित्राशी क्रमांक/पाठ मिसळू नयेत.</p></div>"},{"id":"tirthawali","title":"तीर्थावळी","number":15,"body":"<div class=\"pending\"><strong>विभागाची व्याप्ती — उपलब्ध ऑनलाइन पाठ १ ते ६२:</strong><p>उपलब्ध डिजिटल गाथा-सूचीत तीर्थावळी १–६२ अशी क्रमांक-मालिका आहे. कथनात ज्ञानदेव-नामदेव भेट, संतसमागम, तीर्थयात्रेला निघण्याचा प्रसंग आणि विविध तीर्थक्षेत्रांचे वर्णन येते. ही परंपरेने ज्ञानदेव-नामदेव संवाद व तीर्थयात्रेशी जोडलेली रचना आहे; मात्र तिचे कथनरूप ऐतिहासिक आत्मकथनाशी आपोआप समान धरू नये.</p></div><div class=\"pending\"><strong>लेखकत्वावरील संशोधनपर शंका:</strong><p>मराठी विश्वकोशाच्या ‘नामदेव’ नोंदीत नामदेवगाथेतील पुष्कळसे अभंग नामदेवांचे वाटत नसल्याचे, तसेच विष्णुदास नामा व इतर नामसादृश्य कवींच्या रचना त्यात असल्याचे नमूद आहे. ‘आदि’, ‘तीर्थावळी’ आणि ‘समाधी’ या ज्ञानेश्वरचरित्रविषयक प्रकरणांचे नामदेवकृतत्व रा.चि. ढेरे यांसारख्या संशोधकांनी संशयास्पद मानल्याची नोंदही मराठी विश्वकोशातील प्राचीन मराठी साहित्याच्या विवेचनात आहे.</p></div><div class=\"pending\"><strong>संतश्रेष्ठवरील संपादकीय निर्णय:</strong><p>हा विभाग “तीर्थावळी — नामदेव गाथेतील परंपरागत पाठ” अशा ओळखीने ठेवावा. १–६२ ही उपलब्ध ऑनलाइन आवृत्तीतील संख्या म्हणूनच नोंदवावी. नाममुद्रा, प्रत्येक अभंगाची पहिली-शेवटची ओळ आणि पाठभेद मुद्रित चिकित्सक आवृत्ती/हस्तलिखिताशी तपासल्याशिवाय लेखकत्व अंतिम ठरवू नये. परंपरागत कथन आणि ऐतिहासिकदृष्ट्या सिद्ध लेखकत्व यांतील फरक स्पष्ट ठेवावा.</p></div>"},{"id":"shrivitthalmahatmya","title":"श्रीविठ्ठलमाहात्म्य","number":17,"body":"<div class=\"pending\"><strong>विभागाची उर्वरित व्याप्ती — अभंग १–८७:</strong><p>या ऑनलाइन संचातील ८१–८६ हे सहा अभंग स्वतंत्र जनाबाई विठ्ठलमाहात्म्य संग्रहातील २७–३२ या अभंगांशी पाठानुसार जुळतात. हे सहा अभंग आता जनाबाई गाथा विभागात वर्गीकृत केले आहेत. नामदेव गाथा सूचीतील या विभागात उर्वरित १–८० आणि ८७ या नोंदीच पुढील लेखकत्व-पडताळणीसाठी राहतात.</p></div><div class=\"pending\"><strong>स्थलांतरित जनाबाई पाठ:</strong><p>८१–८६ (जनाबाई स्वतंत्र गाथा २७–३२). दोन्ही गाथांतील मूळ क्रमांक वेगळे जतन केले आहेत; एकत्रित किंवा नव्याने क्रमांक दिलेले नाहीत.</p><p><a href=\"abhang-janabai.html\">जनाबाई गाथा विभाग →</a> · <a href=\"janabai-namdevgatha-crosswalk.html#vitthalmahatmya\">पाठ-जुळणी व मूळ स्रोत →</a></p></div>"},{"id":"gavlan","title":"गवळण","number":18,"body":"<div class=\"pending\"><strong>विभागाची उर्वरित व्याप्ती — गवळण १–३४:</strong><p>अभंग ५ आणि ६ मध्ये “विष्णुदास नामा” अशी स्पष्ट नाममुद्रा नोंदली आहे. हे दोन अभंग नामदेव महाराजांच्या गवळण विभागातून वेगळे करून विष्णुदास नामा यांच्या स्वतंत्र वर्गीकरणात हलवले आहेत. उर्वरित १–४, ७–३४ अभंगांची पाठतुलना स्वतंत्रपणे बाकी आहे.</p><p><a href=\"abhang-vishnudas-nama.html#namdev-gatha-transfers\">विष्णुदास नामा — स्थलांतरित अभंग नोंद →</a></p></div>"},{"id":"dronparva-katha","title":"द्रोणपर्व कथा","number":19,"body":"<div class=\"pending\"><strong>विभागाची उर्वरित व्याप्ती — द्रोणपर्व कथा १–२८२:</strong><p>अभंग २८२ च्या समाप्तीला “नाना विष्णुदास विनवितु” अशी स्पष्ट नाममुद्रा असल्याने हा अभंग नामदेव महाराजांच्या विभागातून वेगळा करून विष्णुदास नामा यांच्या स्वतंत्र वर्गीकरणात हलवला आहे. उर्वरित आख्यानाचे लेखकत्व स्वतंत्र पाठतुलनेनंतरच ठरवले जाईल.</p><p><a href=\"abhang-vishnudas-nama.html#namdev-gatha-transfers\">विष्णुदास नामा — स्थलांतरित अभंग नोंद →</a></p></div>"},{"id":"balkrida","title":"बालक्रीडा","number":20,"body":"<div class=\"pending\"><strong>विभागाची व्याप्ती — ऑनलाइन पाठ १ ते १८३:</strong><p>उपलब्ध ऑनलाइन पाठात बालक्रीडा १–१८३ अशी क्रमांक-मालिका आहे. पानावर “श्रीकृष्णमाहात्म्य” हे उपशीर्षक येते. प्रारंभी गणेशवंदना, सरस्वतीवंदना व संतस्मरणानंतर कृष्णलीला सुरू होते; पुढे कृष्णाचे बालरूप, यशोदा-नंद, गोकुळातील प्रसंग आणि उद्धवामार्फत गोप-गोपिकांचा विरहभाव असे कथाविषय येतात. उपलब्ध दुसऱ्या डिजिटल संग्रहातही अभंग १८१–१८३ याच समाप्तीच्या क्रमाने दिसतात.</p></div><div class=\"pending\"><strong>श्रीकृष्णलीलेशी विभागसीमा:</strong><p>“श्रीकृष्णलीला” हा १–५४ असा स्वतंत्र संच आहे. विषयसाम्य असूनही बालक्रीडा १–१८३ आणि श्रीकृष्णलीला १–५४ यांचे क्रमांक, शीर्षके आणि पाठ स्वतंत्र ठेवावेत. केवळ दोन्ही ठिकाणी कृष्णकथा आहे म्हणून अभंगांची अदलाबदल, एकत्रीकरण किंवा दुबार ठरवू नये. दुबारपणा ठरवण्यासाठी प्रत्येक अभंगाची पहिली ओळ, ध्रुवपद, कडवी आणि अंतिम नाममुद्रा ताडणे आवश्यक आहे.</p></div><div class=\"pending\"><strong>लेखकत्व व पाठस्थिती:</strong><p>“नामा म्हणे” अशी नाममुद्रा काही अभंगांत आढळली तरी ती संपूर्ण १८३ अभंगांचे लेखकत्व एकट्या संत नामदेव महाराजांना सिद्ध करत नाही. मराठी विश्वकोश नामदेवगाथेत विष्णुदास नामा व इतर नामसादृश्य कवींच्या रचना समाविष्ट झाल्याचे नोंदवतो. म्हणून हा विभाग “नामदेव गाथा सूचीतील बालक्रीडा” असा दाखवावा; अभंगनिहाय मुद्रित/हस्तलिखित पाठतुलना होईपर्यंत लेखकत्व संशोधनाधीन ठेवावे.</p></div>"},{"id":"shrikrushnlila","title":"श्रीकृष्णलीला","number":21,"body":"<div class=\"pending\"><strong>विभागाची उर्वरित व्याप्ती — श्रीकृष्णलीला १–५४:</strong><p>अभंग ४४ मध्ये “विष्णुदास नामयाचा दातारु” अशी स्पष्ट नाममुद्रा नोंदली आहे. हा अभंग नामदेव महाराजांच्या विभागातून वेगळा करून विष्णुदास नामा यांच्या स्वतंत्र वर्गीकरणात हलवला आहे. उर्वरित १–४३ आणि ४५–५४ अभंगांची लेखकत्व-पडताळणी स्वतंत्रपणे सुरू राहील.</p><p><a href=\"abhang-vishnudas-nama.html#namdev-gatha-transfers\">विष्णुदास नामा — स्थलांतरित अभंग नोंद →</a></p></div>"},{"id":"naamsankirtan-mahatmya","title":"नामसंकीर्तन माहात्म्य","number":22,"body":"<div class=\"pending\"><strong>विभाग स्थलांतरित — संत जनाबाई:</strong><p>नामसंकीर्तन माहात्म्याचे १५ अभंग स्वतंत्र जनाबाई संग्रहात याच शीर्षकाखाली आहेत. TransLiteral च्या पाचही भागांमध्ये या रचना संत जनाबाईंना उद्देशून असल्याचे स्पष्ट नमूद आहे आणि अभंगांत जनी/दासी जनी/नामयाची जनी अशा समाप्ती आहेत. त्यामुळे हा संपूर्ण १५ अभंगांचा विभाग नामदेव गाथेतून काढून जनाबाई गाथा विभागात हलवला आहे.</p><p><a href=\"abhang-janabai.html\">संत जनाबाई गाथा विभाग →</a> · <a href=\"janabai-namdevgatha-crosswalk.html#nam-sankirtan-mahatmya\">मूळ पाच पाठ-स्रोत वाचणे →</a></p></div>"},{"id":"shrinamdev-charitra","title":"श्रीनामदेव चरित्र","number":23,"body":"<div class=\"pending\"><strong>विभागाची उर्वरित व्याप्ती — श्रीनामदेव चरित्र १–१५०:</strong><p>अभंग ७ मध्ये “विष्णुदास नामा विठ्ठलीं रंगला” अशी स्पष्ट नाममुद्रा आहे. हा अभंग नामदेव महाराजांच्या विभागातून वेगळा करून विष्णुदास नामा यांच्या स्वतंत्र वर्गीकरणात हलवला आहे. उर्वरित चरित्रात्मक अभंगांचे लेखकत्व स्वतंत्रपणे तपासायचे आहे.</p><p><a href=\"abhang-vishnudas-nama.html#namdev-gatha-transfers\">विष्णुदास नामा — स्थलांतरित अभंग नोंद →</a></p></div>"}];const id=new URLSearchParams(location.search).get("topic");const item=topics.find(x=>x.id===id)||topics[0];document.title=item.title+" | संतश्रेष्ठ";document.getElementById("number").textContent="मूळ ऑनलाइन सूचीतील विभाग क्रमांक "+item.number;document.getElementById("title").textContent=item.title;
+const content=document.getElementById("content");
+content.innerHTML=item.body;
+if(item.id==="aatmaswarupsthiti"){
+ const source=document.createElement("div");
+ source.innerHTML=item.body;
+ const cards=[...source.querySelectorAll(".abhang-card")];
+ const total=cards.length;
+ const selected=Number(new URLSearchParams(location.search).get("abhang")||0);
+ const base="namdev-vishay.html?topic="+encodeURIComponent(item.id);
+ if(selected>=1&&selected<=total){
+  const card=cards[selected-1];
+  content.innerHTML="";
+  const wrap=document.createElement("div");
+  wrap.className="abhang-detail-wrap";
+  const nav=document.createElement("div");
+  nav.className="abhang-page-nav";
+  const back=document.createElement("a");
+  back.href=base;back.textContent="← सर्व अभंगांकडे परत";
+  nav.append(back);
+  const counter=document.createElement("span");
+  counter.className="meta";counter.textContent="अभंग "+selected+" / "+total;
+  nav.append(counter);
+  wrap.append(nav,card);
+  const bottom=document.createElement("div");
+  bottom.className="abhang-page-nav";
+  if(selected>1){const prev=document.createElement("a");prev.href=base+"&abhang="+(selected-1);prev.textContent="← मागील अभंग";bottom.append(prev)}
+  if(selected<total){const next=document.createElement("a");next.href=base+"&abhang="+(selected+1);next.className="primary";next.textContent="पुढील अभंग →";bottom.append(next)}
+  wrap.append(bottom);
+  content.append(wrap);
+  document.getElementById("title").textContent=item.title+" — अभंग "+selected;
+ }else{
+  content.innerHTML="";
+  const intro=document.createElement("div");
+  intro.className="pending";
+  intro.innerHTML="<strong>या विभागात "+total+" अभंग आहेत.</strong><p>खालील कार्डमधून अभंग निवडा. प्रत्येक कार्ड उघडल्यावर संपूर्ण अभंग आणि त्याचा भावार्थ स्वतंत्र पानावर वाचता येईल.</p>";
+  const grid=document.createElement("div");
+  grid.className="abhang-index";
+  cards.forEach((card,index)=>{
+   const link=document.createElement("a");
+   link.className="abhang-index-card";
+   link.href=base+"&abhang="+(index+1);
+   const meta=card.querySelector(".card-meta");
+   const title=card.querySelector("h3");
+   const poem=card.querySelector(".abhang-text");
+   const m=document.createElement("span");m.className="card-meta";m.textContent="अभंग क्रमांक "+(index+1)+" / "+total;
+   const h=document.createElement("h3");h.textContent=title?title.textContent:"अभंग क्रमांक "+(index+1);
+   const preview=document.createElement("p");preview.className="abhang-preview";preview.textContent=poem?poem.textContent.split("\n").slice(0,2).join(" "):"संपूर्ण अभंग व भावार्थ वाचा.";
+   const read=document.createElement("span");read.className="read-link";read.textContent="संपूर्ण अभंग वाचा →";
+   link.append(m,h,preview,read);grid.append(link);
+  });
+  content.append(intro,grid);
+  document.getElementById("title").textContent=item.title+" — "+total+" अभंग";
+ }
+}
+</script></body></html>
