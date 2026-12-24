@@ -69,10 +69,7 @@ footer small{color:#d9ddcb}
 <div class="statrow"><span class="stat">३३ अभंग</span><span class="stat">मूळ पाठ + भावार्थ</span><span class="stat">विभागीय क्रमांक १–३३</span></div>
 </section>
 <div class="notice" id="notice"><strong>पाठ-संपादकीय नोंद:</strong> खालील मूळ पाठ TransLiteral वरील सात भागांच्या ऑनलाइन मजकुरावर आधारित आहे. काही शब्दरूपे स्रोताप्रमाणेच ठेवली आहेत; विशेषतः अभंग ३१–३२ मधील संशयास्पद वाचन मनाने दुरुस्त केलेले नाही. लेखकत्वाबाबत ही ऑनलाइन पाठनोंद आहे, ऐतिहासिक अंतिम प्रमाणपत्र नाही.</div>
-<section id="listView">
-<div class="toolbar"><h2>अभंग सूची</h2><input id="search" type="search" placeholder="अभंग क्रमांक किंवा पहिली ओळ शोधा…" aria-label="अभंग शोधा"></div>
-<div class="grid" id="cards"></div>
-</section>
+<section id="listView" class="hidden" aria-hidden="true"></section>
 <section id="detailView" class="detail hidden"></section>
 <section class="sourcebox" id="sources">
 <h2>स्रोत व संपादकीय नोंद</h2>
@@ -151,7 +148,7 @@ function renderDetail(item){
  const sub=document.createElement("p");sub.textContent=item.tag;
  head.append(eyebrow,h,sub);
  const body=document.createElement("div");body.className="detailbody";
- const back=document.createElement("a");back.className="backlink";back.href="namdev-dhruvcharitra.html";back.textContent="← सर्व ३३ अभंगांकडे परत";
+ const back=document.createElement("a");back.className="backlink";back.href="abhang-namdev.html#dhruvcharitra";back.textContent="← ध्रुवचरित्राच्या सर्व अभंगांकडे";
  const verseTitle=document.createElement("h2");verseTitle.textContent="मूळ अभंग";
  const verse=document.createElement("div");verse.className="verse";verse.textContent=item.verse;
  const bhTitle=document.createElement("h2");bhTitle.textContent="भावार्थ";
@@ -166,7 +163,7 @@ function renderDetail(item){
 const params=new URLSearchParams(location.search);
 const selected=Number(params.get("abhang"));
 if(Number.isInteger(selected)&&selected>=1&&selected<=33){renderDetail(items[selected-1]);}
-else{renderList("");search.addEventListener("input",()=>renderList(search.value.trim()));}
+else{location.replace("abhang-namdev.html#dhruvcharitra");}
 })();
 </script>
 </body>
