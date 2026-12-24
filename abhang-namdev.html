@@ -75,6 +75,41 @@ footer strong{font-family:"Tiro Devanagari Marathi",serif;font-size:20px}
 .hero img{height:clamp(150px,19vw,230px);max-height:230px;object-fit:cover;object-position:center top}
 @media(max-width:800px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.topic-overview-head{display:block}.topic-total{display:inline-block;margin-top:12px}.topic-grid{grid-template-columns:1fr;gap:10px}.topic-card{min-height:0;padding:14px}.topic-card strong{font-size:18px}.hero img{height:150px}}
+
+/* Compact single-screen topic landing; open a collection only when selected */
+main{padding:14px 0 28px}
+.intro{padding:19px 24px;margin-bottom:12px;border-radius:14px}
+.introLead{font-size:15px;line-height:1.7;margin:6px 0}
+.notice{margin-top:9px;padding:9px 13px;font-size:13px;line-height:1.65}
+.topic-overview{margin:14px 0;padding:18px 20px;border-radius:14px}
+.topic-overview-head{margin-bottom:12px}
+.topic-overview-head p{font-size:13px;line-height:1.6}
+.topic-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.topic-card{min-height:0;padding:11px 13px;gap:4px;border-radius:10px}
+.topic-card-top{font-size:11px}
+.topic-card-top small{font-size:11px}
+.topic-card strong{font-size:16px;line-height:1.4}
+.topic-status{font-size:11px;line-height:1.4}
+.topic-open{font-size:11px}
+.topic-footnote{margin-top:10px;padding:8px 11px;font-size:11px}
+#dhruvcharitra{display:none;margin:14px 0;padding:18px 20px}
+#dhruvcharitra.is-open{display:block}
+.dhruv-heading{margin-bottom:10px}
+.dhruv-heading p{font-size:13px;line-height:1.6}
+.dhruv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dhruv-card{min-height:0;padding:11px 12px;gap:5px;border-radius:10px}
+.dhruv-card strong{font-size:15px;line-height:1.45}
+.dhruv-tag{font-size:11px}
+.dhruv-tools{margin:10px 0}
+.collection-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:7px 12px;border:1px solid #d9c9a7;border-radius:22px;background:#fffefa;color:#315744;font:600 13px "Hind Vadodara",sans-serif;cursor:pointer}
+@media(max-width:760px){.topic-grid,.dhruv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+ main{padding:10px 0 20px}.intro{padding:16px 15px}.introLead{font-size:14px}
+ .topic-overview{padding:14px 13px}.topic-grid,.dhruv-grid{grid-template-columns:1fr;gap:8px}
+ .topic-card{padding:10px 12px}.topic-card strong{font-size:16px}
+ #dhruvcharitra{padding:14px 13px}
+}
+
 </style>
 </head>
 <body>
@@ -180,5 +215,29 @@ footer strong{font-family:"Tiro Devanagari Marathi",serif;font-size:20px}
 
 </main>
 <footer><strong>संतश्रेष्ठ</strong><br>॥ राम कृष्ण हरी ॥<br>वारकरी संतपरंपरेचा डिजिटल प्रवास</footer>
+
+<script>
+(()=> {
+ const dhruv=document.getElementById("dhruvcharitra");
+ const opener=document.querySelector('.topic-card[href="#dhruvcharitra"]');
+ if(!dhruv||!opener)return;
+ const back=document.createElement("button");
+ back.type="button";back.className="collection-back";back.textContent="← सर्व विभागांकडे परत";
+ back.addEventListener("click",()=>{
+   dhruv.classList.remove("is-open");
+   opener.setAttribute("aria-expanded","false");
+   document.getElementById("namdev-topics").scrollIntoView({behavior:"smooth",block:"start"});
+ });
+ dhruv.insertBefore(back,dhruv.firstChild);
+ opener.setAttribute("aria-expanded","false");
+ opener.addEventListener("click",event=>{
+   event.preventDefault();
+   const open=dhruv.classList.toggle("is-open");
+   opener.setAttribute("aria-expanded",String(open));
+   if(open)dhruv.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+})();
+</script>
+
 </body>
 </html>
