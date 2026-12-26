@@ -1544,16 +1544,18 @@ h1,h2,h3{font-family:"Tiro Devanagari Marathi",serif;color:var(--green)}h1{font-
  const params=new URLSearchParams(location.search);
  const selected=Number(params.get('abhang')||0);
  const total=cards.length;
- // प्रत्येक अभंग कार्ड क्लिक/कीबोर्डने स्वतंत्र वाचन पान उघडेल.
- cards.forEach((card,index)=>{
-  card.style.cursor='pointer';
-  card.setAttribute('role','link');
-  card.setAttribute('tabindex','0');
-  card.setAttribute('aria-label','अभंग क्रमांक '+(index+1)+' उघडा');
-  const openCard=()=>{location.href=base+'?abhang='+(index+1)};
-  card.addEventListener('click',openCard);
-  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openCard()}});
- });
+ // सूचीमध्ये प्रत्येक अभंग स्वतंत्र anchor-card म्हणून दाखवा.
+ // अभंग उघडलेल्या पानावर मूळ वाचन कार्ड अबाधित राहते.
+ if(selected===0){
+  cards.forEach((card,index)=>{
+   const link=document.createElement('a');
+   link.className='card index-card';
+   link.href=base+'?abhang='+(index+1);
+   link.setAttribute('aria-label','अभंग क्रमांक '+(index+1)+' उघडा');
+   link.innerHTML=card.innerHTML;
+   card.replaceWith(link);
+  });
+ }
  const main=document.querySelector('main');
  const notice=document.querySelector('.notice');
  const title=document.querySelector('h1');
