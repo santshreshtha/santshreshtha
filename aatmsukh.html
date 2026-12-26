@@ -1550,7 +1550,7 @@ h1,h2,h3{font-family:"Tiro Devanagari Marathi",serif;color:var(--green)}h1{font-
   cards.forEach((card,index)=>{
    const link=document.createElement('a');
    const poem=card.querySelector('.poem');
-   const preview=(poem?poem.textContent:'').split(/\\n/).slice(0,2).join(' ');
+   const preview=(poem?poem.textContent:'').split(/\n/).slice(0,2).join(' ');
    link.className='card index-card';
    link.href=base+'?abhang='+(index+1);
    link.setAttribute('aria-label','अभंग क्रमांक '+(index+1)+' स्वतंत्रपणे वाचा');
