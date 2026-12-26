@@ -1544,6 +1544,16 @@ h1,h2,h3{font-family:"Tiro Devanagari Marathi",serif;color:var(--green)}h1{font-
  const params=new URLSearchParams(location.search);
  const selected=Number(params.get('abhang')||0);
  const total=cards.length;
+ // प्रत्येक अभंग कार्ड क्लिक/कीबोर्डने स्वतंत्र वाचन पान उघडेल.
+ cards.forEach((card,index)=>{
+  card.style.cursor='pointer';
+  card.setAttribute('role','link');
+  card.setAttribute('tabindex','0');
+  card.setAttribute('aria-label','अभंग क्रमांक '+(index+1)+' उघडा');
+  const openCard=()=>{location.href=base+'?abhang='+(index+1)};
+  card.addEventListener('click',openCard);
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openCard()}});
+ });
  const main=document.querySelector('main');
  const notice=document.querySelector('.notice');
  const title=document.querySelector('h1');
