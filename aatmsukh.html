@@ -39,7 +39,7 @@ h1,h2,h3{font-family:"Tiro Devanagari Marathi",serif;color:var(--green)}h1{font-
 <section class="panel">
 <div class="meta">आत्मसुख · अभंग १ ते २७४</div>
 <h1>आत्मसुख — अभंग १ ते २७४</h1>
-<div class="notice"><strong>वाचनासाठी प्राथमिक संच:</strong> खालील २७४ अभंग उपलब्ध ऑनलाइन पाठावरून उतरवले आहेत. मूळ स्रोतामधील काही शब्दरूपे/मुद्रणदोष असण्याची शक्यता असल्याने हा अंतिम चिकित्सक पाठ नाही. आत्मसुख हा ऑनलाइन संकलित विषयसंच आहे. अभंग ६१, ७० आणि ७४ मध्ये “विष्णुदास नामा” अशी नाममुद्रा दिसते; त्यामुळे संपूर्ण संचाचे लेखकत्व एका संताला निश्चितपणे देण्याचा दावा येथे केलेला नाही. कृपया हा संच पाहून मांडणी व पुढील बदल कळवा.</div>
+<div class="notice"><strong>आत्मसुख अभंग संग्रह:</strong> या विभागात २७४ अभंग उपलब्ध आहेत. कोणत्याही अभंगाच्या कार्डवर क्लिक करून त्याचा संपूर्ण पाठ वाचा. अभंग ६१, ७० आणि ७४ मध्ये “विष्णुदास नामा” अशी नाममुद्रा आढळते; त्यामुळे या संकलनातील सर्व अभंगांचे लेखकत्व एका संताला निश्चितपणे दिलेले नाही.</div>
 <div class="grid">
 <article class="card"><span class="meta">अभंग क्रमांक १</span><h2>अभंग १</h2><p class="poem">दिवस गेले वायांविण । देवा तुज न रिघतां शरण ।
 बाळत्व गेलें अज्ञानपण । तैं आठवण नव्हेचि ॥१॥
@@ -1557,7 +1557,7 @@ h1,h2,h3{font-family:"Tiro Devanagari Marathi",serif;color:var(--green)}h1{font-
    const a=document.createElement('a');a.className='index-card';a.href=base+'?abhang='+(i+1);
    const m=document.createElement('span');m.className='meta';m.textContent='अभंग क्रमांक '+(i+1);
    const heading=document.createElement('h2');heading.textContent=h?h.textContent:'अभंग '+(i+1);
-   const preview=document.createElement('p');preview.className='preview';preview.textContent=poem?poem.textContent.split('\\n').slice(0,2).join(' '):'संपूर्ण अभंग वाचा.';
+   const preview=document.createElement('p');preview.className='preview';preview.textContent=poem?poem.textContent.split('\n').slice(0,2).join(' '):'संपूर्ण अभंग वाचा.';
    const read=document.createElement('span');read.className='read';read.textContent='संपूर्ण अभंग वाचा →';
    a.append(m,heading,preview,read);card.replaceWith(a);
   });
