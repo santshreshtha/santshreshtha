@@ -34,3 +34,34 @@
 
 ## पुढील काम
 उर्वरित स्रोत-खंड ११–३०, ४१–८०, ९१–१९० आणि इतर उपलब्ध विभागांतील प्रत्येक अभंगाचा मजकूर, ओळी, चरण आणि क्रमांक तपासणे. एकाहून अधिक ऑनलाइन प्रतिलिपी उपलब्ध असल्यास तुलना करणे. मतभेद असलेल्या ठिकाणी मूळ मजकूर अंदाजाने बदलू नये.
+
+
+## पुढील ऑनलाइन स्रोतखंड शोध — २८ डिसेंबर २०२६
+
+वेब शोधातून पुढील अतिरिक्त आत्मसुख स्रोतखंड सापडले:
+- ११–२०: https://www.transliteral.org/pages/z110506052733/view
+- २१–३०: https://www.transliteral.org/pages/z110506052817/view
+- ४१–५०: https://www.transliteral.org/pages/z110506052950/view
+- ५१–६०: https://www.transliteral.org/pages/z110506053034/view
+- ६१–७०: https://www.transliteral.org/pages/z110506053117/view
+- ७१–८०: https://www.transliteral.org/pages/z110506053249/view
+- ९१–१००: https://www.transliteral.org/pages/z110507043418/view
+- १११–१२०: https://www.transliteral.org/pages/z110507043554/view
+- १२१–१३०: https://www.transliteral.org/pages/z110507043643/view
+- १३१–१४०: https://www.transliteral.org/pages/z110507043724/view
+- १४१–१५०: https://www.transliteral.org/pages/z110507043806/view
+- १५१–१६०: https://www.transliteral.org/pages/z110507043855/view
+- १६१–१७०: https://www.transliteral.org/pages/z110507043937/view
+- १७१–१८०: https://www.transliteral.org/pages/z110507044029/view
+- १८१–१९०: https://www.transliteral.org/pages/z110507044114/view
+- १९१–२००: https://www.transliteral.org/pages/z110507044203/view
+- २०१–२१०: https://www.transliteral.org/pages/z110507044253/view
+- २२१–२३०: https://www.transliteral.org/pages/z110507044836/view
+
+### मर्यादा
+शोधातून स्रोतखंडाचा पत्ता मिळणे आणि त्या खंडातील प्रत्येक अभंग वेबसाइटशी ओळीनुसार पडताळणे या दोन वेगळ्या गोष्टी आहेत. वरील सूची ही स्रोत-उपलब्धता नोंद आहे; या सर्व खंडांची संपूर्ण मजकूर तुलना पूर्ण झाल्याचा दावा नाही. ज्या खंडांचे मजकूर तपशीलवार उघडून तुलना झाली आहे तेच वरील “ठोस निरीक्षणे” विभागात नमूद केले आहेत.
+
+### कोड संरचनेची पुनर्तपासणी
+- मुख्य HTML मध्ये २७४ कार्डे आहेत.
+- अभ्यास-नोंदींच्या JavaScript मध्ये निवडक अभंगांसाठी स्वतंत्र शाखा आहेत; इतर काही अभंग गट/रेंज शाखांद्वारे हाताळले जातात.
+- regex-आधारित शाखा मोजणी एकटी वापरून प्रत्येक अभंगासाठी सात विभाग प्रत्यक्ष दिसतात असे प्रमाणित करता येत नाही. त्यामुळे पूर्वीच्या स्वयंचलित कव्हरेज निष्कर्षाला DOM/browser चाचणीची जोड आवश्यक आहे.
