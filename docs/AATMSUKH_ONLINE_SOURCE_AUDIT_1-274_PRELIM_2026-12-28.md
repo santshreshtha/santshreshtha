@@ -65,3 +65,22 @@
 - मुख्य HTML मध्ये २७४ कार्डे आहेत.
 - अभ्यास-नोंदींच्या JavaScript मध्ये निवडक अभंगांसाठी स्वतंत्र शाखा आहेत; इतर काही अभंग गट/रेंज शाखांद्वारे हाताळले जातात.
 - regex-आधारित शाखा मोजणी एकटी वापरून प्रत्येक अभंगासाठी सात विभाग प्रत्यक्ष दिसतात असे प्रमाणित करता येत नाही. त्यामुळे पूर्वीच्या स्वयंचलित कव्हरेज निष्कर्षाला DOM/browser चाचणीची जोड आवश्यक आहे.
+
+
+## शोधातून पडताळलेले अतिरिक्त स्रोत पत्ते
+
+खालील पृष्ठे उघडून त्यांची शीर्षके/विभाग-क्रमांक तपासले:
+- २१–३०: https://www.transliteral.org/pages/z110506052817/view
+- ४१–५०: https://www.transliteral.org/pages/z110506052950/view
+- ५१–६०: https://www.transliteral.org/pages/z110506053034/view
+- ६१–७०: https://www.transliteral.org/pages/z110506053117/view
+- ७१–८०: https://www.transliteral.org/pages/z110506053249/view
+- १२१–१३०: https://www.transliteral.org/pages/z110507043643/view
+- १३१–१४०: https://www.transliteral.org/pages/z110507043724/view
+- १४१–१५०: https://www.transliteral.org/pages/z110507043806/view
+- १५१–१६०: https://www.transliteral.org/pages/z110507043855/view
+- १६१–१७०: https://www.transliteral.org/pages/z110507043937/view
+- १७१–१८०: https://www.transliteral.org/pages/z110507044029/view
+- १९१–२००: https://www.transliteral.org/pages/z110507044203/view
+
+या वेळी उघडलेल्या पृष्ठांपैकी काहींमध्ये शोध/पृष्ठ-रेंडरिंगने केवळ विभाग शीर्षक व नेव्हिगेशन दिले; पूर्ण अभंग मजकूर उपलब्ध न झाल्याने त्यांना पूर्ण मजकूर-तुलना म्हणून मोजलेले नाही. पुढील audit मध्ये प्रत्येक पृष्ठातील अभंग मजकूर व वेबसाइट कार्ड यांची स्वतंत्र जुळवणी नोंदवणे आवश्यक आहे.
