@@ -2529,7 +2529,7 @@ main.querySelector('.panel').append(study);
       const target=studySections[index], value=expandedStudies[selected][index];
       if(!target||!value)return;
       if(key==='lines'){
-        value.forEach(([label,body])=>{
+        (Array.isArray(value)?value:[]).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent=label;
           const paragraph=document.createElement('p');paragraph.textContent=body;
@@ -2598,7 +2598,7 @@ main.querySelector('.panel').append(study);
       const target=studySections126[index],value=expandedStudies126[selected][index];
       if(!target||!value)return;
       if(key==='lines'){
-        value.forEach(([label,body])=>{
+        (Array.isArray(value)?value:[]).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent=label;
           const paragraph=document.createElement('p');paragraph.className='studyExpansion';paragraph.textContent=body;
@@ -2645,7 +2645,7 @@ main.querySelector('.panel').append(study);
       const target=studySections131[index],value=expandedStudies131[selected][index];
       if(!target||!value)return;
       if(key==='lines'){
-        value.forEach(([label,body])=>{
+        (Array.isArray(value)?value:[]).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent=label;
           const paragraph=document.createElement('p');paragraph.className='studyExpansion';paragraph.textContent=body;
@@ -2737,7 +2737,7 @@ main.querySelector('.panel').append(study);
       const target=studySections156Fix[index],value=expandedStudies156Fix[selected][index];
       if(!target||!value)return;
       if(key==='lines'){
-        value.forEach(([label,body])=>{
+        (Array.isArray(value)?value:[]).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent=label;
           const paragraph=document.createElement('p');paragraph.className='studyExpansion';paragraph.textContent=body;
@@ -2783,7 +2783,7 @@ main.querySelector('.panel').append(study);
       const target=studySections181[index],value=expandedStudies181[selected][index];
       if(!target||!value)return;
       if(key==='lines'){
-        value.forEach(([label,body])=>{
+        (Array.isArray(value)?value:[]).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent=label;
           const paragraph=document.createElement('p');paragraph.className='studyExpansion';paragraph.textContent=body;
@@ -2810,7 +2810,7 @@ main.querySelector('.panel').append(study);
       const target=studySections181Fix[index],value=expandedStudies181Fix[selected][index];
       if(!target||!value)return;
       if(key==='lines'){
-        value.forEach(([label,body])=>{
+        (Array.isArray(value)?value:[]).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent=label;
           const paragraph=document.createElement('p');paragraph.className='studyExpansion';paragraph.textContent=body;
@@ -2854,7 +2854,7 @@ main.querySelector('.panel').append(study);
     keys.forEach((key,index)=>{
       const target=sections[index],value=values[index]; if(!target||!value)return;
       if(key==='lines'){
-        value.forEach(([label,body])=>{
+        (Array.isArray(value)?value:[]).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent='चरण '+label;
           const paragraph=document.createElement('p');paragraph.textContent=body;
@@ -2872,7 +2872,7 @@ main.querySelector('.panel').append(study);
     keys.forEach((key,index)=>{
       const target=sections[index],value=values[index]; if(!target||!value)return;
       if(key==='lines'){
-        value.forEach(([label,body])=>{
+        (Array.isArray(value)?value:[]).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent='चरण '+label;
           const paragraph=document.createElement('p');paragraph.textContent=body;
@@ -2890,7 +2890,7 @@ main.querySelector('.panel').append(study);
     keys.forEach((key,index)=>{
       const target=sections[index],value=values[index]; if(!target||!value)return;
       if(key==='lines'){
-        JSON.parse(value.replace(/'/g,'"')).forEach(([label,body])=>{
+        (Array.isArray(value)?value:(()=>{try{return JSON.parse(value.replace(/'/g,'"'))}catch(e){return []}})()).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent='चरण '+label;
           const paragraph=document.createElement('p');paragraph.textContent=body;
@@ -2909,7 +2909,7 @@ main.querySelector('.panel').append(study);
       const target=studySections226[index],value=expandedStudies226[selected][index];
       if(!target||!value)return;
       if(key==='lines'){
-        value.forEach(([label,body])=>{
+        (Array.isArray(value)?value:[]).forEach(([label,body])=>{
           const block=document.createElement('div');block.className='lineStudy';
           const heading=document.createElement('h4');heading.textContent=label;
           const paragraph=document.createElement('p');paragraph.textContent=body;
