@@ -2128,7 +2128,7 @@ h1,h2,h3{font-family:"Tiro Devanagari Marathi",serif;color:var(--green)}h1{font-
   title.textContent='आत्मसुख — अभंग १ ते '+total;
   cards.forEach((card,i)=>{
    const meta=card.querySelector('.meta');const h=card.querySelector('h2');const poem=card.querySelector('.poem');
-   const a=document.createElement('a');a.className='index-card';a.href=base+'?abhang='+(i+1);a.target='_blank';a.rel='noopener';
+   const a=document.createElement('a');a.className='index-card';a.href=base+'?abhang='+(i+1);
    const m=document.createElement('span');m.className='meta';m.textContent='अभंग क्रमांक '+(i+1);
    const heading=document.createElement('h2');heading.textContent=h?h.textContent:'अभंग '+(i+1);
    const preview=document.createElement('p');preview.className='preview';preview.textContent=poem?poem.textContent.split('\n').slice(0,2).join(' '):'संपूर्ण अभंग वाचा.';
