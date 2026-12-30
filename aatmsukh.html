@@ -1554,6 +1554,7 @@ h1,h2,h3{font-family:"Noto Serif Devanagari","Kokila",serif;color:var(--green)}h
  const selected=Number(params.get('abhang')||0);
  const total=cards.length;
  const main=document.querySelector('main');
+ const base='aatmsukh.html';
  if(selected===0){
   cards.forEach((card,i)=>{
    const poem=card.querySelector('.poem');
@@ -1573,7 +1574,6 @@ h1,h2,h3{font-family:"Noto Serif Devanagari","Kokila",serif;color:var(--green)}h
  }
  const notice=document.querySelector('.notice');
  const title=document.querySelector('h1');
- const base='aatmsukh.html';
  if(selected>=1&&selected<=total){
   const card=cards[selected-1].cloneNode(true);
   grid.remove(); if(notice)notice.remove();
