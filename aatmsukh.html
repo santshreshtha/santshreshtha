@@ -42,6 +42,15 @@ h1,h2,h3{font-family:"Noto Serif Devanagari","Kokila",serif;color:var(--green)}h
 .kirtanSteps{padding-left:26px;margin:0}.kirtanSteps li{padding:8px 0 8px 5px;font-size:18px;line-height:1.85}.kirtanSteps li::marker{color:#a57436;font-weight:700}
 @media(max-width:700px){.studySection{padding:16px;margin-top:16px}.studySection h3{font-size:19px;padding:11px 12px}.studySection p{font-size:17px;line-height:1.95}.wordList{grid-template-columns:1fr}.wordList dt{font-size:17px}.wordList dd{font-size:15px}.lineStudy blockquote{font-size:18px;padding:12px}.lineStudy p,.kirtanSteps li{font-size:16px;line-height:1.9}.lessonPoint{padding:12px}}
 
+
+/* आत्मसुख : २५ अभंगांचे गट आणि स्वतंत्र वाचन कार्ड */
+.group-card{display:flex;flex-direction:column;gap:10px;min-height:170px;padding:22px;border:1px solid #e4d9c3;border-top:5px solid #52745d;border-radius:15px;background:#fffefa;color:#2c2118;text-decoration:none;box-shadow:0 5px 18px #40331a0a;transition:transform .18s ease,box-shadow .18s ease}
+.group-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px #40331a18}
+.group-card h2{font-size:23px;margin:0;text-align:left}
+.group-card .preview{font-size:15px;line-height:1.7;color:#625747;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.group-card .read{margin-top:auto;font-size:15px;font-weight:700;color:#8b6a36}
+.group-return{margin:0 0 14px}.group-return a{display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:24px;background:#fffdf7;color:var(--green);text-decoration:none;font-weight:700}
+@media(max-width:700px){.group-card{min-height:0;padding:18px}.group-card h2{font-size:21px}}
 </style>
 </head>
 <body>
@@ -3636,16 +3645,43 @@ main.querySelector('.panel').append(study);
   }
 
  }else{
-  title.textContent='आत्मसुख — अभंग १ ते '+total;
-  cards.forEach((card,i)=>{
-   const meta=card.querySelector('.meta');const h=card.querySelector('h2');const poem=card.querySelector('.poem');
-   const a=document.createElement('a');a.className='index-card';a.href=base+'?abhang='+(i+1);
-   const m=document.createElement('span');m.className='meta';m.textContent='अभंग क्रमांक '+(i+1);
-   const heading=document.createElement('h2');heading.textContent=h?h.textContent:'अभंग '+(i+1);
-   const preview=document.createElement('p');preview.className='preview';preview.textContent=poem?poem.textContent.split('\n').slice(0,2).join(' '):'संपूर्ण अभंग वाचा.';
-   const read=document.createElement('span');read.className='read';read.textContent='संपूर्ण अभंग वाचा →';
-   a.append(m,heading,preview,read);card.replaceWith(a);
-  });
+  const groupParam=Number(params.get('group')||0);
+  const groupSize=25;
+  const groupCount=Math.ceil(total/groupSize);
+  const makeCard=(className,label,headingText,previewText,readText,href)=>{
+   const a=document.createElement('a');a.className=className;a.href=href;
+   const m=document.createElement('span');m.className='meta';m.textContent=label;
+   const h=document.createElement('h2');h.textContent=headingText;
+   const p=document.createElement('p');p.className='preview';p.textContent=previewText;
+   const read=document.createElement('span');read.className='read';read.textContent=readText;
+   a.append(m,h,p,read);return a;
+  };
+  if(groupParam>=1&&groupParam<=groupCount){
+   const startNumber=(groupParam-1)*groupSize+1;
+   const endNumber=Math.min(groupParam*groupSize,total);
+   title.textContent='आत्मसुख — अभंग '+startNumber+' ते '+endNumber;
+   if(notice)notice.textContent='या गटातील कोणत्याही अभंग कार्डवर क्लिक करा. संपूर्ण अभंग स्वतंत्र नवीन टॅबमध्ये उघडेल.';
+   cards.forEach((card,i)=>{
+    const number=i+1;
+    if(number<startNumber||number>endNumber){card.remove();return;}
+    const h=card.querySelector('h2');const poem=card.querySelector('.poem');
+    const a=makeCard('index-card','अभंग क्रमांक '+number,h?h.textContent:'अभंग '+number,poem?poem.textContent.split('\\n').slice(0,2).join(' '):'संपूर्ण अभंग वाचा.','संपूर्ण अभंग वाचा ↗',base+'?abhang='+number);
+    a.target='_blank';a.rel='noopener';card.replaceWith(a);
+   });
+   const nav=document.createElement('div');nav.className='group-return';
+   const back=document.createElement('a');back.href=base;back.textContent='← सर्व अभंग गटांकडे परत';
+   nav.append(back);grid.parentNode.insertBefore(nav,grid);
+  }else{
+   title.textContent='आत्मसुख — अभंग संग्रह';
+   if(notice)notice.textContent='एकूण '+total+' अभंग. प्रथम अभंगांचा गट निवडा; त्यानंतर स्वतंत्र अभंग कार्डवर क्लिक करून संपूर्ण अभंग नवीन टॅबमध्ये वाचा.';
+   cards.forEach(card=>card.remove());
+   for(let g=1;g<=groupCount;g++){
+    const startNumber=(g-1)*groupSize+1,endNumber=Math.min(g*groupSize,total);
+    const preview=(cards[startNumber-1]?.querySelector('.poem')?.textContent||'आत्मसुख अभंग संग्रह').split('\\n').slice(0,2).join(' ');
+    const groupCard=makeCard('group-card','अभंग संग्रह · गट '+g,'अभंग '+startNumber+' ते '+endNumber,preview,'या गटातील अभंग पाहा →',base+'?group='+g);
+    grid.append(groupCard);
+   }
+  }
  }
 })();
 </script>
