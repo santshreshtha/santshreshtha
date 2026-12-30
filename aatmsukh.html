@@ -3660,20 +3660,20 @@ main.querySelector('.panel').append(study);
    const startNumber=(groupParam-1)*groupSize+1;
    const endNumber=Math.min(groupParam*groupSize,total);
    title.textContent='आत्मसुख — अभंग '+startNumber+' ते '+endNumber;
-   if(notice)notice.textContent='या गटातील कोणत्याही अभंग कार्डवर क्लिक करा. संपूर्ण अभंग स्वतंत्र नवीन टॅबमध्ये उघडेल.';
+   if(notice)notice.textContent='या गटातील कोणत्याही अभंग कार्डवर क्लिक करा. संपूर्ण अभंग त्याच टॅबमध्ये स्वतंत्र वाचन पानावर उघडेल.';
    cards.forEach((card,i)=>{
     const number=i+1;
     if(number<startNumber||number>endNumber){card.remove();return;}
     const h=card.querySelector('h2');const poem=card.querySelector('.poem');
     const a=makeCard('index-card','अभंग क्रमांक '+number,h?h.textContent:'अभंग '+number,poem?poem.textContent.split('\\n').slice(0,2).join(' '):'संपूर्ण अभंग वाचा.','संपूर्ण अभंग वाचा ↗',base+'?abhang='+number);
-    a.target='_blank';a.rel='noopener';card.replaceWith(a);
+    a.target='_self';card.replaceWith(a);
    });
    const nav=document.createElement('div');nav.className='group-return';
    const back=document.createElement('a');back.href=base;back.textContent='← सर्व अभंग गटांकडे परत';
    nav.append(back);grid.parentNode.insertBefore(nav,grid);
   }else{
    title.textContent='आत्मसुख — अभंग संग्रह';
-   if(notice)notice.textContent='एकूण '+total+' अभंग. प्रथम अभंगांचा गट निवडा; त्यानंतर स्वतंत्र अभंग कार्डवर क्लिक करून संपूर्ण अभंग नवीन टॅबमध्ये वाचा.';
+   if(notice)notice.textContent='एकूण '+total+' अभंग. प्रथम अभंगांचा गट निवडा; त्यानंतर स्वतंत्र अभंग कार्डवर क्लिक करून संपूर्ण अभंग त्याच टॅबमध्ये स्वतंत्र वाचन पानावर वाचा.';
    cards.forEach(card=>card.remove());
    for(let g=1;g<=groupCount;g++){
     const startNumber=(g-1)*groupSize+1,endNumber=Math.min(g*groupSize,total);
