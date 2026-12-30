@@ -1554,6 +1554,23 @@ h1,h2,h3{font-family:"Noto Serif Devanagari","Kokila",serif;color:var(--green)}h
  const selected=Number(params.get('abhang')||0);
  const total=cards.length;
  const main=document.querySelector('main');
+ if(selected===0){
+  cards.forEach((card,i)=>{
+   const poem=card.querySelector('.poem');
+   const excerpt=(poem?poem.textContent:'').replace(/\\s+/g,' ').trim();
+   const link=document.createElement('a');
+   link.className='index-card';
+   link.href=base+'?abhang='+(i+1);
+   const meta=document.createElement('span');meta.className='meta';meta.textContent='अभंग '+(i+1);
+   const heading=document.createElement('h2');heading.textContent='अभंग '+(i+1);
+   const preview=document.createElement('p');preview.className='preview';preview.textContent=excerpt;
+   const read=document.createElement('span');read.className='read';read.textContent='संपूर्ण अभंग वाचा →';
+   link.append(meta,heading,preview,read);
+   card.replaceWith(link);
+  });
+  const notice=document.querySelector('.notice');
+  if(notice)notice.innerHTML='<strong>आत्मसुख अभंग संग्रह:</strong> खालील २७४ अभंगांची छोटी कार्डे दिली आहेत. अभंगाचा संपूर्ण पाठ व सविस्तर अर्थ वाचण्यासाठी संबंधित कार्ड निवडा.';
+ }
  const notice=document.querySelector('.notice');
  const title=document.querySelector('h1');
  const base='aatmsukh.html';
