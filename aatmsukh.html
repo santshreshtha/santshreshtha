@@ -3672,18 +3672,18 @@ main.querySelector('.panel').append(study);
    const back=document.createElement('a');back.href=base;back.textContent='← सर्व अभंग गटांकडे परत';
    nav.append(back);grid.parentNode.insertBefore(nav,grid);
   }else{
-   title.textContent='आत्मसुख — अभंग संग्रह';
-   if(notice)notice.textContent='एकूण '+total+' अभंग. प्रथम अभंगांचा गट निवडा; त्यानंतर स्वतंत्र अभंग कार्डवर क्लिक करून संपूर्ण अभंग त्याच टॅबमध्ये स्वतंत्र वाचन पानावर वाचा.';
-   cards.forEach(card=>card.remove());
-   for(let g=1;g<=groupCount;g++){
-    const startNumber=(g-1)*groupSize+1,endNumber=Math.min(g*groupSize,total);
-    const preview=(cards[startNumber-1]?.querySelector('.poem')?.textContent||'आत्मसुख अभंग संग्रह').split('\\n').slice(0,2).join(' ');
-    const groupCard=makeCard('group-card','अभंग संग्रह · गट '+g,'अभंग '+startNumber+' ते '+endNumber,preview,'या गटातील अभंग पाहा →',base+'?group='+g);
-    grid.append(groupCard);
-   }
+   title.textContent='आत्मसुख — अभंग १ ते '+total;
+   if(notice)notice.textContent='एकूण '+total+' अभंग. प्रत्येक अभंगाचे स्वतंत्र कार्ड निवडा. संपूर्ण अभंग व त्याचा सविस्तर अभ्यास त्याच टॅबमध्ये उघडेल.';
+   cards.forEach((card,i)=>{
+    const number=i+1;
+    const h=card.querySelector('h2');
+    const poem=card.querySelector('.poem');
+    const preview=poem?poem.textContent.split('\\n').slice(0,2).join(' '):'संपूर्ण अभंग वाचा.';
+    const a=makeCard('index-card','अभंग क्रमांक '+number,h?h.textContent:'अभंग '+number,preview,'सविस्तर अभंग वाचा →',base+'?abhang='+number);
+    card.replaceWith(a);
+   });
   }
  }
 })();
-</script>
 </body>
 </html>
