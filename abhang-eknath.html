@@ -1,150 +1,47 @@
 <!doctype html>
 <html lang="mr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4b1718">
-<meta name="description" content="संत एकनाथ महाराजांची गाथा, अभंग, भारुडे, गौळणी, एकनाथी भागवत आणि संतविचार यांचा स्रोताधारित मराठी डिजिटल अभ्याससंग्रह.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="एकनाथी अभंग गाथा | संतश्रेष्ठ">
-<meta property="og:description" content="संत एकनाथ महाराजांचे साहित्य, अभंग आणि वारकरी विचार यांचा स्थानिक डिजिटल ज्ञानसंग्रह.">
-<meta property="og:image" content="assets/eknathgatha_hero.png">
+<meta name="description" content="संत एकनाथ महाराजांचे चरित्र, अभंग, भारुडे, गौळणी आणि प्रमुख ग्रंथ यांचे मराठी वाचनदालन.">
+<meta property="og:title" content="एकनाथी अभंग गाथा | संतश्रेष्ठ"><meta property="og:image" content="assets/eknathgatha_hero.png">
 <title>एकनाथी अभंग गाथा | संतश्रेष्ठ</title>
 <style>
-:root{--wine:#4b1718;--wine2:#6c2524;--gold:#c49343;--gold2:#e4c47f;--cream:#fbf5e8;--paper:#fffdf8;--ink:#35231d;--muted:#75665a;--line:#ead9b8;--green:#315744}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:18px}
-body{margin:0;background:#f3eee2;color:var(--ink);font-family:Georgia,"Noto Serif Devanagari","Nirmala UI",serif}
-a{color:inherit}
-.sitebar{background:linear-gradient(110deg,#381011,#641f20);color:#fff7e8;border-bottom:3px solid var(--gold);padding:10px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{font-weight:700;font-size:21px;letter-spacing:.02em;text-decoration:none}
-.brand small{display:block;font-size:11px;font-weight:400;color:#f0d9ae}
-.navlinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;font-size:13px}
-.navlinks a{text-decoration:none;color:#fff1d4}
-.navlinks a:hover{text-decoration:underline;color:#ffe1a0}
-.hero{width:100%;overflow:hidden;background:#2d1712;border-bottom:4px solid var(--gold);line-height:0}
-.hero img{display:block;width:100%;height:auto;object-fit:contain;object-position:center top}
-.wrap{width:min(1120px,92%);margin:auto}
-.crumb{padding:12px 0;color:#78664f;font-size:13px}
-.crumb a{color:#6d3028;text-decoration:none}
-main{padding:0 0 48px}
-.intro{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;background:linear-gradient(135deg,#fffdf8,#f7edd8);border:1px solid var(--line);border-left:5px solid var(--wine2);border-radius:18px;padding:clamp(22px,4vw,38px);box-shadow:0 8px 25px #51361a0d}
-.kicker{font-size:12px;color:#a07837;font-weight:700;letter-spacing:.05em}
-h1,h2,h3{font-family:"Noto Serif Devanagari","Nirmala UI",Georgia,serif}
-h1{font-size:clamp(27px,3.3vw,40px);line-height:1.35;color:var(--wine);margin:8px 0 12px}
-h2{font-size:clamp(22px,2.4vw,29px);color:var(--wine);margin:0}
-h3{font-size:19px;color:var(--wine2);margin:0 0 8px}
-p{line-height:1.85;color:#625449;margin:8px 0}
-.intro p{font-size:16px}
-.intro-art{border:1px solid #e5c987;border-radius:14px;background:#fff9e9;padding:12px;text-align:center;color:#805c27}
-.intro-art strong{display:block;font-size:24px;color:var(--wine);margin:8px 0}
-.intro-art span{font-size:13px}
-.quicknav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:22px 0 30px}
-.quicknav a{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:12px 8px;color:var(--wine);font-weight:700;box-shadow:0 4px 12px #50331a08}
-.quicknav a:hover{border-color:var(--gold);transform:translateY(-2px)}
-.quicknav .symbol{font-size:24px;color:#a36c28}
-.section-title{display:flex;align-items:center;gap:13px;margin:32px 0 15px}
-.section-title:after{content:"";height:1px;background:linear-gradient(90deg,var(--gold),transparent);flex:1}
-.section-title h2{white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.topic{position:relative;display:flex;flex-direction:column;min-height:190px;padding:20px;background:linear-gradient(145deg,#fffefa,#f8f0df);border:1px solid #e6d4ad;border-top:3px solid var(--gold);border-radius:15px;text-decoration:none;box-shadow:0 5px 17px #4d321208;transition:transform .18s,box-shadow .18s}
-.topic:hover{transform:translateY(-3px);box-shadow:0 10px 22px #4d321218}
-.topic .ico{font-size:25px;margin-bottom:9px}
-.topic strong{font-size:19px;color:var(--wine);line-height:1.5}
-.topic p{font-size:14px;line-height:1.7;margin:7px 0}
-.topic small{margin-top:auto;padding-top:10px;color:#8c6a35;font-weight:700;font-size:12px}
-.status{display:inline-block;align-self:flex-start;border-radius:20px;background:#f2e8d1;color:#775a2d;padding:4px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.fact,.method,.sourcebox{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:22px}
-.fact ul,.method ol,.sourcebox ul{padding-left:22px;line-height:1.9;color:#625449;margin-bottom:0}
-.fact li,.method li,.sourcebox li{margin:4px 0}
-.callout{background:#f6eddc;border-left:4px solid var(--gold);border-radius:8px;padding:13px 16px;margin-top:14px;color:#68563e;font-size:14px;line-height:1.8}
-.sourcebox a{color:#315744}
-.local-note{margin-top:18px;padding:18px 20px;background:#edf2e9;border:1px solid #d2dfce;border-radius:13px;color:#385340;line-height:1.8}
-footer{background:#381011;color:#f9edda;text-align:center;padding:25px 12px;border-top:4px solid var(--gold);line-height:1.8}
-footer strong{font-size:21px}
-footer p{color:#e8d7bd;margin:3px}
-@media(max-width:850px){.quicknav{grid-template-columns:repeat(3,minmax(0,1fr))}.intro{grid-template-columns:1fr}.intro-art{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.sitebar{align-items:flex-start}.navlinks{gap:10px;font-size:12px}.brand{font-size:18px}.quicknav{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quicknav a{min-height:78px;font-size:13px}.grid,.feature{grid-template-columns:1fr}.topic{min-height:0;padding:17px}.section-title{margin-top:26px}.section-title h2{font-size:21px}.crumb{font-size:12px}.intro{padding:21px 18px}}
-</style>
-</head>
+:root{--wine:#4b1718;--gold:#c49343;--paper:#fffdf8;--ink:#382820;--line:#ead9b8}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font-family:Georgia,"Noto Serif Devanagari","Nirmala UI",serif}a{color:inherit}
+.top{background:linear-gradient(110deg,#381011,#641f20);color:#fff7e8;border-bottom:3px solid var(--gold);padding:10px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:700;font-size:20px;text-decoration:none}.brand small{display:block;font-size:11px;font-weight:400;color:#f0d9ae}.nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.nav a{color:#fff1d4;text-decoration:none}
+.hero{width:100%;overflow:hidden;background:#2d1712;border-bottom:4px solid var(--gold);line-height:0}.hero img{display:block;width:100%;height:auto;object-fit:contain}
+.wrap{width:min(1050px,92%);margin:auto}.crumb{padding:12px 0;color:#78664f;font-size:13px}.crumb a{color:#6d3028;text-decoration:none}
+main{padding:0 0 42px}.intro{background:linear-gradient(135deg,#fffdf8,#f7edd8);border:1px solid var(--line);border-left:5px solid #6c2524;border-radius:16px;padding:clamp(20px,3.5vw,30px);margin:10px 0 22px;text-align:center}
+.kicker{font-size:12px;color:#9a7134;font-weight:700;letter-spacing:.04em}h1,h2,h3{font-family:"Noto Serif Devanagari","Nirmala UI",Georgia,serif;color:var(--wine)}h1{font-size:clamp(26px,3.5vw,36px);line-height:1.35;margin:7px 0 8px}.intro p{max-width:720px;margin:0 auto;color:#625449;line-height:1.8;font-size:15px}
+.section-title{display:flex;align-items:center;gap:12px;margin:22px 0 13px}.section-title:after{content:"";height:1px;background:linear-gradient(90deg,var(--gold),transparent);flex:1}.section-title h2{font-size:clamp(20px,2.5vw,25px);white-space:nowrap;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:flex;align-items:center;gap:13px;min-height:112px;padding:17px;background:linear-gradient(145deg,#fffefa,#f8f0df);border:1px solid #e6d4ad;border-top:3px solid var(--gold);border-radius:14px;text-decoration:none;box-shadow:0 4px 14px #4d32120a;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.ico{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:12px;background:#f2e6cc;color:#875b25;font-size:24px}
+.card strong{display:block;font-size:17px;color:var(--wine);line-height:1.5}.card small{display:block;font-size:12px;color:#796957;line-height:1.55;margin-top:3px}.arrow{margin-left:auto;color:#a47734;font-size:23px}
+.footnote{text-align:center;color:#786b5c;font-size:13px;margin:19px 0 0;line-height:1.7}
+footer{background:#381011;color:#f9edda;text-align:center;padding:22px 12px;border-top:4px solid var(--gold);line-height:1.8}footer strong{font-size:20px}footer p{color:#e8d7bd;margin:3px}
+@media(max-width:780px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.top{align-items:flex-start}.brand{font-size:18px}.nav{gap:9px;font-size:12px}.cards{grid-template-columns:1fr;gap:10px}.card{min-height:82px;padding:13px}.ico{flex-basis:42px;height:42px}.card strong{font-size:16px}.intro{padding:20px 16px}.crumb{font-size:12px}}
+</style></head>
 <body>
-<header class="sitebar">
-<a class="brand" href="index.html">✥ संतश्रेष्ठ <small>संत परंपरेचा डिजिटल प्रवास</small></a>
-<nav class="navlinks" aria-label="मुख्य दुवे"><a href="index.html">मुख्यपृष्ठ</a><a href="abhang-sangrah.html">ग्रंथसंपदा</a><a href="sant-charitra.html">संतचरित्र</a><a href="warkari-shabdakosh.html">वारकरी ज्ञानकोश</a></nav>
-</header>
-<section class="hero" aria-label="एकनाथी अभंग गाथा — संतश्रेष्ठ"><img src="assets/eknathgatha_hero.png" alt="संत एकनाथ महाराज आणि एकनाथी अभंग गाथा" fetchpriority="high" decoding="async"></section>
-<div class="wrap">
-<div class="crumb"><a href="index.html">मुख्यपृष्ठ</a>　›　<a href="abhang-sangrah.html">ग्रंथसंपदा</a>　›　एकनाथी अभंग गाथा</div>
+<header class="top"><a class="brand" href="index.html">✥ संतश्रेष्ठ <small>संत परंपरेचा डिजिटल प्रवास</small></a><nav class="nav"><a href="index.html">मुख्यपृष्ठ</a><a href="abhang-sangrah.html">ग्रंथसंपदा</a></nav></header>
+<section class="hero" aria-label="एकनाथी अभंग गाथा"><img src="assets/eknathgatha_hero.png" alt="संत एकनाथ महाराज आणि एकनाथी अभंग गाथा" fetchpriority="high" decoding="async"></section>
+<div class="wrap"><div class="crumb"><a href="index.html">मुख्यपृष्ठ</a>　›　<a href="abhang-sangrah.html">ग्रंथसंपदा</a>　›　एकनाथी अभंग गाथा</div>
 <main>
-<section class="intro" id="parichay">
-<div><div class="kicker">॥ श्री विठ्ठलाय नमः ॥　·　संतसाहित्य अभ्यासदालन</div><h1>संत एकनाथ महाराजांची अभंग गाथा</h1>
-<p>संत एकनाथ महाराजांचे अभंग, भारुडे, गौळणी, पदे आणि ग्रंथरचना हा मराठी संतवाङ्मयाचा समृद्ध वारसा आहे. भक्ती, ज्ञान, वैराग्य, सदाचार, समता आणि लोकप्रबोधन यांचा अभ्यास मूळ पाठ, संदर्भ आणि चिकित्सक नोंदींसह येथे एकत्रित केला जाईल.</p>
-<p>ही केवळ अभंगांची यादी नसून संत एकनाथांच्या साहित्यविश्वाचा अभ्यासपूर्ण डिजिटल ग्रंथसंग्रह असेल.</p></div>
-<div class="intro-art"><span>संतवाङ्मय · अभ्यास · संदर्भ</span><strong>॥ एका जनार्दनी ॥</strong><span>मूळ पाठ आणि अर्थ यांचा जतनशील अभ्यास</span></div>
+<section class="intro"><div class="kicker">॥ एका जनार्दनी ॥</div><h1>संत एकनाथ महाराज</h1><p>अभंग, भारुडे, गौळणी आणि महान ग्रंथांमधून संत एकनाथ महाराजांचे भक्तीमय विचार आणि जीवनदर्शन अनुभवूया.</p></section>
+<div class="section-title"><h2>एकनाथ साहित्य दर्शन</h2></div>
+<section class="cards" aria-label="एकनाथ साहित्याची स्वतंत्र वाचनदालने">
+<a class="card" href="sant-eknath.html"><span class="ico">🙏</span><span><strong>संतचरित्र</strong><small>जीवनप्रवास आणि कार्य</small></span><b class="arrow">›</b></a>
+<a class="card" href="eknath-abhang-parichay.html"><span class="ico">📜</span><span><strong>अभंग गाथा</strong><small>अभंग आणि जीवनबोध</small></span><b class="arrow">›</b></a>
+<a class="card" href="eknath-bharud.html"><span class="ico">🎭</span><span><strong>भारुड संग्रह</strong><small>लोकभाषा आणि रूपक</small></span><b class="arrow">›</b></a>
+<a class="card" href="eknath-gaulani-pade.html"><span class="ico">🎶</span><span><strong>गौळणी व पदे</strong><small>कृष्णभक्तीचा गोडवा</small></span><b class="arrow">›</b></a>
+<a class="card" href="eknathi-bhagwat.html"><span class="ico">📖</span><span><strong>एकनाथी भागवत</strong><small>३१ अध्यायांचा ज्ञानप्रवास</small></span><b class="arrow">›</b></a>
+<a class="card" href="eknath-bhavarth-ramayan.html"><span class="ico">🏹</span><span><strong>भावार्थ रामायण</strong><small>रामकथा आणि भक्तीचा अर्थ</small></span><b class="arrow">›</b></a>
+<a class="card" href="eknath-rukmini-swayamvar.html"><span class="ico">🌺</span><span><strong>रुक्मिणी स्वयंवर</strong><small>रुक्मिणी-कृष्ण भक्तिप्रेम</small></span><b class="arrow">›</b></a>
 </section>
-<nav class="quicknav" aria-label="गाथेतील विभाग">
-<a href="#gatha"><span class="symbol">📜</span>गाथा परिचय</a>
-<a href="sant-eknath.html"><span class="symbol">🙏</span>संतचरित्र</a>
-<a href="#abhanga"><span class="symbol">🪔</span>अभंग विभाग</a>
-<a href="#bharud"><span class="symbol">🎭</span>भारुडे</a>
-<a href="#granth"><span class="symbol">📚</span>प्रमुख ग्रंथ</a>
-<a href="#sources"><span class="symbol">🔎</span>संदर्भ व पाठभेद</a>
-</nav>
-<div class="section-title" id="gatha"><h2>गाथेचे साहित्यविश्व</h2></div>
-<section class="grid" aria-label="एकनाथ साहित्याचे विभाग">
-<a class="topic" id="abhanga" href="#abhang-work"><span class="ico">📜</span><span class="status">प्रथम अभ्यास टप्पा</span><strong>अभंग गाथा</strong><p>अभंगांचे मूळ पाठ, गाथेतील क्रमांक, विषय, शब्दार्थ, भावार्थ आणि पाठभेद.</p><small>अभंग सूचीची स्रोत-पडताळणी सुरू →</small></a>
-<a class="topic" id="bharud" href="eknath-bharud.html"><span class="ico">🎭</span><span class="status">अभ्यास विभाग</span><strong>भारुड संग्रह</strong><p>लोकभाषा, रूपक, व्यक्तिरेखा, नाट्य आणि लोकप्रबोधन यांचा अभ्यास.</p><small>स्वतंत्र भारुड अभ्यासदालन उघडा →</small></a>
-<a class="topic" href="#granth"><span class="ico">🎶</span><span class="status">अभ्यास विभाग</span><strong>गौळणी व पदे</strong><p>भक्तिगीतांचे प्रकार, विषय, मूळ पाठ आणि गायनपरंपरेतील संदर्भ.</p><small>पाठसंकलन पुढील टप्प्यात →</small></a>
-<a class="topic" href="eknathi-bhagwat.html"><span class="ico">📖</span><span class="status">ग्रंथ परिचय उपलब्ध</span><strong>एकनाथी भागवत</strong><p>भागवताच्या एकादश स्कंधावरील मराठी ओवीबद्ध विवेचन; अध्यायनिहाय अभ्यास.</p><small>एकनाथी भागवताचे स्वतंत्र वाचनदालन →</small></a>
-<a class="topic" href="#granth"><span class="ico">🪷</span><span class="status">ग्रंथ परिचय</span><strong>भावार्थ रामायण</strong><p>रामकथेतील भक्ती, धर्म, आचरण आणि आध्यात्मिक आशयाचा अभ्यास.</p><small>ग्रंथपरिचय व संदर्भ →</small></a>
-<a class="topic" href="#granth"><span class="ico">🌺</span><span class="status">ग्रंथ परिचय</span><strong>रुक्मिणी स्वयंवर</strong><p>आख्यानकाव्य, कथानिवेदन, भक्तिभाव आणि प्रतीकात्मक अर्थ.</p><small>ग्रंथपरिचय व संदर्भ →</small></a>
-</section>
-
-<div class="section-title" id="timeline"><h2>संत एकनाथ : साहित्याचा कालपट</h2></div>
-<section class="feature">
-<div class="fact"><h3>जीवन आणि कार्य</h3><ul>
-<li><strong>इ.स. १५३३:</strong> पैठण येथे जन्म — मराठी विश्वकोशातील चरित्रनोंद.</li>
-<li><strong>बालवय:</strong> देवगिरी येथे जनार्दनस्वामींचे शिष्यत्व; शास्त्र आणि अध्यात्मग्रंथांचा अभ्यास.</li>
-<li><strong>इ.स. १५८३:</strong> आळंदी येथे ज्ञानेश्वर समाधीच्या जीर्णोद्धाराचा उल्लेख.</li>
-<li><strong>इ.स. १५८४:</strong> ज्ञानेश्वरीची संहिता शुद्ध करण्याच्या कार्याची नोंद.</li>
-<li><strong>इ.स. १५९९:</strong> पैठण येथे देहावसान — चरित्रपरंपरा व विश्वकोश नोंद.</li>
-</ul></div>
-<div class="fact"><h3>महत्त्वाच्या साहित्यरचना</h3><ul>
-<li><strong>चतुःश्लोकी भागवत:</strong> सुमारे इ.स. १५५५; १,०३६ ओव्यांचे भाष्य.</li>
-<li><strong>रुक्मिणी स्वयंवर:</strong> इ.स. १५७१; १,७१२ ओव्यांचे आख्यानकाव्य.</li>
-<li><strong>एकनाथी भागवत:</strong> इ.स. १५७०–१५७३; ३१ अध्याय, सुमारे १८,८०० ओव्या.</li>
-<li><strong>भावार्थ रामायण:</strong> अखेरची रचना; पुढील भाग गावबा शिष्याने पूर्ण केल्याची परंपरा.</li>
-<li><strong>भारुडे:</strong> सुमारे १२५ विषयांवरील जवळपास ३०० रचना, अशी विश्वकोशातील नोंद.</li>
-</ul></div>
-</section>
-
-<div class="section-title" id="abhang-vishay"><h2>एकनाथी अभंगांचे विषयविश्व</h2></div>
-<section class="grid" aria-label="अभंगांचे स्रोताधारित विषय">
-<article class="topic"><span class="ico">🙏</span><strong>गुरुभक्ती</strong><p>गुरु, शिष्यत्व, गुरुसेवा आणि अध्यात्ममार्गातील मार्गदर्शन.</p><small>मराठी विश्वकोशात नमूद विषय</small></article>
-<article class="topic"><span class="ico">🪷</span><strong>पारमार्थिक अनुभव</strong><p>आत्मचिंतन, भक्ती, साधना आणि अनुभूती यांचे काव्यात्मक प्रकटीकरण.</p><small>मराठी विश्वकोशात नमूद विषय</small></article>
-<article class="topic"><span class="ico">🌿</span><strong>सामाजिक स्थिती</strong><p>समाजजीवनाचे निरीक्षण, मानवी वर्तन आणि लोकाभिमुख विचार.</p><small>मराठी विश्वकोशात नमूद विषय</small></article>
-</section>
-<div class="section-title" id="numbering"><h2>गाथेचा क्रमांक आणि मूळ पाठ : महत्त्वाची नोंद</h2></div>
-<section class="sourcebox">
-<p>संत एकनाथ महाराजांनी अभंगरचना केली आहे; मात्र मराठी विश्वकोश त्यांना स्फुट अभंगरचना असे संबोधतो आणि गुरुभक्ती, पारमार्थिक अनुभव व सामाजिक स्थिती हे प्रमुख विषय सांगतो. त्यामुळे एखाद्या संकेतस्थळावरील अभंग क्रमांक थेट प्रमाणित सार्वत्रिक क्रमांक मानणे योग्य ठरणार नाही.</p>
-<p>संतश्रेष्ठमध्ये प्रत्येक अभंगासाठी वापरलेली मुद्रित गाथा/संपादित आवृत्ती, संपादक, प्रकाशक, पृष्ठक्रमांक आणि अभंगाचा क्रमांक स्पष्ट दिला जाईल. आवृत्ती निश्चित होईपर्यंत अभंग क्रमांक किंवा पूर्ण पाठ अंदाजाने प्रसिद्ध केला जाणार नाही.</p>
-<div class="local-note"><strong>आपला संपादकीय निर्णय:</strong> प्रथम प्रमाणित मुद्रित आवृत्तीची ओळख व अनुक्रमणिका निश्चित करणे; नंतर अभंग १०–१० किंवा २५–२५ च्या पडताळणी संचात स्थानिक HTML/डेटा फाइलमध्ये समाविष्ट करणे. प्रत्येक संचाची पुनरावृत्ती, पाठभेद आणि OCR तपासणी झाल्यावरच तो सार्वजनिक करणे.</div>
-</section>
-
-<div class="section-title"><h2>या गाथेचा अभ्यास कसा मांडला जाईल?</h2></div>
-<section class="feature">
-<div class="fact" id="abhang-work"><h3>अभंगासाठी निश्चित अभ्यासरचना</h3><ul><li>मूळ अभंग — प्रमाणित आवृत्तीतील क्रमांकासह</li><li>ओळीवार शब्दार्थ आणि भावार्थ</li><li>अभंगाचा मुख्य आशय व तत्त्वज्ञान</li><li>संदर्भ, प्रतिमा, रूपके आणि भाषिक वैशिष्ट्ये</li><li>उपलब्ध पाठभेद व संपादकीय नोंद</li><li>कीर्तन-अभ्यासासाठी निरूपणाचे मुद्दे</li></ul><div class="callout">मूळ पाठाची आवृत्ती आणि क्रमांक निश्चित होईपर्यंत कोणताही अभंग अंदाजाने जोडला जाणार नाही.</div></div>
-<div class="fact" id="bharud-work"><h3>भारुड व लोकसाहित्य अभ्यास</h3><ul><li>भारुडाचा मूळ पाठ आणि शीर्षक</li><li>पात्रे, बोलीभाषा आणि प्रसंग</li><li>रूपकाचा अर्थ व सामाजिक आशय</li><li>आध्यात्मिक बोध आणि लोकप्रबोधन</li><li>गायन/सादरीकरण परंपरेची नोंद</li><li>मुद्रित ग्रंथातील पृष्ठसंदर्भ</li></ul><div class="callout">परंपरेतील आख्यायिका, लोकसमज आणि दस्तऐवजी नोंदी यांना स्वतंत्रपणे ओळख दिली जाईल.</div></div>
-</section>
-<div class="section-title" id="granth"><h2>एकनाथ महाराजांचे प्रमुख ग्रंथ</h2></div>
-<section class="feature">
-<div class="method" id="eknathi-bhagwat"><h3>एकनाथी भागवत</h3><p>मराठी विश्वकोशाच्या नोंदीनुसार हा भागवतपुराणाच्या एकादश स्कंधावरील ओवीबद्ध मराठी ग्रंथ असून त्यात ३१ अध्याय आणि सुमारे १८,८०० ओव्या आहेत. रचनाकाळ इ.स. १५७० ते १५७३ असा दिला आहे.</p><p>या ग्रंथासाठी पुढील टप्प्यात अध्यायनिहाय स्थानिक मजकूर, ओवी क्रमांक, अर्थ आणि संदर्भ यांची स्वतंत्र रचना केली जाईल.</p></div>
-<div class="method"><h3>भावार्थ रामायण व रुक्मिणी स्वयंवर</h3><p>या ग्रंथांचे कथानक, रचनाप्रकार, उपलब्ध मुद्रित आवृत्त्या आणि अभ्याससंदर्भ स्वतंत्रपणे नोंदवले जातील. जिथे लेखकत्व किंवा रचनापूर्तीबाबत परंपरागत मतभेद आहेत, तिथे ते स्पष्टपणे नमूद केले जातील.</p><p><a href="sant-eknath.html#works">संत एकनाथ महाराजांचे साहित्यपरिचय वाचा →</a></p></div>
-</section>
-
-</main>
-</div>
+<p class="footnote">प्रत्येक विभाग स्वतंत्र पानावर उघडेल. निवांत वाचा, विचार मनात साठवा आणि संतवाङ्मयाचा आनंद घ्या.</p>
+</main></div>
 <footer><strong>संतश्रेष्ठ</strong><p>॥ राम कृष्ण हरी ॥</p>वारकरी संप्रदायाचा डिजिटल ज्ञानप्रवास</footer>
-</body>
-</html>
+</body></html>
